@@ -1,0 +1,123 @@
+<!--meta {
+ "site": "kodesh",
+ "nav": "taarichim",
+ "lang": "pt",
+ "crumb_root": "Ferramentas judaicas",
+ "tool": "yahrzeit_pt",
+ "title": "Yahrzeit: data pela data hebraica. Calcule agora",
+ "description": "Calcule o yahrzeit: informe a data do falecimento, hebraica ou civil, e veja os próximos cinco anos, quando acender a vela e os costumes. Calcule já.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/kehila.css\"><link rel=\"stylesheet\" href=\"/assets/kodesh-wave2.css\"><link rel=\"stylesheet\" href=\"/assets/yukra.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Como se calcula a data do yahrzeit?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Pela data hebraica do falecimento. Digite-a na calculadora, ou digite a data civil e toque em converter, e a calculadora mostra quando essa data hebraica cai em cada um dos próximos cinco anos.\"}}, {\"@type\": \"Question\", \"name\": \"O yahrzeit é pela data hebraica ou pela civil?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Pela data hebraica. Por isso, a data civil do yahrzeit muda de um ano para o outro, às vezes por várias semanas.\"}}, {\"@type\": \"Question\", \"name\": \"O falecimento foi à noite. Qual data hebraica conta?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"O dia hebraico começa à noite. Para quem faleceu após o pôr do sol, a data hebraica é a do dia seguinte. Marque \\\"Após o pôr do sol\\\" na calculadora e ela calcula corretamente.\"}}, {\"@type\": \"Question\", \"name\": \"Quando se acende a vela de memória?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Na véspera do yahrzeit, e a vela queima até o fim do dia seguinte. Quando o yahrzeit cai em Shabat, ela é acesa na sexta-feira, antes de acender as velas.\"}}, {\"@type\": \"Question\", \"name\": \"O que fazer quando o yahrzeit cai em Shabat?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"O Kadish é recitado e a honra da Torá acontece no próprio Shabat. Muitos antecipam a visita ao túmulo para a sexta-feira ou a adiam para domingo, conforme o costume da família e a orientação do rabino.\"}}, {\"@type\": \"Question\", \"name\": \"O falecimento foi em Adar. Quando é o yahrzeit em ano bissexto?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Os costumes variam: segundo o Shulchan Aruch, em Adar II; segundo o Rema, em Adar I; e alguns observam nos dois meses. A calculadora mostra uma data e acrescenta uma observação; pergunte ao seu rabino qual é a decisão.\"}}, {\"@type\": \"Question\", \"name\": \"Quais capítulos de Tehilim são recitados no yahrzeit?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"O costume mais comum: os capítulos 33, 16, 17, 72, 91, 104 e 130, seguidos dos versículos do capítulo 119 que começam com as letras do nome do falecido e com as letras de \\\"neshamah\\\". Há diferenças entre as comunidades.\"}}, {\"@type\": \"Question\", \"name\": \"Posso salvar vários nomes?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. Adicione cada nome uma vez, e a lista se organiza sozinha pela próxima data de aniversário. Ela fica salva somente no seu dispositivo.\"}}, {\"@type\": \"Question\", \"name\": \"A calculadora é grátis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. Grátis, sem cadastro e sem anúncios. É um projeto de chéssed (bondade), sem fins lucrativos.\"}}]}</script>",
+ "foot": "<script src=\"/assets/vendor/hebcal-bundle/hebcal-core-6.14.7.min.js\" data-hebcal defer></script><script src=\"/assets/kodesh-yahrzeit-pt.js\" defer></script>",
+ "og_title": "Calculadora de Yahrzeit: quando é o aniversário?",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Calculadora de Yahrzeit e Azkará",
+   null
+  ]
+ ],
+ "body_class": "tool-v2"
+} -->
+<header class="k-hero">
+  <h1>Yahrzeit e Azkará: o aniversário pela data hebraica</h1>
+  <p class="sub">Informe a data do falecimento, hebraica ou civil, e veja quando cai a memória nos próximos cinco anos: a data civil, o dia da semana, quando acender a vela de memória e qual é o Shabat anterior a ela. Você pode manter todos os entes queridos da sua família em uma única lista.</p>
+</header>
+<div class="tool" id="yahrzeit">
+  <p class="no-print" style="text-align:center;margin:0 0 .8rem"><a class="btn btn-gold" href="#reshima">📋 Minha lista</a></p>
+  <form class="k-form" id="yz-form" novalidate>
+    <div class="field"><label for="yz-name">Nome do falecido <span class="opt">(para salvar na lista)</span></label><input id="yz-name" type="text" maxlength="80" placeholder="Yaakov ben Sara"></div>
+    <div class="field"><label>Data hebraica do falecimento</label>
+      <div class="yz-three"><select id="yz-d" aria-label="Dia do mês"></select><select id="yz-m" aria-label="Mês"></select><input id="yz-y" type="text" maxlength="8" placeholder="Ano: 5775" aria-label="Ano hebraico (opcional)"></div>
+      <p class="kh-hint">Sabe apenas a data civil? <input id="yz-greg" type="date" aria-label="Data civil do falecimento" style="width:auto;display:inline-block"> <label class="check" style="display:inline-flex"><input type="checkbox" id="yz-night"> <span>Após o pôr do sol</span></label> <button class="btn btn-line btn-sm" type="button" id="yz-conv">Converter para data hebraica</button></p>
+      <p class="kh-hint">O ano é opcional, mas torna o cálculo mais preciso (Adar, 30 de Cheshvan e 30 de Kislev).</p></div>
+    <div class="field"><label for="yz-rel">Parentesco <span class="opt">(opcional)</span></label><input id="yz-rel" type="text" maxlength="40" placeholder="Pai, Avó"></div>
+    <div class="field"><label for="yz-mh">Costume <span class="opt">(opcional)</span></label><select id="yz-mh"><option value="">Geral</option><option value="ma">Costume marroquino</option><option value="ash">Costume ashkenazi</option></select></div>
+    <div class="kh-tools" style="margin-top:.4rem">
+      <button class="btn btn-gold" type="button" id="yz-quick">Calcular o yahrzeit</button>
+      <button class="btn btn-line" type="submit">Adicionar à lista</button>
+      <button class="btn btn-line" type="button" id="yz-cancel" hidden>Cancelar edição</button>
+    </div>
+    <p class="res" id="yz-msg" aria-live="polite"></p>
+    <div id="yz-quick-out" aria-live="polite"></div>
+  </form>
+  <div class="ms-rem yz-rem" id="yz-rem" hidden>
+    <label><input type="checkbox" id="yz-rem-on"> Aviso antes do aniversário</label>
+    <label>às <input type="time" id="yz-rem-time" value="09:00"></label>
+    <label><input type="checkbox" id="yz-rem-week"> Uma semana antes</label>
+    <label><input type="checkbox" id="yz-rem-eve"> Na véspera</label>
+    <label><input type="checkbox" id="yz-rem-day"> No próprio dia</label>
+  </div>
+  <section class="kh-sec" id="reshima"><h2>Minha lista, por próximo aniversário</h2>
+    <p class="kh-empty" id="yz-empty">Ainda não há nomes na lista. Adicione um nome e uma data, e a calculadora guardará para você.</p>
+    <div id="yz-list"></div>
+  </section>
+  <p class="disclaimer">As datas são calculadas no seu celular usando o calendário hebraico fixo. Para Adar em um ano bissexto, quando o ano atual não tem o dia 30 do mês, no primeiro ano e para qualquer dúvida de costume, consulte o seu rabino. A lista é salva somente neste dispositivo.</p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Calculadora de yahrzeit: quando cai o aniversário pela data hebraica, nos próximos cinco anos. Grátis, sem cadastro:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envie a calculadora para a família</a></div>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Como é calculada a data do yahrzeit?</h2>
+  <p>O azcará, o aniversário do falecimento, é definido pela data hebraica e não pela data civil. Por isso, a cada ano cai em uma data civil diferente, às vezes com três semanas ou mais de diferença. A calculadora de yahrzeit recebe a data hebraica do falecimento e mostra quando ela cai em cada um dos próximos cinco anos: a data civil, o dia da semana e quantos dias faltam.</p>
+  <p>Se você souber apenas a data civil, digite-a e toque em "Converter para data hebraica". Marque se o falecimento ocorreu após o pôr do sol, pois o dia hebraico começa à noite, e então a data hebraica já é a do dia seguinte.</p>
+  <h3>Azcará, yahrzeit, aniversário – o mesmo dia</h3>
+  <p>Os três nomes descrevem o mesmo dia: a data do falecimento no calendário hebraico, que se repete todos os anos. "Yahrzeit" é uma palavra em iídiche que significa "tempo do ano", "azcará" é o nome hebraico mais comum, e nas comunidades sefarditas e mizrachim alguns também o chamam de "pekidat hashanah" ou "nachalah". Nesse dia, a família se reúne, recita o Kadish e estuda Torá em memória do falecido, para a elevação da alma.</p>
+  <h3>Quando acender a vela de memória</h3>
+  <p>O dia hebraico começa à noite. Por isso, a vela de memória é acesa na véspera da data civil mostrada pela calculadora, ao anoitecer ou antes, e queima até o fim do dia seguinte. Quando o yahrzeit cair em Shabat, a vela é acesa na sexta-feira, antes de acender as velas de Shabat. Ao lado de cada nome, a calculadora indica a noite em que ela deve ser acesa.</p>
+  <h3>O que fazer no yahrzeit: a ordem aceita</h3>
+  <p>Os costumes variam entre as comunidades, e esta é a ordem comum:</p>
+  <ul>
+    <li><strong>Na véspera:</strong> Acenda uma vela de memória e recite o Kadish no serviço da noite na sinagoga.</li>
+    <li><strong>No Shabat anterior:</strong> Muitos são chamados à Torá, e em muitas comunidades recita-se a "Hashkavah" ou o "El Maleh Rachamim" em memória do falecido.</li>
+    <li><strong>No próprio dia:</strong> O Kadish é recitado nos três serviços de oração, e alguns conduzem as orações.</li>
+    <li><strong>Visita ao túmulo:</strong> Recitam-se capítulos de Salmos, e muitos leem do capítulo 119 os versículos que começam com as letras do nome do falecido, seguidas das letras da palavra "neshamah" (alma). Você pode prepará-los com antecedência na página <a class="gold" href="/kodesh/tehillim/shem/">Salmo 119 pelas letras do nome</a>.</li>
+    <li><strong>Estudo e refeição:</strong> Estudam-se mishnayot para a elevação da alma, compartilham-se palavras de Torá e palavras em memória da pessoa, e alguns fazem uma refeição e recitam berachot com a intenção de elevar a alma.</li>
+    <li><strong>Tsedacá:</strong> É costume dar tsedacá em memória do falecido.</li>
+  </ul>
+  <p>Alguns têm o costume de jejuar no yahrzeit de pai ou mãe, e outros não. Para qualquer dúvida desse tipo, consulte o rabino da família.</p>
+  <h3>Uma semana antes: o que organizar</h3>
+  <p>Uma boa homenagem começa alguns dias antes. Informe à família o dia e a hora, certifique-se de que haverá minyan para o Kadish no cemitério e combine com o gabbai para ser chamado à Torá no Shabat anterior. Se quiser publicar um aviso, você pode prepará-lo em um minuto na página <a class="gold" href="/kodesh/azkara/">Aviso memorial</a>. Ao lado de cada nome na lista há um botão que envia à família um lembrete pelo WhatsApp com a data.</p>
+  <h3>Yahrzeit segundo o costume marroquino</h3>
+  <p>O dia de memória é definido pela data do falecimento. No primeiro ano, o memorial de fim de ano é feito ao final de 11 meses, e novamente na data do falecimento. A refeição e o estudo são feitos na véspera, e o cemitério é visitado de manhã; quando a data cair em Shabat ou domingo, a refeição é antecipada para a noite de quinta-feira. Para quem faleceu em Adar de um ano comum, em um ano bissexto ele é observado em Adar II. Compilado por: Gilad Rachamim.</p>
+  <h3>Yahrzeit segundo o costume asquenazita</h3>
+  <p>No yahrzeit, recita-se o Kadish nos serviços da noite, da manhã e da tarde, acende-se uma vela de memória por 24 horas, e é costume estudar mishnayot e visitar o túmulo. No Shabat anterior, é costume ser chamado à Torá. Para quem faleceu em Adar de um ano comum, segundo o Rema, ele é observado em Adar I em um ano bissexto, e alguns o observam nos dois meses. Escolha o costume no formulário, e a lista mostra as orientações ao lado de cada nome.</p>
+  <h3>Yahrzeit em Adar e em ano bissexto</h3>
+  <p>Um ano bissexto tem dois meses de Adar, o que levanta a questão de quando observar o yahrzeit de quem faleceu em Adar de um ano comum. Segundo o Shulchan Aruch, ele é observado em Adar II; segundo o Rema, em Adar I; e alguns são rigorosos e o observam nos dois. Para quem faleceu em Adar I ou Adar II de um ano bissexto, o yahrzeit nesse ano cai no mesmo Adar. A calculadora mostra uma data segundo as regras do calendário e acrescenta uma nota, deixando a decisão para o seu rabino.</p>
+  <h3>Quando o falecimento foi no dia 30 do mês</h3>
+  <p>Cheshvan e Kislev têm trinta dias em alguns anos e vinte e nove em outros. Para quem faleceu em 30 de Cheshvan ou 30 de Kislev, quando o mês é curto no ano atual, os costumes divergem sobre observar no dia 29 desse mês ou no dia 1 do mês seguinte. Quando você também informa o ano do falecimento, a calculadora segue a regra aceita e marca que a data foi transferida. Também aqui, a decisão cabe ao seu rabino.</p>
+  <h3>O primeiro yahrzeit: pela data do falecimento ou do sepultamento?</h3>
+  <p>Na maioria dos casos, o yahrzeit é definido pela data do falecimento, inclusive no primeiro ano. Quando o sepultamento foi adiado por três dias ou mais, alguns têm o costume, apenas no primeiro ano, de observá-lo pela data do sepultamento. Se o primeiro ano for bissexto, ele tem treze meses, e a recitação do Kadish termina antes do aniversário. A calculadora marca o primeiro ano com uma nota.</p>
+  <h3>Uma lista para toda a família</h3>
+  <p>Uma família geralmente tem várias datas para lembrar: pais, avós e, às vezes, irmãos, tios e tias também. Em vez de procurar no calendário todos os anos, adicione cada nome uma vez. A lista se ordena sozinha pelo próximo aniversário, e qualquer nome que caia nos próximos sete dias fica destacado. Tudo é salvo somente no seu dispositivo, sem cadastro e sem servidor.</p>
+  <h3>Lembretes no celular, no aplicativo</h3>
+  <p>No aplicativo Android da calculadora você pode receber um alerta uma semana antes do aniversário, na véspera e no próprio dia, no horário que escolher. Assim você não descobre o yahrzeit no dia seguinte. Se você administra os yahrzeits de uma sinagoga inteira, encontrará uma ferramenta mais adequada na página <a class="gold" href="/kelim/kehila/azkarot/">Yahrzeits comunitários</a>.</p>
+  <h3>Mais ferramentas para esses dias</h3>
+  <p>Para calcular o fim da shivá, o fim do sheloshim e outras datas de luto, há a <a class="gold" href="/kodesh/taarichim/">calculadora de datas</a>. Para converter qualquer data civil em data hebraica: <a class="gold" href="/kodesh/taarich-ivri/">Data hebraica</a>. E para ver o ano inteiro de relance: <a class="gold" href="/kodesh/luach-ivri/">Calendário hebraico–civil</a>.</p>
+  <h3>Quanto custa?</h3>
+  <p>Nada. A calculadora é gratuita, sem cadastro e sem anúncios, e nada do que você digita é enviado a lugar nenhum. O site é um projeto de chéssed, sem fins lucrativos. Se ele ajudou você, envie para sua família, e se algo estiver faltando, <a class="gold" href="/kelim/bakasha/">escreva para nós</a>.</p>
+</section>
+<section class="k-sec" aria-label="Halachot do yahrzeit">
+<h3>Decisões do Rabino Azriel</h3>
+<ul>
+<li><b>Jejum:</b> O costume básico é jejuar no yahrzeit de um dos pais; se ele cair em um dia em que o jejum é proibido, o jejum é cancelado naquele ano (<a href="https://ravazriel.co.il/shela-34367.html" target="_blank" rel="noopener">na responsa</a>).</li>
+<li><b>Kadish antes do yahrzeit:</b> Recomenda-se começar a partir do Shabat anterior à data do falecimento (<a href="https://ravazriel.co.il/t-06.06.04.html#q35414" target="_blank" rel="noopener">na responsa</a>).</li>
+<li><b>Adar em ano bissexto:</b> Para quem faleceu em Adar em ano comum, o yahrzeit é em Adar II (<a href="https://ravazriel.co.il/t-06.07.01.03.html#q12392" target="_blank" rel="noopener">na responsa</a>).</li>
+<li><b>Primeiro ano que é bissexto:</b> O memorial de 11 meses como de costume, e o memorial do ano na data do falecimento, após 13 meses (<a href="https://ravazriel.co.il/t-06.07.01.03.html#q16935" target="_blank" rel="noopener">na responsa</a>).</li>
+<li><b>Celebrações:</b> Não é preciso evitar celebração de mitsvá; quem quiser ser rigoroso deve evitar apenas celebrações opcionais (<a href="https://ravazriel.co.il/shela-3440.html" target="_blank" rel="noopener">na responsa</a>).</li>
+</ul>
+<p><b>E o que diz o Peninei Halakha:</b> O rabino Melamed escreve que é costume recitar o Kadish e dirigir as orações no yahrzeit, e o costume dos sefarditas é começar a partir do Shabat anterior (<a href="https://ph.yhb.org.il/02-04-06/" target="_blank" rel="noopener">na seção</a>).</p>
+<p>Veja também: <a class="gold" href="/kodesh/minhagei-avelut/">Costumes de luto</a></p>
+<p>Veja também: <a class="gold" href="/kodesh/azkara-o-hazkara/">Azcará ou hazcará</a></p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Perguntas e respostas</h2>
+  <details><summary>Como se calcula a data do yahrzeit?</summary><p>Pela data hebraica do falecimento. Digite-a na calculadora, ou digite a data civil e toque em converter, e a calculadora mostra quando essa data hebraica cai em cada um dos próximos cinco anos.</p></details>
+  <details><summary>O yahrzeit é pela data hebraica ou pela civil?</summary><p>Pela data hebraica. Por isso, a data civil do yahrzeit muda de um ano para o outro, às vezes por várias semanas.</p></details>
+  <details><summary>O falecimento foi à noite. Qual data hebraica conta?</summary><p>O dia hebraico começa à noite. Para quem faleceu após o pôr do sol, a data hebraica é a do dia seguinte. Marque "Após o pôr do sol" na calculadora e ela calcula corretamente.</p></details>
+  <details><summary>Quando se acende a vela de memória?</summary><p>Na véspera do yahrzeit, e a vela queima até o fim do dia seguinte. Quando o yahrzeit cai em Shabat, ela é acesa na sexta-feira, antes de acender as velas.</p></details>
+  <details><summary>O que fazer quando o yahrzeit cai em Shabat?</summary><p>O Kadish é recitado e a honra da Torá acontece no próprio Shabat. Muitos antecipam a visita ao túmulo para a sexta-feira ou a adiam para domingo, conforme o costume da família e a orientação do rabino.</p></details>
+  <details><summary>O falecimento foi em Adar. Quando é o yahrzeit em ano bissexto?</summary><p>Os costumes variam: segundo o Shulchan Aruch, em Adar II; segundo o Rema, em Adar I; e alguns observam nos dois meses. A calculadora mostra uma data e acrescenta uma observação; pergunte ao seu rabino qual é a decisão.</p></details>
+  <details><summary>Quais capítulos de Tehilim são recitados no yahrzeit?</summary><p>O costume mais comum: os capítulos 33, 16, 17, 72, 91, 104 e 130, seguidos dos versículos do capítulo 119 que começam com as letras do nome do falecido e com as letras de "neshamah". Há diferenças entre as comunidades.</p></details>
+  <details><summary>Posso salvar vários nomes?</summary><p>Sim. Adicione cada nome uma vez, e a lista se organiza sozinha pela próxima data de aniversário. Ela fica salva somente no seu dispositivo.</p></details>
+  <details><summary>A calculadora é grátis?</summary><p>Sim. Grátis, sem cadastro e sem anúncios. É um projeto de chéssed (bondade), sem fins lucrativos.</p></details>
+</section>
+<!--/seo-txt-->

@@ -1,0 +1,75 @@
+<!--meta {
+ "site": "kodesh",
+ "nav": "rabanim",
+ "lang": "pt",
+ "crumb_root": "Ferramentas judaicas",
+ "tool": "mekorot_pt",
+ "title": "Folha de fontes para shiur: crie a sua agora",
+ "description": "Folha de fontes para shiur: digite as fontes (Guemará, Mishná, Rambam, Tanach) e o texto vem do Sefaria. Crie a folha para imprimir em A4.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><style>.mk-sheet{background:#fdfaf2;color:#1b1b1b;border-radius:14px;padding:1.6rem 1.5rem;margin:1.2rem auto 0;max-width:46rem;font-family:'Frank Ruhl Libre','David',serif;box-shadow:0 10px 30px rgba(0,0,0,.35)}.mk-head{text-align:center;border-bottom:2px solid #8a6d2b;padding-bottom:.6rem;margin-bottom:1rem;position:relative}.mk-head .bsd{position:absolute;top:0;right:0;font-size:.8rem;color:#555}.mk-head h2{margin:.2rem 0;font-size:1.7rem;color:#1b1b1b}.mk-sub{margin:0;color:#444}.mk-src{margin:0 0 1.1rem;break-inside:avoid}.mk-src h3{display:flex;align-items:center;gap:.5rem;margin:0 0 .35rem;font-size:1.12rem;color:#5a4410}.mk-n{display:inline-grid;place-items:center;min-width:1.7rem;height:1.7rem;border-radius:50%;background:#8a6d2b;color:#fff;font-size:.9rem;font-family:system-ui,sans-serif}.mk-x{margin-inline-start:auto;background:none;border:0;color:#999;font-size:1rem;cursor:pointer}.mk-text{font-size:1.08rem;line-height:1.75;text-align:justify;outline:none;white-space:pre-wrap}.mk-text:focus{background:#fff7e0}.mk-paste{min-height:4rem;border:1px dashed #b9a46a;border-radius:8px;padding:.5rem}.mk-miss,.mk-wait,.mk-empty{color:#8a4b00;font-size:.92rem;margin:.2rem 0;font-family:system-ui,sans-serif}.mk-lines{height:3.2rem;background:repeating-linear-gradient(to bottom,transparent 0,transparent 1.55rem,#c9bfa5 1.55rem,#c9bfa5 1.6rem);margin-top:.3rem}.mk-foot{text-align:center;font-size:.75rem;color:#5c5c5c;margin:1.2rem 0 0;font-family:system-ui,sans-serif}#mk-status{min-height:1.3rem;color:var(--gold);margin:.6rem 0 0}.mk-ex{font-size:.88rem;opacity:.8;margin:.3rem 0 0}@media print{@page{size:A4;margin:14mm}html,body{background:#fff!important}body *{visibility:hidden}.topbar,.site-foot,.crumbs,.install-bar,.no-print{display:none!important}#mk-sheet,#mk-sheet *{visibility:visible}#mk-sheet{position:absolute;top:0;right:0;left:0;margin:0;max-width:none;box-shadow:none;border-radius:0;padding:0;background:#fff}}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Como escrevo as fontes?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Uma fonte por linha, digitada em hebraico, por exemplo: Berachot 2a ou Rambam Shabat 1:1. Há exemplos na página.\"}}, {\"@type\": \"Question\", \"name\": \"Posso remover os pontos vocálicos?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim, marque \\\"Sem pontos vocálicos e sinais de cantilação\\\".\"}}, {\"@type\": \"Question\", \"name\": \"E se uma fonte não for encontrada?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Cole o texto você mesmo.\"}}, {\"@type\": \"Question\", \"name\": \"Posso enviar aos alunos?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim, há um link da página, e você também pode imprimi-la ou salvá-la como PDF.\"}}, {\"@type\": \"Question\", \"name\": \"De onde vem o texto das fontes?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Do Sefaria, uma biblioteca aberta de fontes judaicas. Se a fonte não for encontrada lá, você pode colá-la você mesmo.\"}}, {\"@type\": \"Question\", \"name\": \"Esta página é grátis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. Tudo aqui é grátis, sem cadastro e sem anúncios.\"}}]}</script>",
+ "foot": "<script src=\"/assets/mekorot-pt.js\" defer></script>",
+ "og_title": "Folha de fontes para shiur – digite e imprima",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Folha de fontes para shiur",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero no-print">
+  <h1>Folha de fontes para shiur</h1>
+  <p class="sub">Digite sua lista de fontes, uma por linha, e o texto entra automaticamente do Sefaria. Você recebe uma página numerada e organizada para imprimir, com espaço para anotações.</p>
+</header>
+<div class="tool no-print">
+  <form class="k-form" id="mk-form" novalidate>
+    <div class="field"><label for="mk-title">Título da página</label><input id="mk-title" name="title" type="text" maxlength="70" placeholder="Shiur sobre as leis da recitação do Shemá"></div>
+    <div class="field"><label for="mk-sub">Linha abaixo do título <span class="opt">(opcional)</span></label><input id="mk-sub" name="sub" type="text" maxlength="90" placeholder="Rabino Moshe Cohen · Sinagoga Ohel Yitzchak · Parashá Nôach"></div>
+    <div class="field"><label for="mk-list">Fontes, uma por linha</label><textarea id="mk-list" name="list" dir="rtl" rows="7"></textarea>
+      <p class="mk-ex">Exemplos (digite em hebraico): Berachot 2a · Mishná Berachot 1:1 · Rambam Shabat 1:1 · Shulchan Aruch Orach Chaim 271:1 · Mishná Berurá 271:1 · Gênesis 1:1-5</p></div>
+    <label class="check"><input type="checkbox" id="mk-notes"> <span>Linhas em branco para anotações após cada fonte</span></label>
+    <label class="check"><input type="checkbox" id="mk-plain"> <span>Sem pontos vocálicos e sinais de cantilação</span></label>
+  </form>
+  <div class="share-row">
+    <button class="btn btn-gold btn-sm" type="button" id="mk-go">Buscar as fontes</button>
+    <button class="btn btn-line btn-sm" type="button" id="mk-print">Imprimir / salvar como PDF</button>
+    <button class="btn btn-line btn-sm" type="button" id="mk-copy">Copiar como texto</button>
+    <button class="btn btn-line btn-sm" type="button" id="mk-link">Link da página para os alunos</button>
+  </div>
+  <p id="mk-status" role="status" aria-live="polite"></p>
+</div>
+<div id="mk-sheet" class="mk-sheet" dir="rtl"></div>
+<div class="tool no-print">
+  <p class="disclaimer">Você pode corrigir e encurtar qualquer fonte na própria página antes de imprimir. Os textos vêm do Sefaria, uma biblioteca aberta de fontes judaicas. Se alguma fonte não for encontrada, cole-a você mesmo.</p>
+  <p class="disclaimer">Sua lista fica salva no celular. Parte de <a class="gold" href="/kodesh/">Klei Kodesh</a>. Está faltando algum livro de que você precisa? <a class="gold" href="/kelim/bakasha/">Me conte</a>.</p>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Folha de fontes para shiur, direto do Sefaria</h2>
+  <p>Digite uma lista de fontes, uma por linha: Guemará, Mishná, Rambam, Shulchan Aruch, Mishná Berurá ou Tanakh. O texto entra automaticamente do Sefaria, e você recebe uma página numerada e organizada para imprimir, com linhas em branco para anotações.</p>
+  <h3>Edite antes de imprimir</h3>
+  <p>Você pode encurtar qualquer fonte na própria página, remover pontos vocálicos e sinais de cantilação, e enviar aos alunos um link da página. Se alguma fonte não for encontrada, cole-a você mesmo.</p>
+  <p>O Sefaria é uma biblioteca aberta de fontes judaicas. Sua lista fica salva no celular. Para resumir depois: <a class="gold" href="/kodesh/psak/">Da fonte à halachá</a>, e para divulgar: <a class="gold" href="/kodesh/shiur/">Panfleto do shiur</a>.</p>
+  <h3>Como escrever uma fonte</h3>
+  <p>Uma fonte por linha, com nome e localização, digitada em hebraico: por exemplo, "Berachot 2a", "Mishná Berachot 1:1", "Rambam, Leis da Oração 1:1", "Shulchan Aruch Orach Chaim 1:1" ou "Gênesis 1:1". A página traz o texto do Sefaria e numera as fontes em ordem.</p>
+  <h3>Editando a página</h3>
+  <p>Você pode encurtar qualquer fonte na própria página e deixar só o que está estudando, remover pontos vocálicos e sinais de cantilação, e acrescentar linhas em branco para anotações após cada fonte. Se alguma fonte não for encontrada, cole-a você mesmo.</p>
+  <h3>Enviando a página aos alunos</h3>
+  <p>"Link da página para os alunos" envia a página como link, para que todos possam abri-la no celular e estudar mesmo sem impressão. Ótimo para um shiur no Zoom, para uma chavruta e para quem chegou no meio.</p>
+  <h3>Grátis, em benefício do público</h3>
+  <p>Não há pagamento, assinatura nem anúncios, e não é preciso se cadastrar. A página foi feita para que qualquer pessoa use com facilidade, no celular ou computador. Se ajudou você, compartilhe com sua comunidade ou família.</p>
+  <h3>Numeração automática</h3>
+  <p>As fontes são numeradas automaticamente, então é fácil se referir a elas durante o shiur.</p>
+  <h3>Também para a chavruta</h3>
+  <p>Uma folha de fontes organizada também ajuda quando se estuda em dupla.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Perguntas e respostas</h2>
+  <details><summary>Como escrevo as fontes?</summary><p>Uma fonte por linha, digitada em hebraico, por exemplo: Berachot 2a ou Rambam Shabat 1:1. Há exemplos na página.</p></details>
+  <details><summary>Posso remover os pontos vocálicos?</summary><p>Sim, marque "Sem pontos vocálicos e sinais de cantilação".</p></details>
+  <details><summary>E se uma fonte não for encontrada?</summary><p>Cole o texto você mesmo.</p></details>
+  <details><summary>Posso enviar aos alunos?</summary><p>Sim, há um link da página, e você também pode imprimi-la ou salvá-la como PDF.</p></details>
+  <details><summary>De onde vem o texto das fontes?</summary><p>Do Sefaria, uma biblioteca aberta de fontes judaicas. Se a fonte não for encontrada lá, você pode colá-la você mesmo.</p></details>
+  <details><summary>Esta página é grátis?</summary><p>Sim. Tudo aqui é grátis, sem cadastro e sem anúncios.</p></details>
+</section>
+<!--/seo-txt-->

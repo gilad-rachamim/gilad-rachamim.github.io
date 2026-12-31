@@ -1,0 +1,123 @@
+<!--meta {
+ "site": "kodesh",
+ "nav": "taarichim",
+ "lang": "es",
+ "crumb_root": "Herramientas judías",
+ "tool": "yahrzeit_es",
+ "title": "Calculadora de yortzait: calcule la fecha aquí",
+ "description": "Calculadora de yortzait: ingrese la fecha de fallecimiento, hebrea o civil, y vea los próximos cinco años y cuándo encender la vela. Úsela gratis.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/kehila.css\"><link rel=\"stylesheet\" href=\"/assets/kodesh-wave2.css\"><link rel=\"stylesheet\" href=\"/assets/yukra.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿Cómo se calcula la fecha del yortzait?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Por la fecha hebrea del fallecimiento. Ingrésela en la calculadora, o ingrese la fecha civil y toque convertir, y la calculadora muestra cuándo cae esa fecha hebrea en cada uno de los próximos cinco años.\"}}, {\"@type\": \"Question\", \"name\": \"¿El yortzait se fija por la fecha hebrea o la civil?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Por la fecha hebrea. Por eso la fecha civil del yortzait cambia de un año a otro, a veces por varias semanas.\"}}, {\"@type\": \"Question\", \"name\": \"El fallecimiento fue de noche. ¿Qué fecha hebrea cuenta?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"El día hebreo comienza por la noche. Para quien falleció después de la puesta del sol, la fecha hebrea es la del día siguiente. Marque \\\"Después de la puesta del sol\\\" en la calculadora y el cálculo será correcto.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cuándo se enciende la vela de recordación?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"La víspera del yortzait, y la vela arde hasta el final del día siguiente. Cuando el yortzait cae en Shabat, se enciende el viernes antes de encender las velas.\"}}, {\"@type\": \"Question\", \"name\": \"¿Qué se hace cuando el yortzait cae en Shabat?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Se dice Kadish y se honra la Torá en el propio Shabat. Muchos adelantan la visita a la tumba al viernes o la posponen al domingo, según la costumbre de la familia y la indicación del rabino.\"}}, {\"@type\": \"Question\", \"name\": \"El fallecimiento fue en Adar. ¿Cuándo es el yortzait en un año embolismático?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Las costumbres están divididas: según el Shulján Aruj en Adar II, según el Rema en Adar I, y algunos lo observan en ambos. La calculadora muestra una fecha y agrega una nota; consulte a su rabino para la decisión.\"}}, {\"@type\": \"Question\", \"name\": \"¿Qué capítulos de Tehilim se recitan en el yortzait?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"La costumbre habitual: los capítulos 33, 16, 17, 72, 91, 104 y 130, seguidos de los versículos del capítulo 119 que comienzan con las letras del nombre del fallecido y con las letras de «neshamá». Hay diferencias entre las comunidades.\"}}, {\"@type\": \"Question\", \"name\": \"¿Puedo guardar varios nombres?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Agregue cada nombre una vez, y la lista se ordena sola según el próximo aniversario. Se guarda solo en su dispositivo.\"}}, {\"@type\": \"Question\", \"name\": \"¿La calculadora es gratis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Gratis, sin registro y sin anuncios. Es un proyecto de jésed (bondad), no con fines de lucro.\"}}]}</script>",
+ "foot": "<script src=\"/assets/vendor/hebcal-bundle/hebcal-core-6.14.7.min.js\" data-hebcal defer></script><script src=\"/assets/kodesh-yahrzeit-es.js\" defer></script>",
+ "og_title": "Calculadora de yortzait: ¿cuándo cae el aniversario?",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Calculadora de yortzait y azkará",
+   null
+  ]
+ ],
+ "body_class": "tool-v2"
+} -->
+<header class="k-hero">
+  <h1>Yortzait: el aniversario según la fecha hebrea</h1>
+  <p class="sub">Ingrese la fecha de fallecimiento, hebrea o civil, y vea cuándo cae el recuerdo en los próximos cinco años: la fecha civil, el día de la semana, cuándo encender la vela conmemorativa y cuál es el Shabat anterior. Puede guardar a todos sus seres queridos de la familia en una sola lista.</p>
+</header>
+<div class="tool" id="yahrzeit">
+  <p class="no-print" style="text-align:center;margin:0 0 .8rem"><a class="btn btn-gold" href="#reshima">📋 Mi lista</a></p>
+  <form class="k-form" id="yz-form" novalidate>
+    <div class="field"><label for="yz-name">Nombre del difunto <span class="opt">(para guardar en la lista)</span></label><input id="yz-name" type="text" maxlength="80" placeholder="Yaakov ben Sara"></div>
+    <div class="field"><label>Fecha hebrea de fallecimiento</label>
+      <div class="yz-three"><select id="yz-d" aria-label="Día del mes"></select><select id="yz-m" aria-label="Mes"></select><input id="yz-y" type="text" maxlength="8" placeholder="Año: 5775" aria-label="Año hebreo (opcional)"></div>
+      <p class="kh-hint">¿Solo conoce la fecha civil? <input id="yz-greg" type="date" aria-label="Fecha civil de fallecimiento" style="width:auto;display:inline-block"> <label class="check" style="display:inline-flex"><input type="checkbox" id="yz-night"> <span>Después del atardecer</span></label> <button class="btn btn-line btn-sm" type="button" id="yz-conv">Convertir a fecha hebrea</button></p>
+      <p class="kh-hint">El año es opcional, pero hace el cálculo más preciso (Adar, 30 de Jeshván y 30 de Kislev).</p></div>
+    <div class="field"><label for="yz-rel">Parentesco <span class="opt">(opcional)</span></label><input id="yz-rel" type="text" maxlength="40" placeholder="Papá, abuela"></div>
+    <div class="field"><label for="yz-mh">Costumbre <span class="opt">(opcional)</span></label><select id="yz-mh"><option value="">General</option><option value="ma">Costumbre marroquí</option><option value="ash">Costumbre ashkenazí</option></select></div>
+    <div class="kh-tools" style="margin-top:.4rem">
+      <button class="btn btn-gold" type="button" id="yz-quick">Calcular el yortzait</button>
+      <button class="btn btn-line" type="submit">Agregar a la lista</button>
+      <button class="btn btn-line" type="button" id="yz-cancel" hidden>Cancelar edición</button>
+    </div>
+    <p class="res" id="yz-msg" aria-live="polite"></p>
+    <div id="yz-quick-out" aria-live="polite"></div>
+  </form>
+  <div class="ms-rem yz-rem" id="yz-rem" hidden>
+    <label><input type="checkbox" id="yz-rem-on"> Aviso antes del aniversario</label>
+    <label>a las <input type="time" id="yz-rem-time" value="09:00"></label>
+    <label><input type="checkbox" id="yz-rem-week"> Una semana antes</label>
+    <label><input type="checkbox" id="yz-rem-eve"> La noche anterior</label>
+    <label><input type="checkbox" id="yz-rem-day"> El mismo día</label>
+  </div>
+  <section class="kh-sec" id="reshima"><h2>Mi lista, por próximo aniversario</h2>
+    <p class="kh-empty" id="yz-empty">Todavía no hay nombres en la lista. Agregue un nombre y una fecha, y la calculadora lo recordará por usted.</p>
+    <div id="yz-list"></div>
+  </section>
+  <p class="disclaimer">Las fechas se calculan en su celular con el calendario hebreo fijo. Para el Adar en año bisiesto, cuando el año en curso no tiene día 30 en ese mes, en el primer año y para cualquier duda de costumbre, consulte a su rabino. La lista se guarda solo en este dispositivo.</p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Calculadora de yortzait: cuándo cae el aniversario según la fecha hebrea, para los próximos cinco años. Gratis, sin registro:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar la calculadora a la familia</a></div>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">¿Cómo se calcula la fecha del yortzait?</h2>
+  <p>El azkará, el aniversario del fallecimiento, se fija según la fecha hebrea y no según la fecha civil. Por eso cada año cae en una fecha civil distinta, a veces con tres semanas o más de diferencia. La calculadora de yortzait toma la fecha hebrea del fallecimiento y muestra cuándo cae en cada uno de los próximos cinco años: la fecha civil, el día de la semana y cuántos días faltan.</p>
+  <p>Si solo conoce la fecha civil, ingrésela y toque "Convertir a fecha hebrea". Asegúrese de marcar si el fallecimiento ocurrió después de la puesta del sol, porque el día hebreo comienza por la noche y, en ese caso, la fecha hebrea es la del día siguiente.</p>
+  <h3>Azkará, yortzait, aniversario: el mismo día</h3>
+  <p>Los tres nombres describen el mismo día: la fecha del fallecimiento en el calendario hebreo, que se repite cada año. "Yortzait" es una palabra en yidis que significa "tiempo del año", "azkará" es el nombre hebreo más común y, en las comunidades sefardíes y mizrajíes, algunos también lo llaman "pekidat hashaná" o "najalá". En este día la familia se reúne, dice Kadish y estudia Torá en memoria del difunto, para la elevación del alma.</p>
+  <h3>Cuándo encender la vela de recordación</h3>
+  <p>El día hebreo comienza por la noche. Por eso la vela de recordación se enciende en la víspera de la fecha civil que muestra la calculadora, al anochecer o antes, y arde hasta el final del día siguiente. Cuando el yortzait cae en Shabat, la vela se enciende el viernes, antes de encender las velas de Shabat. Junto a cada nombre, la calculadora indica la noche en que hay que encenderla.</p>
+  <h3>Qué hacer en el yortzait: el orden aceptado</h3>
+  <p>Las costumbres varían entre las comunidades. Este es el orden habitual:</p>
+  <ul>
+    <li><strong>La víspera:</strong> Encienda una vela de recordación y diga Kadish en el servicio de la tarde en la sinagoga.</li>
+    <li><strong>El Shabat anterior:</strong> Muchos son llamados a la Torá y, en muchas comunidades, se recita una "Hashkavá" o "El Malé Rajamim" en memoria del difunto.</li>
+    <li><strong>El día mismo:</strong> Se dice Kadish en los tres servicios de oración, y algunos dirigen las oraciones.</li>
+    <li><strong>Visita a la tumba:</strong> Se recitan capítulos de Tehilim y muchos leen del capítulo 119 los versículos que comienzan con las letras del nombre del difunto, seguidas de las letras de la palabra "neshamá" (alma). Puede prepararlos con antelación en la página <a class="gold" href="/kodesh/tehillim/shem/">Tehilim 119 según las letras del nombre</a>.</li>
+    <li><strong>Estudio y comida:</strong> Se estudian Mishnayot para la elevación del alma, se comparten palabras de Torá y palabras en memoria de la persona, y algunos hacen una comida y dicen bendiciones con la intención de elevar el alma.</li>
+    <li><strong>Tzedaká:</strong> Es costumbre dar tzedaká en memoria del difunto.</li>
+  </ul>
+  <p>Algunos tienen la costumbre de ayunar en el yortzait de padre o madre, y otros no. Para cualquier duda al respecto, consulte con el rabino de la familia.</p>
+  <h3>Una semana antes: qué organizar</h3>
+  <p>Una buena conmemoración empieza unos días antes. Avise a la familia del día y la hora, asegúrese de que habrá minián para Kadish en el cementerio y acuerde con el gabay que lo llamen a la Torá el Shabat anterior. Si desea publicar un aviso, puede prepararlo en un minuto en la página <a class="gold" href="/kodesh/azkara/">Aviso de recordación</a>. Junto a cada nombre de la lista hay un botón que envía a la familia un recordatorio por WhatsApp con la fecha.</p>
+  <h3>Yortzait según la costumbre marroquí</h3>
+  <p>El día de recordación se fija según la fecha del fallecimiento. En el primer año, la conmemoración de fin de año se hace al cumplirse 11 meses, y nuevamente en la fecha del fallecimiento. La comida y el estudio se hacen la víspera, y la visita al cementerio, por la mañana; cuando la fecha cae en Shabat o domingo, la comida se traslada antes, al jueves por la noche. Para quien falleció en Adar de un año común, en un año embolismático se observa en Adar II. Recopilado por: Gilad Rachamim.</p>
+  <h3>Yortzait según la costumbre ashkenazí</h3>
+  <p>En el yortzait se dice Kadish en los servicios de la noche, la mañana y la tarde, se enciende una vela de recordación durante 24 horas y es costumbre estudiar Mishnayot y visitar la tumba. El Shabat anterior es costumbre ser llamado a la Torá. Para quien falleció en Adar de un año común, según el Rema se observa en Adar I en un año embolismático, y algunos lo observan en ambos meses. Elija la costumbre en el formulario, y la lista muestra las pautas junto a cada nombre.</p>
+  <h3>Yortzait en Adar y en un año embolismático</h3>
+  <p>Un año embolismático tiene dos meses de Adar, lo que plantea la pregunta de cuándo observar el yortzait de quien falleció en Adar de un año común. Según el Shulján Aruj se observa en Adar II, según el Rema en Adar I, y algunos, por rigor, lo observan en ambos. Para quien falleció en Adar I o Adar II de un año embolismático, el yortzait en un año embolismático cae en ese mismo Adar. La calculadora muestra una sola fecha según las reglas del calendario y agrega una nota, dejando la decisión en manos de su rabino.</p>
+  <h3>Cuando el fallecimiento fue el día 30 del mes</h3>
+  <p>Jeshván y Kislev tienen treinta días en algunos años y veintinueve en otros. Para quien falleció el 30 de Jeshván o el 30 de Kislev, cuando el mes es corto en el año en curso, las costumbres difieren: observarlo el día 29 de ese mes o el día 1 del mes siguiente. Si también ingresa el año del fallecimiento, la calculadora sigue la regla aceptada y marca que la fecha se ha trasladado. También aquí, la decisión corresponde a su rabino.</p>
+  <h3>El primer yortzait: ¿según la fecha del fallecimiento o del entierro?</h3>
+  <p>En la mayoría de los casos el yortzait se fija según la fecha del fallecimiento, incluido el primer año. Cuando el entierro se demoró tres días o más, algunos tienen la costumbre, solo en el primer año, de observarlo según la fecha del entierro. Si el primer año es embolismático, tiene trece meses, y la recitación de Kadish termina antes del aniversario. La calculadora marca el primer año con una nota.</p>
+  <h3>Una sola lista para toda la familia</h3>
+  <p>Una familia suele tener varias fechas que recordar: padres, abuelos y, a veces, hermanos, tíos y tías también. En lugar de buscar en el calendario cada año, agregue cada nombre una vez. La lista se ordena sola según el próximo aniversario, y cualquier nombre que llegue en la semana siguiente queda destacado. Todo se guarda solo en su dispositivo, sin registro y sin servidor.</p>
+  <h3>Recordatorios en su celular, en la aplicación</h3>
+  <p>En la aplicación de Android de la calculadora puede recibir una alerta una semana antes del aniversario, la víspera y el día mismo, a la hora que elija. Así no descubrirá el yortzait al día siguiente. Si administra los yortzait de toda una sinagoga, encontrará una herramienta más adecuada en la página <a class="gold" href="/kelim/kehila/azkarot/">Yortzait comunitarios</a>.</p>
+  <h3>Más herramientas para estos días</h3>
+  <p>Para calcular cuándo se sale del shivá, el fin de los sheloshim y otras fechas de duelo, está la <a class="gold" href="/kodesh/taarichim/">calculadora de fechas</a>. Para convertir cualquier fecha civil a fecha hebrea: <a class="gold" href="/kodesh/taarich-ivri/">Fecha hebrea</a>. Y para ver el año completo de un vistazo: <a class="gold" href="/kodesh/luach-ivri/">Calendario hebreo–civil</a>.</p>
+  <h3>¿Cuánto cuesta?</h3>
+  <p>Nada. La calculadora es gratuita, sin registro y sin anuncios, y nada de lo que escribe se envía a ningún lugar. El sitio es un proyecto de jésed (bondad), sin fines de lucro. Si le fue útil, compártalo con su familia, y si falta algo, <a class="gold" href="/kelim/bakasha/">escríbanos</a>.</p>
+</section>
+<section class="k-sec" aria-label="Halajot del yortzait">
+<h3>Dictámenes del rabino Azriel</h3>
+<ul>
+<li><b>Ayuno:</b> La costumbre habitual es ayunar en el yortzait de un padre o una madre; si cae en un día en que el ayuno está prohibido, el ayuno se cancela ese año (<a href="https://ravazriel.co.il/shela-34367.html" target="_blank" rel="noopener">al responsa</a>).</li>
+<li><b>Kadish antes del yortzait:</b> Se recomienda comenzar desde el Shabat anterior a la fecha del fallecimiento (<a href="https://ravazriel.co.il/t-06.06.04.html#q35414" target="_blank" rel="noopener">al responsa</a>).</li>
+<li><b>Adar en un año embolismático:</b> Para quien falleció en Adar de un año común, el yortzait es en Adar II (<a href="https://ravazriel.co.il/t-06.07.01.03.html#q12392" target="_blank" rel="noopener">al responsa</a>).</li>
+<li><b>Primer año que es embolismático:</b> La conmemoración de 11 meses como de costumbre, y la conmemoración anual en la fecha del fallecimiento, después de 13 meses (<a href="https://ravazriel.co.il/t-06.07.01.03.html#q16935" target="_blank" rel="noopener">al responsa</a>).</li>
+<li><b>Celebraciones:</b> No es necesario evitar una celebración de mitzvá; quien desee ser riguroso debe evitar solo las celebraciones opcionales (<a href="https://ravazriel.co.il/shela-3440.html" target="_blank" rel="noopener">al responsa</a>).</li>
+</ul>
+<p><b>Y lo que dice Peninei Halajá:</b> El rabino Melamed escribe que es costumbre decir Kadish y dirigir las oraciones en el yortzait, y la costumbre de los sefardíes es comenzar desde el Shabat anterior (<a href="https://ph.yhb.org.il/02-04-06/" target="_blank" rel="noopener">a la sección</a>).</p>
+<p>Vea también: <a class="gold" href="/kodesh/minhagei-avelut/">Costumbres de duelo</a></p>
+<p>Vea también: <a class="gold" href="/kodesh/azkara-o-hazkara/">Azkará o hazkará</a></p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Preguntas y respuestas</h2>
+  <details><summary>¿Cómo se calcula la fecha del yortzait?</summary><p>Por la fecha hebrea del fallecimiento. Ingrésela en la calculadora, o ingrese la fecha civil y toque convertir, y la calculadora muestra cuándo cae esa fecha hebrea en cada uno de los próximos cinco años.</p></details>
+  <details><summary>¿El yortzait se fija por la fecha hebrea o la civil?</summary><p>Por la fecha hebrea. Por eso la fecha civil del yortzait cambia de un año a otro, a veces por varias semanas.</p></details>
+  <details><summary>El fallecimiento fue de noche. ¿Qué fecha hebrea cuenta?</summary><p>El día hebreo comienza por la noche. Para quien falleció después de la puesta del sol, la fecha hebrea es la del día siguiente. Marque "Después de la puesta del sol" en la calculadora y el cálculo será correcto.</p></details>
+  <details><summary>¿Cuándo se enciende la vela de recordación?</summary><p>La víspera del yortzait, y la vela arde hasta el final del día siguiente. Cuando el yortzait cae en Shabat, se enciende el viernes antes de encender las velas.</p></details>
+  <details><summary>¿Qué se hace cuando el yortzait cae en Shabat?</summary><p>Se dice Kadish y se honra la Torá en el propio Shabat. Muchos adelantan la visita a la tumba al viernes o la posponen al domingo, según la costumbre de la familia y la indicación del rabino.</p></details>
+  <details><summary>El fallecimiento fue en Adar. ¿Cuándo es el yortzait en un año embolismático?</summary><p>Las costumbres están divididas: según el Shulján Aruj en Adar II, según el Rema en Adar I, y algunos lo observan en ambos. La calculadora muestra una fecha y agrega una nota; consulte a su rabino para la decisión.</p></details>
+  <details><summary>¿Qué capítulos de Tehilim se recitan en el yortzait?</summary><p>La costumbre habitual: los capítulos 33, 16, 17, 72, 91, 104 y 130, seguidos de los versículos del capítulo 119 que comienzan con las letras del nombre del fallecido y con las letras de «neshamá». Hay diferencias entre las comunidades.</p></details>
+  <details><summary>¿Puedo guardar varios nombres?</summary><p>Sí. Agregue cada nombre una vez, y la lista se ordena sola según el próximo aniversario. Se guarda solo en su dispositivo.</p></details>
+  <details><summary>¿La calculadora es gratis?</summary><p>Sí. Gratis, sin registro y sin anuncios. Es un proyecto de jésed (bondad), no con fines de lucro.</p></details>
+</section>
+<!--/seo-txt-->

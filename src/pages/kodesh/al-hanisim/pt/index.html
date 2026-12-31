@@ -1,0 +1,163 @@
+<!--meta {
+ "site": "kodesh",
+ "nav": "rabanim",
+ "lang": "pt",
+ "crumb_root": "Ferramentas judaicas",
+ "tool": "al_hanisim_pt",
+ "title": "Al HaNissim de Chanucá e Purim: leia o texto",
+ "description": "Al HaNissim de Chanucá e Purim com vogais: Edot HaMizrach, Sefard e Ashkenaz. Veja onde acrescentar na Amidá e na Birchat Hamazon. Leia grátis.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/boker.css\"><link rel=\"stylesheet\" href=\"/assets/kodesh-kria.css\"><link rel=\"stylesheet\" href=\"/assets/kodesh-hanisim.css\"><style>.bk-seg a{display:block;text-align:center;font-size:1rem;padding:.55rem .4rem;border-radius:9px;color:var(--body);text-decoration:none}.bk-seg a.on{background:var(--cta,var(--gold));color:var(--ink);font-weight:700}.bk-paper h3{font-size:1.05em;margin:1.3em 0 .4em;color:#7a5a12}.bk-paper.dark h3{color:var(--gold)}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Quando se diz Al HaNissim?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Nos oito dias de Chanucá e em Purim, na Amidá (Arvit, Shacharit, Minchá, e também Musaf quando há) e na Birchat Hamazon. Em Chanucá, começa-se no Arvit da primeira noite, e em Purim diz-se na noite e na manhã do dia de Purim, conforme se observa onde você está.\"}}, {\"@type\": \"Question\", \"name\": \"Onde se acrescenta Al HaNissim na Amidá?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Na Amidá, na bênção de Modim, antes das palavras \\\"Veal kulam\\\". Na Birchat Hamazon, diz-se na segunda bênção, Birchat Ha'aretz. Neste sidur, o lugar exato é marcado com uma breve instrução.\"}}, {\"@type\": \"Question\", \"name\": \"Esqueci Al HaNissim na oração. Preciso voltar?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Segundo o Shulchan Aruch (Orach Chaim 682:1), quem não disse não é mandado voltar. Se você lembrar durante essa bênção, antes de dizer o nome de Deus em seu fechamento, volte e diga. Depois de dizer o nome, continue. Consulte um rabino sobre o seu próprio caso.\"}}, {\"@type\": \"Question\", \"name\": \"Esqueci Al HaNissim na Birchat Hamazon. O que faço?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Você não volta ao início da bênção depois de concluída. Segundo a glosa do Rema, alguns dizem que, ao chegar em \\\"Harachaman\\\", você diz: \\\"Harachaman yaassê lanu nissim veniflaot keshem sheassita laavoteinu bayamim hahem bazman hazê\\\", e continua com o texto do feriado.\"}}, {\"@type\": \"Question\", \"name\": \"Qual é a diferença entre o texto de Chanucá e o texto de Purim?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"A abertura, \\\"Al hanissim veal hapurkan\\\", é a mesma. Depois vem a história desse feriado: no Chanucá, \\\"Bimei Matityahu\\\", sobre o reino grego e o Templo, e no Purim, \\\"Bimei Mordechai veEster\\\", sobre o decreto de Haman. A página tem uma aba para cada um, e a correta é selecionada automaticamente conforme a data.\"}}, {\"@type\": \"Question\", \"name\": \"Al HaNissim é dito no Purim de Shushan?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Em cidades que não são muradas, ela é dita apenas no dia 14 de Adar, e não no dia 15. Em Jerusalém, onde o Purim é comemorado no dia 15, ela é dita nesse dia. Em caso de dúvida sobre se uma cidade era murada, pergunte a um rabino.\"}}, {\"@type\": \"Question\", \"name\": \"Posso ler Al HaNissim pelo celular no Shabat?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Não. No Shabat não se opera o celular. Se o Shabat de Chanucá ou um Shabat de Purim estiver chegando, toque em \\\"Imprimir\\\" antes do início do Shabat e você terá uma folha com o texto, onde incluí-la e o que fazer caso você tenha esquecido.\"}}]}</script>",
+ "foot": "<script src=\"/assets/kodesh-kria-pt.js\" defer></script><script src=\"/assets/kodesh-hanisim-pt.js\" defer></script>",
+ "og_title": "Al HaNissim de Chanucá e Purim",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Al HaNissim",
+   null
+  ]
+ ]
+}-->
+<header class="k-hero">
+  <h1>Al HaNissim de Chanucá e Purim</h1>
+  <p class="sub">O texto completo, com vogais e em letra grande, em três nussachot. Onde acrescentar e o que fazer se você esqueceu, com o feriado selecionado automaticamente pela data.</p>
+</header>
+<div class="tool hn-today" id="hn-today" hidden>
+  <p id="hn-date"></p>
+  <p id="hn-msg"></p>
+  <label class="hn-eve"><input type="checkbox" id="hn-eve"> Após o pôr do sol (a data hebraica já mudou)</label>
+</div>
+<div class="tool bk-bar" id="kr-bar">
+  <div class="bk-seg kr-3" role="group" aria-label="Nusach"><button type="button" data-set-n="em" aria-pressed="false">Edot HaMizrach</button><button type="button" data-set-n="sef" aria-pressed="false">Sefard</button><button type="button" data-set-n="ash" aria-pressed="false">Ashkenaz</button></div>
+  <div class="bk-seg" role="group" aria-label="Feriado"><button type="button" data-set-hol="ch" aria-pressed="true">Chanucá</button><button type="button" data-set-hol="pu" aria-pressed="false">Purim</button></div>
+  <div class="bk-tools">
+    <button type="button" class="bk-ic" id="kr-minus" aria-label="Texto menor">A-</button>
+    <button type="button" class="bk-ic" id="kr-plus" aria-label="Texto maior">A+</button>
+    <button type="button" class="bk-ic" id="kr-dark" aria-pressed="false" aria-label="Fundo escuro">🌙</button>
+    <button type="button" class="bk-ic bk-wake" id="kr-wake" aria-pressed="false" hidden>A tela continua ligada</button>
+  </div>
+  <nav class="bk-nav" aria-label="Ir para a seção"><a href="#tfila">O texto</a><a href="#where">Onde acrescentar</a><a href="#forgot">Esqueci</a></nav>
+</div>
+<div class="tool">
+<div class="bk-paper" id="kr-paper" data-tool="al_hanisim" data-key="al-hanisim" data-nusach="em" data-holiday="ch">
+  <span class="bsd">BS"D</span>
+  <p class="kr-nus-now">Nusach: <b id="kr-nlabel">Edot HaMizrach</b> · <b id="hn-hlabel">Chanucá</b></p>
+<section class="bk-sec" id="tfila">
+  <h2>Al HaNissim</h2>
+  <div data-n="em">
+  <div data-s="em_amida:46">
+    <p><span lang="he" dir="rtl">עַל הַנִּסִּים וְעַל הַפֻּרְקָן וְעַל הַגְּבוּרוֹת וְעַל הַתְּשׁוּעוֹת וְעַל הַנִּפְלָאוֹת וְעַל הַנֶּחָמוֹת שֶׁעָשִׂיתָ לַאֲבוֹתֵינוּ בַּיָּמִים הָהֵם בַּזְּמַן הַזֶּה:</span></p>
+  </div>
+  <div data-hol="ch">
+  <div data-s="em_amida:47">
+    <p><span class="ii">Em Chanucá, diga:</span> <span lang="he" dir="rtl">בִּימֵי מַתִּתְיָה בֶן־יוֹחָנָן כֹּהֵן גָּדוֹל. חַשְׁמוֹנָאִי וּבָנָיו כְּשֶׁעָמְדָה מַלְכוּת יָוָן הָרְשָׁעָה עַל עַמְּךָ יִשְׂרָאֵל. לְשַׁכְּחָם תּוֹרָתָךְ וּלְהַעֲבִירָם מֵחֻקֵּי רְצוֹנָךְ. וְאַתָּה בְּרַחֲמֶיךָ הָרַבִּים עָמַדְתָּ לָהֶם בְּעֵת צָרָתָם. רַבְתָּ אֶת רִיבָם. דַּנְתָּ אֶת דִּינָם. נָקַמְתָּ אֶת נִקְמָתָם. מָסַרְתָּ גִבּוֹרִים בְּיַד חַלָּשִׁים. וְרַבִּים בְּיַד מְעַטִּים. וּרְשָׁעִים בְּיַד צַדִּיקִים. וּטְמֵאִים בְּיַד טְהוֹרִים. וְזֵדִים בְּיַד עוֹסְקֵי תוֹרָתֶךָ. לְךָ עָשִׂיתָ שֵׁם גָּדוֹל וְקָדוֹשׁ בְּעוֹלָמָךְ. וּלְעַמְּךָ יִשְׂרָאֵל עָשִׂיתָ תְּשׁוּעָה גְדוֹלָה וּפֻרְקָן כְּהַיּוֹם הַזֶּה. וְאַחַר כָּךְ בָּאוּ בָנֶיךָ לִדְבִיר בֵּיתֶךָ. וּפִנּוּ אֶת־הֵיכָלֶךָ. וְטִהֲרוּ אֶת־מִקְדָּשֶׁךָ. וְהִדְלִיקוּ נֵרוֹת בְּחַצְרוֹת קָדְשֶׁךָ. וְקָבְעוּ שְׁמוֹנַת יְמֵי חֲנֻכָּה אֵלּוּ בְּהַלֵּל וּבְהוֹדָאָה. וְעָשִׂיתָ עִמָּהֶם נִסִּים וְנִפְלָאוֹת וְנוֹדֶה לְשִׁמְךָ הַגָּדוֹל סֶלָה:</span></p>
+  </div>
+  </div>
+  <div data-hol="pu">
+  <div data-s="em_amida:48">
+    <p><span class="ii">Em Purim, diga</span> <span lang="he" dir="rtl">בִּימֵי מָרְדְּכַי וְאֶסְתֵּר בְּשׁוּשַׁן הַבִּירָה. כְּשֶׁעָמַד עֲלֵיהֶם הָמָן הָרָשָׁע. בִּקֵּשׁ לְהַשְׁמִיד לַהֲרֹג וּלְאַבֵּד אֶת־כָּל־הַיְּהוּדִים מִנַּעַר וְעַד זָקֵן טַף וְנָשִׁים בְּיוֹם אֶחָד. בִּשְׁלֹשָׁה עָשָׂר לְחֹדֶשׁ שְׁנֵים עָשָׂר. הוּא חֹדֶשׁ אֲדָר. וּשְׁלָלָם לָבוֹז. וְאַתָּה בְּרַחֲמֶיךָ הָרַבִּים הֵפַרְתָּ אֶת־עֲצָתוֹ וְקִלְקַלְתָּ אֶת־מַחֲשַׁבְתּוֹ. וַהֲשֵׁבוֹתָ לּוֹ גְּמוּלוֹ בְרֹאשׁוֹ. וְתָלוּ אוֹתוֹ וְאֶת־בָּנָיו עַל הָעֵץ. וְעָשִׂיתָ עִמָּהֶם נֵס וָפֶלֶא וְנוֹדֶה לְשִׁמְךָ הַגָּדוֹל סֶלָה:</span></p>
+  </div>
+  </div>
+  </div>
+  <div data-n="sef">
+  <div data-s="sef_amida:97">
+    <p><span lang="he" dir="rtl">וְעַל הַנִּסִּים וְעַל הַפֻּרְקָן וְעַל הַגְּבוּרוֹת וְעַל הַתְּשׁוּעוֹת וְעַל הַנִּפְלָאוֹת וְעַל הַנֶּחָמוֹת וְעַל הַמִּלְחָמוֹת שֶׁעָשִׂיתָ לַאֲבוֹתֵינוּ בַּיָּמִים הָהֵם בִּזְּמַן הַזֶּה:</span></p>
+  </div>
+  <div data-hol="ch">
+  <div data-s="sef_amida:99">
+    <p><span lang="he" dir="rtl">בִּימֵי מַתִּתְיָהוּ בֶּן יוֹחָנָן כֹּהֵן גָּדוֹל חַשְׁמוֹנָאִי וּבָנָיו כְּשֶׁעָמְדָה מַלְכוּת יָוָן הָרְשָׁעָה עַל־עַמְּךָ יִשְׂרָאֵל לְהַשְׁכִּיחָם תּוֹרָתֶךָ וּלְהַעֲבִירָם מֵחֻקֵּי רְצוֹנֶךָ, וְאַתָּה בְּרַחֲמֶיךָ הָרַבִּים עָמַדְתָּ לָהֶם בְּעֵת צָרָתָם רַבְתָּ אֶת־רִיבָם דַּנְתָּ אֶת־דִּינָם נָקַמְתָּ אֶת־נִקְמָתָם מָסַרְתָּ גִבּוֹרִים בְּיַד חַלָּשִׁים וְרַבִּים בְּיַד מְעַטִּים וּטְמֵאִים בְּיַד טְהוֹרִים וּרְשָׁעִים בְּיַד צַדִּיקִים וְזֵדִים בְּיַד עוֹסְקֵי תוֹרָתֶךָ וּלְךָ עָשִׂיתָ שֵׁם גָּדוֹל וְקָדוֹשׁ בְּעוֹלָמֶךָ וּלְעַמְּךָ יִשְׂרָאֵל עָשִׂיתָ תְּשׁוּעָה גְדוֹלָה וּפֻרְקָן כְּהַיּוֹם הַזֶּה וְאַחַר־כַּךְ בָּאוּ בָנֶיךָ לִדְבִיר בֵּיתֶךָ וּפִנּוּ אֶת־הֵיכָלֶךָ וְטִהֲרוּ אֶת־מִקְדָּשֶׁךָ וְהִדְלִיקוּ נֵרוֹת בְּחַצְרוֹת קָדְשֶׁךָ וְקָבְעוּ שְׁמוֹנַת יְמֵי חֲנֻכָּה אֵלּוּ לְהוֹדוֹת וּלְהַלֵּל לְשִׁמְךָ הַגָּדוֹל:</span></p>
+  </div>
+  </div>
+  <div data-hol="pu">
+  <div data-s="sef_amida:101">
+    <p><span lang="he" dir="rtl">בִּימֵי מָרְדְּכַי וְאֶסְתֵּר בְּשׁוּשַׁן הַבִּירָה כְּשֶׁעָמַד עֲלֵיהֶם הָמָן הָרָשָׁע בִּקֵּשׁ לְהַשְׁמִיד לַהֲרוֹג וּלְאַבֵּד אֶת־כָּל־הַיְּהוּדִים מִנַּעַר וְעַד־זָקֵן טַף וְנָשִׁים בְּיוֹם אֶחָד בִּשְׁלוֹשָׁה עָשָׂר לְחֹדֶשׁ שְׁנֵים־עָשָׂר הוּא־חֹדֶשׁ אֲדָר וּשְׁלָלָם לָבוֹז: וְאַתָּה בְּרַחֲמֶיךָ הָרַבִּים הֵפַרְתָּ אֶת־עֲצָתוֹ וְקִלְקַלְתָּ אֶת־מַחֲשַׁבְתּוֹ וַהֲשֵׁבוֹתָ לּוֹ גְּמוּלוֹ בְּרֹאשׁוֹ וְתָלוּ אוֹתוֹ וְאֶת־בָּנָיו עַל־הָעֵץ:</span></p>
+  </div>
+  </div>
+  </div>
+  <div data-n="ash">
+  <div data-s="ash_nisim_ch:1">
+    <p><span lang="he" dir="rtl">וְעַל הַנִּסִּים וְעַל הַפֻּרְקָן וְעַל הַגְּבוּרוֹת וְעַל הַתְּשׁוּעוֹת וְעַל הַמִּלְחָמוֹת שֶׁעָשִׂיתָ לַאֲבוֹתֵינוּ בַּיָּמִים הָהֵם בִּזְּמַן הַזֶּה:</span></p>
+  </div>
+  <div data-hol="ch">
+  <div data-s="ash_nisim_ch:4">
+    <p><span lang="he" dir="rtl">בִּימֵי מַתִּתְיָהוּ בֶּן יוֹחָנָן כֹּהֵן גָּדוֹל חַשְׁמוֹנַאִי וּבָנָיו. כְּשֶׁעָמְדָה מַלְכוּת יָוָן הָרְשָׁעָה עַל עַמְּךָ יִשְׂרָאֵל לְהַשְׁכִּיחָם תּוֹרָתֶךָ וּלְהַעֲבִירָם מֵחֻקֵּי רְצוֹנֶךָ:</span></p>
+  </div>
+  <div data-s="ash_nisim_ch:5">
+    <p><span lang="he" dir="rtl">וְאַתָּה בְּרַחֲמֶיךָ הָרַבִּים עָמַדְתָּ לָהֶם בְּעֵת צָרָתָם. רַבְתָּ אֶת רִיבָם. דַנְתָּ אֶת דִּינָם. נָקַמְתָּ אֶת נִקְמָתָם. מָסַרְתָּ גִבּוֹרִים בְּיַד חַלָּשִׁים. וְרַבִּים בְּיַד מְעַטִּים. וּטְמֵאִים בְּיַד טְהוֹרִים. וּרְשָׁעִים בְּיַד צַדִּיקִים. וְזֵדִים בְּיַד עוֹסְקֵי תוֹרָתֶךָ. וּלְךָ עָשִׂיתָ שֵׁם גָּדוֹל וְקָדוֹשׁ בְּעוֹלָמֶךָ. וּלְעַמְּךָ יִשְׂרָאֵל עָשִֹׂיתָ תְּשׁוּעָה גְדוֹלָה וּפֻרְקָן כְּהַיּוֹם הַזֶּה:</span></p>
+  </div>
+  <div data-s="ash_nisim_ch:6">
+    <p><span lang="he" dir="rtl">וְאַחַר כַּךְ בָּאוּ בָנֶיךָ לִדְבִיר בֵּיתֶךָ. וּפִנּוּ אֶת הֵיכָלֶךָ. וְטִהֲרוּ אֶת מִקְדָּשֶׁךָ. וְהִדְלִיקוּ נֵרוֹת בְּחַצְרוֹת קָדְשֶׁךָ. וְקָבְעוּ שְׁמוֹנַת יְמֵי חֲנֻכָּה אֵלּוּ. לְהוֹדוֹת וּלְהַלֵּל לְשִׁמְךָ הַגָּדוֹל:</span></p>
+  </div>
+  </div>
+  <div data-hol="pu">
+  <div data-s="ash_nisim_pu:1">
+    <p><span lang="he" dir="rtl">בִּימֵי מָרְדְּכַי וְאֶסְתֵּר בְּשׁוּשַׁן הַבִּירָה. כְּשֶׁעָמַד עֲלֵיהֶם הָמָן הָרָשָׁע. בִּקֵּשׁ לְהַשְׁמִיד לַהֲרֹג וּלְאַבֵּד אֶת כָּל הַיְּהוּדִים מִנַּעַר וְעַד זָקֵן טַף וְנָשִׁים בְּיוֹם אֶחָד. בִּשְׁלשָׁה עָשָׂר לְחֹדֶשׁ שְׁנֵים עָשָׂר. הוּא חֹדֶשׁ אֲדָר. וּשְׁלָלָם לָבוֹז:</span></p>
+  </div>
+  <div data-s="ash_nisim_pu:2">
+    <p><span lang="he" dir="rtl">וְאַתָּה בְּרַחֲמֶיךָ הָרַבִּים. הֵפַרְתָּ אֶת עֲצָתוֹ. וְקִלְקַלְתָּ אֶת מַחֲשַׁבְתּוֹ. וַהֲשֵׁבוֹתָ לּוֹ גְּמוּלוֹ בְרֹאשׁוֹ. וְתָלוּ אוֹתוֹ וְאֶת בָּנָיו עַל הָעֵץ:</span></p>
+  </div>
+  </div>
+  </div>
+  <p class="kr-note">Na Amidá, continue a partir daqui até "<span lang="he" dir="rtl">ועל כולם".</span> Na Birchat Hamazon, continue com a bênção da Terra.</p>
+</section>
+<section class="bk-sec" id="where">
+  <h2>Onde acrescentar</h2>
+  <p class="kr-meta">Na Amidá: na bênção de Modim, antes de "<span lang="he" dir="rtl">ועל כולם".</span> Na Birchat Hamazon: na bênção da Terra, a segunda bênção.</p>
+  <p class="kr-note" data-hol="ch">Quando: desde o Arvit da primeira noite até o fim do oitavo dia, em toda Amidá e na Birchat Hamazon.</p>
+  <p class="kr-note" data-hol="pu">Quando: na noite e na manhã do dia de Purim (14 de Adar, e em Jerusalém o dia 15).</p>
+</section>
+<section class="bk-sec" id="forgot">
+  <h2>Esqueci</h2>
+  <p class="kr-note">Na Amidá: se você lembrou antes de dizer o nome de Deus no fechamento da bênção de Modim, volte e diga. Depois do nome de Deus, continue, e não repita a Amidá.</p>
+  <p class="kr-note">Na Birchat Hamazon: uma vez concluída a bênção, continue; e alguns têm o costume de acrescentá-la na seção "HaRachaman" (glosa do Rema): <q data-q="sa_682_1:0">Ao chegar em HaRachaman, deve-se dizer: <span lang="he" dir="rtl">הרחמן יעשה לנו נסים ונפלאות כשם שעשית לאבותינו בימים ההם בזמן הזה בימי מתתיהו</span></q>.</p>
+  <p class="kr-meta">Fonte: Shulchan Aruch, Orach Chayim 682:1: <q data-q="sa_682_1:0">Porém, se ele lembrar durante essa mesma bênção, desde que não tenha dito o nome de Deus, mesmo que lembre entre "Atá" e o nome de Deus, ele volta</q>. Para uma questão prática, consulte um rabino.</p>
+</section>
+  <p class="bk-foot">As palavras e as vogais são de <a href="https://www.sefaria.org.il/" target="_blank" rel="noopener">Sefaria</a>, palavra por palavra: Siddur Edot HaMizrach, edição Shleisbo (CC0), Siddur "Metsudah", 1981 (licença CC-BY), Siddur Ashkenaz, edição "Daat" (domínio público). Citações de halachá: Shulchan Aruch, edição de Lemberg 1893 (domínio público). Apenas na exibição: sem sinais de cantilação, e nomes sagrados escritos em forma substituta.</p>
+</div>
+</div>
+<div class="tool bk-install">
+  <p><button type="button" class="btn btn-gold btn-sm" id="hn-print">Imprimir para o Shabat</button></p>
+  <p>No menu do seu navegador: "Adicionar à tela inicial", e a página abre como um aplicativo.</p>
+  <div class="share-row"><a class="btn btn-gold btn-sm" href="#" data-share-tool="wa" data-text="Al HaNissim de Chanucá e Purim, com vogais e instruções de onde acrescentar:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar para um amigo no WhatsApp</a></div>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Al HaNissim de Chanucá e Purim, em três nussachot</h2>
+  <p>"Al HaNissim" é um breve acréscimo de agradecimento recitado em Chanucá e Purim. Começa com a gratidão pelos milagres, pela redenção, pelos feitos poderosos e pelas salvações, e depois relata brevemente o que aconteceu naqueles dias. Esta página traz o texto completo com vogais e em letra grande, nas versões Edot HaMizrach, Sefard e Ashkenaz. Não é preciso procurar o lugar no sidur: escolha um nusach, e a página já abre no próximo feriado.</p>
+  <p>Cada pessoa reza no nusach do costume de seus antepassados. Há pequenas diferenças de redação entre as versões, por exemplo se "<span lang="he" dir="rtl">ועל המלחמות"</span> é dito ou não, por isso é importante escolher o botão certo antes de começar.</p>
+  <h2>Al HaNissim de Chanucá</h2>
+  <p>Em Chanucá, diz-se a abertura seguida de "<span lang="he" dir="rtl">בימי מתתיהו בן יוחנן כהן גדול".</span> A passagem fala do reino grego que buscou fazer Israel esquecer a Torá, dos poucos que venceram os muitos, da purificação do Santuário e da limpeza do Templo, do acendimento das lâmpadas e do estabelecimento dos oito dias de Chanucá para agradecimento e louvor. O Shulchan Aruch escreve: <q data-q="sa_682_1:0">Durante os oito dias de Chanucá, diz-se Al HaNissim na Birchat Hamazon, na bênção da Terra, e na Amidá, na bênção de Modim; e se não o disse, não se obriga a repetir</q>. A data hebraica muda ao pôr do sol, então na primeira noite do feriado já se diz no Arvit. Para os detalhes do acendimento das velas, há a <a class="gold" href="/kodesh/chanuka/nerot/">Tabela de velas das oito noites</a>, e há também a <a class="gold" href="/kodesh/chanuka/">Página de Chanucá para a família</a>.</p>
+  <h2>Al HaNissim de Purim</h2>
+  <p>Em Purim, a história é "<span lang="he" dir="rtl">בימי מרדכי ואסתר בשושן הבירה":</span> o decreto de Haman para destruir todos os judeus em um único dia, e a anulação do decreto. O Shulchan Aruch escreve nas leis de Purim: <q data-q="sa_693_2:0">Diz-se Al HaNissim à noite e durante o dia</q>. E na glosa: <q data-q="sa_693_2:0">E Al HaNissim só se diz no dia 14, mas não no dia 15</q>, ou seja, nas cidades que celebram no dia 14. Em Jerusalém, que celebra no dia 15, diz-se no dia 15.</p>
+  <h2>Al HaNissim na Birchat Hamazon</h2>
+  <p>Acrescenta-se também na Birchat Hamazon, na segunda bênção. Esta é a decisão sobre Purim: <q data-q="sa_695_3:0">Diz-se Al HaNissim na Birchat Hamazon, na bênção da Terra; e se começou a refeição durante o dia e ela continuou pela noite, diz Al HaNissim</q>. Em outras palavras, para quem começou uma refeição de dia e continuou à noite, seguimos o início da refeição (há ali uma opinião divergente citada, e o costume segue a primeira opinião). Você encontrará a Birchat Hamazon completa, com o acréscimo em seu lugar, na página <a class="gold" href="/kodesh/birkat-hamazon/">Birkat Hamazon</a>.</p>
+  <h3>Como usar a página</h3>
+  <p>No topo da página, escolha um nusach e um feriado. A aba de Chanucá ou de Purim é selecionada automaticamente pela data, e você pode tocar na outra para se preparar com antecedência. Se já passou do pôr do sol, marque a caixa "Após o pôr do sol" para que a página use o novo dia hebraico. Os botões A+ e A- mudam o tamanho do texto, e a lua alterna para um fundo escuro. Sua escolha fica salva no seu celular.</p>
+  <h3>Imprimir para o Shabat</h3>
+  <p>No Shabat de Chanucá não se usa celular, por isso há um botão de impressão. A página impressa inclui o texto e o feriado escolhido, onde acrescentar e o que fazer se você esqueceu. Você pode guardá-la no sidur ou deixá-la perto da mesa para a Birchat Hamazon. Imprima antes do início do Shabat, e se quiser saber quando ele começa, você encontra isso na página <a class="gold" href="/kodesh/shabat/">Horários de início e fim do Shabat</a>.</p>
+  <h3>De onde vem o texto</h3>
+  <p>As palavras e as vogais foram tiradas do Sefaria, palavra por palavra, de edições cuja licença está indicada na linha de fonte no pé da página. Verificamos por comparação automatizada que cada seção da página é idêntica à fonte. Não preenchemos nenhuma palavra de memória. Apenas na exibição, removemos os sinais de cantilação e escrevemos os nomes sagrados em forma substituta. A página não substitui a decisão de um rabino: para uma questão prática, por exemplo se você esqueceu no meio da Amidá, consulte um rabino.</p>
+  <h3>Por que criamos isto</h3>
+  <p>Esta é uma ferramenta do projeto de ferramentas de Gilad Rachamim, um projeto de chéssed (bondade): grátis, sem limite, sem cadastro e sem anúncios. Queríamos que qualquer pessoa sem um sidur, ou que estivesse na última hora procurando onde acrescentar e o que dizer, pudesse abrir o celular e obter a resposta certa na hora.</p>
+  <h3>Ferramentas relacionadas</h3>
+  <p><a class="gold" href="/kodesh/shacharit/">Oração de Shacharit</a>, <a class="gold" href="/kodesh/mincha/">Oração de Minchá</a>, <a class="gold" href="/kodesh/arvit/">Oração de Arvit</a>, <a class="gold" href="/kodesh/chanuka/bracha/">Cartão de saudação de Chanucá</a>, <a class="gold" href="/kodesh/zmanim/">Zmanim</a>, <a class="gold" href="/kodesh/luach-ivri/">Calendário hebraico</a> e um <a class="gold" href="/mapa/">Mapa do site</a>.</p>
+</section>
+<section class="k-sec" aria-label="Decisões sobre Al HaNissim">
+<h3>Decisões do Rabino Azriel</h3>
+<ul>
+<li><b>Esqueceu na Amidá ou na Birchat Hamazon:</b> Você não volta (<a href="https://ravazriel.co.il/t-02.14.04.06.html#q4374" target="_blank" rel="noopener">na responsa</a>).</li>
+<li><b>Lembrou depois de "<span lang="he" dir="rtl">ברוך אתה ה'":</span></b> Continue normalmente, e não diga "<span lang="he" dir="rtl">למדני חוקיך"</span> para voltar (<a href="https://ravazriel.co.il/t-02.14.04.06.html#q46669" target="_blank" rel="noopener">na responsa</a>).</li>
+<li><b>Uma terceira refeição de Shabat que se estendeu até tarde:</b> Quem também comeu após o pôr do sol diz tanto "Retzê" quanto "Al HaNissim" (<a href="https://ravazriel.co.il/shela-3209.html" target="_blank" rel="noopener">na responsa</a>).</li>
+</ul>
+<p><b>E o que diz o Peninei Halakha:</b> Rabino Melamed escreve que quem esqueceu não volta, e se lembrou antes de terminar a bênção, volta para dizer (<a href="https://ph.yhb.org.il/05-11-08/" target="_blank" rel="noopener">na seção</a>).</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Perguntas e respostas</h2>
+  <details><summary>Quando se diz Al HaNissim?</summary><p>Nos oito dias de Chanucá e em Purim, na Amidá (Arvit, Shacharit, Minchá, e também Musaf quando há) e na Birchat Hamazon. Em Chanucá, começa-se no Arvit da primeira noite, e em Purim diz-se na noite e na manhã do dia de Purim, conforme se observa onde você está.</p></details>
+  <details><summary>Onde se acrescenta Al HaNissim na Amidá?</summary><p>Na Amidá, na bênção de Modim, antes das palavras "<span lang="he" dir="rtl">ועל כולם".</span> Na Birchat Hamazon, diz-se na segunda bênção, Birchat Ha'aretz. Neste sidur, o lugar exato é marcado com uma breve instrução.</p></details>
+  <details><summary>Esqueci Al HaNissim na oração. Preciso voltar?</summary><p>Segundo o Shulchan Aruch (Orach Chaim 682:1), quem não disse não é mandado voltar. Se você lembrar durante essa bênção, antes de dizer o nome de Deus em seu fechamento, volte e diga. Depois de dizer o nome, continue. Consulte um rabino sobre o seu próprio caso.</p></details>
+  <details><summary>Esqueci Al HaNissim na Birchat Hamazon. O que faço?</summary><p>Você não volta ao início da bênção depois de concluída. Segundo a glosa do Rema, alguns dizem que, ao chegar em "<span lang="he" dir="rtl">הרחמן"</span>, você diz: "<span lang="he" dir="rtl">הרחמן יעשה לנו נסים ונפלאות כשם שעשית לאבותינו בימים ההם בזמן הזה"</span>, e continua com o texto do feriado.</p></details>
+  <details><summary>Qual é a diferença entre o texto de Chanucá e o texto de Purim?</summary><p>A abertura, "<span lang="he" dir="rtl">על הניסים ועל הפורקן"</span>, é a mesma. Depois vem a história desse feriado: no Chanucá, "<span lang="he" dir="rtl">בימי מתתיהו"</span>, sobre o reino grego e o Templo, e no Purim, "<span lang="he" dir="rtl">בימי מרדכי ואסתר"</span>, sobre o decreto de Haman. A página tem uma aba para cada um, e a correta é selecionada automaticamente conforme a data.</p></details>
+  <details><summary>Al HaNissim é dito no Purim de Shushan?</summary><p>Em cidades que não são muradas, ela é dita apenas no dia 14 de Adar, e não no dia 15. Em Jerusalém, onde o Purim é comemorado no dia 15, ela é dita nesse dia. Em caso de dúvida sobre se uma cidade era murada, pergunte a um rabino.</p></details>
+  <details><summary>Posso ler Al HaNissim pelo celular no Shabat?</summary><p>Não. No Shabat não se opera o celular. Se o Shabat de Chanucá ou um Shabat de Purim estiver chegando, toque em "Imprimir" antes do início do Shabat e você terá uma folha com o texto, onde incluí-la e o que fazer caso você tenha esquecido.</p></details>
+</section>
+<!--/seo-txt-->
