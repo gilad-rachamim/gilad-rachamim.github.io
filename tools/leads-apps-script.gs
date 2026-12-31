@@ -242,6 +242,7 @@ function doGet(e) {
   var p = (e && e.parameter) || {};
   if (p.ping) return txt('alive ' + new Date() + ' · api-pace · reply-all · reply-gift · kelim-join · shipur-anon · bakasha · shaalot · gmail-api · backlog-order · contacts-all · now-api · pniya-v2 · owner-fallback · one-click · dedupe-email · ad-label · warmup · daily-series · origin-block · follow');
   if (p.run === 'nurture') return txt(runNurtureNow_(p.key));
+  if (p.seats) return ContentService.createTextOutput(JSON.stringify({ left: kursLeft_() })).setMimeType(ContentService.MimeType.JSON);
   if (p.parashacount) return txt(String(parashaCount_()));   // מספר הנרשמים לערכת שבת, בלי שמות או מיילים
   if (p.mailstats) return txt(JSON.stringify(mailStats_()));   // מספרי שליחה לפי קוד מייל, בלי נמענים
   if (p.u) {
@@ -907,6 +908,7 @@ function buyMark_(n) {
   var key = '';   // כמה מוצרים בעסקה: לפי היקר שבהם
   (j.keys || []).forEach(function (k) { if (PRODUCT_VALUE.hasOwnProperty(k) && (!key || PRODUCT_VALUE[k] > PRODUCT_VALUE[key])) key = k; });
   if (!key && !(Number(j.price) > 0)) return 'skip';   // מוצר חינמי: לא עוצר את סדרת הלידים
+  if ((j.keys || []).indexOf('mXida') > -1) kursSoldAdd_(j.email);
   return 'marked:' + markBuyer(j.email, key || j.price);
 }
 // פעם ביום: קנייה שלא סומנה (וקבלה שנכשלה) מקבלת ניסיון נוסף
@@ -955,7 +957,7 @@ function gBtn(url, label, green) {
 }
 function gWa(slug, text, label) { return gBtn('https://wa.me/' + CFG.WA_INTL + '?text=' + encodeURIComponent(text), label || 'שאלה? כתבו לי בווטסאפ', true); }
 function wrapGift(inner, unsub, slug, pre, why) {
-  return (pre ? '<div style="display:none;max-height:0;overflow:hidden;opacity:0">' + pre + '</div>' : '') + '<div dir="rtl" style="font-family:Arial,sans-serif;font-size:16px;line-height:1.65;color:#222;max-width:560px">' + shorten(inner) + (slug === PARASHA_SLUG ? '' : parashaInvite_(slug)) +
+  return (pre ? '<div style="display:none;max-height:0;overflow:hidden;opacity:0">' + pre + '</div>' : '') + '<div dir="rtl" style="font-family:Arial,sans-serif;font-size:16px;line-height:1.65;color:#222;max-width:560px">' + shorten(inner) + (slug === PARASHA_SLUG ? '' : parashaInvite_(slug)) + moreBlock_() +
     '<div style="margin-top:18px"><a href="https://hakelim.com/shmor/" style="display:inline-block;background:#128c4b;color:#fff;text-decoration:none;font-weight:bold;border-radius:10px;padding:10px 18px">📇 לשמור את המספר שלי</a></div>' +
     '<div style="margin-top:16px;padding-top:10px;border-top:1px solid #eee;font-size:13px;color:#666">' + LOGO_MAIL + '<span style="display:inline-block;vertical-align:middle">גילעד רחמים אביעד · מיזם הכלים של גילעד רחמים · ' + CHESED + '<br><a href="https://wa.me/' + CFG.WA_INTL + '">058-404-9049 (ווטסאפ)</a> · hakelim.com<br>עקבו: <a href="https://www.instagram.com/hakelim.gilad/">אינסטגרם</a> · <a href="https://www.facebook.com/1394494510419888">פייסבוק</a></span></div>' +
     (unsub ? '<div style="margin-top:10px;font-size:12px;color:#999">' + (why ? why : slug === PARASHA_SLUG ? 'קיבלתם את המייל כי נרשמתם באתר לערכה השבועית לפרשה.' : 'קיבלתם את המייל כי ביקשתם מתנה באתר וסימנתם שתרצו טיפים וכלים.') + ' לא רוצים יותר? <a href="' + unsub + '" style="color:#999">להסרה בלחיצה אחת</a>, או השיבו למייל במילה "הסר".</div>' : '') +
@@ -1186,7 +1188,7 @@ function waBlock_(slug, step, name) {
   return '<div style="margin-top:14px;padding:10px 12px;border:2px dashed #1faa59;border-radius:10px;background:#f3fbf6">' + line + '<br>' + gWa(slug, text, '🎁 לקבל את המתנה בווטסאפ') + '</div>';
 }
 // [נושא, גוף, תצוגה מקדימה] לשלב D בסדרה היומית
-function dailyMail_(slug, step, name, joined, ask, invite) {
+function dailyMail_(slug, step, name, joined, ask, invite, since) {
   if (slug === SHEELOT_SLUG) {   // 4 מיילים משלו (בלי בלוקי ווטסאפ ומקור), ומ-D5 הסדרה של kelim
     var n = DAILY_STEPS.indexOf(step) + 1;
     if (n > SHEELOT_MAILS.length) return dailyMail_('kelim', step, name, joined, ask);
@@ -1194,6 +1196,8 @@ function dailyMail_(slug, step, name, joined, ask, invite) {
     if (s && ask) s[1] += REPLY_ASK;
     return s;
   }
+  var sale = funnelSeries_(slug, step, name, since);
+  if (sale) return [sale[0], sale[1] + (ask ? REPLY_ASK : ''), sale[2]];
   var plan = DAILY.plan[slug], it = plan && plan[DAILY_STEPS.indexOf(step)], m;
   if (!it) return null;
   if (it[0] === 'tut') m = tutMail(slug, it[1], true);
@@ -1396,6 +1400,233 @@ function kursNewYear_(dryRun) {
   log((dryRun ? 'dry ' : '') + 'kursNewYear: ' + n + (more ? ' (ממשיך)' : ' (סיום)'));
   if (!dryRun) lock.releaseLock();
   return n;
+}
+// ---------- משפך המכירה (31.12.2026, גילעד: "כן, נעלה ותבנה") ----------
+// השקה ב-3 מיילים, 5 מיילי מכירה בסדרת החדשים, ומייל ביום שלישי למי שלא קנה. הנוסחים אושרו.
+var FUNNEL_FROM = '2027-01-01';        // מי שנרשם מהיום הזה מקבל את הסדרה החדשה
+var TUE_FROM = '2027-01-12';           // לפני כן יום שלישי תפוס בהשקה
+var KURS_SEATS = 30;
+var KURS_SOLD_BASE = 8;                // נמכרו בתשלום עד 31.12 (לפי מיילי Payhip). אפשר לדרוס במאפיין kurs-sold-base
+var LAUNCH_AT = { '2027-01-03': ['1', '08:00'], '2027-01-05': ['2', '08:00'], '2027-01-07': ['3', '20:00'] };
+var PROMPT_TRY = '<div style="background:#f4f4f5;border-radius:10px;padding:12px">אני רוצה לבנות כלי קטן שיחסוך לי זמן. לפני שאתה בונה, שאל אותי 3 שאלות: מה אני עושה שוב ושוב, למי זה מיועד, ואיך אדע שזה עובד.</div>';
+
+function kursSoldList_() { return String(PropertiesService.getScriptProperties().getProperty('kurs-sold-emails') || '').split(',').filter(String); }
+function kursSoldAdd_(email) {
+  var em = String(email || '').trim().toLowerCase(), list = kursSoldList_();
+  if (!em || list.indexOf(em) > -1) return;
+  list.push(em);
+  PropertiesService.getScriptProperties().setProperty('kurs-sold-emails', list.join(','));
+}
+function kursLeft_() {
+  var base = Number(PropertiesService.getScriptProperties().getProperty('kurs-sold-base') || KURS_SOLD_BASE);
+  return Math.max(0, KURS_SEATS - base - kursSoldList_().length);
+}
+function kursUrl_(campaign) { return CFG.SITE + '/matana/claude/shidrug/?utm_source=mail&utm_medium=funnel&utm_campaign=' + campaign; }
+function funnelHello_(name) { var f = firstPlain_(name); return 'שלום' + (f ? ' ' + f : '') + ',<br><br>'; }
+function funnelBtn_(url, label) { return '<div style="text-align:center">' + gBtn(url, label) + '</div>'; }
+
+// [נושא, גוף] לשלושת מיילי ההשקה
+function launchMail_(n, name) {
+  var BR = '<br><br>', H = funnelHello_(name), left = kursLeft_(), price = left ? '147' : '247';
+  var seats = left ? '<b>147 ₪ במחיר מייסדים. נותרו ' + left + ' מקומות מתוך ' + KURS_SEATS + ', ואחר כך 247 ₪.</b>' : '<b>247 ₪, בתשלום חד-פעמי.</b>';
+  var btn = function (label) { return funnelBtn_(kursUrl_('launch' + n), label + ' – ' + price + ' ₪'); };
+  if (n === '1') return ['הכלי שבונה את כל הכלים', H +
+    'קיבלתם ממני מתנה, ואחריה מיילים בפערים. מהיום מסודר.' + BR +
+    'ויש דבר אחד שאני לא רוצה שתפספסו. כל הכלים שקיבלתם ממני נבנו בכלי אחד: <b>Claude.</b> אני לא מתכנת. אני הלום קרב שעובד מהבית, ופשוט כותב לו בעברית מה צריך.' + BR +
+    'בקורס אני מראה בדיוק איך: 29 שיעורים קצרים, כולם מוכנים, ובמתנה שני קורסי שיווק, ערכת 30 ההנחיות (פרומפטים) וקבוצת ווטסאפ.' + BR +
+    seats + ' 14 יום להחזר מלא. צריך מנוי Claude בתשלום.' + BR + btn('אני רוצה את הקורס') + BR + 'באהבה,<br>גילעד רחמים'];
+  if (n === '2') return ['תטעמו לפני שאתם מחליטים', H +
+    'העתיקו ל-Claude עכשיו את ההנחיה (פרומפט) הזאת:' + BR + PROMPT_TRY + BR +
+    'ראיתם? כשנותנים לו לשאול, התשובה משתנה. בקורס לוקחים את זה מהדף הראשון ועד אתר באוויר.' + BR +
+    '<b>"אני לא טכני"</b> – לא צריך להיות. <b>"אין לי זמן"</b> – כל השיעורים כ-77 דקות. <b>"ואם לא מתאים?"</b> – 14 יום, הכסף חוזר.' + BR +
+    btn('לקורס') + BR + 'גילעד רחמים'];
+  if (!left) return null;                       // אין מקומות: אין מייל "נשארו"
+  return ['נשארו ' + left + ' מקומות ב-147', H +
+    'קצר. נשארו ' + left + ' מקומות במחיר המייסדים. כשהם נגמרים, הקורס עולה 247 ₪.' + BR + btn('לתפוס מקום') + BR +
+    'קשה לשלם כרגע? ענו למייל ואשלח קופון אישי. לא בשבילכם? הכול בסדר, ושבת שלום.' + BR + 'גילעד רחמים'];
+}
+// מסלול א': מחליף את ימים 2, 3, 5, 7, 9, 12 למי שנרשם מ-FUNNEL_FROM. null = המייל הרגיל של אותו יום
+function funnelSeries_(slug, step, name, since) {
+  if (!/^(claude|kelim|esek|roe|orchei-din)$/.test(slug) || !(since instanceof Date)) return null;
+  if (Utilities.formatDate(since, CFG.TZ, 'yyyy-MM-dd') < FUNNEL_FROM) return null;
+  var pro = /^(roe|orchei-din)$/.test(slug), esek = slug === 'esek';
+  if (!/^D(2|3|5|7|9|12)$/.test(step) || (pro && (step === 'D3' || step === 'D12'))) return null;
+  var BR = '<br><br>', H = funnelHello_(name), SIGN = BR + 'גילעד רחמים', left = kursLeft_(), price = left ? '147' : '247';
+  var camp = 'series_' + step;
+  var course = function (label) { return funnelBtn_(kursUrl_(camp), label + ' – ' + price + ' ₪'); };
+  var cheap = CHEAP[slug];
+  var btn = function (label) {                  // לעסקים, רו"ח ועו"ד: בימים 2 ו-5 הערכה הקטנה
+    if ((pro || esek) && (step === 'D2' || step === 'D5') && cheap && cheap.url)
+      return funnelBtn_(pUrl(cheap.url, slug, step), cheap.name + ' – ' + cheap.price);
+    return course(label);
+  };
+  var open = esek ? 'כבעלי עסק, אתם מכירים את זה. ' : '';
+  if (pro && step === 'D9') return ['כלי בלוגו של המשרד', H + 'רוצים כלי כזה בלוגו ובצבעים של המשרד? כלי ממותג, 290 ₪, תשלום חד-פעמי.' + BR + funnelBtn_(pUrl(PAY.branded, slug, step), 'לפרטים על כלי ממותג') + SIGN, ''];
+  if (step === 'D2') return ['למה בניתי את הקורס הזה', H + open +
+    'אני לא הגעתי לכאן כמתכנת. אני הלום קרב, ויש ימים שקשה לי להחזיק גם משימה קטנה.' + BR +
+    'ואז גיליתי שכשמסבירים ל-Claude במילים פשוטות מה צריך, הוא בונה. כלי אחד, ועוד אחד. היום יש במיזם יותר מאלף כלים בחינם.' + BR +
+    'את כל מה שלמדתי בדרך, כולל הטעויות, סידרתי בקורס: <b>29 שיעורים קצרים בעברית, בלי לדעת לתכנת.</b> בכל שיעור בונים משהו שעובד.' + BR +
+    price + ' ₪ בתשלום אחד. 14 יום להחזר מלא. צריך מנוי Claude בתשלום.' + BR + btn('אני רוצה ללמוד לבנות') + BR +
+    'קשה לשלם כרגע? ענו למייל ואשלח קופון אישי.' + BR + 'באהבה,<br>גילעד רחמים', ''];
+  if (step === 'D3') return ['העתיקו את זה ל-Claude עכשיו', H + open +
+    'במקום להסביר, תנסו. העתיקו את ההנחיה (פרומפט) הזאת:' + BR + PROMPT_TRY + BR +
+    'עניתם על השאלות? כרגע עשיתם את מה שרוב האנשים לא עושים: נתתם לו לשאול לפני שהוא בונה. זה ההבדל בין תשובה סתמית לכלי שעובד.' + BR +
+    'בקורס לוקחים את זה הלאה: מהדף הראשון ועד אתר באוויר, צעד אחרי צעד, עם הנחיות (פרומפטים) מוכנות להעתקה.' + BR + course('לקורס המלא') + SIGN, ''];
+  if (step === 'D5') return ['"אני לא טכני" – גם אני לא הייתי', H + open + 'שלושה דברים שאומרים לי לפני הקורס:' + BR +
+    '<b>"אני לא מבין בקוד."</b> לא צריך. כותבים בעברית מה רוצים.<br><b>"אין לי זמן."</b> כל השיעורים יחד כ-77 דקות, ואפשר שיעור אחד ביום.<br><b>"ואם זה לא בשבילי?"</b> 14 יום, ומחזיר את הכסף בלי שאלות.' + BR +
+    btn('מתחילים בשיעור הראשון') + BR + 'יש משהו אחר שעוצר אתכם? ענו לי במשפט. אני קורא.' + SIGN, ''];
+  if (step === 'D7') return ['מה תוכלו לבנות', H + 'כמה דוגמאות למה שבונים אחרי הקורס:<br>• מחשבון לעסק שלכם.<br>• דף שאוסף פרטים מלקוחות.<br>• אתר קטן שעולה לאוויר בחינם, ורואים כמה נכנסו אליו.<br>• משימה שחוזרת כל שבוע והופכת לפקודה אחת.' + BR +
+    'לא צריך את כולם. אחד שעובד כבר שווה את זה.' + BR + course('אני בפנים') + SIGN, ''];
+  if (step === 'D9') return left ? ['מחיר המייסדים נגמר ב-30', H + 'נשארו ' + left + ' מקומות מתוך ' + KURS_SEATS + ' במחיר 147 ₪. אחר כך 247 ₪.' + BR + course('לתפוס מקום') + SIGN, ''] : null;
+  return ['147 זה הרבה כרגע? יש דרך קטנה', H + 'אם הקורס לא מתאים עכשיו, יש קבוצת ווטסאפ שלי: טיפ יומי, "כלי היום", ושואלים אותי ישר. 18 ₪, פעם אחת.' + BR +
+    funnelBtn_(pUrl(PAY.group, slug, step), 'לקבוצה – 18 ₪') + BR + 'ואם גם זה לא – הכול בסדר. המתנות נשארות אצלכם.' + SIGN, ''];
+}
+// מסלול ג': מייל לשבוע. parasha מקבלים רק את 1, 2, 7, 5
+function tueMail_(k, name, slug) {
+  var BR = '<br><br>', H = funnelHello_(name), SIGN = BR + 'גילעד רחמים', camp = 'tue' + k, left = kursLeft_(), price = left ? '147' : '247';
+  var book = function (sku) { return funnelBtn_('https://bookpod.co.il/?sku=' + sku, 'לספר'); };
+  if (k === 1) return ['איך לחיות כמו מיליארדרים (בלי להיות אחד)', H + 'טיפ להיום: עברו על חיובי האשראי של החודש וסמנו אחד שאתם לא משתמשים בו. בטלו אותו עכשיו.' + BR +
+    'עוד דברים כאלה כתבתי בספר <b>"איך לחיות כמו מיליארדרים מגיל צעיר – לא חוסכים על החיים"</b>. דיגיטלי 18 ₪, מודפס 39 ₪.' + BR + book('41566') + SIGN];
+  if (k === 2) return ['מילה אחת ממכם, מתנה ממני', H + 'מה המשימה שהכי נמאס לכם לעשות? ענו למייל בשורה אחת. אכתוב לכם הנחיה (פרומפט) מוכנה ל-Claude, אישית, בדיוק לזה. בלי תשלום.' + SIGN];
+  if (k === 3) return ['המשימה שחוזרת כל שבוע', H + 'טיפ: הנחיה (פרומפט) שחזרה פעמיים – שמרו אותה בקובץ. בפעם הבאה מדביקים, וחוסכים את ההסבר.' + BR +
+    'בקורס לומדים להפוך משימה כזאת לפקודה אחת. 29 שיעורים, ' + price + ' ₪, 14 יום להחזר.' + BR + funnelBtn_(kursUrl_(camp), 'לקורס') + SIGN];
+  if (k === 4) return ['לפני שכועסים', H + 'הפעם בלי מכירה. הספר שלי <b>"לפני שכועסים"</b> בחינם בגרסה הדיגיטלית. מודפס 49 ₪ למי שרוצה.' + BR + book('41573') + SIGN];
+  if (k === 5) return ['מה שיש בך ועוד לא ראית', H + 'שאלה לשבוע: מתי לאחרונה עשיתם משהו שלא האמנתם שתצליחו? כתבו אותו. זה חומר הגלם של הכוח שלכם.' + BR +
+    'על זה כתבתי את <b>"הסופר-על שבך"</b>. דיגיטלי 18 ₪, מודפס 39 ₪.' + BR + book('41567') + SIGN];
+  if (k === 6) {
+    var own = (MATANA[slug] && MATANA[slug].gifts) || [], g = own.length >= 2 ? own : MATANA.kelim.gifts;
+    var tool = function (x) { return '<b>' + x[0] + '</b><br>' + funnelBtn_(pUrl(CFG.SITE + x[1], slug, camp), 'לפתיחה, בחינם') + '<br>'; };
+    return ['שני כלים שחוסכים זמן', H + tool(g[0]) + tool(g[1]) + 'בחינם, בלי הרשמה ובלי פרסומות.<br>מכירים מישהו שזה יעזור לו? העבירו לו את המייל.' + SIGN];
+  }
+  return ['נתקעתם? יש את מי לשאול', H + 'בקבוצה אני מעלה כל יום טיפ קצר וכלי אחד, ואפשר לשאול אותי ישר. 18 ₪, פעם אחת.' + BR + funnelBtn_(pUrl(PAY.group, slug, camp), 'לקבוצה') + SIGN];
+}
+// שליחה אחת של מייל משפך
+function funnelSend_(email, m, token, slug) {
+  var html = wrapGift(m[1], unsubLink(token), slug, '', CONT_WHY);
+  var msg = { to: noHidden_(email).trim(), subject: m[0], htmlBody: html, body: toText(html), name: 'גילעד רחמים – מיזם הכלים', replyTo: SENDER_FROM };
+  if (!/^פרסומת/.test(msg.subject)) msg.subject = 'פרסומת: ' + msg.subject;
+  salesFooter_(msg);
+  var code = dress_(msg);
+  sesSend_(msg);
+  sesCount_();
+  countSent_(code);
+}
+// מי שקנה את הקורס, לפי כתובת
+function kursBuyers_(data) {
+  var skip = {}, props = PropertiesService.getScriptProperties();
+  String(props.getProperty('kurs-buyers') || '').toLowerCase().split(',').concat(kursSoldList_()).forEach(function (e) { if (e) skip[e.trim()] = 1; });
+  data.forEach(function (x) {
+    var st = String(x[C['סטטוס']]), stage = x[C['שלב']];
+    if (st === 'לא רלוונטי' || (/^קנה/.test(st) && stage !== 'קנה קטן' && stage !== 'קנה קבוצה')) skip[String(x[C['מייל']]).trim().toLowerCase()] = 1;
+  });
+  return skip;
+}
+// לולאת שליחה משותפת. list = [{row, email}], נעצרת לפני 6 הדקות וממשיכה בטריגר
+function funnelRun_(tag, list, mail, more) {
+  var start = Date.now(), props = PropertiesService.getScriptProperties(), n = 0, fail = 0, again = false;
+  var sh = sheet(SpreadsheetApp.getActive(), CFG.SHEET_LEADS, COLS);
+  for (var i = 0; i < list.length; i++) {
+    var r = list[i].row, em = list[i].email.toLowerCase(), key = tag + ':' + em;
+    if (props.getProperty(key)) continue;
+    var m = mail(r);
+    if (!m) continue;
+    if (sesSentToday_() >= KURS_NY_CAP) { log(tag + ': הגענו לתקרה היומית'); break; }
+    if (Date.now() - start > 270000) { again = true; break; }
+    try {
+      funnelSend_(list[i].email, m, r[C['טוקן']], PARASHA_SLUG);
+      props.setProperty(key, '1');
+      sh.getRange(list[i].n, C['נשלח לאחרונה'] + 1).setValue(new Date());
+      n++; fail = 0;
+    } catch (err) {
+      log(tag + ', שורה ' + list[i].n + ': ' + err);
+      if (/quota|per day|daily/i.test(String(err))) break;
+      if (err.sesCode === 429 || /throttl|rate|TooMany|LimitExceeded/i.test(String(err))) { again = true; break; }
+      if (err.sesCode !== 400) props.setProperty(key, '1');   // תשובה לא ודאית: לא שולחים כפול
+      if (++fail >= 8) { log(tag + ': נעצר אחרי 8 כשלים'); break; }
+    }
+  }
+  if (again) ScriptApp.newTrigger(more).timeBased().after(60 * 1000).create();
+  log(tag + ': ' + n + (again ? ' (ממשיך)' : ' (סיום)'));
+  return n;
+}
+function dropTriggers_(fn) { ScriptApp.getProjectTriggers().forEach(function (t) { if (t.getHandlerFunction() === fn) ScriptApp.deleteTrigger(t); }); }
+function launchList_(data) {
+  var blocked = removedEmails_(data), skip = kursBuyers_(data), seen = {}, out = [];
+  for (var i = data.length - 1; i >= 1; i--) {
+    var r = data[i], raw = String(r[C['מייל']] || '').trim(), em = raw.toLowerCase();
+    if (!em || em.indexOf('@') < 0 || seen[em] || blocked[em] || skip[em] || r[C['הסכמה לדיוור']] !== 'כן') continue;
+    seen[em] = 1;
+    out.push({ row: r, email: raw, n: i + 1 });
+  }
+  return out;
+}
+function launchData_() { return sheet(SpreadsheetApp.getActive(), CFG.SHEET_LEADS, COLS).getDataRange().getValues(); }
+function kursLaunch() {
+  var day = today_(), at = LAUNCH_AT[day], now = new Date();
+  if (!at || isShabbatOrHoliday(now) || !sesOn_()) { log('kursLaunch: לא עכשיו (' + day + ')'); return 0; }
+  var lock = LockService.getScriptLock();
+  if (!lock.tryLock(1000)) { ScriptApp.newTrigger('kursLaunchMore').timeBased().after(2 * 60 * 1000).create(); return 0; }
+  try { return funnelRun_('ln' + at[0], launchList_(launchData_()), function (r) { return launchMail_(at[0], r[C['שם']]); }, 'kursLaunchMore'); }
+  finally { lock.releaseLock(); }
+}
+function kursLaunchMore() { dropTriggers_('kursLaunchMore'); return kursLaunch(); }
+// מפעילים פעם אחת, אחרי אישור מייל הניסיון
+function kursLaunchSetup() {
+  dropTriggers_('kursLaunch');
+  Object.keys(LAUNCH_AT).forEach(function (d) { ScriptApp.newTrigger('kursLaunch').timeBased().at(new Date(d + 'T' + LAUNCH_AT[d][1] + ':00+02:00')).create(); });
+  log('kursLaunchSetup: 3 טריגרים');
+}
+// יום שלישי: מי שלא קנה וסיים את הסדרה
+function tueList_(data) {
+  var tr = tracks_(data, new Date()), skip = kursBuyers_(data), out = [];
+  Object.keys(tr).forEach(function (em) {
+    var t = tr[em];
+    if (!/^(cont|parasha|sipur)$/.test(t.name) || t.bought.length || skip[em] || t.row[C['הסכמה לדיוור']] !== 'כן') return;
+    out.push({ row: t.row, email: String(t.row[C['מייל']]).trim(), n: data.indexOf(t.row) + 1, track: t.name });
+  });
+  return out;
+}
+function contTuesday() {
+  dropTriggers_('contTuesdayMore');
+  var now = new Date(), day = today_();
+  if (!contOn_() || day < TUE_FROM || Utilities.formatDate(now, CFG.TZ, 'u') !== '2' || isShabbatOrHoliday(now) || !sesOn_()) return 0;
+  var lock = LockService.getScriptLock();
+  if (!lock.tryLock(1000)) return 0;
+  try {
+    var week = Math.floor((Date.parse(day) - Date.parse(TUE_FROM)) / (7 * 864e5)), list = tueList_(launchData_()), byEmail = {};
+    list.forEach(function (x) { byEmail[x.email.toLowerCase()] = x.track; });
+    return funnelRun_('tu' + (week % 8), list, function (r) {
+      var parasha = byEmail[String(r[C['מייל']]).trim().toLowerCase()] === 'parasha';
+      var cycle = parasha ? [1, 2, 7, 5] : [1, 2, 3, 4, 5, 6, 7];
+      return tueMail_(cycle[week % cycle.length], r[C['שם']], isGift_(r[C['מקור']]) ? giftSlug_(r[C['מקור']]) : 'kelim');
+    }, 'contTuesdayMore');
+  } finally { lock.releaseLock(); }
+}
+function contTuesdayMore() { return contTuesday(); }
+function contTuesdaySetup() {
+  dropTriggers_('contTuesday');
+  ScriptApp.newTrigger('contTuesday').timeBased().onWeekDay(ScriptApp.WeekDay.TUESDAY).atHour(8).inTimezone(CFG.TZ).create();
+}
+// הרצה יבשה: מספרים בלבד, לא שולח כלום
+function funnelDry() {
+  var data = launchData_(), tue = tueList_(data), by = {};
+  tue.forEach(function (x) { by[x.track] = (by[x.track] || 0) + 1; });
+  var out = JSON.stringify({ launch: launchList_(data).length, tuesday: tue.length, tracks: by, seatsLeft: kursLeft_() });
+  log('funnelDry: ' + out);
+  return out;
+}
+// מייל ניסיון לגילעד: 3 מיילי ההשקה, מייל מהסדרה ומייל של יום שלישי
+function funnelTest() {
+  var ms = [launchMail_('1', CFG.OWNER_NAME), launchMail_('2', CFG.OWNER_NAME), launchMail_('3', CFG.OWNER_NAME),
+    funnelSeries_('claude', 'D2', CFG.OWNER_NAME, new Date('2027-01-02T12:00:00+02:00')), tueMail_(1, CFG.OWNER_NAME, 'kelim')];
+  ms.forEach(function (m) { if (m) funnelSend_(CFG.OWNER_EMAIL, m, 'test', PARASHA_SLUG); });
+  log('funnelTest: נשלח אליך');
+}
+// בתחתית כל מייל
+function moreBlock_() {
+  var a = function (u, t) { return '<a href="' + u + '" style="color:#1a5fb4;font-weight:bold">' + t + '</a>'; };
+  return '<div style="margin-top:18px;border-top:2px solid #eee;padding-top:10px;font-size:14px">עוד מהמיזם: ' + a(CFG.SITE + '/kelim/', 'כל הכלים בחינם') + ' · ' +
+    a(CFG.SITE + '/kelim/sfarim/', 'הספרים שלי') + ' · ' + a(CFG.SITE + '/claude-kvutza/', 'קבוצת הבונים') + '</div>';
 }
 // 12.12.2026: פעימה אחרונה של דמי חנוכה ללידי הקורס. גילעד אישר את הנוסח והשליחה. חד-פעמי, רק ב-12.12.
 var KURS_LAST_DAY = '2026-12-12';
@@ -1759,7 +1990,7 @@ function giftSeries_(dryRun) {
     var c = cand[k], step = DAILY_STEPS[c.idx + 1];
     // בקשת תשובה בכל מייל (6.12.2026; גם sheelot מ-7.12): עד שענו
     var ask = !!answered && !answered[String(c.r[C['מייל']]).trim().toLowerCase()];
-    var m = dailyMail_(c.slug, step, c.r[C['שם']], !!joined[String(c.r[C['מייל']]).toLowerCase()], ask, invites[String(c.r[C['מייל']]).toLowerCase()]);
+    var m = dailyMail_(c.slug, step, c.r[C['שם']], !!joined[String(c.r[C['מייל']]).toLowerCase()], ask, invites[String(c.r[C['מייל']]).toLowerCase()], c.r[C['תאריך']]);
     if (!m) { log('dailyMail חסר: ' + c.slug + ' ' + step); continue; }
     if (dryRun) { sent.push((c.i + 1) + ':' + c.slug + ':' + step); continue; }
     if (!takeSeries_()) break;
@@ -2374,8 +2605,13 @@ function contMail_(name, kit, rows, first, unsub) {
       'לא מתאים לכם? <a href="' + unsub + '">להסרה בלחיצה אחת</a>, והכול טוב.' + BR + inner.replace(gHello(name) + ',' + BR, '');
   }
   var week = Math.round((Date.parse(kit.date + 'T12:00:00Z') - Date.parse('2027-01-02T12:00:00Z')) / (7 * 864e5));
-  if (!first && ((week % 3) + 3) % 3 === 2) inner += offerBox_(nextOffer_(rows, 'W'));
+  if (!first && kit.date >= '2027-01-09') inner += thursdayPs_(week);
+  else if (!first && ((week % 3) + 3) % 3 === 2) inner += offerBox_(nextOffer_(rows, 'W'));
   return [m[0], inner];
+}
+function thursdayPs_(week) {
+  var ps = ['רוצים לבנות כלים לבד? <a href="' + kursUrl_('ps') + '">הקורס שלי</a>.', '"איך לחיות כמו מיליארדרים", <a href="https://bookpod.co.il/?sku=41566">דיגיטלי ב-18 ₪</a>.', 'ענו למייל ב"שבת שלום" ואשלח לכם מתנה קטנה.'];
+  return '<br><br><div style="font-size:15px">נ.ב. ' + ps[((week % 3) + 3) % 3] + '</div>';
 }
 function contSend_(email, subject, inner, unsub) {
   var html = wrapGift(inner, unsub, PARASHA_SLUG, '', CONT_WHY);
@@ -3214,6 +3450,7 @@ function testWarmRead() {
 function addNote_(old, note) { return old ? old + ' · ' + note : note; }
 function needsMail_(src) { return !/^כלים:/.test(src) || /^כלים: יוטיוב בלי פרסומות/.test(src); }
 function sendLeadMail_(name, email, token, consent, src, asked) {
+  if (isGift_(src) && !isParasha_(src) && consent !== 'כן') { log('בלי אישור דיוור – לא נשלחה מתנה: ' + src); return; }
   if (isGift_(src)) sendGiftEmail(name, email, token, consent, giftSlug_(src), asked);
   else if (/^כלים: יוטיוב בלי פרסומות/.test(src)) sendYoutubeEmail(name, email);
   else if (src === 'מחולל הודעה לברית') sendHazmanaEmail(name, email);
