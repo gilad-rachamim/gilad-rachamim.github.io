@@ -35,7 +35,7 @@
     <div class="tp-add">
       <label for="tp-paste">Вставьте из Excel, Google Таблиц или телефона</label>
       <textarea id="tp-paste" rows="4" dir="auto" placeholder="Моше Коэн	050-1234567	moshe@gmail.com	https://... Рахель Леви	052-7654321	rachel@gmail.com"></textarea>
-      <p class="es-hint">Строка на каждого человека. Столбцы: <b>имя, телефон, почта</b>, а также можно <b>личную ссылку</b> и<b>заметку</b>. Не обязательно все, и порядок не важен: почту и телефон инструмент распознаёт сам.</p>
+      <p class="es-hint">Строка на каждого человека. Столбцы: <b>имя, телефон, почта</b>, а также можно <b>личную ссылку</b> и <b>заметку</b>. Не обязательно все, и порядок не важен: почту и телефон инструмент распознаёт сам.</p>
       <div class="tp-row">
         <button class="btn btn-gold btn-sm" type="button" id="tp-add-paste">Добавить в список</button>
         <label class="btn btn-line btn-sm tp-file">📄 Импортировать файл CSV<input type="file" id="tp-csv" accept=".csv,.txt,text/csv,text/plain"></label>
@@ -54,7 +54,7 @@
       </form>
       <p class="tp-msg" id="tp-add-msg" role="status" aria-live="polite"></p>
       <details class="tp-how"><summary>Как выгрузить список из контактов Google?</summary>
-        <p>Зайдите в<a class="gold" href="https://contacts.google.com/" target="_blank" rel="noopener">contacts.google.com</a>, отметьте ярлык (например, «Клиенты») и в меню ⋮ выберите <b>Экспорт</b> ← <b>Google CSV</b>. Скачанный файл импортируйте здесь кнопкой «Импортировать файл CSV». Имя, телефон и почта подставятся сами.</p>
+        <p>Зайдите в <a class="gold" href="https://contacts.google.com/" target="_blank" rel="noopener">contacts.google.com</a>, отметьте ярлык (например, «Клиенты») и в меню ⋮ выберите <b>Экспорт</b> → <b>Google CSV</b>. Скачанный файл импортируйте здесь кнопкой «Импортировать файл CSV». Имя, телефон и почта подставятся сами.</p>
       </details>
     </div>
 
@@ -121,7 +121,7 @@
     </div>
 
     <div class="tp-mode" data-mode="bcc" hidden>
-      <p class="tp-note">📌 Одно письмо, а все получатели в<b>скрытой копии (BCC)</b>: никто не видит чужих адресов. Личного имени здесь нет, поэтому {שם}, {קישור} и {הערה} будут пустыми. Нужно имя? Выбирайте «Личное письмо».</p>
+      <p class="tp-note">📌 Одно письмо, а все получатели в <b>скрытой копии (BCC)</b>: никто не видит чужих адресов. Личного имени здесь нет, поэтому {שם}, {קישור} и {הערה} будут пустыми. Нужно имя? Выбирайте «Личное письмо».</p>
       <div class="es-row">
         <div class="field"><label for="tp-me">Ваш адрес (в поле «Кому»)</label><input id="tp-me" type="email" dir="ltr" maxlength="90" placeholder="office@gmail.com"></div>
         <div class="field"><label for="tp-grp">Сколько в каждом письме</label><select id="tp-grp"><option value="50">50</option><option value="100" selected>100</option><option value="250">250</option><option value="450">450</option></select></div>
@@ -133,7 +133,7 @@
     <div class="tp-mode" data-mode="acc" hidden>
       <div class="tp-partner-in" id="tp-acc-out">
         <p class="tp-note">✉️ <b>Настоящая отправка с аккаунта бизнеса в один клик:</b> Каждый клиент получает личное письмо со своим именем и ссылкой, оно уходит из вашего Gmail и видно у вас в «Отправленных». Не нужно открывать письмо за письмом. По лимитам Google: примерно до 100 получателей в день в обычном Gmail и примерно до 1500 в Google Workspace.</p>
-        <p class="lead2">Это часть<a class="gold" href="#tp-partner-h">партнёрства в проекте</a>. Отправка работает в вашем аккаунте Google через небольшой код, который устанавливается один раз, и ни одно письмо не проходит через сайт.</p>
+        <p class="lead2">Это часть <a class="gold" href="#tp-partner-h">партнёрства в проекте</a>. Отправка работает в вашем аккаунте Google через небольшой код, который устанавливается один раз, и ни одно письмо не проходит через сайт.</p>
         <form class="tp-pcode" id="tp-pcode" novalidate>
           <div class="field"><label for="tp-pc">Код партнёрства в проекте, который я получил</label><input id="tp-pc" type="text" inputmode="numeric" dir="ltr" maxlength="12" autocomplete="off" placeholder="123-45678"></div>
           <button class="btn btn-gold btn-sm" type="submit">Открыть</button>
@@ -147,7 +147,7 @@
             <li>Откройте <a class="gold" href="https://script.google.com/home/projects/create" target="_blank" rel="noopener">script.google.com</a> в аккаунте Google вашего бизнеса. Откроется новый проект.</li>
             <li>Удалите всё, что там написано, и вставьте код: <button class="btn btn-line btn-sm" type="button" id="tp-copy-code">Скопировать код</button> <span class="tp-msg" id="tp-code-msg" role="status"></span></li>
             <li>Сохраните (💾), выберите сверху функцию <b>setup</b> и нажмите <b>«Выполнить»</b>. Google попросит разрешить отправку почты от вашего имени: разрешите.</li>
-            <li><b>«Начать развёртывание»</b> ← <b>«Новое развёртывание»</b> ← тип: <b>веб-приложение</b>. «Запуск от имени»: я. «У кого есть доступ»: <b>все</b>. Разверните и скопируйте адрес веб-приложения.</li>
+            <li><b>«Начать развёртывание»</b> → <b>«Новое развёртывание»</b> → тип: <b>веб-приложение</b>. «Запуск от имени»: я. «У кого есть доступ»: <b>все</b>. Разверните и скопируйте адрес веб-приложения.</li>
             <li>Вставьте его сюда:</li>
           </ol>
           <textarea id="tp-code" rows="6" dir="ltr" readonly hidden aria-label="Код отправки"></textarea>
@@ -210,7 +210,7 @@
   </section>
 
   <div class="share-row no-print"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Бесплатный инструмент для отправки личного сообщения всем клиентам, в WhatsApp и по почте, прямо из списка в Excel:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Отправить другу, у которого есть бизнес</a></div>
-  <p class="disclaimer">Список и сообщения хранятся только в вашем браузере, на этом устройстве, и не отправляются на сайт. Часть<a class="gold" href="/esek/ru/">инструментов для малого бизнеса</a>. Чего-то не хватает? <a class="gold" href="/kelim/bakasha/ru/">Напишите мне</a>.</p>
+  <p class="disclaimer">Список и сообщения хранятся только в вашем браузере, на этом устройстве, и не отправляются на сайт. Часть <a class="gold" href="/esek/ru/">инструментов для малого бизнеса</a>. Чего-то не хватает? <a class="gold" href="/kelim/bakasha/ru/">Напишите мне</a>.</p>
 </div>
 
 <!--seo-txt-->

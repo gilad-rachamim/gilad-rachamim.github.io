@@ -63,7 +63,7 @@
   <p>Pick a model, precision, NVIDIA GPU and number of cards. Add a question length, an answer length and the number of concurrent users. The calculator shows how many tokens per second the model will write, how long until the first word, and how long the whole answer takes.</p>
   <h3>Why bandwidth decides</h3>
   <p>For every token the card reads all the weights and the KV cache from memory. So writing speed depends mainly on memory bandwidth, while reading the question depends on compute power. At the bottom there is a comparison of the same model across all the cards.</p>
-  <p>This is an estimate: in practice it depends on the software (llama.cpp, vLLM, Ollama and others). A token is about ¾ of an English word, and about half a word in Hebrew. Also: <a class="gold" href="/kelim/tichnut/vram/en/">VRAM calculator</a> and<a class="gold" href="/kelim/tichnut/gpu/">GPU comparison (Hebrew)</a>.</p>
+  <p>This is an estimate: in practice it depends on the software (llama.cpp, vLLM, Ollama and others). A token is about ¾ of an English word, and about half a word in Hebrew. Also: <a class="gold" href="/kelim/tichnut/vram/en/">VRAM calculator</a> and <a class="gold" href="/kelim/tichnut/gpu/">GPU comparison (Hebrew)</a>.</p>
   <h3>The two stages of every answer</h3>
   <p>First the model reads the whole question and context. This depends mainly on compute power and decides how long until the first word. Then it writes token after token, which depends mainly on memory bandwidth.</p>
   <h3>How many people ask at once</h3>

@@ -43,8 +43,8 @@
         <li>Clique em <button class="btn btn-gold btn-sm" type="button" id="cd-copy-code">Copiar o código</button>, apague o que está escrito no editor e cole. Salve (Ctrl+S).
           <span class="msg" id="cd-code-msg"></span><textarea id="cd-code" readonly hidden aria-label="O código para copiar"></textarea>
           <span class="hint">Quer ler antes? <a class="gold" href="/assets/cheshbon-tik-script.txt" target="_blank" rel="noopener">O código completo</a>, cerca de 200 linhas com explicações em hebraico.</span></li>
-        <li>No topo, selecione a função <code>setup</code> e clique em <b>Executar</b> . O Google vai pedir permissão: <b>Revisar permissões</b> ← escolha a conta ← "O Google não verificou este aplicativo" ← <b>Avançado</b> ← <b>Ir para o projeto</b> ← marque <b>"Selecionar tudo"</b> ← <b>Continuar</b>. É importante marcar tudo: sem isso, os e-mails (lembretes e "Terminei de enviar os arquivos") não serão enviados. Isso acontece porque é o seu próprio código, não um aplicativo da loja. As permissões: Drive e a planilha, envio de e-mail pela sua conta (para lembretes e "Terminei de enviar os arquivos") e agendamento.</li>
-        <li><b>Implantar</b> (Deploy) ← <b>Nova implantação</b> ← Tipo: <b>Aplicativo da Web</b> . "Executar como": <b>Eu</b>. "Quem tem acesso": <b>Qualquer pessoa</b> . Clique em <b>Implantar</b>. O Google pedirá novamente para <b>Autorizar acesso</b>: aprove exatamente como na etapa 3. Por fim, clique em <b>Copiar</b> ao lado do URL que termina em <code>/exec</code>.</li>
+        <li>No topo, selecione a função <code>setup</code> e clique em <b>Executar</b>. O Google vai pedir permissão: <b>Revisar permissões</b> → escolha a conta → "O Google não verificou este aplicativo" → <b>Avançado</b> → <b>Ir para o projeto</b> → marque <b>"Selecionar tudo"</b> → <b>Continuar</b>. É importante marcar tudo: sem isso, os e-mails (lembretes e "Terminei de enviar os arquivos") não serão enviados. Isso acontece porque é o seu próprio código, não um aplicativo da loja. As permissões: Drive e a planilha, envio de e-mail pela sua conta (para lembretes e "Terminei de enviar os arquivos") e agendamento.</li>
+        <li><b>Implantar</b> (Deploy) → <b>Nova implantação</b> → Tipo: <b>Aplicativo da Web</b>. "Executar como": <b>Eu</b>. "Quem tem acesso": <b>Qualquer pessoa</b>. Clique em <b>Implantar</b>. O Google pedirá novamente para <b>Autorizar acesso</b>: aprove exatamente como na etapa 3. Por fim, clique em <b>Copiar</b> ao lado do URL que termina em <code>/exec</code>.</li>
         <li>Cole aqui, digite o nome do escritório e pronto.</li>
       </ol>
     </form>
@@ -72,7 +72,7 @@
     </form>
     <div class="k-form cd-adv" id="cd-office-adv" hidden>
       <h2>Ferramenta para escritórios, para os parceiros do projeto</h2>
-      <p class="hint" id="cd-upgrade" hidden>⬆ Há uma nova versão do código (6): a gaveta do relatório de IVA – "Terminei" para cada período e um ZIP só daquele período (além de orçamentos com aprovação do cliente, desde a versão 5). Copie novamente o código acima, cole no lugar do antigo e salve, depois <b>Implantar ← Gerenciar implantações ← Editar ← Nova versão ← Implantar</b>. O Google vai pedir que você aprove uma permissão adicional (para e-mail e agendamento). O URL continua o mesmo.</p>
+      <p class="hint" id="cd-upgrade" hidden>⬆ Há uma nova versão do código (6): a gaveta do relatório de IVA – "Terminei" para cada período e um ZIP só daquele período (além de orçamentos com aprovação do cliente, desde a versão 5). Copie novamente o código acima, cole no lugar do antigo e salve, depois <b>Implantar → Gerenciar implantações → Editar → Nova versão → Implantar</b>. O Google vai pedir que você aprove uma permissão adicional (para e-mail e agendamento). O URL continua o mesmo.</p>
       <div class="chips"><label><input type="checkbox" id="cd-remind"> Lembrete automático por e-mail no dia 1 de cada mês, para cada cliente a quem ainda falta algo</label></div>
       <div class="field"><label for="cd-paste">Abrir muitos clientes de uma vez: cole do Excel uma linha por cliente (nome, e-mail e "<span lang="he" dir="rtl">עוסק"</span> se for o caso)</label><textarea id="cd-paste" spellcheck="false"></textarea></div>
       <button class="btn btn-line btn-sm" type="button" id="cd-import">Abrir arquivos para toda a lista</button>
@@ -150,7 +150,7 @@
           <li><b>Leitura automática de recibos:</b> O cliente tira uma foto, e o valor, a data e o nome do estabelecimento são preenchidos sozinhos.</li>
           <li><b>Lembretes automáticos por e-mail</b> No dia 1 de cada mês, para cada cliente a quem ainda falta algo.</li>
           <li><b>Gavetas pessoais para cada cliente</b> e pedidos especiais ("confirmação do seu segundo empregador").</li>
-          <li><b>Arquivo completo com um clique</b> (ZIP organizado), <b>Importação de clientes do Excel</b> e<b>Documentos para assinatura</b>.</li>
+          <li><b>Arquivo completo com um clique</b> (ZIP organizado), <b>Importação de clientes do Excel</b> e <b>Documentos para assinatura</b>.</li>
         </ul>
         <a class="btn btn-line" href="https://wa.me/972584049049?text=%D7%A9%D7%9C%D7%95%D7%9D%20%D7%92%D7%99%D7%9C%D7%A2%D7%93%20%D7%A8%D7%97%D7%9E%D7%99%D7%9D%2C%20%D7%90%D7%A0%D7%99%20%D7%A8%D7%95%D7%90%D7%94%20%D7%97%D7%A9%D7%91%D7%95%D7%9F%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%95%D7%AA%D7%A4%D7%95%D7%AA%20%D7%91%D7%9E%D7%99%D7%96%D7%9D%20%D7%91%D7%9E%D7%93%D7%A8%D7%92%D7%94%20%D7%A9%D7%9C%20180%20%E2%82%AA%20%28%D7%A4%D7%95%D7%A8%D7%98%D7%9C%20%D7%94%D7%9C%D7%A7%D7%95%D7%97%D7%95%D7%AA%29" target="_blank" rel="noopener">Escolha 180 ₪</a>
       </div>
