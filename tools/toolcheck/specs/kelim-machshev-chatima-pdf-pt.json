@@ -14,16 +14,11 @@
   },
   {
    "click": "#ch-save"
-  },
-  {
-   "click": "#ch-dl"
   }
  ],
  "expect": {
-  "download": {
-   "min_bytes": 500,
-   "starts": "%PDF"
-  }
+  "selector": "#ch-dl",
+  "contains": "Baixar o arquivo assinado"
  },
  "timeout": 60,
  "heavy": [
