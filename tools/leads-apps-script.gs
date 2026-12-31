@@ -1626,7 +1626,7 @@ function funnelTest() {
 function moreBlock_() {
   var a = function (u, t) { return '<a href="' + u + '" style="color:#1a5fb4;font-weight:bold">' + t + '</a>'; };
   return '<div style="margin-top:18px;border-top:2px solid #eee;padding-top:10px;font-size:14px">עוד מהמיזם: ' + a(CFG.SITE + '/kelim/', 'כל הכלים בחינם') + ' · ' +
-    a(CFG.SITE + '/kelim/sfarim/', 'הספרים שלי') + ' · ' + a(CFG.SITE + '/claude-kvutza/', 'קבוצת הבונים') + '</div>';
+    a(CFG.SITE + '/kelim/chanut/', 'הספרים שלי') + ' · ' + a(CFG.SITE + '/claude-kvutza/', 'קבוצת הבונים') + '</div>';
 }
 // 12.12.2026: פעימה אחרונה של דמי חנוכה ללידי הקורס. גילעד אישר את הנוסח והשליחה. חד-פעמי, רק ב-12.12.
 var KURS_LAST_DAY = '2026-12-12';
