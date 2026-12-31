@@ -1,0 +1,34 @@
+{
+ "allow_console": [
+  "INFO: Created TensorFlow Lite"
+ ],
+ "page": "/limudim/energia/en/",
+ "steps": [
+  {
+   "fill": "#g109b-m",
+   "value": "72"
+  },
+  {
+   "fill": "#g109b-v",
+   "value": "12"
+  },
+  {
+   "select": "#g109b-u",
+   "value": "3.6"
+  },
+  {
+   "fill": "#g109b-pm",
+   "value": "72"
+  },
+  {
+   "fill": "#g109b-h",
+   "value": "7"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "Kinetic energy: 400 joules (½ × 72 × 3.33²)"
+ },
+ "inherit": false,
+ "timeout": 20
+}

@@ -1,0 +1,34 @@
+{
+ "allow_console": [
+  "INFO: Created TensorFlow Lite"
+ ],
+ "page": "/limudim/shetach-galil/en/",
+ "steps": [
+  {
+   "select": "#g96-kind",
+   "value": "d"
+  },
+  {
+   "fill": "#g96-r",
+   "value": "5"
+  },
+  {
+   "fill": "#g96-h",
+   "value": "12"
+  },
+  {
+   "select": "#g96-unit",
+   "value": "מ'"
+  },
+  {
+   "select": "#g96-shape",
+   "value": "1"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "Radius:"
+ },
+ "inherit": false,
+ "timeout": 20
+}

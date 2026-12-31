@@ -1,0 +1,14 @@
+{
+ "steps": [
+  {
+   "click": "[data-demo] >> nth=0"
+  }
+ ],
+ "timeout": 30,
+ "page": "/limudim/chaluka/en/",
+ "expect": {
+  "selector": "#ch-demomsg",
+  "contains": "You got: Avot chapter"
+ },
+ "inherit": false
+}

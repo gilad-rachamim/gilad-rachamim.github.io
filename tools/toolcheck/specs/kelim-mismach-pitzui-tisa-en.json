@@ -1,0 +1,38 @@
+{
+ "allow_console": [
+  "INFO: Created TensorFlow Lite"
+ ],
+ "page": "/kelim/mismach/pitzui-tisa/en/",
+ "steps": [
+  {
+   "select": "#md-from",
+   "value": "1"
+  },
+  {
+   "select": "#md-to",
+   "value": "1"
+  },
+  {
+   "fill": "#md-pax",
+   "value": "4"
+  },
+  {
+   "fill": "#md-hours",
+   "value": "11"
+  },
+  {
+   "fill": "#md-arrdelay",
+   "value": "5"
+  },
+  {
+   "fill": "#md-ref",
+   "value": "Ana"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "₪6,120"
+ },
+ "inherit": false,
+ "timeout": 20
+}

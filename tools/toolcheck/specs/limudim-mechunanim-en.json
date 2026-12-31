@@ -1,0 +1,18 @@
+{
+ "allow_console": [
+  "INFO: Created TensorFlow Lite"
+ ],
+ "page": "/limudim/mechunanim/en/",
+ "steps": [
+  {
+   "select": "#g88-cat",
+   "value": "a"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "Question 1 of 6"
+ },
+ "inherit": false,
+ "timeout": 20
+}

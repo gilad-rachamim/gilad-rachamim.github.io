@@ -1,0 +1,14 @@
+{
+ "steps": [
+  {
+   "click": "#g108e-sw"
+  }
+ ],
+ "timeout": 30,
+ "page": "/limudim/maagal-hashmali/en/",
+ "expect": {
+  "selector": "#g108e-out",
+  "contains": "Lit: 0 of 2. Voltage on each l"
+ },
+ "inherit": false
+}

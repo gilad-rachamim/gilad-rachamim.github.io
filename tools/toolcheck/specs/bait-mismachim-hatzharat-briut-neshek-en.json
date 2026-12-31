@@ -1,0 +1,18 @@
+{
+ "allow_console": [
+  "INFO: Created TensorFlow Lite"
+ ],
+ "page": "/bait/mismachim/hatzharat-briut-neshek/en/",
+ "steps": [
+  {
+   "select": "#g99-doc",
+   "value": "oleh"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "The doctor marks that you are "
+ },
+ "inherit": false,
+ "timeout": 20
+}

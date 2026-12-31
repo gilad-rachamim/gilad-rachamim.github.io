@@ -1,0 +1,25 @@
+{
+ "steps": [
+  {
+   "fill": "#ma-login [name=\"email\"]",
+   "value": "prueba@example.com"
+  },
+  {
+   "click": "#ma-login [type=\"submit\"]"
+  }
+ ],
+ "mock": [
+  {
+   "url": "*shiduchim.gilad4049.workers.dev/*",
+   "json": {
+    "ok": true
+   }
+  }
+ ],
+ "inherit": false,
+ "page": "/kelim/shiduchim/maagar/en/",
+ "expect": {
+  "selector": "#ma-login-msg",
+  "contains": "If this email is registered wi"
+ }
+}

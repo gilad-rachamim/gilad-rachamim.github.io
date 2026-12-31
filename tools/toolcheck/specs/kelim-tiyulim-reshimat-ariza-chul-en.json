@@ -1,0 +1,21 @@
+{
+ "allow_console": [
+  "INFO: Created TensorFlow Lite"
+ ],
+ "page": "/kelim/tiyulim/reshimat-ariza-chul/en/",
+ "steps": [
+  {
+   "fill": "#g93-add",
+   "value": "Ana"
+  },
+  {
+   "click": "#main > section:nth-child(2) > div:nth-child(1) > div:nth-child(1) > fieldset:nth-child(2) > label:nth-child(2) > input:nth-child(1)"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "You packed 1 out of 50"
+ },
+ "inherit": false,
+ "timeout": 20
+}

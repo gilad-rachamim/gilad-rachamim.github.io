@@ -1,0 +1,18 @@
+{
+ "allow_console": [
+  "INFO: Created TensorFlow Lite"
+ ],
+ "page": "/kelim/miluim/maanak/en/",
+ "steps": [
+  {
+   "select": "#g97-biz",
+   "value": "120"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "Possible amount based on what you checked: 9,300 ₪"
+ },
+ "inherit": false,
+ "timeout": 20
+}
