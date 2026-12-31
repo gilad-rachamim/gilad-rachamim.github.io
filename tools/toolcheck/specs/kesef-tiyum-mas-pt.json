@@ -19,7 +19,7 @@
  ],
  "expect": {
   "selector": "main",
-  "contains": "Estimativa de descontos a mais: 1,081 ₪ por mês"
+  "contains": "Desconto excedente estimado: 1,081 ₪ por mês"
  },
  "inherit": false,
  "timeout": 20

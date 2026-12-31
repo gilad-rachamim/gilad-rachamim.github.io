@@ -34,7 +34,7 @@
  ],
  "expect": {
   "selector": "main",
-  "contains": "A página está atualizada."
+  "contains": "A planilha foi atualizada."
  },
  "inherit": false,
  "timeout": 20
