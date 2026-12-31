@@ -47,7 +47,7 @@
     var hits = found.filter(function (f) { return f[0]; }).length;
     found.forEach(function (f) { box.appendChild(f[2]); });
     box.hidden = !ws.length || !hits;
-    st.textContent = !ws.length ? '' : hits ? 'כלים מתאימים: ' + hits : 'לא מצאנו. נסו מילה אחרת, בחרו שער, או הלל של יום העצמאות הוא מתורת דין ולא מתורת מנהג, ולכן בבית הכנסת גם האבל אומר אותו.';
+    st.textContent = !ws.length ? '' : hits ? 'כלים מתאימים: ' + hits : 'לא מצאנו. נסו מילה אחרת, בחרו שער, או שאלו רב.';
   }
   q.addEventListener('focus', load);
   q.addEventListener('input', run);
