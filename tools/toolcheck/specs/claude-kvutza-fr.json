@@ -1,0 +1,13 @@
+{
+ "page": "/claude-kvutza/fr/",
+ "inherit": false,
+ "steps": [
+  {
+   "click": ".pk-grid .pk-copy"
+  }
+ ],
+ "expect": {
+  "selector": ".pk-copy",
+  "contains": "הועתק ✓"
+ }
+}
