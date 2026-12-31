@@ -1,0 +1,132 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "kol_pituach_kol_fr",
+ "title": "Entraînement vocal gratuit en ligne avec micro | Gilad Rachamim",
+ "description": "Entraînement vocal : écoutez une note, chantez-la, voyez si vous êtes juste ou faux et de combien. Gammes, exercices. Gratuit, sans inscription.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/nosim.css\"><link rel=\"stylesheet\" href=\"/assets/kol.css\">",
+ "foot": "<script src=\"/assets/kol-engine-fr.js\" defer></script><script src=\"/assets/kol-chimum-fr.js\" defer></script><script src=\"/assets/kol-fr.js\" defer></script>",
+ "og_title": "Entraînement vocal en ligne",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Ma chanson",
+   "/kelim/shir/"
+  ],
+  [
+   "Entraînement vocal",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Entraînement vocal en ligne : pratiquez le chant avec votre micro</h1>
+  <p class="sub">Écoutez une note, chantez-la, et votre téléphone vous indique si vous êtes juste, si vous êtes trop bas ou trop haut, et de combien. L'enregistrement n'est ni sauvegardé ni envoyé.</p>
+</header>
+
+<div class="tool" id="kv" data-start="chimum">
+  <div class="ns-chips" role="group" aria-label="Que faire">
+    <button type="button" data-tab="chimum" aria-pressed="true">🔥 Échauffement vocal</button>
+    <button type="button" data-tab="range" aria-pressed="false">📏 Mon étendue vocale</button>
+    <button type="button" data-tab="game" aria-pressed="false">🎯 Tenir la note</button>
+    <button type="button" data-tab="free" aria-pressed="false">🎵 Quelle note je chante</button>
+    <button type="button" data-tab="history" aria-pressed="false">📈 Ma progression</button>
+  </div>
+
+  <div data-pane="range" hidden>
+    <label for="kv-sex">Qui chante ?</label>
+    <select id="kv-sex"><option value="m">Gever</option><option value="f">Une femme</option><option value="child">Garçon ou fille</option></select>
+    <p id="kv-step" aria-live="polite">Trois minutes, dans une pièce calme. Inutile de savoir lire la musique.</p>
+    <div id="kv-now" aria-live="off"></div>
+    <button type="button" class="btn btn-gold btn-block" id="kv-range-start">🎤 Commencer le test d'étendue</button>
+    <button type="button" class="btn btn-gold btn-block" id="kv-range-next" hidden>✓ J'ai terminé cette étape</button>
+    <div id="kv-result" hidden></div>
+  </div>
+
+  <div data-pane="chimum"><div id="kch"></div></div>
+
+  <div data-pane="game" hidden>
+    <button type="button" class="btn btn-line btn-block" data-tab="chimum">🔥 D'abord, un échauffement vocal (5 minutes)</button>
+    <label for="kv-ex">Exercice</label>
+    <select id="kv-ex"><option value="random">Notes aléatoires dans mon étendue</option><option value="scale">Gamme do ré mi</option></select>
+    <label for="kv-level-voice">Étendue de l'exercice (si vous n'avez pas encore testé votre tessiture)</label>
+    <select id="kv-level-voice"><option value="m">Voix d'homme</option><option value="f">Voix de femme</option><option value="child">Voix d'enfant</option></select>
+    <label><input type="checkbox" id="kv-any" checked> Une octave au-dessus ou en dessous compte aussi</label>
+    <p class="kv-sub" id="kv-count" dir="rtl"></p>
+    <div id="kv-target"></div>
+    <p id="kv-game-msg" aria-live="polite">Écoutez une note, chantez-la et tenez-la pendant deux secondes.</p>
+    <p id="kv-live" aria-live="off"></p>
+    <p id="kv-res" aria-live="polite"></p>
+    <button type="button" class="btn btn-gold btn-block" id="kv-game-start">▶ Commencer l'exercice</button>
+    <button type="button" class="btn btn-gold btn-block" id="kv-next" hidden>Note suivante ←</button>
+    <button type="button" class="btn btn-line btn-block" id="kv-again" hidden>🔁 Même note encore</button>
+  </div>
+
+  <div data-pane="free" hidden>
+    <div class="kv-big" id="kv-note">–</div>
+    <span class="kv-sub" id="kv-sci"></span>
+    <div class="gt-meter" aria-hidden="true"><div class="gt-needle" id="kv-needle"></div></div>
+    <p class="ns-sub" id="kv-free-msg" aria-live="polite"></p>
+    <canvas id="kv-trail" width="300" height="180" role="img" aria-label="Courbe de hauteur de votre chant"></canvas>
+    <button type="button" class="btn btn-gold btn-block" id="kv-free-btn">🎤 Commencer à chanter</button>
+  </div>
+
+  <div data-pane="history" hidden><div id="kv-history"></div></div>
+
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Test d'étendue vocale et entraînement gratuits :" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envoyer l'outil à un ami</a></div>
+</div>
+
+<section class="k-sec" aria-labelledby="mike-h">
+  <h2 id="mike-h">Cours de chant à Jérusalem et ses environs</h2>
+  <p class="lead2"><b>Mike Perry</b>, professeur de chant avec plus de 20 ans d'expérience et une méthode d'apprentissage unique. La méthode facilite le chant : chanter sans effort et sans forcer, et donc sans s'enrouer.</p>
+  <p class="lead2">« Mike est mon professeur, mon maître » – Gilad Rachamim</p>
+  <p class="lead2"><b>Un avantage pour ceux qui viennent du projet des outils (un projet de hessed, ou bonté) :</b> Un cours d'essai à moitié prix, et si vous vous inscrivez pour un mois (4 cours), un cours est offert.</p>
+  <div class="actions"><a class="btn btn-gold" href="https://wa.me/972546652134?text=%D7%A9%D7%9C%D7%95%D7%9D%20%D7%9E%D7%99%D7%99%D7%A7%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%9E%D7%99%D7%96%D7%9D%20%D7%94%D7%9B%D7%9C%D7%99%D7%9D%20%D7%A9%D7%9C%20%D7%92%D7%99%D7%9C%D7%A2%D7%93%20%D7%A8%D7%97%D7%9E%D7%99%D7%9D%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%9C%20%D7%A9%D7%99%D7%A2%D7%95%D7%A8%D7%99%20%D7%A4%D7%99%D7%AA%D7%95%D7%97%20%D7%A7%D7%95%D7%9C" data-mv="mike_wa" onclick="window.gtag&&gtag('event','showcase_click',{tool:'mike_wa'})" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Écrire à Mike sur WhatsApp</a></div>
+</section>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+<h2 id="seo-h">Entraînement vocal : comment s'exercer à chanter juste</h2>
+<p>L'entraînement vocal travaille la respiration, l'oreille et les muscles de la voix, pour chanter juste, de façon régulière et sans effort. Ici, vous travaillez la partie la plus difficile à vérifier seul : si la note que vous avez chantée est vraiment la bonne. L'outil joue une note, vous écoute au micro, et indique si vous étiez juste, trop bas ou trop haut, de combien, et si votre voix était stable.</p>
+<h2>Comment s'entraîner sur téléphone</h2>
+<p>Appuyez sur « Commencer l'exercice » et autorisez l'accès au micro. Vous entendrez une note ; attendez qu'elle se termine, puis chantez-la sur « ah » pendant deux secondes. L'outil n'écoute qu'après l'arrêt du son, pour que le son du haut-parleur ne soit pas pris pour votre voix. Après chaque note, vous obtenez une note de 0 à 100, et après huit notes, une note moyenne.</p>
+<h3>Notes aléatoires dans votre étendue</h3>
+<p>C'est l'exercice d'oreille. Vous obtenez une note différente à chaque fois, dans votre étendue confortable. Si vous avez fait le <a href="/kelim/shir/menad-kol/">test d'étendue vocale</a>, l'exercice s'adapte à votre résultat.</p>
+<h3>Gamme do ré mi</h3>
+<p>Chantez les huit notes de la gamme l'une après l'autre. Cela entraîne les petits pas précis et permet d'entendre où votre voix a tendance à descendre ou monter.</p>
+<h3>Quelle note je chante ?</h3>
+<p>Sur cet écran, vous chantez ou fredonnez, et vous voyez en temps réel le nom de la note, votre écart par rapport à elle, et une ligne qui suit votre hauteur. Une note longue et stable apparaît comme une ligne droite. Une ligne qui oscille montre qu'il faut travailler sa respiration.</p>
+<h2>Qu'est-ce qu'un cent, et qu'est-ce qui est considéré comme faux ?</h2>
+<p>Un cent correspond à un centième de demi-ton. Dans les 10 cents de la note, c'est juste ; dans les 25, c'est très bien ; dans les 50, c'est proche ; au-delà, l'oreille entend déjà une autre note. Il n'est pas nécessaire d'atteindre zéro : même les chanteurs professionnels bougent légèrement autour de la note, surtout avec le vibrato.</p>
+<h2>Échauffement vocal avant de chanter</h2>
+<p>Commencez chaque séance d'entraînement dans l'onglet « Échauffement vocal » : le téléphone joue un motif, vous le chantez en retour, et chaque tour monte d'un demi-ton dans votre tessiture. Il existe une piste de 5 minutes et une piste de 10 minutes. Une explication complète de chaque exercice se trouve sur la page <a href="/kelim/shir/chimum-kol/">Échauffement vocal avant de chanter</a>.</p>
+<h2>Exercices de formation vocale pour débutants</h2>
+<h3>Respiration</h3>
+<p>Inspirez par le nez en laissant le ventre se gonfler, sans que les épaules se soulèvent. Expirez sur un « sss » long et régulier. Commencez par dix secondes, puis allongez progressivement.</p>
+<h3>Fredonnement</h3>
+<p>Fredonner, lèvres fermées, échauffe la voix sans la forcer. Fredonnez une note confortable, puis glissez lentement vers le haut et vers le bas.</p>
+<h3>Glissando en sirène</h3>
+<p>Sur « ou », glissez du grave vers l'aigu puis revenez, en un seul son continu. Cela relie la voix de poitrine et la voix de tête sans saut.</p>
+<h3>Note tenue</h3>
+<p>Choisissez une note médiane et tenez-la aussi longtemps que possible, au même volume. L'écran « Quelle note je chante ? » indique si elle reste stable.</p>
+<h2>Un plan d'entraînement de dix minutes</h2>
+<p>Deux minutes de respiration, deux minutes de fredonnement et de glissandos, trois minutes de gammes et trois minutes de notes au hasard. Pratiquez plusieurs fois par semaine, et buvez de l'eau. Si vous ressentez une douleur, une voix rauque ou une tension dans la gorge, arrêtez. Consultez un ORL pour tout enrouement qui dure plus de deux semaines.</p>
+<h2>Formation vocale pour débutants : par où commencer</h2>
+<p>La première semaine, ne cherchez pas les notes aiguës. Choisissez « Notes au hasard dans ma tessiture », chantez à un volume confortable, et essayez simplement d'atteindre la note et de rester dessus. Si c'est difficile, laissez cochée l'option « Une octave au-dessus ou en dessous compte aussi », afin qu'un homme puisse répondre confortablement à une note jouée aiguë, et inversement. Dès que votre score moyen dépasse habituellement 80, passez à la gamme, et désactivez cette option si vous voulez de la précision dans l'octave exacte.</p>
+<h2>L'oreille musicale : on peut la développer</h2>
+<p>Beaucoup de gens pensent ne pas avoir d'oreille parce qu'ils chantent « faux ». En général, la difficulté vient de la coordination entre ce qu'on entend et ce que fait la gorge, et cette coordination s'améliore avec la pratique et un retour immédiat. Chantez, voyez s'il faut monter ou descendre, et corrigez en chantant. Avec le temps, la correction se fait avant même de regarder l'écran. Une bonne méthode : avant de chanter, « entendez » la note dans votre tête pendant une seconde.</p>
+<h2>Comment lire le score</h2>
+<p>Le score est calculé à partir de votre écart médian par rapport à la note et de votre stabilité, après avoir ignoré le moment de votre entrée. Ainsi, commencer un peu bas puis corriger ne baisse pas beaucoup le score, mais une note qui oscille tout du long, si. À côté du score, vous voyez l'écart en cents : un nombre positif signifie que vous chantez trop haut, et un nombre négatif que vous chantez trop bas. Si l'écart va toujours dans le même sens, c'est une habitude à repérer : par exemple, baisser en fin de phrase parce que vous manquez d'air.</p>
+<h2>Prendre soin de sa voix</h2>
+<p>Buvez de l'eau tout au long de la journée, ne criez pas pour atteindre une note, et ne vous entraînez pas quand votre voix est enrouée. Les toux répétées et les raclements de gorge fréquents fatiguent les cordes vocales. Après un entraînement intense, reposez votre voix, et terminez par un fredonnement doux, de l'aigu vers le grave.</p>
+<h2>Ce que l'outil ne peut pas faire</h2>
+<p>L'outil mesure la hauteur et la stabilité. Il ne juge pas la beauté de votre voix, et il ne peut pas voir votre posture, votre mâchoire ou votre respiration. Il complète donc un professeur de chant et ne le remplace pas. Si vous prenez des cours, vous pouvez vous entraîner ici entre deux séances.</p>
+<h2>Passer aux chansons</h2>
+<p>Après l'entraînement, chantez des chansons complètes dans <a href="/kelim/shir/karaoke/">Karaoké</a>, enregistrez dans le <a href="/kelim/shir/ulpan/">Studio d'enregistrement</a> avec correction de hauteur, et travaillez le rythme avec <a href="/kelim/shir/metronom/">Métronome</a>.</p>
+<nav class="gr-links" aria-label="Plus d'outils musicaux"><a href="/kelim/shir/ulpan/">🎙️ Studio d'enregistrement</a> · <a href="/kelim/shir/karaoke/">🎤 Karaoké</a> · <a href="/kelim/shir/kivun-gitara/">🎸 Accordeur de guitare</a> · <a href="/kelim/shir/metronom/">🥁 Métronome</a> · <a href="/kelim/shir/">l'outil d'écriture de chansons</a></nav>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+<h2 id="seo-faq-h">Questions et réponses</h2>
+<h3>Puis-je faire de la formation vocale tout seul ?</h3><p>Vous pouvez commencer seul avec des exercices de respiration, de fredonnement et de justesse. Un professeur vous aidera pour la technique et pour les habitudes que vous ne remarquez pas vous-même.</p><h3>Comment savoir si je chante faux ?</h3><p>Chantez une note dans l'outil. Si vous êtes à plus de 50 cents, vous avez chanté une autre note. L'outil indique s'il faut monter ou descendre.</p><h3>Quelle note je chante en ce moment ?</h3><p>Sur l'écran « Quelle note je chante ? », le nom de la note s'affiche en temps réel, en hébreu et en lettres.</p><h3>Combien de temps dois-je m'entraîner chaque jour ?</h3><p>Dix à vingt minutes. La régularité compte plus que la durée.</p><h3>Ai-je besoin d'écouteurs ?</h3><p>Non. La note est jouée, et ce n'est qu'ensuite que l'outil écoute. Dans une pièce bruyante, un casque avec micro aide.</p><h3>Pourquoi l'outil ne m'entend-il pas ?</h3><p>Vérifiez que vous avez autorisé l'accès au microphone, rapprochez-vous du téléphone et chantez assez fort. Fermez les autres applications qui utilisent le microphone.</p><h3>Est-ce adapté aux enfants ?</h3><p>Oui. Choisissez « Voix d'enfant » et les notes seront plus aiguës. Gardez des séances courtes et sans tension.</p><h3>Cela fonctionne-t-il sur iPhone et Android ?</h3><p>Oui, dans le navigateur, sans application à installer.</p><h3>Est-ce gratuit ?</h3><p>Oui. Gratuit, illimité, sans inscription ni publicité. Un projet de hessed (bonté), à but non lucratif.</p><h3>L'enregistrement est-il sauvegardé ?</h3><p>Non. Votre voix n'est ni sauvegardée ni envoyée quelque part. Seuls les scores sont enregistrés sur votre téléphone.</p>
+</section>

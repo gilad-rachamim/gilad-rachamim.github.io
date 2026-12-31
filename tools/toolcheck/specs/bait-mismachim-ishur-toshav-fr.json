@@ -1,0 +1,22 @@
+{
+ "allow_console": [
+  "INFO: Created TensorFlow Lite"
+ ],
+ "page": "/bait/mismachim/ishur-toshav/fr/",
+ "steps": [
+  {
+   "select": "#g99-why",
+   "value": "gun"
+  },
+  {
+   "select": "#g99-home",
+   "value": "rent"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "Demandez une attestation de ré"
+ },
+ "inherit": false,
+ "timeout": 20
+}

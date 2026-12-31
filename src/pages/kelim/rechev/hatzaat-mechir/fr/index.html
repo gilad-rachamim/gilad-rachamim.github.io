@@ -1,0 +1,82 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "rechev_hatzaa_fr",
+ "title": "Devis d'assurance auto sans téléphone | Gilad Rachamim",
+ "description": "Devis d'assurance auto : un court questionnaire génère une demande claire pour plusieurs assureurs, à comparer point par point. Gratuit, sans téléphone.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/rechev.css\">",
+ "foot": "<script src=\"/assets/rechev-bakasha-fr.js\" defer></script>",
+ "og_title": "Un devis d'assurance auto sans laisser votre numéro de téléphone",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Voiture",
+   "/kelim/rechev/fr/"
+  ],
+  [
+   "Devis d'assurance",
+   null
+  ]
+ ]
+} -->
+<style>#rb:empty{min-height:100vh}</style>
+<header class="k-hero">
+  <h1>Devis d'assurance auto – un formulaire de 5 minutes et une demande claire</h1>
+  <p class="sub">Remplissez-le une fois, envoyez-le à plusieurs sociétés ou agents, et recevez des réponses que vous pourrez comparer. Aucun numéro de téléphone à laisser sur cette page.</p>
+</header>
+<div class="tool">
+  <div class="rb" id="rb"></div>
+  <script type="application/json" id="rb-data">{"key": "rechev-bit", "tool": "rechev_hatzaa", "title": "Demande de devis d'assurance auto", "intro": "Bonjour, je souhaiterais un devis sur la base des informations suivantes :", "asksTitle": "Merci de répondre point par point, par numéro", "asks": ["Prix annuel final, détaillé : obligatoire, tous risques ou tiers, chaque option séparément", "Franchise – montant, y compris pour un conducteur jeune ou nouveau", "Plafond de responsabilité pour les biens des tiers", "Garage agréé ou garage de mon choix, et l'écart de prix et de franchise", "Ce qui est inclus : remorquage, véhicule de remplacement, vitres et pare-brise, défense juridique – oui ou non pour chacun", "Qui est autorisé à conduire selon la police, et ce qui n'est pas couvert", "Modalités de paiement, nombre de mensualités et éventuelle majoration", "Conditions d'annulation et de remboursement", "Durée de validité du devis", "Nom de l'assureur et mode de rémunération pour la police"], "outro": "Je collecte des devis pour les comparer : je vous serais reconnaissant de répondre en suivant la même numérotation. Merci !", "sections": [["Couverture", [["kisui", "Type d'assurance", "multi", ["Obligatoire", "Tous risques", "Au tiers"]], ["start", "Date de début", "text", ["Ex. : le 1er du mois prochain"]]]], ["La voiture (sans numéro d'immatriculation)", [["car", "Marque, modèle et année", "text", ["Ex. : Toyota Corolla 2020"]], ["engine", "Cylindrée et transmission", "text", ["Ex. : 1.8 hybride"]], ["yad", "Main (nombre de propriétaires)", "text", ["Ex. : deuxième propriétaire"]], ["migun", "Dispositifs antivol", "text", ["Ex. : antidémarrage"]], ["shib", "Gage", "select", ["Non", "Oui", "Inconnu"]]]], ["Conducteurs", [["age", "Âge du plus jeune conducteur", "text", ["Ex. : 30"]], ["vetek", "Années de permis du jeune conducteur", "text", ["Ex. : 8 ans"]], ["who", "Qui conduit", "select", ["Un conducteur désigné", "Deux conducteurs désignés", "Tout conducteur à partir d'un certain âge", "Inclut un conducteur débutant ou jeune"]]]], ["Historique d'assurance", [["claims", "Sinistres au cours des trois dernières années", "select", ["Non", "Un", "Deux ou plus"]], ["shlila", "Suspensions de permis", "select", ["Non", "Oui, il y en a eu"]], ["retz", "Années consécutives d'assurance", "text", ["Ex. : 5"]]]], ["Usage", [["use", "Type d'usage", "select", ["Privé", "Privé et professionnel"]], ["kmy", "Kilomètres par an (env.)", "text", ["Ex. : 15 000"]], ["city", "Ville", "text", ["Ex. : Jérusalem"]], ["park", "Stationnement la nuit", "select", ["Dans la rue", "Sur une place de parking privée", "Dans un garage fermé"]]]], ["Ce qui compte pour moi", [["want", "Options souhaitées", "multi", ["Remorquage", "Véhicule de remplacement", "Vitres et pare-brise", "Défense juridique"]], ["self", "Franchise souhaitée", "text", ["Ex. : la plus basse possible"]], ["note", "Remarque supplémentaire", "area", ["Tout ce qu'il devrait savoir"]]]]], "example": {"kisui": ["Obligatoire", "Tous risques"], "start": "Le 1er du mois prochain", "car": "Toyota Corolla 2020", "engine": "1.8 hybride", "age": "30", "vetek": "8 ans", "who": "Deux conducteurs désignés", "claims": "Non", "city": "Jérusalem", "want": ["Remorquage", "Vitres et pare-brise"]}}</script>
+  <div class="rb-out" id="rb-out" aria-live="off"></div>
+  <div class="rb-tools no-print">
+    <a class="btn btn-gold btn-sm" href="#" id="rb-wa" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envoyer sur WhatsApp</a>
+    <a class="btn btn-line btn-sm" href="#" id="rb-mail">Envoyer par e-mail</a>
+    <button class="btn btn-line btn-sm" type="button" id="rb-copy">Copier</button>
+    <button class="btn btn-line btn-sm" type="button" id="rb-print">Imprimer</button>
+    <button class="btn btn-line btn-sm" type="button" id="rb-clear">Effacer</button>
+  </div>
+  <p class="rb-msg no-print" id="rb-msg" role="status"></p>
+</div>
+<section class="k-sec" aria-labelledby="rec-h">
+  <h2 id="rec-h">Mon expérience</h2>
+  <p>Je dispose d'une assurance tous risques auprès de Bituach 9 (de mars 2026 à février 2027), et je me suis inscrit en ligne. En toute transparence : je suis un client ordinaire, et j'ai reçu un bon d'achat de 200 shekels à titre de cadeau d'inscription. Je ne touche aucune commission pour la recommandation, ni pour quiconque s'inscrit grâce à elle. Ceci n'est pas un conseil en assurance : comparez les prix et les garanties avant de choisir.</p>
+</section>
+<div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Un devis d'assurance auto sans laisser votre numéro de téléphone, gratuit :" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envoyer l'outil à un ami</a></div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Un devis d'assurance auto que vous pouvez réellement comparer</h2>
+  <h2>Le problème de la comparaison habituelle</h2>
+  <p>Vous appelez trois sociétés, chacune pose des questions différentes et propose un prix légèrement différent. L'une a une franchise élevée, une autre n'inclut pas le remorquage, une troisième ne couvre que les garages du réseau. Le prix le plus bas n'est pas toujours la meilleure offre. Quand vous envoyez à tous la même demande et demandez des réponses selon les mêmes numéros, les différences apparaissent aussitôt.</p>
+  <h2>Ce qu'il faut avoir sous la main avant de remplir le formulaire</h2>
+  <ul><li>Marque, modèle, année et cylindrée</li><li>Âge et années de permis du plus jeune conducteur</li><li>Sinistres et suspensions de permis des dernières années</li><li>Date de fin de votre assurance actuelle</li></ul>
+  <p>N'indiquez pas votre numéro de carte d'identité ni la plaque d'immatriculation dans la première demande. Ne les donnez qu'à celui que vous choisissez pour poursuivre.</p>
+  <h2>Assurance obligatoire</h2>
+  <p>Selon <a class="gold" href="https://www.nevo.co.il/law_html/law01/500_277.htm" target="_blank" rel="noopener">règles de l'assurance obligatoire</a> Elle couvre uniquement les dommages corporels, pas les dommages matériels. Le souscripteur peut résilier à tout moment, et le remboursement est versé dans un délai de 14 jours, déduction faite : jusqu'à 7 jours – 5 % de la prime annuelle ; au-delà – 5 % plus 0,3 % pour chaque jour à partir du huitième jour. En cas de résiliation pour vol, transfert de propriété, mise hors circulation du véhicule ou décès d'un conducteur unique, le remboursement est calculé au prorata, sans déduction.</p>
+  <h2>Tous risques et tiers</h2>
+  <p>Selon <a class="gold" href="https://www.nevo.co.il/law_html/law01/p194_038.htm" target="_blank" rel="noopener">la réglementation de l'assurance des véhicules privés</a> L'assurance tous risques couvre la perte et les dommages subis par la voiture (accident, vol, incendie, inondation et autres) ainsi que les dommages causés aux biens d'un tiers. Si l'assuré résilie, le remboursement est calculé au prorata des jours restants, dans un délai de 14 jours, ce qui diffère de l'assurance obligatoire. La franchise est déduite d'un sinistre selon les conditions de la police, et un sinistre relevant des deux volets de la police donne lieu à une seule franchise.</p>
+  <h2>Tous risques ou responsabilité civile seulement ?</h2>
+  <p>La décision dépend de la valeur de la voiture et de ce que vous pourriez supporter si elle était endommagée. Pour une voiture ancienne de faible valeur, certains se contentent de l'obligatoire et du tiers. Pour une voiture chère, ou gagée par un prêt, on choisit généralement le tous risques. Demandez à l'agent un prix pour les deux options et comparez.</p>
+  <h2>Questions à poser à l'agent</h2>
+  <p>Un agent d'assurance perçoit une commission de l'assureur. Ce n'est pas répréhensible, et vous avez le droit de poser la question. Demandez : avec quelles compagnies travaillez-vous ? Pourquoi recommandez-vous celle-ci ? Que se passe-t-il en cas de sinistre et qui s'en occupe ? Que n'est-il pas couvert ? Le dixième point de la demande interroge poliment sur la commission.</p>
+  <h2>Après avoir reçu les réponses</h2>
+  <p>Mettez les réponses côte à côte, numéro par numéro. Si une offre ne répond pas à un point, redemandez avant de décider. Lorsque vous choisissez, demandez la police et les conditions par écrit et vérifiez qu'elles correspondent à l'offre.</p>
+  <h2>Questions et réponses</h2>
+  <h3>Ce site vend-il des assurances ?</h3>
+  <p>Non. Il n'y a pas de courtage d'assurance ici, et la page n'envoie rien aux sociétés et ne recueille aucune coordonnée. Vous remplissez le formulaire et l'envoyez à qui vous choisissez. Le propriétaire du site ne touche aucun paiement pour cela.</p>
+  <h3>Dois-je laisser un numéro de téléphone ?</h3>
+  <p>Non. La page ne comporte ni champ téléphone ni inscription, et personne ne vous appellera à cause de cette page.</p>
+  <h3>À qui envoyer la demande ?</h3>
+  <p>À un agent d'assurance, ou à un assureur qui vend en direct. Il est conseillé d'envoyer le même texte à au moins trois interlocuteurs, pour pouvoir comparer.</p>
+  <h3>Pourquoi demander des réponses par numéro ?</h3>
+  <p>Ainsi, toutes les offres sont présentées de la même façon, et vous pouvez comparer point par point et voir ce qui manque à l'offre bon marché.</p>
+  <h3>Quelle différence entre assurance obligatoire et assurance tous risques ?</h3>
+  <p>L'obligatoire couvre uniquement les dommages corporels. La tous risques couvre les dommages ou la perte de votre voiture et aussi les dommages aux biens d'autrui.</p>
+  <h3>Puis-je résilier mon assurance auto en cours d'année ?</h3>
+  <p>Oui, le souscripteur peut résilier. Le remboursement de l'assurance obligatoire et de l'assurance tous risques est calculé différemment – voir ci-dessus.</p>
+  <h3>Est-ce gratuit ?</h3>
+  <p>Oui. Gratuit, illimité, sans inscription ni publicité.</p>
+  <h2>Autres outils pour vous aider</h2>
+  <ul><li><a class="gold" href="/kelim/rechev/bdika-lifnei-kniya/">Contrôle de la voiture avant achat</a> – avant d'acheter</li><li><a class="gold" href="/kelim/rechev/haavarat-baalut/">Transfert de propriété du véhicule</a> – l'assurance doit être prête le jour du transfert</li><li><a class="gold" href="/kelim/mismach/irur-chanaya/">Contestation d'amende de stationnement</a> – un brouillon prêt à être soumis</li><li><a class="gold" href="/kesef/delek/">Calculateur de carburant</a> – combien coûteront le carburant du voyage et le fonctionnement de la voiture</li><li><a class="gold" href="/kelim/rechev/">Tous les outils véhicule</a> – toute la rubrique</li></ul>
+</section>

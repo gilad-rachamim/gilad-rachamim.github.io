@@ -1,0 +1,21 @@
+{
+ "allow_console": [
+  "INFO: Created TensorFlow Lite"
+ ],
+ "page": "/mohel/moed/fr/",
+ "steps": [
+  {
+   "select": "#m-place",
+   "value": "32.08,34.78"
+  },
+  {
+   "click": "#moed-form > div:nth-child(1) > div:nth-child(2) > label:nth-child(2) > input:nth-child(1)"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "Montrez-moi les dates"
+ },
+ "inherit": false,
+ "timeout": 20
+}

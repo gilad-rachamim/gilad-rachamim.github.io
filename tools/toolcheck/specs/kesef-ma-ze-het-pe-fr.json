@@ -1,0 +1,18 @@
+{
+ "allow_console": [
+  "INFO: Created TensorFlow Lite"
+ ],
+ "page": "/kesef/ma-ze-het-pe/fr/",
+ "steps": [
+  {
+   "select": "#g97-need",
+   "value": "valid"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "Un H.P. comporte"
+ },
+ "inherit": false,
+ "timeout": 20
+}
