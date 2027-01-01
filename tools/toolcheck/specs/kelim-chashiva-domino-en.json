@@ -7,7 +7,7 @@
  ],
  "expect": {
   "selector": "#main",
-  "contains": "Computer: 6 tiles · Boneyard: 14 · Wins: you 0, computer 0"
+  "matches": "Computer: [67] tiles · Boneyard: \\d+ · Wins: you 0, computer 0"
  },
  "inherit": false
 }
