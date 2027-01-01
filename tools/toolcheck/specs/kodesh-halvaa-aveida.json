@@ -1,0 +1,14 @@
+{
+ "page": "/kodesh/halvaa-aveida/",
+ "steps": [
+  {
+   "fill": "[data-pk=\"q\"]",
+   "value": "ארנק"
+  }
+ ],
+ "expect": {
+  "selector": "[data-pk=\"res\"]",
+  "contains": "הרב"
+ },
+ "inherit": false
+}

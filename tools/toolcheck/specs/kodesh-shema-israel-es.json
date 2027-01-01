@@ -1,0 +1,14 @@
+{
+ "page": "/kodesh/shema-israel/es/",
+ "steps": [
+  {
+   "fill": "[data-pk=\"q\"]",
+   "value": "סוף זמן קריאת שמע"
+  }
+ ],
+ "expect": {
+  "selector": "[data-pk=\"res\"]",
+  "contains": "הרב"
+ },
+ "inherit": false
+}

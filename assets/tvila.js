@@ -60,7 +60,7 @@
     c.appendChild(el('p', 'g49-out tv-' + it[2], CODES[it[2]][0]));
     c.appendChild(el('p', 'g49-note', it[3]));
     var p = el('p', 'g49-note');
-    p.appendChild(el('strong', '', 'לפי הרב שאול עזריאל')); p.appendChild(doc.createTextNode(' · ')); p.appendChild(link(it[4], 'לתשובת הרב על זה', 'gold'));
+    p.appendChild(el('strong', '', 'לפי הרב שאול עזריאל')); if (it[4]) { p.appendChild(doc.createTextNode(' · ')); p.appendChild(link(it[4], 'לתשובת הרב על זה', 'gold')); }
     c.appendChild(p);
     if (it[2] === 'e') {
       c.appendChild(el('p', 'g49-note tv-how', 'איך עושים: אומרים בפני שני עדים כשרים, שעומדים מולכם ואינם קרובים זה לזה או אליכם: "המכשיר הזה שייך ל..." ושם של גוי מסוים. הוא לא צריך להיות שם ולא לדעת. מאז משתמשים בו ככלי שאול, בלי טבילה ובלי ברכה.'));

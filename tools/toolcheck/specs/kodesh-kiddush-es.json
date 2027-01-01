@@ -1,0 +1,14 @@
+{
+ "page": "/kodesh/kiddush/es/",
+ "steps": [
+  {
+   "fill": "[data-pk=\"q\"]",
+   "value": "מיץ ענבים"
+  }
+ ],
+ "expect": {
+  "selector": "[data-pk=\"res\"]",
+  "contains": "הרב"
+ },
+ "inherit": false
+}

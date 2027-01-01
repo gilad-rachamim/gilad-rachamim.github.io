@@ -1,0 +1,14 @@
+{
+ "page": "/kodesh/yom-kippur/",
+ "steps": [
+  {
+   "fill": "[data-pk=\"q\"]",
+   "value": "כדורים בלי מים"
+  }
+ ],
+ "expect": {
+  "selector": "[data-pk=\"res\"]",
+  "contains": "הרב"
+ },
+ "inherit": false
+}

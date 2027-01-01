@@ -1,0 +1,14 @@
+{
+ "page": "/kodesh/arbaat-haminim/",
+ "steps": [
+  {
+   "fill": "[data-pk=\"q\"]",
+   "value": "לבדוק לולב"
+  }
+ ],
+ "expect": {
+  "selector": "[data-pk=\"res\"]",
+  "contains": "הרב"
+ },
+ "inherit": false
+}

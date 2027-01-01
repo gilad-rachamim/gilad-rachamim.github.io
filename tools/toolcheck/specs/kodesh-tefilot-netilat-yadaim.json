@@ -1,0 +1,14 @@
+{
+ "page": "/kodesh/tefilot/netilat-yadaim/",
+ "steps": [
+  {
+   "fill": "[data-pk=\"q\"]",
+   "value": "קמתי בבוקר"
+  }
+ ],
+ "expect": {
+  "selector": "[data-pk=\"res\"]",
+  "contains": "הרב"
+ },
+ "inherit": false
+}

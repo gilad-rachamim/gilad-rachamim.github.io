@@ -1,0 +1,14 @@
+{
+ "page": "/kodesh/aliya-latorah/",
+ "steps": [
+  {
+   "fill": "[data-pk=\"q\"]",
+   "value": "אבל בשבעה"
+  }
+ ],
+ "expect": {
+  "selector": "[data-pk=\"res\"]",
+  "contains": "הרב"
+ },
+ "inherit": false
+}

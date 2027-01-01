@@ -1,0 +1,14 @@
+{
+ "page": "/kodesh/birkat-ilanot/",
+ "steps": [
+  {
+   "fill": "[data-pk=\"q\"]",
+   "value": "בשבת"
+  }
+ ],
+ "expect": {
+  "selector": "[data-pk=\"res\"]",
+  "contains": "הרב"
+ },
+ "inherit": false
+}

@@ -28,7 +28,7 @@
     if (!ready()) return;
     var ws = norm(q.value).split(/\s+/).filter(function (w) { return w.length > 1; }), found = [];
     Array.prototype.forEach.call(box.children, function (li, n) {
-      var a = li.firstChild, e = IDX[a.getAttribute('data-hh')], main = norm(e[0]), best = '', score = 0;
+      var a = li.firstChild, e = IDX[a.getAttribute('data-hh')] || [a.textContent, []], main = norm(e[0]), best = '', score = 0;
       ws.forEach(function (w) { if (has(main, w)) score += 10; });
       var opt = 0;
       (e[1] ? e[1].split('|') : []).forEach(function (o) {

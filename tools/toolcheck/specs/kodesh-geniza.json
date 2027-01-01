@@ -1,0 +1,14 @@
+{
+ "page": "/kodesh/geniza/",
+ "steps": [
+  {
+   "fill": "[data-pk=\"q\"]",
+   "value": "עלון שבת"
+  }
+ ],
+ "expect": {
+  "selector": "[data-pk=\"res\"]",
+  "contains": "הרב"
+ },
+ "inherit": false
+}

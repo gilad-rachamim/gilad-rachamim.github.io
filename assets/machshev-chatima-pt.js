@@ -44,6 +44,7 @@
   // כלי הסימון פעילים רק אחרי שקובץ נפתח
   function modesOn(on) { [].forEach.call(document.querySelectorAll('#ch-modes button'), function (b) { b.disabled = !on; }); }
   modesOn(false);
+  var seq = 0;   // the last file opened wins: the sample must not replace or unlock the user's file
   function hint() { $('ch-hint').textContent = MODES[S.mode]; }
   function today() { var d = new Date(); var sep = LANG === 'ru' ? '.' : '/'; return ('0' + d.getDate()).slice(-2) + sep + ('0' + (d.getMonth() + 1)).slice(-2) + sep + d.getFullYear(); }
   function isHeb(t) { return /[֐-׿]/.test(t); }
@@ -53,24 +54,30 @@
     if (!file) return;
     if (!/pdf$/i.test(file.type || '') && !/\.pdf$/i.test(file.name || '')) { msg(tr({ he: 'Este não é um arquivo PDF. Escolha um arquivo cujo nome termine em .pdf', en: 'This is not a PDF file. Choose a file whose name ends in .pdf', es: 'Este não é um arquivo PDF. Escolha um arquivo cujo nome termine em .pdf', ru: 'Это не PDF-файл. Выберите файл, имя которого заканчивается на .pdf' }), 'bad'); return; }
     if (S.dirty && !S.sample && !confirm(tr({ he: 'O arquivo anterior tem alterações não salvas. Abrir mesmo assim um arquivo novo?', en: 'The previous file has unsaved changes. Open a new file anyway?', es: 'O arquivo anterior tem alterações não salvas. Abrir mesmo assim um arquivo novo?', ru: 'В предыдущем файле есть несохранённые изменения. Всё равно открыть новый файл?' }))) return;
+    got = true; modesOn(false);
     file.arrayBuffer().then(function (buf) { open(new Uint8Array(buf), file.name || tr({ he: 'documento.pdf', en: 'document.pdf', es: 'documento.pdf', ru: 'документ.pdf' }), false, how); });
   }
   function open(bytes, name, sample, how) {
+    var my = ++seq;
     msg(tr({ he: 'Abrindo o arquivo…', en: 'Opening the file…', es: 'Abrindo o arquivo…', ru: 'Открываем файл…' }));
     return loadLibs().then(function () {
       return window.pdfjsLib.getDocument({ data: bytes.slice(0), isEvalSupported: false }).promise;
     }).then(function (doc) {
+      if (my !== seq) return;
       if (S.doc) try { S.doc.destroy(); } catch (e) {}
       S.doc = doc; S.bytes = bytes; S.name = name; S.sample = sample; S.items = []; S.sel = null; S.dirty = false; S.out = null;
       $('ch-out').hidden = true; $('ch-sample').hidden = !sample; $('ch-fname').textContent = sample ? '' : name;
       root.classList.add('has-doc');
       return renderAll();
     }).then(function () {
+      if (my !== seq) return;
       modesOn(true);   // only now do the pages listen to clicks
       msg(sample ? '' : tr({ he: 'O arquivo está aberto. ', en: 'The file is open. ', es: 'O arquivo está aberto. ', ru: 'Файл открыт. ' }) + MODES[S.mode], sample ? '' : 'ok');
       if (!sample) { used('open', { src: how || 'file' }); }
       if (sample && !ls('chatima-seen' + SFX)) { ls('chatima-seen' + SFX, '1'); try { demo(); } catch (e) {} }
     }).catch(function (e) {
+      if (my !== seq) return;
+      if (S.doc) modesOn(true);
       var pw = e && e.name === 'PasswordException';
       msg(e && e.message === 'load' ? tr({ he: 'Não foi possível carregar os componentes de leitura. Verifique a conexão e tente novamente.', en: 'We could not load the PDF components. Check your connection and try again.', es: 'Não foi possível carregar os componentes de PDF. Verifique sua conexão e tente de novo.', ru: 'Не удалось загрузить компоненты PDF. Проверьте подключение и попробуйте снова.' }) : pw ? tr({ he: 'O arquivo está protegido por senha. Primeiro abra-o com a senha e salve uma cópia sem senha.', en: 'The file is password-protected. Open it with the password first and save a copy without one.', es: 'O arquivo está protegido por senha. Primeiro abra-o com a senha e salve uma cópia sem senha.', ru: 'Файл защищён паролем. Сначала откройте его с паролем и сохраните копию без пароля.' }) : tr({ he: 'Não foi possível abrir o arquivo. Talvez esteja danificado ou não seja um PDF.', en: 'We could not open the file. It may be damaged, or it is not a PDF.', es: 'Não foi possível abrir o arquivo. Talvez esteja danificado ou não seja um PDF.', ru: 'Не удалось открыть файл. Возможно, он повреждён или это не PDF.' }), 'bad');
     });
