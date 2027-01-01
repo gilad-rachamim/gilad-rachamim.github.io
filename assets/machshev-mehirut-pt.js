@@ -58,7 +58,17 @@
     set('mi-ip', o.ip);
     set('mi-srv', where ? 'Servidor de teste: ' + where + (o.loc ? ' · Seu país pela conexão: ' + (o.loc === 'IL' ? 'Israel' : o.loc) : '') : '');
   }
+  // watchdog: 30 שניות בלי התקדמות (ספרייה או שרת תקועים/חסומים) = כשל, ולא המתנה בלי סוף
+  var wd = 0, run = 0, engine = null;
+  function arm() {
+    clearTimeout(wd);
+    wd = setTimeout(function () {
+      try { if (engine) engine.pause(); } catch (e) {}
+      finish(null, 0);
+    }, 30000);
+  }
   function finish(s, bytes) {
+    clearTimeout(wd); run++; engine = null;
     busy = false;
     $('mi-go').disabled = false; $('mi-go').textContent = '🔁 Testar de novo';
     $('mi-prog').hidden = true;
@@ -80,12 +90,18 @@
     $('mi-box').hidden = true; $('mi-prog').hidden = false; $('mi-prog').removeAttribute('value');
     ['mi-down', 'mi-up', 'mi-ping', 'mi-jit'].forEach(function (id) { set(id, '…'); }); set('mi-mbs', '');
     stage('Conectando ao servidor de teste...');
+    var mine = run;
+    arm();
     trace().then(showInfo);
     import(LIB).then(function (m) {
+      if (mine !== run) return;
       var SpeedTest = m.default;
       var t = new SpeedTest({ autoStart: false, logAimApiUrl: null, logMeasurementApiUrl: null, abortTestDuration: 60000 });
       var phase = { latency: 'Medindo o ping (tempo de resposta)...', download: 'Medindo a velocidade de download...', upload: 'Medindo a velocidade de upload...' };
+      engine = t;
       t.onResultsChange = function (ev) {
+        if (mine !== run) return;
+        arm();
         var r = t.results, s = {};
         try { s.download = r.getDownloadBandwidth(); } catch (e) {}
         try { s.upload = r.getUploadBandwidth(); } catch (e) {}
@@ -98,6 +114,7 @@
         if (ev && phase[ev.type]) stage(phase[ev.type]);
       };
       t.onFinish = function (res) {
+        if (mine !== run) return;
         var s = res.getSummary(), bytes = 0;
         try {
           res.getDownloadBandwidthPoints().concat(res.getUploadBandwidthPoints()).forEach(function (p) { bytes += p.bytes || 0; });
@@ -106,7 +123,7 @@
       };
       t.onError = function (e) { if (window.console) console.warn('speedtest:', e); };
       t.play();
-    }).catch(function () { finish(null, 0); });
+    }).catch(function () { if (mine === run) finish(null, 0); });
   }
   $('mi-go').addEventListener('click', start);
   $('mi-share').addEventListener('click', function () {

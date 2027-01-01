@@ -1,0 +1,67 @@
+{
+ "page": "/kelim/shir/milim/pt/",
+ "inherit": false,
+ "allow_console": [
+  "INFO: Created TensorFlow Lite"
+ ],
+ "steps": [
+  {
+   "click": "#sm-start"
+  },
+  {
+   "fill": "#sm-topic",
+   "value": "Ana"
+  },
+  {
+   "click": "#sm-next"
+  },
+  {
+   "click": "#sm-next"
+  },
+  {
+   "click": "#sm-next"
+  },
+  {
+   "fill": "[data-p] [data-i] input",
+   "value": "meu coração"
+  },
+  {
+   "click": "[data-ask]"
+  },
+  {
+   "click": "[data-t=\"rhymes\"]"
+  }
+ ],
+ "expect": {
+  "selector": ".shr-sug .opts",
+  "matches": "zzx77"
+ },
+ "timeout": 60,
+ "heavy": [
+  {
+   "block": "*/vendor/frequencywords-pt/*",
+   "error": {
+    "selector": ".shr-sug",
+    "matches": "Falha ao carregar o dicionário de rimas",
+    "matches_pt": "Falha ao carregar o dicionário de rimas"
+   },
+   "within": 60
+  }
+ ],
+ "mock": [
+  {
+   "url": "*/help",
+   "json": {
+    "options": [
+     "zzx77"
+    ]
+   }
+  }
+ ],
+ "unused_vendor": [
+  "assets/vendor/frequencywords-he/",
+  "assets/vendor/frequencywords-en/",
+  "assets/vendor/frequencywords-es/",
+  "assets/vendor/frequencywords-fr/"
+ ]
+}

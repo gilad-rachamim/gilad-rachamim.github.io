@@ -29,12 +29,15 @@
     var opt = { headers: {} };
     if (body) { opt.method = 'POST'; opt.body = JSON.stringify(body); opt.headers['Content-Type'] = 'application/json'; }
     if (admin && path.indexOf('/admin/') === 0) opt.headers['X-Admin-Key'] = admin;
+    var c = new AbortController(), t = setTimeout(function () { c.abort(); }, 15000), fail = 'Algo deu errado. Tente de novo em instantes.';
+    opt.signal = c.signal;
     return fetch(API + path, opt).then(function (r) {
-      return r.json().catch(function () { return {}; }).then(function (j) {
-        if (!r.ok) { var e = new Error(j.error || 'Algo deu errado. Tente de novo em instantes.'); e.status = r.status; throw e; }
+      return r.json().catch(function () { if (r.ok) throw new Error(fail); return {}; }).then(function (j) {
+        if (!r.ok) { var e = new Error(j.error || fail); e.status = r.status; throw e; }
         return j;
       });
-    });
+    }).catch(function (e) { throw e.status ? e : new Error(fail); })
+      .finally(function () { clearTimeout(t); });
   }
 
   function el(tag, cls, text) {
@@ -125,7 +128,7 @@
       if (e.status === 403) { admin = null; set('mp-adm', null); return api('/list'); }
       throw e;
     }) : api('/list');
-    return p.then(function (j) { items = j.items || []; loaded = true; render(); })
+    return p.then(function (j) { if (!j || !j.items) throw new Error('items'); items = j.items; loaded = true; render(); })
       .catch(function () { status.textContent = 'Não conseguimos carregar a lista. Confira sua conexão e atualize a página.'; });
   }
 

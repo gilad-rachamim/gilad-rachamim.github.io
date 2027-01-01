@@ -1,0 +1,97 @@
+<!--meta {
+ "site": "bait",
+ "nav": "tchumim",
+ "lang": "pt",
+ "crumb_root": "Ferramentas grátis",
+ "tool": "bait_etz_lehadpasa_pt",
+ "title": "Árvore genealógica para imprimir grátis | Gilad Rachamim",
+ "description": "Árvore genealógica para imprimir: imprima agora, em branco ou com nomes. Grátis e sem cadastro. Modelos de 3, 4 e 5 gerações, também para colorir, em A4 ou A3.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/etz-lehadpasa.css\"><style id=\"et-page\"></style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Como imprimir a árvore genealógica?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Clique no botão grande \\\"Imprimir\\\". Na janela de impressão, escolha uma impressora ou \\\"Salvar como PDF\\\". A página já está configurada para o tamanho de papel e a orientação que você escolheu, e a árvore cabe em uma só página. Se as margens ficarem estranhas, confira se a escala está em padrão e se cabeçalhos e rodapés estão desativados.\"}}, {\"@type\": \"Question\", \"name\": \"Posso imprimir um modelo em branco e preencher à mão?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. Quando a página abre, o modelo está em branco, com uma linha em cada caixa e o parentesco acima da linha: Pai, Avó, Bisavô. Imprima na hora e preencha com caneta ou marcador, junto com as crianças.\"}}, {\"@type\": \"Question\", \"name\": \"Quantas gerações devo escolher?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Para a educação infantil e os primeiros anos, 3 gerações funcionam bem: a criança, os pais e os avós. Quatro gerações, o padrão, voltam aos bisavós e servem para a maioria dos projetos de raízes. Cinco gerações são 31 caixas, por isso abrem configuradas em A3 paisagem.\"}}, {\"@type\": \"Question\", \"name\": \"Não tenho impressora A3. O que posso fazer?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Escolha A4 e imprima normalmente. Tudo fica menor, mas continua claro. Para pendurar na parede, você pode salvar um arquivo PDF em A3 e enviar para uma gráfica ou para uma loja de serviços de escritório.\"}}, {\"@type\": \"Question\", \"name\": \"Os nomes que eu digito são enviados para o site?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Não. Os nomes ficam salvos apenas no navegador do seu dispositivo, então não desaparecem quando você atualiza a página. Não há cadastro nem servidor que os receba. Está em um computador público? Clique em \\\"Limpar nomes\\\" quando terminar.\"}}, {\"@type\": \"Question\", \"name\": \"E se a estrutura da nossa família for diferente do modelo?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"O modelo tem pais, avós e bisavós. Você pode deixar uma caixa vazia, escrever o nome de outra pessoa importante para a criança, ou acrescentar irmãos, tios e tias à mão ao lado da árvore. Para uma árvore com todos os parentes, monte primeiro uma árvore genealógica.\"}}]}</script>",
+ "foot": "<script src=\"/assets/etz-lehadpasa-pt.js\" defer></script>",
+ "og_title": "Árvore Genealógica para Imprimir: Modelos Prontos Grátis",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Ferramentas da casa: tarefas, Shabat | Gilad Rachamim",
+   "/bait/pt/"
+  ],
+  [
+   "Árvore genealógica para imprimir",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Árvore Genealógica para Imprimir: Imprima Agora</h1>
+  <p class="sub">O modelo está pronto. Imprima em branco ou digite os nomes e depois imprima. Grátis, sem cadastro.</p>
+</header>
+<div class="tool et-tool">
+  <p class="et-main"><button class="btn btn-gold" type="button" id="et-print">🖨️ Imprimir</button></p>
+  <div class="et-opts">
+    <label>Número de gerações <select id="et-gen"><option value="3">3 gerações</option><option value="4" selected>4 gerações</option><option value="5">5 gerações</option></select></label>
+    <label>Design <select id="et-style"><option value="classic">Clássico</option><option value="kids">Para crianças, colorido</option><option value="color">Preto e branco para colorir</option></select></label>
+    <label>Tamanho do papel <select id="et-paper"><option value="a4">A4</option><option value="a3">A3</option></select></label>
+    <label>Orientação <select id="et-orient"><option value="landscape">Paisagem</option><option value="portrait">Retrato</option></select></label>
+  </div>
+  <div id="et-sheet"></div>
+  <p class="muted" style="text-align:center">Clique em uma caixa da árvore para digitar um nome nela.</p>
+  <div class="tools">
+    <button class="btn btn-line btn-sm" type="button" id="et-import">Importar da Minha Árvore Genealógica</button>
+    <button class="btn btn-line btn-sm" type="button" id="et-clear">Limpar nomes</button>
+    <a class="btn btn-line btn-sm" href="/bait/yochasin/pt/">Para a árvore genealógica</a>
+  </div>
+  <p id="et-status" role="status" aria-live="polite"></p>
+  <label id="et-root-row" hidden>Quem fica na base da árvore? <select id="et-root"></select></label>
+  <details id="et-names">
+    <summary>Digite os nomes em uma lista (opcional)</summary>
+    <label>Título acima da árvore <input type="text" id="et-title" maxlength="40" placeholder="Minha Árvore Genealógica" autocomplete="off"></label>
+    <div id="et-fields"></div>
+  </details>
+  <dialog id="et-edit" aria-labelledby="et-edit-l">
+    <form id="et-edit-f">
+      <label for="et-edit-i" id="et-edit-l">Nome</label>
+      <input type="text" id="et-edit-i" maxlength="40" autocomplete="off">
+      <div class="tools">
+        <button class="btn btn-gold btn-sm" type="submit">Salvar</button>
+        <button class="btn btn-line btn-sm" type="button" id="et-edit-x">Cancelar</button>
+      </div>
+    </form>
+  </dialog>
+</div>
+<section class="k-sec seo-txt" aria-labelledby="et-s1">
+  <h2 id="et-s1">Como fazer uma árvore genealógica para imprimir em três minutos</h2>
+  <h3>Escolha quantas gerações</h3>
+  <p>Na base da árvore fica a criança, ou quem está fazendo a página. Acima ficam os pais, e acima deles os avós. O lado do pai fica à direita e o lado da mãe à esquerda, seguindo o sentido da leitura em hebraico. Três gerações somam sete caixas, quatro gerações somam quinze, e cinco gerações somam trinta e uma.</p>
+  <h3>Escolha um design</h3>
+  <p>O design clássico, em tons de marrom e verde, é bonito para emoldurar e como presente para os avós. O design infantil é colorido e alegre. O design em preto e branco foi feito para colorir: o tronco, as folhas e a copa são só contornos, e as crianças pintam sozinhas. Ele também economiza tinta e é bom para tirar cópias para a turma inteira.</p>
+  <h3>Preencha os nomes, ou não</h3>
+  <p>Você pode imprimir na hora e preencher à mão. Se preferir letras impressas, clique em uma caixa da árvore e digite, ou abra a lista e digite um nome após o outro. O título acima da árvore muda conforme o nome na caixa "Eu", e você também pode escrever um título próprio, como o sobrenome da família.</p>
+  <h3>Imprimir</h3>
+  <p>Clique em "Imprimir". Papel mais grosso, de 160 g/m² ou mais, aguenta melhor canetas marcadoras e cola se você quiser colar fotos pequenas ao lado dos nomes.</p>
+</section>
+<section class="k-sec seo-txt" aria-labelledby="et-s2">
+  <h2 id="et-s2">Modelo de árvore genealógica para educação infantil e escola</h2>
+  <p>As escolas de educação infantil costumam trabalhar com três gerações. As crianças identificam os rostos, colam uma foto de cada pessoa ao lado da caixa e pintam as folhas. Para o Dia da Família, você pode imprimir o desenho para colorir e enviar para casa com um pedido: sente com seu filho e preencham juntos os nomes dos avós. Essa conversa vale mais do que a folha.</p>
+  <p>Na escola, principalmente em projetos sobre raízes familiares, costumam ser exigidas três ou quatro gerações. O professor define os requisitos exatos, então confira antes de imprimir. A árvore normalmente é uma página do projeto, junto com uma entrevista, uma história sobre o país de origem e uma relíquia da família.</p>
+</section>
+<section class="k-sec seo-txt" aria-labelledby="et-s3">
+  <h2 id="et-s3">Importe de uma árvore genealógica que você já fez</h2>
+  <p>Montou uma árvore com a <a class="gold" href="/bait/yochasin/pt/">árvore genealógica grátis</a>? Clique em "Importar da Minha Árvore Genealógica", e os nomes se organizam sozinhos no modelo: os pais, os avós e as gerações anteriores. A importação funciona no mesmo dispositivo e no mesmo navegador onde você salvou a árvore. Se a árvore tiver várias pessoas, escolha quem fica na base, e você recebe uma página separada para cada filho. A própria árvore não muda.</p>
+</section>
+<section class="k-sec seo-txt" aria-labelledby="et-s4">
+  <h2 id="et-s4">Perguntas que vale fazer aos avós</h2>
+  <p>Antes de preencher, ligue para eles. Qual era o nome dos seus pais? Onde você nasceu? Como chamavam você em casa? Em homenagem a quem você recebeu o nome? Que trabalho eles faziam naquela época? Que comida era feita só na casa de vocês? Escreva os nomes na árvore e as histórias no verso da página. Se você souber a data de falecimento de algum parente, pode conferi-la com o <a class="gold" href="/kodesh/taarichim/pt/">Conversor de datas hebraica e gregoriana</a>, e faça um <a class="gold" href="/kodesh/azkara/pt/">aviso memorial</a>.</p>
+</section>
+<section class="k-sec seo-txt" aria-labelledby="et-s5">
+  <h2 id="et-s5">Um presente de família a partir da árvore</h2>
+  <p>Uma árvore impressa em papel A3, em uma moldura simples, é um presente para um aniversário marcante, bodas de ouro ou um encontro de família. Você pode imprimir uma cópia para cada neto, e deixar uma caixa vazia para o bebê que está a caminho. Para planejar o próprio encontro há <a class="gold" href="/bait/mevi/pt/">Quem traz o quê</a> e <a class="gold" href="/bait/shabat/pt/">Planejador de Shabat e visitas</a>. Você encontra mais ferramentas em <a class="gold" href="/bait/pt/">Ferramentas para família e casa</a> e em <a class="gold" href="/nefesh/mishpacha/pt/">ferramentas para a família</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Perguntas e respostas</h2>
+  <details><summary>Como imprimir a árvore genealógica?</summary><p>Clique no botão grande "Imprimir". Na janela de impressão, escolha uma impressora ou "Salvar como PDF". A página já está configurada para o tamanho de papel e a orientação que você escolheu, e a árvore cabe em uma só página. Se as margens ficarem estranhas, confira se a escala está em padrão e se cabeçalhos e rodapés estão desativados.</p></details>
+  <details><summary>Posso imprimir um modelo em branco e preencher à mão?</summary><p>Sim. Quando a página abre, o modelo está em branco, com uma linha em cada caixa e o parentesco acima da linha: Pai, Avó, Bisavô. Imprima na hora e preencha com caneta ou marcador, junto com as crianças.</p></details>
+  <details><summary>Quantas gerações devo escolher?</summary><p>Para a educação infantil e os primeiros anos, 3 gerações funcionam bem: a criança, os pais e os avós. Quatro gerações, o padrão, voltam aos bisavós e servem para a maioria dos projetos de raízes. Cinco gerações são 31 caixas, por isso abrem configuradas em A3 paisagem.</p></details>
+  <details><summary>Não tenho impressora A3. O que posso fazer?</summary><p>Escolha A4 e imprima normalmente. Tudo fica menor, mas continua claro. Para pendurar na parede, você pode salvar um arquivo PDF em A3 e enviar para uma gráfica ou para uma loja de serviços de escritório.</p></details>
+  <details><summary>Os nomes que eu digito são enviados para o site?</summary><p>Não. Os nomes ficam salvos apenas no navegador do seu dispositivo, então não desaparecem quando você atualiza a página. Não há cadastro nem servidor que os receba. Está em um computador público? Clique em "Limpar nomes" quando terminar.</p></details>
+  <details><summary>E se a estrutura da nossa família for diferente do modelo?</summary><p>O modelo tem pais, avós e bisavós. Você pode deixar uma caixa vazia, escrever o nome de outra pessoa importante para a criança, ou acrescentar irmãos, tios e tias à mão ao lado da árvore. Para uma árvore com todos os parentes, monte primeiro uma árvore genealógica.</p></details>
+</section>

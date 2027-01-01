@@ -1,0 +1,126 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "pt",
+ "crumb_root": "Ferramentas grátis",
+ "tool": "shir_milim_pt",
+ "title": "Escreva uma música com IA, grátis | Ferramentas de Gilad Rachamim",
+ "description": "Escreva sua música passo a passo: tema, clima e rimas à sua escolha, com sugestões de versos por IA. Grátis, sem cadastro, salva só no seu dispositivo.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/shir.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Como começo a escrever uma música?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Escreva uma frase sobre o tema da música e responda a algumas perguntas. A partir daí a ferramenta ajuda você a montar as estrofes e um refrão.\"}}, {\"@type\": \"Question\", \"name\": \"Preciso usar rimas?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Não. Você pode ter rimas, só no refrão ou nenhuma.\"}}, {\"@type\": \"Question\", \"name\": \"A ferramenta escreve a música para mim?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Não. Ela sugere quando você pede, e você escolhe. A música é sua.\"}}, {\"@type\": \"Question\", \"name\": \"Alguém guarda as minhas linhas?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"A música é salva somente no seu celular. Quando você toca em \\\"Sugerir para mim\\\", as linhas são enviadas ao assistente apenas para gerar uma sugestão e não são salvas lá.\"}}, {\"@type\": \"Question\", \"name\": \"Isto é criação de música com IA?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Em parte. Você escreve a música, e um assistente de IA sugere linhas e rimas quando você toca em \\\"Sugerir para mim\\\". Você escolhe o que entra. Depois da letra, você pode continuar para a melodia e a gravação nos próximos passos de \\\"Minha Música\\\".\"}}]}</script>",
+ "foot": "<script src=\"/assets/hk-result-pt.js\" defer></script><script src=\"/assets/shir-core-pt.js\" defer></script><script src=\"/assets/shir-milim-pt.js\" defer></script><script src=\"/assets/shir-map-pt.js\" defer></script>",
+ "og_title": "Escreva sua própria música, junto com a ferramenta",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Minha música",
+   "/kelim/shir/"
+  ],
+  [
+   "escreva a letra",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero no-print">
+  <h1>Composição: escreva a letra</h1>
+  <p class="sub">Sua própria música, passo a passo. A ferramenta pergunta e sugere, e você escolhe. A música é sua.</p>
+</header>
+<div class="tool no-print">
+  <nav class="shr-steps" aria-label="Etapas da música"><a class="on" href="/kelim/shir/milim/pt/"><b>1</b>Letra</a><a href="/kelim/shir/lachan/pt/"><b>2</b>Melodia</a><a href="/kelim/shir/haklata/pt/"><b>3</b>Gravar</a><a href="/kelim/shir/clip/pt/"><b>4</b>Clipe musical</a></nav>
+  <div class="shr-top">
+    <select id="sm-songs" aria-label="Minhas músicas"></select>
+    <span><button class="shr-mini" type="button" id="sm-new">+ Nova música</button> <button class="shr-mini" type="button" id="sm-del">Excluir música</button></span>
+  </div>
+  <div class="shr-demo" id="sm-demo" hidden><span>Esta é uma música de exemplo, para você ver como ela fica. Você pode alterá-la ou começar uma música sua.</span><button class="btn btn-gold btn-sm" type="button" id="sm-start">Começar minha própria música</button></div>
+  <p class="hint" id="sm-where" aria-live="polite"></p>
+
+  <section class="shr-screen k-form" data-s="1">
+    <h2>Sobre o que é a música?</h2>
+    <p class="hint">Uma frase basta. Você pode mudar depois.</p>
+    <div class="field"><label for="sm-topic">Tema</label><input id="sm-topic" type="text" maxlength="120" placeholder="Por exemplo: uma nova manhã depois de um momento difícil"></div>
+    <div class="field"><label for="sm-for">Para quem é a música? <span class="opt">(opcional)</span></label><input id="sm-for" type="text" maxlength="60" placeholder="Para mim / Para a mamãe / Para os amigos da minha unidade"></div>
+    <div class="field"><span class="label">Clima</span><div class="shr-chips" id="sm-mood"></div></div>
+  </section>
+
+  <section class="shr-screen k-form" data-s="2" hidden>
+    <h2>Rimas?</h2>
+    <div class="shr-big" id="sm-rhyme">
+      <button type="button" data-v="yes"><b>Sim, com rimas</b><span>As terminações dos versos rimam. Soa como uma música "clássica".</span></button>
+      <button type="button" data-v="chorus"><b>Só no refrão</b><span>As estrofes são livres, e o refrão rima e fica na memória.</span></button>
+      <button type="button" data-v="no"><b>Sem rimas</b><span>Diga exatamente o que está no seu coração, sem forçar uma rima.</span></button>
+    </div>
+    <h2 style="margin-top:1.1rem">Estrutura</h2>
+    <p class="hint">Estrofe, refrão, estrofe, refrão. Você pode acrescentar uma ponte ou uma terceira estrofe.</p>
+    <p class="shr-order" id="sm-order2"></p>
+    <div class="shr-add"><button class="shr-mini" type="button" data-add="bridge">+ Ponte</button><button class="shr-mini" type="button" data-add="verse">+ Terceira estrofe</button></div>
+  </section>
+
+  <section class="shr-screen k-form" data-s="3" hidden>
+    <h2>Algumas perguntas antes de escrever</h2>
+    <p class="hint">Suas respostas são o material bruto da música. Escreva com suas próprias palavras, sem pensar em rimas. Pule o que não se encaixar.</p>
+    <div id="sm-qs"></div>
+  </section>
+
+  <section class="shr-screen" data-s="4" hidden>
+    <h2>Escreva</h2>
+    <p class="hint">Uma linha em cada caixa. Ao lado de cada linha: quantas sílabas ela tem (aproximadamente) e "Sugerir uma". Uma sugestão só é adicionada quando você toca nela.</p>
+    <details class="shr-raw" id="sm-raw" open><summary>Seu material bruto</summary><ul id="sm-rawl"></ul></details>
+    <p class="shr-order" id="sm-order"></p>
+    <div id="sm-parts"></div>
+    <div class="shr-add"><button class="shr-mini" type="button" data-add="verse">+ Outra estrofe</button><button class="shr-mini" type="button" data-add="bridge">+ Ponte</button><button class="shr-mini gold" type="button" id="sm-chorus-ai">Sugerir um refrão</button></div>
+    <p class="shr-msg" id="sm-msg" aria-live="polite"></p>
+    <details class="shr-raw" id="sm-map" open hidden><summary>Mapa da música</summary><div id="sm-map-body"></div><div id="sm-map-bar"></div></details>
+  </section>
+
+  <section class="shr-screen" data-s="5" hidden>
+    <h2>Sua música</h2>
+    <div class="k-form">
+      <div class="field"><label for="sm-title">Título da música</label><input id="sm-title" type="text" maxlength="60" placeholder="Uma nova manhã"> <button class="shr-mini gold" type="button" id="sm-title-ai" style="margin-top:.4rem">Sugerir um título</button><div id="sm-title-sug"></div></div>
+      <div class="field"><label for="sm-author">Letra: <span class="opt">(seu nome, exibido na página e no vídeo)</span></label><input id="sm-author" type="text" maxlength="50" placeholder="Seu nome"></div>
+    </div>
+  </section>
+
+  <div class="shr-nav"><button class="btn btn-line" type="button" id="sm-prev">← Voltar</button><button class="btn btn-gold" type="button" id="sm-next">Próximo →</button></div>
+</div>
+
+<div id="sm-final" hidden>
+  <div id="sm-card" class="shr-card t-klaf"></div>
+  <div class="tool no-print">
+    <div class="shr-themes" id="sm-theme"><button type="button" data-t="lavan">Branco, economiza tinta</button><button type="button" data-t="zayit">Verde-oliva</button><button type="button" data-t="klaf">Pergaminho</button><button type="button" data-t="layla">Lila</button></div>
+    <div class="share-row">
+      <a class="btn btn-gold btn-sm" href="#" id="sm-wa" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar pelo WhatsApp</a>
+      <button class="btn btn-line btn-sm" type="button" id="sm-print">Imprimir</button>
+    </div>
+    <div class="shr-next"><a class="btn btn-gold" href="/kelim/shir/lachan/pt/" id="sm-go">Próximo passo: melodia →</a></div>
+  </div>
+</div>
+
+<div class="tool no-print">
+  <p class="disclaimer">A música é salva somente neste celular. Quando você toca em "Sugerir uma", as linhas são enviadas ao assistente apenas para gerar uma sugestão, e não são armazenadas lá. As rimas são "aproximadas": sem nikud (sinais de vogal) não há como ter certeza.</p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Uma ferramenta gratuita para escrever a sua própria música, com sugestões de linhas e rimas:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envie a ferramenta para um amigo</a></div>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Escreva a sua própria música, passo a passo</h2>
+  <p>Escolha sobre o que é a música, para quem ela é e o clima. Escolha rimas em toda a música, só no refrão ou nenhuma rima. A estrutura: estrofe, refrão, estrofe, refrão, e você pode acrescentar uma ponte ou uma terceira estrofe.</p>
+  <h3>Perguntas antes de escrever</h3>
+  <p>Algumas perguntas simples, e suas respostas são o material bruto da música. Escreva uma linha em cada caixa, veja quantas sílabas ela tem e toque em "Sugerir uma" quando estiver travado. Uma sugestão só é adicionada quando você toca nela.</p>
+  <p>A música é salva somente no seu celular. O próximo passo: <a class="gold" href="/kelim/shir/lachan/pt/">composição</a>. Todos os passos: <a class="gold" href="/kelim/shir/">Minha música</a>.</p>
+  <h2>Composição: por onde começar</h2>
+  <p>Não comece com uma rima, comece pelo que você quer dizer. Escreva uma frase sobre o tema, escolha para quem é a música e o clima, e responda a algumas perguntas com suas próprias palavras. Suas respostas são o material bruto. A partir daí você constrói linha por linha: uma estrofe que conta a história, um refrão que se repete e fica, e outra estrofe. Ao lado de cada linha você vê aproximadamente quantas sílabas ela tem, para que as linhas tenham um tamanho parecido e fiquem fáceis de pôr em música. Você não precisa terminar de uma vez, e mesmo que nunca tenha escrito uma música, pode começar por aqui.</p>
+  <h2>Crie uma música com IA, sem abrir mão das suas próprias palavras</h2>
+  <p>Algumas ferramentas escrevem uma música inteira com um clique, mas aí ela deixa de ser realmente sua. Aqui a IA é uma ajudante: quando você estiver travado, toque em "Sugerir uma" e receba uma sugestão de linha, de refrão ou de título da música. Uma sugestão só entra na música se você tocar nela, e você pode alterá-la. O resultado é uma música para um aniversário, um casamento, um amigo ou para você mesmo, que soa como a pessoa que a escreveu.</p>
+  <h3>Mapa da música: rimas e tamanho das linhas</h3>
+  <p>O mapa da música aparece abaixo do editor. As linhas cuja última palavra termina nas mesmas duas letras recebem a mesma cor, para você ver logo onde há uma rima e onde ela falta. Uma linha cuja contagem de sílabas esteja a duas ou mais de distância do tamanho da linha do meio da música é marcada como "Esta parte vai ser difícil de cantar", e vale a pena encurtá-la ou alongá-la antes de compor a melodia. A contagem e as rimas são aproximadas, porque o texto não tem sinais de vogal.</p>
+  <h3>De letra a música gravada</h3>
+  <p>A letra é o primeiro de quatro passos: letra, melodia, gravação e vídeo. Você pode parar na letra, imprimir a música em um design bonito ou enviá-la pelo WhatsApp, ou pode continuar. Tudo é grátis, sem cadastro e sem anúncios. A música é salva somente no seu celular, e você pode voltar a ela e continuar quando quiser.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Perguntas e respostas</h2>
+  <details><summary>Como começo a escrever uma música?</summary><p>Escreva uma frase sobre o tema da música e responda a algumas perguntas. A partir daí a ferramenta ajuda você a montar as estrofes e um refrão.</p></details>
+  <details><summary>Preciso usar rimas?</summary><p>Não. Você pode ter rimas, só no refrão ou nenhuma.</p></details>
+  <details><summary>A ferramenta escreve a música para mim?</summary><p>Não. Ela sugere quando você pede, e você escolhe. A música é sua.</p></details>
+  <details><summary>Alguém guarda as minhas linhas?</summary><p>A música é salva somente no seu celular. Quando você toca em "Sugerir para mim", as linhas são enviadas ao assistente apenas para gerar uma sugestão e não são salvas lá.</p></details>
+  <details><summary>Isto é criação de música com IA?</summary><p>Em parte. Você escreve a música, e um assistente de IA sugere linhas e rimas quando você toca em "Sugerir para mim". Você escolhe o que entra. Depois da letra, você pode continuar para a melodia e a gravação nos próximos passos de "Minha Música".</p></details>
+</section>
+<!--/seo-txt-->

@@ -1,0 +1,22 @@
+{
+ "allow_console": [
+  "INFO: Created TensorFlow Lite"
+ ],
+ "page": "/kelim/machshev/sidur-mailim/pt/",
+ "steps": [
+  {
+   "select": "#sk-hour",
+   "value": "6"
+  },
+  {
+   "select": "#sk-first",
+   "value": "reply"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "O resumo vai chegar Todo dia, por volta das 06:00, no seu e-"
+ },
+ "inherit": false,
+ "timeout": 20
+}

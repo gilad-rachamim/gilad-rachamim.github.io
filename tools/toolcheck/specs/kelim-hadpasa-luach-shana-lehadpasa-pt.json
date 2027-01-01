@@ -16,7 +16,7 @@
  ],
  "expect": {
   "selector": "[data-cal]",
-  "matches": "(?is)marzo 2027.*Adar I · Adar II.*23\\s*י״ד\\s*Purim"
+  "matches": "(?is)março 2027.*Adar I · Adar II.*23\\s*י״ד\\s*Purim"
  },
  "inherit": false
 }

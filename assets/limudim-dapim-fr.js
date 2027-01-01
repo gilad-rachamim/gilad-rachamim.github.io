@@ -5,7 +5,8 @@
 (function () {
   'use strict';
   var MX = window.MX, app = document.getElementById('dp-app');
-  if (!MX || !app) return;
+  if (!app) return;
+  if (!MX) { app.insertAdjacentHTML('afterbegin', '<p class="note" role="alert"><b>La page n’a pas pu se charger. Vérifiez votre connexion et rechargez-la.</b></p>'); return; }
   var $ = function (id) { return document.getElementById(id); };
   var BASE = 'https://hakelim.com/limudim/dapim/';
   var parseVal = MX.parseVal, gcd = MX.gcd;

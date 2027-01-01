@@ -1,0 +1,14 @@
+{
+ "page": "/bait/etz-mishpacha-lehadpasa/fr/",
+ "inherit": false,
+ "steps": [
+  {
+   "click": "#et-import"
+  }
+ ],
+ "expect": {
+  "selector": "#et-status",
+  "contains": "Aucun arbre généalogique enregistré"
+ },
+ "timeout": 20
+}

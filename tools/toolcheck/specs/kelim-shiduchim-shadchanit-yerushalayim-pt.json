@@ -1,0 +1,27 @@
+{
+ "page": "/kelim/shiduchim/shadchanit-yerushalayim/pt/",
+ "inherit": false,
+ "timeout": 40,
+ "steps": [
+  {
+   "fill": "#sy-age",
+   "value": "31"
+  },
+  {
+   "fill": "#sy-place",
+   "value": "Safed Zq"
+  }
+ ],
+ "expect": {
+  "selector": "#sy-out",
+  "matches": "(?s)31.*Safed Zq"
+ },
+ "mock": [
+  {
+   "url": "*shiduchim.gilad4049.workers.dev/*",
+   "json": {
+    "area": {}
+   }
+  }
+ ]
+}

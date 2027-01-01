@@ -1,0 +1,34 @@
+{
+ "page": "/limudim/matematika/ru/",
+ "inherit": false,
+ "timeout": 30,
+ "steps": [
+  {
+   "click": "#mx-list [data-topic=\"mishvaa\"]"
+  },
+  {
+   "click": "#mx-tab-p"
+  },
+  {
+   "fill": "#mx-in",
+   "value": "двадцать"
+  },
+  {
+   "click": "#mx-form button[type=submit]"
+  }
+ ],
+ "expect": {
+  "selector": "#mx-fb",
+  "contains": "Не удалось понять число"
+ },
+ "heavy": [
+  {
+   "block": "*/assets/limudim-math-ru.js*",
+   "error": {
+    "selector": "#mx-app",
+    "matches_ru": "Задачи не загрузились"
+   },
+   "within": 60
+  }
+ ]
+}

@@ -1,0 +1,24 @@
+{
+ "page": "/esek/mivtza/pt/",
+ "inherit": false,
+ "timeout": 40,
+ "steps": [
+  {
+   "fill": "#mv-biz",
+   "value": "Pizzaria Zq77"
+  },
+  {
+   "fill": "#mv-what",
+   "value": "Pizza grande e refrigerante"
+  },
+  {
+   "click": "#mv-dl"
+  }
+ ],
+ "expect": {
+  "download": {
+   "min_bytes": 2000,
+   "starts": "PNG"
+  }
+ }
+}

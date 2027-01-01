@@ -1,0 +1,15 @@
+{
+ "page": "/kesef/mechir/pt/",
+ "inherit": false,
+ "timeout": 40,
+ "steps": [
+  {
+   "fill": "#m-q",
+   "value": "קוטג"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "matches": "קוטג[^\\n]*[\\s\\S]{0,200}₪|₪[\\s\\S]{0,200}קוטג"
+ }
+}

@@ -1,0 +1,173 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "pt",
+ "crumb_root": "Ferramentas grátis",
+ "tool": "briut_gmila_meishun_pt",
+ "title": "Parar de fumar: contador e economia – Experimente agora",
+ "description": "Vai parar de fumar? Experimente um contador de dias sem fumar, dinheiro economizado e um botão de vontade. Sem cadastro, comece já.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/gmila-meishun.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Quanto tempo dura a fissura por cigarro?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Uma fissura forte costuma enfraquecer depois de alguns minutos, mesmo sem fumar. Por isso o botão de fissura inicia um cronômetro de cinco minutos com um exercício de respiração e lembra você do que escreveu para si mesmo.\"}}, {\"@type\": \"Question\", \"name\": \"Tive um deslize e fumei um cigarro. Eu recomeço do zero?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Não. Toque em “Tive um deslize” e registre. Sua economia e seu histórico são mantidos, e apenas a sequência atual recomeça. Um deslize mostra qual situação foi difícil, para que você possa se preparar para ela da próxima vez.\"}}, {\"@type\": \"Question\", \"name\": \"Como é calculado o dinheiro economizado?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Cigarros por dia, divididos por cigarros por maço, multiplicados pelo preço do maço, multiplicados pelos dias que se passaram. O que você fumou nos deslizes é descontado do total. Para cigarros eletrônicos e narguilé, a calculadora usa os gastos semanais que você informou.\"}}, {\"@type\": \"Question\", \"name\": \"Onde posso obter ajuda gratuita em Israel?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Segundo o site gov.il, o aconselhamento telefônico individual e as oficinas em grupo são oferecidos gratuitamente pelos fundos de saúde, e a linha nacional *6800 funciona de domingo a quinta-feira, das 8:00 às 20:00. Medicamentos e reposições de nicotina têm 85% de desconto com o acompanhamento do médico de família.\"}}, {\"@type\": \"Question\", \"name\": \"Isso também ajuda com cigarros eletrônicos e narguilé?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. Escolha o tipo no formulário e informe seus gastos semanais e o número de vezes por dia. A linha do tempo de saúde da Organização Mundial da Saúde foi escrita sobre parar de fumar tabaco, então, no caso do vape, ela serve apenas como indicação geral.\"}}, {\"@type\": \"Question\", \"name\": \"A ferramenta vai me enviar um alerta?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Não. Um site sem servidor não consegue alertar você de forma confiável quando está fechado. Em vez disso, você pode baixar um arquivo de calendário com lembretes antes das suas horas difíceis, e a agenda do seu celular vai avisar você.\"}}, {\"@type\": \"Question\", \"name\": \"O que acontece com meus dados?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Eles são salvos apenas no navegador do seu dispositivo e não são enviados ao site. Limpar os dados de navegação os apagará, por isso vale baixar um arquivo de backup de tempos em tempos. Para trocar de celular, você usa esse mesmo arquivo.\"}}, {\"@type\": \"Question\", \"name\": \"O que é o modo “Começar com o Shabat”?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Quem não fuma no Shabat já sabe passar 25 horas sem cigarro. Você parte dessa meta e, a cada sucesso, a amplia em algumas horas, até que dias inteiros passem sem fumar.\"}}]}</script>",
+ "foot": "<script src=\"/assets/gmila-meishun-pt.js\" defer></script>",
+ "og_title": "Parar de fumar – Um contador que mostra quanto você economiza",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Saúde",
+   "/kelim/briut/pt/"
+  ],
+  [
+   "Parar de fumar",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Parar de fumar: dias limpos, dinheiro economizado e botão de vontade</h1>
+  <p class="sub">Experimente: informe quando parou e quanto fumava, e veja o que você já conquistou. Grátis, ilimitado, sem cadastro e sem anúncios.</p>
+</header>
+
+<div id="gm-tool">
+<p class="gm-demo no-print" id="gm-demo"><b>Este é um exemplo completo</b> de alguém que parou há dez dias. Preencha <a href="#gm-form-h">seus dados</a> e toque em Salvar.</p>
+
+<section class="gm-card no-print" aria-labelledby="gm-now-h">
+  <h2 id="gm-now-h">Onde estou agora</h2>
+  <div class="gm-stats">
+    <div class="gm-stat"><span id="gm-time-label">Desde que parei</span><b id="gm-time">–</b></div>
+    <div class="gm-stat"><span>Dinheiro que ficou no seu bolso</span><b id="gm-money">–</b></div>
+    <div class="gm-stat"><span id="gm-units-label">Cigarros não fumados</span><b id="gm-units">–</b></div>
+    <div class="gm-stat"><span>Sequência atual</span><b id="gm-streak">–</b></div>
+  </div>
+  <div class="gm-row"><button type="button" class="btn btn-gold gm-big" id="gm-urge-btn">🔥 Estou com vontade agora</button></div>
+  <details id="gm-slip-box"><summary>Escorreguei e fumei</summary>
+    <form id="gm-slip">
+      <div class="gm-grid"><div><label for="gm-slip-n">Quanto você fumou</label><input id="gm-slip-n" type="number" min="1" max="200" value="1" inputmode="numeric"></div>
+      <div><label for="gm-slip-why">O que aconteceu</label><select id="gm-slip-why"><option value="">Não especificado</option><option>Café</option><option>Depois de uma refeição</option><option>Estresse no trabalho</option><option>Tédio</option><option>Amigos que fumam</option><option>Sensação de irritação</option><option>Antes de dormir</option></select></div></div>
+      <p class="gm-note">Nada foi apagado. Suas economias e seu histórico continuam aqui.</p>
+      <div class="gm-row"><button class="btn btn-line" type="submit">Registrar o deslize</button></div>
+    </form>
+  </details>
+  <p id="gm-msg" role="status" aria-live="polite"></p>
+</section>
+
+<section class="gm-card no-print" aria-labelledby="gm-deck-h">
+  <h2 id="gm-deck-h">Cartas de incentivo</h2>
+  <div class="gm-deck"><div class="gm-kc" id="gm-kc" aria-live="polite"></div></div>
+  <div class="gm-row"><button type="button" class="btn btn-gold" id="gm-kc-next">🃏 Tirar uma carta</button></div>
+</section>
+
+<section class="gm-card gm-urge no-print" id="gm-urge" aria-labelledby="gm-urge-h" hidden>
+  <h2 id="gm-urge-h" tabindex="-1">Cinco minutos, e a vontade diminui</h2>
+  <p class="gm-mine" id="gm-mine"></p>
+  <div class="gm-kc gm-kc-small" id="gm-kc-urge"></div>
+  <p class="gm-clock" id="gm-count" role="timer">5:00</p>
+  <div class="gm-circle" id="gm-circle" aria-hidden="true"></div>
+  <p id="gm-breath" aria-live="polite"></p>
+  <label for="gm-why">O que disparou a vontade</label><select id="gm-why"><option value="">Não especificado</option><option>Café</option><option>Depois de uma refeição</option><option>Estresse no trabalho</option><option>Tédio</option><option>Amigos que fumam</option><option>Sensação de irritação</option><option>Antes de dormir</option></select>
+  <div class="gm-row"><button type="button" class="btn btn-gold" id="gm-passed">✅ Passou, não fumei</button><button type="button" class="btn btn-line" id="gm-close">Fechar</button></div>
+  <p class="gm-note">Enquanto isso: um copo de água, uma caminhada curta ou uma ligação para um amigo.</p>
+</section>
+
+<section class="gm-card no-print" id="gm-step-card" aria-labelledby="gm-step-h" hidden>
+  <h2 id="gm-step-h">Comece com Shabat e aumente</h2>
+  <p id="gm-step-out" class="gm-mine"></p>
+  <div class="gm-row"><button type="button" class="btn btn-gold" id="gm-step-start">Acabei de começar</button><button type="button" class="btn btn-gold" id="gm-step-done">Consegui, aumentar</button><button type="button" class="btn btn-line" id="gm-step-stop">Parar e economizar</button></div>
+  <form id="gm-step-form"><div class="gm-grid"><div><label for="gm-target">Meta em horas</label><input id="gm-target" type="number" min="1" max="336" inputmode="numeric"></div><div><label for="gm-step">Adicione após cada sucesso (horas)</label><input id="gm-step" type="number" min="1" max="48" inputmode="numeric"></div></div><div class="gm-row"><button class="btn btn-line" type="submit">Atualizar meta</button></div></form>
+</section>
+
+<section class="gm-card no-print" aria-labelledby="gm-form-h">
+  <h2 id="gm-form-h">Meus dados</h2>
+  <form id="gm-form">
+    <div class="gm-grid">
+      <div><label for="gm-mode">Como você está parando</label><select id="gm-mode"><option value="full">Tudo de uma vez, a partir de uma data definida</option><option value="step">Aos poucos, começando com 25 horas</option></select></div>
+      <div><label for="gm-type">O que você fumava</label><select id="gm-type"><option value="cig">Cigarros</option><option value="ecig">Cigarro eletrônico</option><option value="narg">Narguilé</option></select></div>
+      <div id="gm-quit-box"><label for="gm-quit">Quando você parou (ou quando vai parar)</label><input id="gm-quit" type="datetime-local"></div>
+      <div><label for="gm-perday">Horários ou cigarros por dia</label><input id="gm-perday" type="number" min="0" max="200" inputmode="numeric"></div>
+    </div>
+    <div class="gm-grid" id="gm-cig-fields"><div><label for="gm-price">Preço por maço (₪)</label><input id="gm-price" type="number" min="0" max="1000" step="any" inputmode="decimal"></div><div><label for="gm-perpack">Cigarros por maço</label><input id="gm-perpack" type="number" min="1" max="100" inputmode="numeric"></div></div>
+    <div id="gm-other-fields" hidden><label for="gm-weekly">Quanto você gastava por semana (₪)</label><input id="gm-weekly" type="number" min="0" max="10000" step="any" inputmode="decimal"></div>
+    <label for="gm-mymsg">Por que estou parando (mostrado quando a vontade aparece)</label><textarea id="gm-mymsg" maxlength="300" rows="2"></textarea>
+    <div class="gm-row"><button class="btn btn-gold" type="submit">Salvar e começar</button></div>
+  </form>
+  <p class="gm-note">Usando adesivos ou gomas de nicotina? Eles não contam como deslize. Defina a dose com um médico ou farmacêutico.</p>
+</section>
+
+<section class="gm-card no-print" aria-labelledby="gm-goal-h">
+  <h2 id="gm-goal-h">Minhas economias para algo importante</h2>
+  <form id="gm-goal-form"><div class="gm-grid"><div><label for="gm-goal-name">Para quê (um presente para uma criança, caridade, uma viagem)</label><input id="gm-goal-name" type="text" maxlength="60"></div><div><label for="gm-goal-sum">Quanto custa (₪)</label><input id="gm-goal-sum" type="number" min="0" inputmode="numeric"></div></div><div class="gm-row"><button class="btn btn-line" type="submit">Definir uma meta</button></div></form>
+  <div class="gm-bar" id="gm-bar-box" role="progressbar" aria-label="Progresso rumo à sua meta de economia" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="gm-bar"></i></div>
+  <p id="gm-goal-out"></p>
+</section>
+
+<section class="gm-card no-print" aria-labelledby="gm-health-h">
+  <h2 id="gm-health-h">Linha do tempo de saúde após parar de fumar</h2>
+  <ul class="gm-cards gm-cards-wide" id="gm-health"></ul>
+  <p class="gm-note">Fonte: <a href="https://www.who.int/news-room/questions-and-answers/item/tobacco-health-benefits-of-smoking-cessation" target="_blank" rel="noopener">Organização Mundial da Saúde</a> (página datada de 25 de fevereiro de 2020, conferida em 26 de dezembro de 2026). Estes são números gerais, não uma medição do seu corpo. As marcas seguem a sua sequência atual.</p>
+</section>
+
+<section class="gm-card no-print" aria-labelledby="gm-aw-h">
+  <h2 id="gm-aw-h">Minhas conquistas</h2>
+  <ul class="gm-cards" id="gm-awards"></ul>
+  <div class="gm-row"><button type="button" class="btn btn-line" id="gm-card-btn">🖼️ Criar um cartão para compartilhar</button><button type="button" class="btn btn-gold" id="gm-share" hidden>Compartilhar ou baixar</button></div>
+  <canvas id="gm-canvas" width="1080" height="1350" role="img" aria-label="Cartão para compartilhar" hidden></canvas>
+</section>
+
+<section class="gm-card no-print" aria-labelledby="gm-log-h">
+  <h2 id="gm-log-h">Registro de vontades e horas de risco</h2>
+  <p id="gm-risk"></p>
+  <div class="gm-hours" id="gm-hours" aria-hidden="true"></div>
+  <div class="gm-axis" aria-hidden="true"><span>00</span><span>06</span><span>12</span><span>18</span><span>23</span></div>
+  <ul class="gm-list" id="gm-log"></ul>
+  <div class="gm-row"><button type="button" class="btn btn-line" id="gm-ics">📅 Lembretes na agenda antes da hora difícil</button></div>
+  <p class="gm-note">Observação: com a página fechada, ela não consegue enviar alertas confiáveis. O lembrete vem da sua agenda.</p>
+</section>
+
+<section class="gm-card" id="gm-sheet" aria-labelledby="gm-sheet-h">
+  <h2 id="gm-sheet-h">Folha de resumo para uma oficina ou médico</h2>
+  <ul id="gm-sheet-list"></ul>
+  <p><b>Para combinar uma ajuda gratuita para parar de fumar</b> (ligando de celular): Clalit <a href="tel:*2700">2700*</a> · Maccabi <a href="tel:*3555">3555*</a> · Meuhedet <a href="tel:*3833">3833*</a> · Leumit <a href="tel:*507">507*</a> · Linha nacional <a href="tel:*6800">6800*</a> (domingo a quinta, 8:00–20:00).</p>
+  <p class="gm-note">Fonte: <a href="https://www.gov.il/he/service/smoking-call-center-rehab" target="_blank" rel="noopener">gov.il, programas para parar de fumar</a>, conferido em 26 de dezembro de 2026.</p>
+  <div class="gm-row no-print"><button type="button" class="btn btn-gold" id="gm-print">🖨️ Imprimir ou salvar como PDF</button></div>
+</section>
+
+<section class="gm-card no-print" aria-labelledby="gm-bk-h">
+  <h2 id="gm-bk-h">Backup e restauração</h2>
+  <p class="gm-note">Seus dados ficam guardados apenas neste dispositivo. Salve um arquivo de backup de tempos em tempos.</p>
+  <div class="gm-row"><button type="button" class="btn btn-line" id="gm-export">⬇️ Baixar backup</button><button type="button" class="btn btn-line" id="gm-reset">🧹 Apagar tudo</button></div>
+  <label for="gm-import">Restaurar a partir de um arquivo de backup</label><input id="gm-import" type="file" accept=".json,application/json">
+</section>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt no-print">
+<h2>Parar de fumar: por onde começar</h2>
+<p>Comece com uma decisão pequena e clara: uma data. Escolha um dia na semana que vem, e não daqui a dois meses, e conte para pelo menos uma pessoa. Até lá, anote quando você fuma e por quê: com o café, depois de comer, no caminho para o trabalho, durante uma discussão. Essa lista vale muito, porque mostra que a maioria dos cigarros está ligada ao hábito e às circunstâncias, e não apenas ao corpo.</p>
+<p>Antes do dia em si, tire da sua casa e do carro os maços, isqueiros e cinzeiros, decida o que você fará no lugar da pausa para fumar do lado de fora e combine uma conversa com a sua operadora de saúde. Apoio profissional e medicação adequada aumentam suas chances de sucesso, e não há motivo para fazer isso sozinho.</p>
+<h2>O que acontece nos primeiros dias</h2>
+<p>Nos primeiros dias, são comuns irritação, dificuldade de concentração, fome, sono agitado e vontades repentinas de fumar. Isso não é sinal de que algo está errado com você. Seu corpo está se acostumando a funcionar sem nicotina, e essas sensações diminuem com o tempo. Ajuda comer em horários regulares, beber água, se movimentar todos os dias, dormir na hora certa e reduzir café e álcool no início. Se o seu humor cair muito ou você tiver pensamentos preocupantes, procure um médico imediatamente e, em caso de emergência, ligue para o Magen David Adom no 101.</p>
+<h2>Como atravessar uma vontade de fumar</h2>
+<ul><li><b>Adie:</b> Diga “mais cinco minutos” e toque no botão de vontade.</li><li><b>Respire:</b> Inspire por quatro segundos, segure por quatro e expire devagar por seis.</li><li><b>Mude de lugar:</b> Levante-se, vá para outro cômodo ou faça uma caminhada curta.</li><li><b>Mantenha as mãos e a boca ocupadas:</b> Uma garrafa de água, um pau de canela, legumes cortados.</li><li><b>Lembre-se:</b> A frase que você escreveu no dia em que decidiu aparece na tela no momento certo.</li></ul>
+<h2>Um deslize não é um fracasso</h2>
+<p>Muitas pessoas conseguem parar de fumar depois de várias tentativas. Quem fumou um cigarro depois de três semanas não perdeu três semanas: os pulmões, o bolso e os novos hábitos continuam lá. Por isso a ferramenta não zera tudo. Ela registra o deslize com a hora e o motivo, reduz a economia e o número de cigarros evitados na mesma proporção e começa uma nova sequência. Depois de alguns registros, você percebe um padrão, por exemplo que as quatro da tarde são especialmente difíceis, e pode se preparar para isso com um lembrete na agenda.</p>
+<h2>O caminho gradual para quem guarda o Shabat</h2>
+<p>A maioria das pessoas que guarda o Shabat fica um dia e uma hora por semana sem cigarro, às vezes sem nem pensar muito nisso. Essa é a prova de que é possível. No modo gradual, você começa com 25 horas e, a cada sucesso, acrescenta algumas horas: continua depois do fim do Shabat até a hora de dormir, depois até a manhã e, mais adiante, um dia inteiro a mais. Você pode escolher um passo pequeno, de uma hora, ou um passo grande, de meio dia. Se preferir parar de uma vez, pode escolher uma data específica no formulário, inclusive definindo-a para a noite de sábado, depois do Shabat.</p>
+<h2>Quanto dinheiro você economiza ao parar de fumar</h2>
+<p>Um exemplo de cálculo: quinze cigarros por dia, com um maço de vinte custando quarenta shekels, dá trinta shekels por dia. Isso equivale a cerca de 900 shekels por mês e quase 11.000 shekels por ano. O seu preço pode ser diferente, então informe-o no formulário. Vale dar um nome ao dinheiro: um presente para um filho, uma viagem, livros ou tsedacá. Uma meta concreta se mantém melhor do que um número. E você pode, de fato, separar o valor toda semana em uma caixinha ou em uma conta separada.</p>
+<h2>Ajuda gratuita em Israel</h2>
+<p>Segundo o site gov.il, as oficinas para deixar de fumar e o apoio pessoal são oferecidos gratuitamente pelos fundos de saúde. Você pode escolher o aconselhamento telefônico individual ou uma oficina em grupo, presencial ou online. As oficinas em grupo são a partir dos 18 anos, e os mais jovens são encaminhados para o aconselhamento individual. Medicamentos e reposições de nicotina têm desconto quando o seu médico de família participa. A folha-resumo acima reúne o que vale levar para o primeiro encontro, junto com os telefones.</p>
+<h2>O que a ferramenta tem e o que não tem</h2>
+<p>Ela tem um relógio de tempo sem fumar, um cálculo de economia, uma linha do tempo de saúde, conquistas, um botão para a fissura com respiração, cartões de incentivo, um registro de horários de risco, um arquivo de lembretes, uma meta de economia, uma folha para impressão, um cartão para compartilhar e backup. Não tem comunidade, chat ou treinador, e não substitui esses recursos. Também não é orientação médica: se você está grávida, tem doença cardíaca ou pulmonar, ou toma medicamentos de uso contínuo, converse com seu médico sobre como parar.</p>
+<h2>Mais ferramentas úteis</h2>
+<ul><li><a class="gold" href="/kelim/briut/madadim/pt/">Diário de saúde</a> Para acompanhar a pressão arterial e o pulso após parar de fumar.</li><li><a class="gold" href="/kelim/briut/trufot/pt/">Lembrete de medicação</a> Para quem recebeu uma prescrição de medicamento.</li><li><a class="gold" href="/kelim/briut/shena/pt/">Calculadora de sono</a> Para as semanas em que o sono fica desregulado.</li><li><a class="gold" href="/kelim/briut/mayim/pt/">Calculadora de água</a>: um copo de água é primeiros socorros para a fissura.</li><li><a class="gold" href="/kelim/briut/kaloriot/pt/">Calculadora de calorias</a> Para quem se preocupa com o ganho de peso.</li><li><a class="gold" href="/kelim/briut/pt/">Todas as ferramentas de saúde</a>.</li></ul>
+</section>
+<section class="k-sec seo-faq no-print" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Perguntas e respostas sobre parar de fumar</h2>
+  <details><summary>Quanto tempo dura a fissura por cigarro?</summary><p>Uma fissura forte costuma enfraquecer depois de alguns minutos, mesmo sem fumar. Por isso o botão de fissura inicia um cronômetro de cinco minutos com um exercício de respiração e lembra você do que escreveu para si mesmo.</p></details>
+  <details><summary>Tive um deslize e fumei um cigarro. Eu recomeço do zero?</summary><p>Não. Toque em “Tive um deslize” e registre. Sua economia e seu histórico são mantidos, e apenas a sequência atual recomeça. Um deslize mostra qual situação foi difícil, para que você possa se preparar para ela da próxima vez.</p></details>
+  <details><summary>Como é calculado o dinheiro economizado?</summary><p>Cigarros por dia, divididos por cigarros por maço, multiplicados pelo preço do maço, multiplicados pelos dias que se passaram. O que você fumou nos deslizes é descontado do total. Para cigarros eletrônicos e narguilé, a calculadora usa os gastos semanais que você informou.</p></details>
+  <details><summary>Onde posso obter ajuda gratuita em Israel?</summary><p>Segundo o site gov.il, o aconselhamento telefônico individual e as oficinas em grupo são oferecidos gratuitamente pelos fundos de saúde, e a linha nacional *6800 funciona de domingo a quinta-feira, das 8:00 às 20:00. Medicamentos e reposições de nicotina têm 85% de desconto com o acompanhamento do médico de família.</p></details>
+  <details><summary>Isso também ajuda com cigarros eletrônicos e narguilé?</summary><p>Sim. Escolha o tipo no formulário e informe seus gastos semanais e o número de vezes por dia. A linha do tempo de saúde da Organização Mundial da Saúde foi escrita sobre parar de fumar tabaco, então, no caso do vape, ela serve apenas como indicação geral.</p></details>
+  <details><summary>A ferramenta vai me enviar um alerta?</summary><p>Não. Um site sem servidor não consegue alertar você de forma confiável quando está fechado. Em vez disso, você pode baixar um arquivo de calendário com lembretes antes das suas horas difíceis, e a agenda do seu celular vai avisar você.</p></details>
+  <details><summary>O que acontece com meus dados?</summary><p>Eles são salvos apenas no navegador do seu dispositivo e não são enviados ao site. Limpar os dados de navegação os apagará, por isso vale baixar um arquivo de backup de tempos em tempos. Para trocar de celular, você usa esse mesmo arquivo.</p></details>
+  <details><summary>O que é o modo “Começar com o Shabat”?</summary><p>Quem não fuma no Shabat já sabe passar 25 horas sem cigarro. Você parte dessa meta e, a cada sucesso, a amplia em algumas horas, até que dias inteiros passem sem fumar.</p></details>
+</section>
+<!--/seo-txt-->

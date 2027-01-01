@@ -1,0 +1,22 @@
+{
+ "allow_console": [
+  "INFO: Created TensorFlow Lite"
+ ],
+ "page": "/bait/hamarat-tavniot/pt/",
+ "steps": [
+  {
+   "select": "#g88-from-shape",
+   "value": "rect"
+  },
+  {
+   "select": "#g88-to-shape",
+   "value": "rect"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "Comprimento (cm)"
+ },
+ "inherit": false,
+ "timeout": 20
+}

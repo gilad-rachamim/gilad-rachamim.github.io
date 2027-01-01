@@ -1,0 +1,348 @@
+<!--meta {
+ "site": "limudim",
+ "nav": "machshevon",
+ "lang": "pt",
+ "crumb_root": "Ferramentas grátis",
+ "tool": "machshevon_pt",
+ "title": "Calculadora científica online grátis para o bagrut (em hebraico)",
+ "description": "Calculadora científica online grátis em hebraico, sem cadastro, para o bagrut: graus ou radianos e cada passo explicado. Experimente agora.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Posso usar esta calculadora na prova do Bagrut?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Não. Na prova só é permitida uma calculadora científica sem gráficos, e celulares não são permitidos. Esta calculadora serve para estudar em casa e mostra como fazer cada operação na sua própria calculadora.\"}}, {\"@type\": \"Question\", \"name\": \"A calculadora resolve equações?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. Digite ou diga uma equação, por exemplo x² − 5x + 6 = 0, ou duas equações com x e y, e você recebe a solução com os passos.\"}}, {\"@type\": \"Question\", \"name\": \"Qual é a diferença entre graus e radianos?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"São duas formas de medir um ângulo. Na prova do Bagrut quase sempre se trabalha em graus. Aqui o modo aparece em destaque na tela para você não errar.\"}}, {\"@type\": \"Question\", \"name\": \"A calculadora é grátis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. Grátis, sem cadastro e sem anúncios.\"}}, {\"@type\": \"Question\", \"name\": \"Ela é parecida com uma calculadora científica Casio?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"As teclas e as operações são parecidas com as das calculadoras científicas que os estudantes usam no Bagrut, como a Casio fx-82 e a fx-991. Ao lado de cada operação há uma explicação de como fazê-la na sua própria calculadora.\"}}, {\"@type\": \"Question\", \"name\": \"Também posso usar como calculadora comum?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. Soma, subtração, multiplicação, divisão e porcentagens funcionam como em uma calculadora comum, com teclas grandes e claras, também no celular.\"}}, {\"@type\": \"Question\", \"name\": \"A calculadora trabalha com frações?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. Quando o resultado é uma fração simples, a calculadora também mostra como fração (por exemplo 3/8), e você pode digitar frações usando o sinal de divisão.\"}}]}</script>",
+ "foot": "<script src=\"/assets/limudim-dibur-pt.js\"></script><script src=\"/assets/limudim-calc-pt.js\"></script>",
+ "og_title": "Calculadora do bagrut – grande, acessível e explicativa",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Calculadora do Bagrut",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Calculadora científica online</h1>
+  <p class="sub">Uma calculadora científica grande e clara, que explica cada tecla e mostra como fazer a mesma coisa na sua própria calculadora. Você também pode dizer o exercício em voz alta e ouvir a resposta.</p>
+</header>
+
+<div class="tool" id="cx-app">
+  <div class="cx-exam" role="note">
+    <b>Importante saber antes da prova:</b> Na matemática do bagrut, só é permitida calculadora científica <b>não gráfica</b>, e recursos de programação não podem ser usados. Celulares não são permitidos. Portanto, a calculadora aqui serve para estudar e praticar em casa, e na prova você usa a sua própria calculadora científica. A aba <b>"Na sua calculadora"</b> mostra as teclas de uma calculadora comum para cada operação. <a class="gold" href="https://meyda.education.gov.il/files/Exams/AllowedMaterialEXTWin2023.pdf" target="_blank" rel="noopener">A lista de auxílios permitidos em provas do Ministério da Educação (em hebraico)</a>.
+  </div>
+  <p class="note pt-link">📓 Quer resolver sozinho, com cada passo verificado? <a class="gold" href="/limudim/machberet/pt/">O caderno</a> verifica cada linha em relação à anterior, dá dicas e lembra das fórmulas.</p>
+  <p class="note pt-link">🧠 Travado em um problema inteiro? <a class="gold" href="/limudim/poter/pt/">O Resolvedor</a> apresenta um caminho de solução completo para uma questão do bagrut, parte por parte, e se verifica sozinho.</p>
+
+  <div class="cx-bar">
+    <div class="cx-lv" role="group" aria-label="Quantas unidades eu estudo">
+      <span>Eu estudo:</span><button type="button" data-lv="3">3 unidades</button><button type="button" data-lv="4">4 unidades</button><button type="button" data-lv="5">5 unidades</button>
+    </div>
+    <div class="cx-modes">
+      <button type="button" class="cx-tog" id="cx-exam-on" aria-pressed="false">🎓 Como na prova</button>
+      <button type="button" class="cx-tog" id="cx-big" aria-pressed="false">👁 Grande e acessível</button>
+    </div>
+  </div>
+  <p class="note cx-lvnote" id="cx-lvnote" hidden></p>
+  <div class="cx-exambar" id="cx-exambar" hidden>
+    <b>🎓 Modo prova</b> <span>Apenas calculadora científica, como na prova: sem explicações, sem gráfico e sem voz.</span>
+    <span class="cx-clock"><label for="cx-dur">Tempo:</label> <select id="cx-dur"><option value="0">Sem cronômetro</option><option value="105">1 hora e 45 minutos</option><option value="135">2 horas e 15 minutos</option><option value="180">3 horas</option><option value="210">3,5 horas</option></select> <output id="cx-time" aria-live="off">0:00</output></span>
+    <button type="button" class="linkish" id="cx-exam-off">Sair do modo prova</button>
+  </div>
+
+  <div class="mx-tabs cx-tabs" role="tablist" aria-label="Seções da calculadora">
+    <button type="button" role="tab" data-tab="calc" id="cx-t-calc">🧮 Calculadora</button>
+    <button type="button" role="tab" data-tab="solve" id="cx-t-solve">⚖️ Equações</button>
+    <button type="button" role="tab" data-tab="stat" id="cx-t-stat">📊 Estatística</button>
+    <button type="button" role="tab" data-tab="tri" id="cx-t-tri">📐 Triângulos</button>
+    <button type="button" role="tab" data-tab="cv" id="cx-t-cv" hidden>🌀 Números complexos e vetores</button>
+    <button type="button" role="tab" data-tab="graph" id="cx-t-graph">📈 Gráfico</button>
+    <button type="button" role="tab" data-tab="bank" id="cx-t-bank">👥 Coleção de todos</button>
+    <button type="button" role="tab" data-tab="guide" id="cx-t-guide">🔑 Na sua calculadora</button>
+    <button type="button" role="tab" data-tab="err" id="cx-t-err">⚠️ Erros comuns</button>
+  </div>
+
+  <!-- ===== מחשבון ===== -->
+  <section class="cx-pane" id="cx-p-calc" role="tabpanel" aria-labelledby="cx-t-calc">
+    <div class="cx-body">
+      <div class="cx-top">
+        <button type="button" class="cx-ang" id="cx-ang" aria-describedby="cx-ang-d"><span class="on" data-a="deg">Graus DEG</span><span data-a="rad">Radianos RAD</span></button>
+        <span class="cx-ang-d" id="cx-ang-d">No Bagrut quase sempre são graus</span>
+        <button type="button" class="cx-mic" id="cx-mic" aria-pressed="false" aria-label="Diga o exercício em voz alta">🎤 Diga em voz alta</button>
+      </div>
+      <div class="cx-screen">
+        <label for="cx-in" class="cx-sr">O exercício</label>
+        <input id="cx-in" class="cx-in" type="text" dir="ltr" inputmode="none" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="0" aria-describedby="cx-res">
+        <output class="cx-res" id="cx-res" dir="ltr" aria-live="polite"></output>
+        <div class="cx-extra" id="cx-extra" aria-live="polite"></div>
+      </div>
+      <section class="cx-sheet" id="cx-steps-p" aria-label="Método de resolução" hidden>
+        <h3>📝 Caminho da solução, passo a passo</h3>
+        <ol class="cx-steps" id="cx-steps"></ol>
+        <div class="cx-final" id="cx-final" hidden></div>
+        <div class="cx-keyseq" id="cx-keyseq"></div>
+        <div id="cx-lesson"></div>
+      </section>
+      <div class="cx-why" id="cx-why" aria-live="polite"><b>Toque em uma tecla</b> e veja aqui o que ela faz e onde ela fica na sua calculadora. Você também pode digitar ou dizer uma equação: "2x + 3 = 7", "x² − 5x + 6 = 0", ou duas equações com x e y, separadas por vírgula.</div>
+
+      <div class="cx-keys" id="cx-keys">
+        <button type="button" class="f" data-k="sin(" aria-label="Seno">sin</button>
+        <button type="button" class="f" data-k="cos(" aria-label="Cosseno">cos</button>
+        <button type="button" class="f" data-k="tan(" aria-label="Tangente">tan</button>
+        <button type="button" class="f" data-k="ln(" aria-label="Logaritmo natural">ln</button>
+        <button type="button" class="f" data-k="log(" aria-label="Logaritmo na base 10">log</button>
+
+        <button type="button" class="f" data-k="sin⁻¹(" aria-label="Arco seno, o ângulo a partir do seno">sin⁻¹</button>
+        <button type="button" class="f" data-k="cos⁻¹(" aria-label="Arco cosseno">cos⁻¹</button>
+        <button type="button" class="f" data-k="tan⁻¹(" aria-label="Arco tangente">tan⁻¹</button>
+        <button type="button" class="f" data-k="e^(" aria-label="e elevado a">eˣ</button>
+        <button type="button" class="f" data-k="logb(" aria-label="Logaritmo em qualquer base">log<sub>a</sub>b</button>
+
+        <button type="button" class="f" data-k="√(" aria-label="Raiz quadrada">√</button>
+        <button type="button" class="f" data-k="²" aria-label="Ao quadrado">x²</button>
+        <button type="button" class="f" data-k="^" aria-label="Elevado a">xʸ</button>
+        <button type="button" class="f" data-k="root(" aria-label="Raiz de ordem n">ⁿ√</button>
+        <button type="button" class="f" data-k="⁻¹" aria-label="Um dividido por">x⁻¹</button>
+
+        <button type="button" class="f" data-k="(" aria-label="Abre parênteses">(</button>
+        <button type="button" class="f" data-k=")" aria-label="Fecha parênteses">)</button>
+        <button type="button" class="f" data-k="π" aria-label="Pi">π</button>
+        <button type="button" class="f" data-k="e" aria-label="O número e">e</button>
+        <button type="button" class="f" data-k="C(" aria-label="Número de combinações, n sobre k">nCr</button>
+
+        <button type="button" class="n" data-k="7">7</button>
+        <button type="button" class="n" data-k="8">8</button>
+        <button type="button" class="n" data-k="9">9</button>
+        <button type="button" class="d" data-k="del" aria-label="Apagar um caractere">⌫</button>
+        <button type="button" class="d" data-k="ac" aria-label="Limpar tudo">AC</button>
+
+        <button type="button" class="n" data-k="4">4</button>
+        <button type="button" class="n" data-k="5">5</button>
+        <button type="button" class="n" data-k="6">6</button>
+        <button type="button" class="o" data-k="×" aria-label="Vezes">×</button>
+        <button type="button" class="o" data-k="÷" aria-label="Parcial">÷</button>
+
+        <button type="button" class="n" data-k="1">1</button>
+        <button type="button" class="n" data-k="2">2</button>
+        <button type="button" class="n" data-k="3">3</button>
+        <button type="button" class="o" data-k="+" aria-label="mais">+</button>
+        <button type="button" class="o" data-k="−" aria-label="Menos">−</button>
+
+        <button type="button" class="n" data-k="0">0</button>
+        <button type="button" class="n" data-k="." aria-label="Ponto decimal">.</button>
+        <button type="button" class="f" data-k="Ans" aria-label="Resultado anterior">Ans</button>
+        <button type="button" class="f" data-k="!" aria-label="Fatorial">x!</button>
+        <button type="button" class="eq" data-k="=" aria-label="Igual, calcular">=</button>
+      </div>
+
+      <div class="cx-tools">
+        <label for="cx-fix">Arredondamento:</label>
+        <select id="cx-fix"><option value="-1">Sem arredondamento</option><option value="1">1 casa decimal</option><option value="2" selected>2 casas decimais</option><option value="3">3 casas</option><option value="4">4 casas</option></select>
+        <button type="button" class="linkish" id="cx-say">🔊 Ler em voz alta</button>
+        <button type="button" class="linkish" id="cx-kb" aria-pressed="false">⌨ Teclado do celular</button>
+        <button type="button" class="linkish" id="cx-share">🔗 Compartilhar o exercício</button>
+        <button type="button" class="linkish" id="cx-tobank">📤 Para a coleção de todos</button>
+      </div>
+      <div class="cx-mem" role="group" aria-label="Memória">
+        <span>Memória:</span>
+        <button type="button" data-sto="a" aria-label="Salvar o resultado em A">→A</button><button type="button" data-k="A" aria-label="Inserir A">A</button>
+        <button type="button" data-sto="b" aria-label="Salvar o resultado em B">→B</button><button type="button" data-k="B" aria-label="Inserir B">B</button>
+        <small id="cx-memv" dir="ltr"></small>
+      </div>
+    </div>
+
+
+    <div class="panel cx-hist-p">
+      <div class="cx-hhead"><h3>Histórico</h3><button type="button" class="linkish" id="cx-hclear">Limpar</button></div>
+      <ol class="cx-hist" id="cx-hist"></ol>
+      <p class="note" id="cx-hempty">Seus cálculos aparecerão aqui. Toque em um cálculo para trazê-lo de volta.</p>
+    </div>
+  </section>
+
+  <!-- ===== משוואות ===== -->
+  <section class="cx-pane" id="cx-p-solve" role="tabpanel" aria-labelledby="cx-t-solve" hidden>
+    <div class="panel">
+      <h3>Equação do segundo grau <span dir="ltr">ax² + bx + c = 0</span></h3>
+      <div class="cx-abc">
+        <div class="field"><label for="sq-a">a</label><input id="sq-a" type="text" inputmode="decimal" dir="ltr" value="1"></div>
+        <div class="field"><label for="sq-b">b</label><input id="sq-b" type="text" inputmode="decimal" dir="ltr" value="-5"></div>
+        <div class="field"><label for="sq-c">c</label><input id="sq-c" type="text" inputmode="decimal" dir="ltr" value="6"></div>
+      </div>
+      <button type="button" class="btn btn-gold" id="sq-go">Resolver com passos</button>
+      <ol class="cx-steps" id="sq-out" aria-live="polite"></ol>
+    </div>
+    <div class="panel">
+      <h3>Sistema de duas equações</h3>
+      <div class="cx-sys">
+        <div dir="ltr" class="cx-sysrow"><input id="s-a1" aria-label="Coeficiente de x na primeira equação" value="2" inputmode="decimal">x + <input id="s-b1" aria-label="Coeficiente de y na primeira equação" value="3" inputmode="decimal">y = <input id="s-c1" aria-label="Resultado da primeira equação" value="12" inputmode="decimal"></div>
+        <div dir="ltr" class="cx-sysrow"><input id="s-a2" aria-label="Coeficiente de x na segunda equação" value="1" inputmode="decimal">x + <input id="s-b2" aria-label="Coeficiente de y na segunda equação" value="-1" inputmode="decimal">y = <input id="s-c2" aria-label="Resultado da segunda equação" value="1" inputmode="decimal"></div>
+      </div>
+      <button type="button" class="btn btn-gold" id="sys-go">Resolver com passos</button>
+      <ol class="cx-steps" id="sys-out" aria-live="polite"></ol>
+    </div>
+    <div class="panel">
+      <h3>Qualquer outra equação</h3>
+      <p class="note">Escreva uma equação com x, por exemplo <span dir="ltr">2^x = 10</span> ou <span dir="ltr">sin(x) = 0.5</span>, e a calculadora procura soluções no intervalo que você escolher. Bom para conferir uma solução que você encontrou no caminho.</p>
+      <div class="field"><label for="g-eq">A equação</label><input id="g-eq" type="text" dir="ltr" value="2^x = 10" autocomplete="off" spellcheck="false"></div>
+      <div class="row2">
+        <div class="field"><label for="g-from">De x =</label><input id="g-from" type="text" inputmode="decimal" dir="ltr" value="-10"></div>
+        <div class="field"><label for="g-to">Até x =</label><input id="g-to" type="text" inputmode="decimal" dir="ltr" value="10"></div>
+      </div>
+      <button type="button" class="btn btn-gold" id="g-go">Encontrar soluções</button>
+      <div id="g-out" class="cx-gout" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- ===== גרף ===== -->
+  <section class="cx-pane" id="cx-p-graph" role="tabpanel" aria-labelledby="cx-t-graph" hidden>
+    <div class="panel">
+      <p class="cx-warn">📈 Gráfico apenas para estudo. Não há calculadora gráfica na prova, então o melhor é esboçar à mão primeiro e só depois conferir aqui.</p>
+      <div class="field"><label for="gr-f">y =</label><input id="gr-f" type="text" dir="ltr" value="x^2 - 4x + 3" autocomplete="off" spellcheck="false"></div>
+      <div class="field"><label for="gr-g">Outra função para comparar <span class="opt">(opcional)</span></label><input id="gr-g" type="text" dir="ltr" value="" placeholder="Por exemplo 2x - 3" autocomplete="off" spellcheck="false"></div>
+      <div class="btns"><button type="button" class="btn btn-gold btn-sm" id="gr-go">Plotar</button><button type="button" class="btn btn-line btn-sm" id="gr-in" aria-label="Aproximar">＋</button><button type="button" class="btn btn-line btn-sm" id="gr-out" aria-label="Afastar">－</button><button type="button" class="btn btn-line btn-sm" id="gr-home">Centro</button></div>
+      <div class="cx-cv"><canvas id="gr-cv" width="800" height="600" role="img" aria-label="Gráfico da função"></canvas><div class="cx-tip" id="gr-tip" hidden></div></div>
+      <p class="note">Toque no gráfico para ver um ponto. Arraste para movê-lo.</p>
+      <div id="gr-pts" class="cx-gout" aria-live="polite"></div>
+      <details class="cx-tbl"><summary>Tabela de valores</summary><div id="gr-tbl"></div></details>
+    </div>
+  </section>
+
+  <!-- ===== סטטיסטיקה ===== -->
+  <section class="cx-pane" id="cx-p-stat" role="tabpanel" aria-labelledby="cx-t-stat" hidden>
+    <div class="panel">
+      <h3>Média, mediana e desvio padrão</h3>
+      <div class="field"><label for="st-x">Os dados <span class="opt">(números separados por vírgula ou espaço)</span></label><input id="st-x" type="text" dir="ltr" inputmode="decimal" value="4, 7, 7, 8, 10, 12" autocomplete="off"></div>
+      <div class="field"><label for="st-f">Quantas vezes cada um <span class="opt">(opcional, para uma tabela de frequências)</span></label><input id="st-f" type="text" dir="ltr" inputmode="decimal" placeholder="Por exemplo 2, 5, 3" autocomplete="off"></div>
+      <button type="button" class="btn btn-gold" id="st-go">Calcular com passos</button>
+      <ol class="cx-steps" id="st-out" aria-live="polite"></ol>
+    </div>
+    <div class="panel">
+      <h3>Distribuição normal</h3>
+      <div class="row2">
+        <div class="field"><label for="nm-mu">Média μ</label><input id="nm-mu" type="text" dir="ltr" inputmode="decimal" value="70"></div>
+        <div class="field"><label for="nm-s">Desvio padrão σ</label><input id="nm-s" type="text" dir="ltr" inputmode="decimal" value="10"></div>
+      </div>
+      <div class="field"><label for="nm-t">O que você está procurando?</label><select id="nm-t"><option value="lt">Probabilidade de menor que a</option><option value="gt">Probabilidade de maior que a</option><option value="bt">Probabilidade entre a e b</option><option value="inv">Qual valor corresponde a uma porcentagem dada</option></select></div>
+      <div class="row2">
+        <div class="field"><label for="nm-a" id="nm-al">a</label><input id="nm-a" type="text" dir="ltr" inputmode="decimal" value="85"></div>
+        <div class="field" id="nm-bw" hidden><label for="nm-b">b</label><input id="nm-b" type="text" dir="ltr" inputmode="decimal" value="90"></div>
+      </div>
+      <button type="button" class="btn btn-gold" id="nm-go">Calcular com passos</button>
+      <ol class="cx-steps" id="nm-out" aria-live="polite"></ol>
+    </div>
+    <div class="panel">
+      <h3>Distribuição binomial</h3>
+      <div class="cx-abc">
+        <div class="field"><label for="bn-n">n tentativas</label><input id="bn-n" type="text" dir="ltr" inputmode="numeric" value="10"></div>
+        <div class="field"><label for="bn-p">p sucesso</label><input id="bn-p" type="text" dir="ltr" inputmode="decimal" value="0.3"></div>
+        <div class="field"><label for="bn-k">k sucessos</label><input id="bn-k" type="text" dir="ltr" inputmode="numeric" value="3"></div>
+      </div>
+      <div class="field"><label for="bn-t">O que você está procurando?</label><select id="bn-t"><option value="eq">Exatamente k sucessos</option><option value="le">No máximo k</option><option value="ge">No mínimo k</option></select></div>
+      <button type="button" class="btn btn-gold" id="bn-go">Calcular com passos</button>
+      <ol class="cx-steps" id="bn-out" aria-live="polite"></ol>
+    </div>
+  </section>
+
+  <!-- ===== משולשים ===== -->
+  <section class="cx-pane" id="cx-p-tri" role="tabpanel" aria-labelledby="cx-t-tri" hidden>
+    <div class="panel">
+      <p>Preencha 3 valores que você conhece, pelo menos um deles um lado. A calculadora escolhe entre a lei dos senos, a lei dos cossenos e o teorema de Pitágoras, e mostra cada passo. O ângulo α fica oposto ao lado a, β oposto a b, e γ oposto a c.</p>
+      <div class="cx-tri-in">
+        <div class="field"><label for="tr-a">Lado a</label><input id="tr-a" type="text" dir="ltr" inputmode="decimal" value="7"></div>
+        <div class="field"><label for="tr-b">Lado b</label><input id="tr-b" type="text" dir="ltr" inputmode="decimal" value="5"></div>
+        <div class="field"><label for="tr-c">Lado c</label><input id="tr-c" type="text" dir="ltr" inputmode="decimal" value=""></div>
+        <div class="field"><label for="tr-A">Ângulo α°</label><input id="tr-A" type="text" dir="ltr" inputmode="decimal" value=""></div>
+        <div class="field"><label for="tr-B">Ângulo β°</label><input id="tr-B" type="text" dir="ltr" inputmode="decimal" value=""></div>
+        <div class="field"><label for="tr-C">Ângulo γ°</label><input id="tr-C" type="text" dir="ltr" inputmode="decimal" value="60"></div>
+      </div>
+      <div class="btns"><button type="button" class="btn btn-gold" id="tr-go">Resolver o triângulo</button><button type="button" class="btn btn-line btn-sm" id="tr-clr">Limpar</button></div>
+      <div id="tr-out" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- ===== מרוכבים ווקטורים (5 יח"ל) ===== -->
+  <section class="cx-pane" id="cx-p-cv" role="tabpanel" aria-labelledby="cx-t-cv" hidden>
+    <div class="panel">
+      <h3>Números complexos</h3>
+      <div class="row2">
+        <div class="field"><label for="z-1">z₁</label><input id="z-1" type="text" dir="ltr" value="3+4i" autocomplete="off"></div>
+        <div class="field"><label for="z-2">z₂</label><input id="z-2" type="text" dir="ltr" value="1-2i" autocomplete="off"></div>
+      </div>
+      <div class="field"><label for="z-n">Potência n <span class="opt">(para z₁ⁿ por De Moivre)</span></label><input id="z-n" type="text" dir="ltr" inputmode="numeric" value="3"></div>
+      <button type="button" class="btn btn-gold" id="z-go">Calcular com passos</button>
+      <ol class="cx-steps" id="z-out" aria-live="polite"></ol>
+    </div>
+    <div class="panel">
+      <h3>Vetores</h3>
+      <div class="row2">
+        <div class="field"><label for="v-1">u</label><input id="v-1" type="text" dir="ltr" value="(1, 2, 2)" autocomplete="off"></div>
+        <div class="field"><label for="v-2">v</label><input id="v-2" type="text" dir="ltr" value="(2, -1, 2)" autocomplete="off"></div>
+      </div>
+      <button type="button" class="btn btn-gold" id="v-go">Calcular com passos</button>
+      <ol class="cx-steps" id="v-out" aria-live="polite"></ol>
+    </div>
+  </section>
+
+  <!-- ===== מאגר של כולם ===== -->
+  <section class="cx-pane" id="cx-p-bank" role="tabpanel" aria-labelledby="cx-t-bank" hidden>
+    <div class="panel">
+      <p>Exercícios compartilhados por estudantes, para praticar e conferir. Qualquer pessoa pode adicionar um: calcule um exercício e toque em <b>"📤 Para a coleção de todos"</b>. Só o exercício é compartilhado, sem nome, e a resposta é recalculada no seu aparelho, então ela está sempre correta. Algo inadequado? Toque em 🚩 e, depois de algumas denúncias, ele é retirado.</p>
+      <div class="row2">
+        <div class="field"><label for="bk-topic-f">Tema</label><select id="bk-topic-f"></select></div>
+        <div class="field"><label for="bk-sort">Ordem</label><select id="bk-sort"><option value="new">Mais recentes</option><option value="top">Favoritos</option></select></div>
+      </div>
+      <label class="cx-chk"><input type="checkbox" id="bk-mine"> Só das minhas unidades</label>
+      <p class="note" id="bk-count"></p>
+      <div class="cx-bklist" id="bk-list"></div>
+    </div>
+    <div class="panel" id="bk-admin" hidden></div>
+  </section>
+
+  <!-- ===== במחשבון שלכם ===== -->
+  <section class="cx-pane" id="cx-p-guide" role="tabpanel" aria-labelledby="cx-t-guide" hidden>
+    <div class="panel">
+      <p>Veja como fazer as operações comuns no Bagrut em uma calculadora científica. A maioria dos estudantes usa uma Casio (Casio fx-82 / fx-991), e também há a Texas Instruments. As teclas podem variar um pouco entre os modelos, então vale testar uma vez em casa, antes da prova.</p>
+      <div class="cx-model" role="group" aria-label="Tipo de calculadora">
+        <button type="button" data-m="es" class="on">Casio ES / fx-82MS</button><button type="button" data-m="ex">Casio ClassWiz</button><button type="button" data-m="ti">Texas TI-30</button>
+      </div>
+      <div class="cx-guide" id="cx-guide"></div>
+    </div>
+  </section>
+
+  <!-- ===== טעויות נפוצות ===== -->
+  <section class="cx-pane" id="cx-p-err" role="tabpanel" aria-labelledby="cx-t-err" hidden>
+    <div class="panel">
+      <p>Esses erros custam pontos até para estudantes que dominam a matéria. Cada um tem um botão "Experimente", que insere o exercício na calculadora para você ver a diferença por conta própria.</p>
+      <div class="cx-errs" id="cx-errs"></div>
+    </div>
+  </section>
+
+  <p class="local-note">🔒 Sem cadastro. O histórico fica salvo só neste celular.</p>
+  <div class="mx-support"><p>💛 A calculadora e as ferramentas de estudo são grátis e levaram muitas horas de trabalho. Se elas ajudarem você, pode apoiar o projeto para que continue, mesmo com um valor pequeno.</p><a class="btn btn-line btn-sm" href="/kelim/pt/#litmoch" data-support="1" onclick="window.toolUsed&&window.toolUsed('machshevon',{action:'support_click'})">Apoie o projeto</a></div>
+  <div class="btns c cx-more"><a class="btn btn-line btn-sm" href="/limudim/matematika/pt/">➗ Para praticar contas passo a passo</a><a class="btn btn-line btn-sm" href="/limudim/machshevon-ragil/pt/">🧮 Calculadora comum e simples</a></div>
+  <div class="share-row"><a class="btn btn-gold btn-sm" href="#" data-share-tool="wa" data-text="Calculadora Bagrut (em hebraico): grande e clara. Grátis" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar para um amigo pelo WhatsApp</a></div>
+  <p class="disclaimer"><a class="gold" href="/limudim/pt/">Todas as ferramentas de estudo</a> · Grátis · Sem cadastro</p>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Uma calculadora científica que ensina, e não só calcula</h2>
+  <p>A calculadora é para quem estuda para a prova de matemática do Bagrut, e para quem precisa de uma calculadora científica grande e clara no celular. Cada tecla que você aperta ganha uma explicação em palavras: o que ela faz e onde encontrar em uma calculadora científica comum. O cálculo é dividido em passos, e você também pode dizer o exercício em voz alta e ouvir a resposta.</p>
+  <h3>O que contém</h3>
+  <p>Uma calculadora com modo graus ou radianos em destaque, arredondamento para o número de casas escolhido, memória e histórico. Na aba de equações, você escreve uma equação, ou duas equações com x e y, e recebe a solução com os passos. Há também abas para estatística, triângulos, números complexos e vetores, e um gráfico para estudo. A aba "Erros comuns" explica o que é mais fácil de errar na calculadora, e o modo prova deixa só uma calculadora científica e um cronômetro, como no dia da prova.</p>
+  <p>Importante lembrar: na prova de Bagrut você usa a sua própria calculadora científica, e celulares não são permitidos. Então esta calculadora serve para aprender e praticar em casa. A aba "Na sua calculadora" mostra as teclas de cada operação em uma calculadora comum, para que no dia da prova suas mãos já saibam o que fazer.</p>
+  <p>Só precisa de soma, subtração, multiplicação, divisão e porcentagens? <a class="gold" href="/limudim/machshevon-ragil/pt/">A calculadora básica</a> é mais simples e limpa.</p>
+  <h3>Para pais e professores</h3>
+  <p>Um pai ou mãe que não lembra como calcular um seno ou uma média pode revisar a explicação de cada tecla com o filho. Professores podem projetar a calculadora em aula, compartilhar um exercício por link e revisar erros comuns com os alunos antes de uma prova. E na aba "Coleção de todos" você vê exercícios que outros estudantes compartilharam e pode testá-los por conta própria.</p>
+  <p>Quer resolver sozinho com cada passo conferido? Há um caderno que confere cada linha. Travou em um problema de texto inteiro? O solucionador dá a resolução completa. Tudo grátis e sem cadastro.</p>
+<h3>Calculadora científica com frações</h3>
+  <p>Quando o resultado é uma fração simples, a calculadora também mostra como fração: 0,375 aparece também como 3/8, e 1÷3 aparece como 1/3, não só como 0,3333. É assim que você trabalha na prova do Bagrut, que muitas vezes pede uma resposta exata. Você também pode digitar uma fração diretamente usando o sinal de divisão, por exemplo (3/4 + 2/5) × 10, e a calculadora mantém a ordem correta das operações.</p>
+  <h3>Calculadora científica online como a Casio</h3>
+  <p>As teclas e a disposição são feitas como uma calculadora científica Casio (fx-82 e fx-991), que a maioria dos estudantes em Israel usa no Bagrut. A aba "Na sua calculadora" tem um guia: como fazer cada operação em uma Casio ES, uma Casio ClassWiz e uma Texas Instruments TI-30, então o que você treinou aqui vale direto para a sua calculadora real na prova.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Perguntas e respostas</h2>
+  <details><summary>Posso usar esta calculadora na prova do Bagrut?</summary><p>Não. Na prova só é permitida uma calculadora científica sem gráficos, e celulares não são permitidos. Esta calculadora serve para estudar em casa e mostra como fazer cada operação na sua própria calculadora.</p></details>
+  <details><summary>A calculadora resolve equações?</summary><p>Sim. Digite ou diga uma equação, por exemplo x² − 5x + 6 = 0, ou duas equações com x e y, e você recebe a solução com os passos.</p></details>
+  <details><summary>Qual é a diferença entre graus e radianos?</summary><p>São duas formas de medir um ângulo. Na prova do Bagrut quase sempre se trabalha em graus. Aqui o modo aparece em destaque na tela para você não errar.</p></details>
+  <details><summary>A calculadora é grátis?</summary><p>Sim. Grátis, sem cadastro e sem anúncios.</p></details>
+  <details><summary>Ela é parecida com uma calculadora científica Casio?</summary><p>As teclas e as operações são parecidas com as das calculadoras científicas que os estudantes usam no Bagrut, como a Casio fx-82 e a fx-991. Ao lado de cada operação há uma explicação de como fazê-la na sua própria calculadora.</p></details>
+  <details><summary>Também posso usar como calculadora comum?</summary><p>Sim. Soma, subtração, multiplicação, divisão e porcentagens funcionam como em uma calculadora comum, com teclas grandes e claras, também no celular.</p></details>
+  <details><summary>A calculadora trabalha com frações?</summary><p>Sim. Quando o resultado é uma fração simples, a calculadora também mostra como fração (por exemplo 3/8), e você pode digitar frações usando o sinal de divisão.</p></details>
+</section>
+<!--/seo-txt-->

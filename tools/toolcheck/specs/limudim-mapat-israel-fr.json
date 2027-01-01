@@ -1,0 +1,13 @@
+{
+ "page": "/limudim/mapat-israel/fr/",
+ "steps": [
+  {
+   "click": ".g109-list button >> nth=0"
+  }
+ ],
+ "expect": {
+  "selector": ".g109-info",
+  "contains": "Métula: La localité la plus au nord du pays,"
+ },
+ "timeout": 30
+}

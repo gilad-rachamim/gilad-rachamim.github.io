@@ -1,0 +1,19 @@
+{
+ "page": "/bait/shabat/pt/",
+ "inherit": false,
+ "steps": [
+  {
+   "fill": "#sh-a",
+   "value": "4"
+  },
+  {
+   "fill": "#sh-k",
+   "value": "2"
+  }
+ ],
+ "expect": {
+  "selector": "#sh-sum",
+  "contains": "6 pessoas (4 adultos, 2 crianças)"
+ },
+ "timeout": 20
+}

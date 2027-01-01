@@ -89,7 +89,7 @@
       var sum = s.reduce(function (x, y) { return x + y; }, 0), cnt = {}, best = 0, modes = [];
       s.forEach(function (x) { cnt[x] = (cnt[x] || 0) + 1; if (cnt[x] > best) best = cnt[x]; });
       Object.keys(cnt).forEach(function (k) { if (cnt[k] === best && best > 1) modes.push(k); });
-      show(out, "g17-yes", '<p class="g17-big">Mediana: ' + fmt(md) + "</p><p>Média: " + fmt(sum / n) + " · Quantidade: " + n + " · Mínimo: " + fmt(s[0]) + " · Máximo: " + fmt(s[n - 1]) + " · Moda: " + (modes.length ? modes.join(", ") : "ninguna") + "</p><p>Lista ordenada: " + s.slice(0, 40).map(fmt).join(", ") + (n > 40 ? " ..." : "") + "</p><p>" + how + "</p>");
+      show(out, "g17-yes", '<p class="g17-big">Mediana: ' + fmt(md) + "</p><p>Média: " + fmt(sum / n) + " · Quantidade: " + n + " · Mínimo: " + fmt(s[0]) + " · Máximo: " + fmt(s[n - 1]) + " · Moda: " + (modes.length ? modes.join(", ") : "nenhuma") + "</p><p>Lista ordenada: " + s.slice(0, 40).map(fmt).join(", ") + (n > 40 ? " ..." : "") + "</p><p>" + how + "</p>");
     }
     modeSwitch(root, run);
   }

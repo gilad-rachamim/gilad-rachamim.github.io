@@ -1,0 +1,249 @@
+<!--meta {
+ "site": "limudim",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "dapim_en",
+ "title": "Free Math Worksheets: Grade 2 to Bagrut | Study Tools",
+ "description": "Printable math worksheets, free, no sign-up: pick a grade, topic and class minutes for a lesson or review sheet with answers. 50 topics, up to Bagrut.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/limudim-dapim.css\"><link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Are the worksheets free?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Free, with no sign-up, and you can print as many sheets as you like.\"}}, {\"@type\": \"Question\", \"name\": \"Which grades have worksheets?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"There are 50 topics, from the elementary school times tables to bagrut (matriculation) topics at the 3, 4 and 5 unit levels.\"}}, {\"@type\": \"Question\", \"name\": \"Is there an answer key?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. You can attach a teacher's answer key on a separate page.\"}}, {\"@type\": \"Question\", \"name\": \"Can I send the worksheet to students without printing?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Every worksheet has a digital version with hints and a simple calculator, and you send it to the class with a link.\"}}, {\"@type\": \"Question\", \"name\": \"Are there 1st grade arithmetic worksheets?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes, there is a separate page for 1st grade with addition and subtraction. The generator here starts at 2nd grade and goes up to the bagrut.\"}}]}</script>",
+ "foot": "<script src=\"/assets/vendor/qrcodejs/qrcode-1.0.0.min.js\"></script><script type=\"text/mx\" src=\"/assets/limudim-math-en.js\"></script><script type=\"text/mx\" src=\"/assets/limudim-dapim-en.js\"></script><script>(function(){var a=document.getElementById('dp-app'),shown,L='The page could not load. Check your connection and reload the page.',W='The page could not load. Check your connection and reload the page.';function fail(t){if(shown)return;shown=1;var p=document.createElement('p');p.className='panel';p.setAttribute('role','alert');p.setAttribute('data-mxerr','');p.textContent=t;a.insertBefore(p,a.firstChild)}[].forEach.call(document.querySelectorAll('script[type=\"text/mx\"]'),function(t){var s=document.createElement('script'),m=/limudim-math-/.test(t.getAttribute('src'));s.src=t.getAttribute('src');s.async=false;if(m){s.onerror=function(){fail(L)};s.onload=function(){if(!window.MX)fail(L);else{var x=a.querySelector('[data-mxerr]');if(x)x.remove()}}}document.body.appendChild(s)});setTimeout(function(){if(!window.MX)fail(W)},20000)})()</script>",
+ "og_title": "Math Worksheet Generator – Print and Digital",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Worksheet Generator",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero no-print" id="dp-hero">
+  <h1>Arithmetic and Math Worksheets: Printable Generator</h1>
+  <p class="sub">For teachers who need to leave a worksheet for the class. Choose a grade, a topic and how many minutes you have, and get a designed printable worksheet, plus a link to a digital worksheet with guidance, hints and a simple calculator.</p>
+</header>
+
+<div id="mx-data" hidden></div>
+
+<div class="tool" id="dp-app">
+  <!-- המסך של המורה -->
+  <div id="dp-build" class="no-print">
+    <form class="panel dp-form" id="dp-form" autocomplete="off">
+      <section class="dp-ai" id="dp-ai" aria-labelledby="dp-ai-h">
+        <h2 class="dp-h" id="dp-ai-h">✨ The easiest way: describe the worksheet you need in your own words</h2>
+        <p class="note">Type or record, the way you'd tell a coworker. A short request ("8th grade, review of equations, 45 minutes") gives you 3 ready worksheets to choose from. A detailed description (what to explain, in what order, which tables, diagrams and exercises) gives you a worksheet built exactly to it, section by section, with an answer sheet.</p>
+        <label for="dp-ai-t" class="sr-only">Describe the worksheet in your own words</label>
+        <textarea id="dp-ai-t" rows="4" maxlength="3000" placeholder="For example: 8th grade, review of equations before the test, I have 45 minutes. The class is struggling, so lots of help, plus a few multiple-choice questions. A colorful worksheet."></textarea>
+        <div class="btns">
+          <button class="btn btn-gold" type="button" id="dp-ai-go">✨ Suggest worksheets</button>
+          <button class="btn btn-line" type="button" id="dp-ai-mic" aria-pressed="false">🎤 Record instead of typing</button>
+        </div>
+        <p class="note" id="dp-ai-mic-note" hidden></p>
+        <div id="dp-ai-daf" aria-live="polite"></div>
+        <div id="dp-ai-res" aria-live="polite"></div>
+      </section>
+
+      <h2 class="dp-h">1. What you're teaching</h2>
+      <div class="dp-row">
+        <label>Subject
+          <select id="dp-subj">
+            <option value="math">Math</option>
+            <option value="" disabled>English (coming soon)</option>
+            <option value="" disabled>Hebrew language (coming soon)</option>
+          </select>
+        </label>
+        <label>Grade
+          <select id="dp-grade"></select>
+        </label>
+        <label id="dp-units-w" hidden>Study units
+          <select id="dp-units"><option value="3">3 units</option><option value="4">4 units</option><option value="5">5 units</option></select>
+        </label>
+      </div>
+      <label>Topic
+        <select id="dp-topic"></select>
+      </label>
+      <label class="dp-chk"><input type="checkbox" id="dp-all"> Show all topics, from all grades</label>
+      <p class="note" id="dp-topic-note">Showing the topics for the grade you chose, along with topics from the year before (for review) and the year after (for advanced students).</p>
+
+      <div class="dp-row">
+        <label>Add another topic to the same worksheet (optional)<select id="dp-x1"></select></label>
+        <label>Another topic (optional)<select id="dp-x2"></select></label>
+      </div>
+      <p class="note">Mixed worksheet: the questions alternate between topics, and each question is labeled with its topic. Good for review before a test.</p>
+
+      <h2 class="dp-h">2. Which worksheet</h2>
+      <div class="dp-kinds" role="group" aria-label="Worksheet type">
+        <button type="button" data-kind="h" aria-pressed="true"><b>📘 Lesson worksheet</b><span>A new topic. Short explanations throughout the worksheet, a step-by-step guided exercise, followed by practice.</span></button>
+        <button type="button" data-kind="z" aria-pressed="false"><b>🔁 Review worksheet</b><span>A topic already learned. A short reminder at the top, and practice that gradually gets harder.</span></button>
+      </div>
+      <div class="dp-row">
+        <label>How many minutes the class has
+          <select id="dp-min">
+            <option value="10">10 minutes</option><option value="15">15 Dakot</option><option value="20">20 minutes</option>
+            <option value="30" selected>30 minutes</option><option value="45">45 minutes (one period)</option><option value="60">60 minutes</option><option value="90">90 minutes (double period)</option>
+          </select>
+        </label>
+        <label>Level
+          <select id="dp-lv"><option value="1">Basic</option><option value="2" selected>Regular</option><option value="3">Challenging</option></select>
+        </label>
+        <label>How much help the worksheet has
+          <select id="dp-help">
+            <option value="2">Lots of help: every exercise is guided step by step</option>
+            <option value="1" selected>Regular help: guidance at first, then on their own</option>
+            <option value="0">No help: questions only, like a quiz</option>
+          </select>
+        </label>
+      </div>
+      <p class="note" id="dp-help-note"></p>
+
+      <h2 class="dp-h">3. Reminders of earlier topics</h2>
+      <p class="note">Up to three short questions from topics already learned are mixed in among the worksheet's questions. This way students review the material without even noticing. Each reminder has a hint and a link to a short lesson on the topic.</p>
+      <div class="dp-row" id="dp-revs">
+        <label>Reminder 1<select id="dp-r1"></select></label>
+        <label>Reminder 2<select id="dp-r2"></select></label>
+        <label>Reminder 3<select id="dp-r3"></select></label>
+      </div>
+
+      <h2 class="dp-h">4. My own questions (optional)</h2>
+      <p class="note">Want to add a question you wrote yourself? A word problem, a thinking question, or an exercise from the textbook. It will appear at the end of the worksheet, and its time is counted in the total. If you also write wrong answers, the question becomes multiple choice. Up to 20 questions.</p>
+      <p class="dp-imp" id="dp-imp" hidden></p>
+      <div id="dp-own"></div>
+      <p class="note" id="dp-own-n"></p>
+      <div class="btns"><button class="btn btn-line btn-sm" type="button" id="dp-own-add">＋ Add my own question</button><button class="btn btn-line btn-sm" type="button" id="dp-bank-open">💡 5 suggested questions to choose from</button></div>
+      <div class="dp-bank" id="dp-bank" hidden>
+        <h3 class="dp-sug-h">💡 Suggested questions: check the ones that fit and add them to the worksheet</h3>
+        <p class="note">Choose a topic and get 5 questions to pick from. Not a fit? "5 more". Once added, you can edit any question just like one you wrote yourself. Some topics also have multiple-choice questions from the bank of <a class="gold" href="/kelim/chashiva/kita/en/">Kita Mesacheket</a>, which were checked twice.</p>
+        <div class="dp-row"><label>Topic<select id="dp-bank-t"></select></label><label>Level<select id="dp-bank-lv"><option value="1">Basic</option><option value="2" selected>Regular</option><option value="3">Challenging</option></select></label></div>
+        <fieldset class="dp-sug" id="dp-sug" aria-live="polite"><legend class="sr-only">Suggested questions</legend></fieldset>
+        <div class="btns"><button class="btn btn-gold btn-sm" type="button" id="dp-bank-go">＋ Add checked questions to the worksheet</button><button class="btn btn-line btn-sm" type="button" id="dp-bank-more">🔄 5 more</button><button class="btn btn-line btn-sm" type="button" id="dp-bank-allq">Select all</button></div>
+        <p class="note" id="dp-bank-msg" aria-live="polite"></p>
+      </div>
+      <label class="dp-chk"><input type="checkbox" id="dp-only"> Only my questions, with no exercises from the generator (for example, when bringing in questions from Kita Mesacheket)</label>
+
+      <h2 class="dp-h">5. Design</h2>
+      <div class="dp-row">
+        <label>Small heading (optional)
+          <input type="text" id="dp-title" maxlength="40" placeholder="For example: Class 9-2 · Teacher Rachel">
+        </label>
+        <label>Sheet style
+          <select id="dp-style"><option value="lavan">White, saves ink</option><option value="zayit">Olive green</option><option value="klaf">Parchment</option><option value="tzivoni">Colorful and cheerful</option></select>
+        </label>
+        <label>Font size
+          <select id="dp-font"><option value="0">Normal</option><option value="1">Large (accessible)</option></select>
+        </label>
+      </div>
+      <fieldset class="dp-opts"><legend>What will appear on the page</legend>
+        <label class="dp-chk"><input type="checkbox" id="dp-o-time" checked> Estimated time next to each question</label>
+        <label class="dp-chk"><input type="checkbox" id="dp-o-stars" checked> Stars to color in</label>
+        <label class="dp-chk"><input type="checkbox" id="dp-o-bonus" checked> Challenge question for fast finishers</label>
+        <label class="dp-chk"><input type="checkbox" id="dp-o-feel" checked> "How did I feel?" at the end</label>
+        <label class="dp-chk"><input type="checkbox" id="dp-o-grid" checked> Grid space for calculations</label>
+        <label class="dp-chk"><input type="checkbox" id="dp-o-qr" checked> Scannable code for the digital worksheet</label>
+        <label class="dp-chk"><input type="checkbox" id="dp-key" checked> Teacher's answer key (separate page)</label>
+      </fieldset>
+    </form>
+
+    <div class="panel dp-out">
+      <p class="dp-sum" id="dp-sum" aria-live="polite"></p>
+      <div class="btns">
+        <button class="btn btn-gold" type="button" id="dp-print">🖨 Print</button>
+        <button class="btn btn-gold" type="button" id="dp-pdf">📄 PDF for a WhatsApp group</button>
+        <a class="btn btn-line dp-noai" id="dp-open" href="#" target="_blank" rel="noopener">👁 Open the digital worksheet</a>
+      </div>
+      <div class="dp-pdfbox" id="dp-pdfbox" hidden>
+        <p id="dp-pdfmsg" aria-live="polite"></p>
+        <div class="btns">
+          <button class="btn btn-gold" type="button" id="dp-pdf-share" hidden>📤 Send the PDF (WhatsApp, group, email)</button>
+          <a class="btn btn-line" id="dp-pdf-dl" href="#" download>⬇️ Download the PDF</a>
+        </div>
+      </div>
+      <div class="btns dp-noai">
+        <button class="btn btn-line btn-sm" type="button" id="dp-share" hidden>📤 Share a link</button>
+        <a class="btn btn-line btn-sm" id="dp-wa" href="#" target="_blank" rel="noopener">📲 Send to the class on WhatsApp</a>
+        <button class="btn btn-line btn-sm" type="button" id="dp-copy">🔗 Copy link</button>
+        <button class="btn btn-line btn-sm" type="button" id="dp-new">🎲 Different exercises</button>
+      </div>
+      <p class="note dp-noai">The link opens the exact same worksheet for students, with the same numbers, in a digital version: instant checking, hints, and a simple calculator that helps with the arithmetic without solving the problem for them. At the end they send you a summary on WhatsApp.</p>
+    </div>
+    <h2 class="dp-h dp-prevh">This is how the printed page will look</h2>
+  </div>
+
+  <div id="dp-paper"></div>
+
+  <!-- המסך של התלמידים -->
+  <div id="dp-digital" hidden></div>
+
+  <div class="no-print" id="dp-foot">
+    <div class="panel">
+      <h3>What you get on every worksheet</h3>
+      <ol class="mx-how">
+        <li><b>Length based on your time.</b> The worksheet fills with questions up to the number of minutes you chose, and next to each question it says roughly how long it takes.</li>
+        <li><b>New material or review.</b> On a new-material worksheet, explanations are woven between the questions and the first exercises are guided. A review worksheet has a short reminder and more practice.</li>
+        <li><b>Review without even noticing.</b> Short questions on earlier topics, with an upside-down hint at the bottom of the page and a scannable code leading to a short lesson.</li>
+        <li><b>A worksheet that encourages.</b> Stars to color in, a challenge question for fast finishers, and a short "How did I feel?" question at the end.</li>
+        <li><b>Digital and accessible.</b> The same worksheet on a phone or computer: step by step, explanations read aloud, and a calculator with large keys.</li>
+      </ol>
+    </div>
+    <div class="panel dp-idea">
+      <h3>💡 Teachers: how can this tool be better?</h3>
+      <p>You know your class best. Is a topic missing? Would you like another question type, room for your own question, another design? Every suggestion, small or large, goes on my list, and I build what you ask for.</p>
+      <label for="dp-idea">My suggestion</label>
+      <textarea id="dp-idea" rows="3" maxlength="600" placeholder="For example: let me add my own question at the end of the worksheet"></textarea>
+      <div class="btns"><a class="btn btn-gold" id="dp-idea-wa" href="https://wa.me/972584049049" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Send me the suggestion (WhatsApp)</a></div>
+    </div>
+    <div class="panel dp-idea">
+      <h3>🎁 Want a personal tool, just for your class?</h3>
+      <p>A duty roster, a group generator, a tracking sheet, a lesson-opening game, something that saves you ten minutes a day. <b>Even if it sounds small or silly to you, to me it's huge.</b> Write me what would make things easier for you, and I'll build it. Free.</p>
+      <label for="dp-ishi">What I wish I had</label>
+      <textarea id="dp-ishi" rows="3" maxlength="600" placeholder="For example: a tool that picks a student at random to answer, without repeating the same one"></textarea>
+      <div class="btns"><a class="btn btn-gold" id="dp-ishi-wa" href="https://wa.me/972584049049" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Request a personal tool (WhatsApp)</a></div>
+      <span class="sig">Gilad Rachamim</span>
+    </div>
+    <section class="k-sec" aria-labelledby="dp-od-h">
+      <h2 id="dp-od-h">🧰 More tools to help you in class</h2>
+      <div class="lcards">
+        <a href="/limudim/machberet/kita/en/"><span class="em" aria-hidden="true">👩‍🏫</span><b>Homework in the notebook</b><span class="d">Give the class a few exercises and see in real time who solved them and who is stuck.</span></a>
+        <a href="/kelim/chashiva/kita/en/"><span class="em" aria-hidden="true">🏆</span><b>Kita Mesacheket</b><span class="d">A class points board, with prizes and certificates chosen by the teacher.</span></a>
+        <a href="/limudim/kahoot/en/"><span class="em" aria-hidden="true">🎯</span><b>Quizzes for Kahoot</b><span class="d">A ready-made quiz by topic, in a file that imports straight into Kahoot.</span></a>
+        <a href="/limudim/batei-sefer/en/"><span class="em" aria-hidden="true">🏫</span><b>All teacher tools</b><span class="d">The full page for schools and teachers, with all the classroom tools in one place.</span></a>
+      </div>
+    </section>
+    <p class="local-note">🔒 No sign-up. We don't store anything about students. Progress is saved only on their own device.</p>
+    <p class="note" style="text-align:center">Topics are assigned to grades according to the standard curriculum. Each grade shows its own topics and those of the year before and after, and checking "Show all topics" lets you choose any topic. Is a topic or subject missing? <a class="gold" href="/kelim/bakasha/en/">Tell me</a>, and I'll add it.</p>
+    <div class="share-row"><a class="btn btn-gold btn-sm" href="#" data-share-tool="wa" data-text="Free math worksheet generator: new-material or review sheets, printable and digital, by grade and by how many minutes you have" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Send to the teacher on WhatsApp</a></div>
+    <p class="disclaimer"><a class="gold" href="/limudim/batei-sefer/en/">For schools and teachers</a> · <a class="gold" href="/limudim/en/">All study tools</a> · Free · No sign-up</p>
+  </div>
+
+  <!-- מחשבון פשוט -->
+  <div class="dc-box no-print" id="dc-box" role="dialog" aria-label="Simple calculator" hidden>
+    <div class="dc-bar"><b>🧮 Simple calculator</b><button class="linkish" type="button" id="dc-x">Close ✕</button></div>
+    <div class="dc-disp" dir="ltr"><div id="dc-expr" aria-label="The exercise"></div><output id="dc-res" aria-live="polite"></output></div>
+    <div class="dc-keys" id="dc-keys" dir="ltr"></div>
+    <p class="note">The calculator only helps with arithmetic: addition, subtraction, multiplication, division, squares and square roots. You work out the method yourself 💪</p>
+  </div>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Arithmetic and math worksheets for teachers and parents</h2>
+  <p>The generator was built for teachers who need to leave a worksheet for their class, for substitutes walking into a lesson unprepared, and for parents who want a practice sheet for their child at home. Instead of searching for a ready-made sheet that doesn't quite fit, you build one for your grade, topic and available time.</p>
+  <h3>How to build a worksheet</h3>
+  <p>Choose a grade and topic, and in high school also the number of units. You can combine one or two more topics on the same sheet, to review before a test. Choose the type of worksheet: a new-material sheet for a new topic, with short explanations and a guided exercise, or a review sheet for a topic already studied. Choose how many minutes the class has, from ten minutes to a double lesson, the level, and how much help the sheet will give. You can add short reminders from earlier topics, and questions you wrote yourself.</p>
+  <h3>Printing, digital worksheet and answer key</h3>
+  <p>The worksheet is designed and ready to print or save as a PDF, in several styles and in regular or large type. You can add an estimated time next to each question, a challenge question for fast finishers, grid space for calculations, and a teacher's answer key on a separate page. Every worksheet also has a digital version with step-by-step guidance, hints and a simple calculator, and you can send it to the class on WhatsApp.</p>
+  <h3>For parents</h3>
+  <p>Parents can print a short ten- or fifteen-minute review sheet on the topic their child is studying now, and check it with the answer key. The exercises are generated anew each time, so you can print a different sheet every day. All free and with no sign-up.</p>
+  <h2>Arithmetic worksheets for elementary school</h2>
+  <p>Grades 2 through 6 have worksheets on topics such as the times tables, long division, order of operations, fractions, decimals, area and perimeter, and percentages. Choose a level: basic, regular or challenging, and how much help the sheet will give, from a step-by-step guided exercise to a sheet with no help, like a quiz. The length of the sheet is set by the time you chose, from ten minutes to a double lesson.</p>
+  <p>And to end a lesson with a game: <a class="gold" href="/kelim/chashiva/bingo/yeladim/en/">printable bingo for kids</a>, with pictures or numbers.</p>
+<p><a class="gold" href="/limudim/dapim/kita-alef/en/">1st grade worksheets</a></p>
+<p>See also: <a class="gold" href="/limudim/dapim/gan-chova/en/">Kindergarten worksheet</a></p>
+<p>See also: <a class="gold" href="/limudim/anglit/kita-bet/en/">2nd Grade English</a> · <a class="gold" href="/limudim/anglit/kita-dalet/en/">4th Grade English</a> · <a class="gold" href="/limudim/anglit/kita-hey/en/">5th Grade English</a> · <a class="gold" href="/limudim/anglit/kita-vav/en/">6th Grade English</a> · <a class="gold" href="/limudim/cheshbon-kita-gimel/en/">3rd Grade Math</a></p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>Are the worksheets free?</summary><p>Yes. Free, with no sign-up, and you can print as many sheets as you like.</p></details>
+  <details><summary>Which grades have worksheets?</summary><p>There are 50 topics, from the elementary school times tables to bagrut (matriculation) topics at the 3, 4 and 5 unit levels.</p></details>
+  <details><summary>Is there an answer key?</summary><p>Yes. You can attach a teacher's answer key on a separate page.</p></details>
+  <details><summary>Can I send the worksheet to students without printing?</summary><p>Yes. Every worksheet has a digital version with hints and a simple calculator, and you send it to the class with a link.</p></details>
+  <details><summary>Are there 1st grade arithmetic worksheets?</summary><p>Yes, there is a separate page for 1st grade with addition and subtraction. The generator here starts at 2nd grade and goes up to the bagrut.</p></details>
+</section>
+<!--/seo-txt-->

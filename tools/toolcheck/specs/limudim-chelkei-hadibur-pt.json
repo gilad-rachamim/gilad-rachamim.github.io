@@ -1,0 +1,13 @@
+{
+ "page": "/limudim/chelkei-hadibur/pt/",
+ "steps": [
+  {
+   "click": "button[data-part=\"noun\"]"
+  }
+ ],
+ "expect": {
+  "selector": ".g109h-info",
+  "contains": "Substantivo: Palavra que se refere a uma"
+ },
+ "timeout": 30
+}

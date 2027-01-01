@@ -22,7 +22,8 @@
     "matches_en": "load the tool",
     "matches_es": "No se pudo cargar",
     "matches_fr": "Impossible de charger",
-    "matches_ru": "Не получилось загрузить"
+    "matches_ru": "Не получилось загрузить",
+    "matches_pt": "carregar a ferramenta"
    },
    "within": 60
   }

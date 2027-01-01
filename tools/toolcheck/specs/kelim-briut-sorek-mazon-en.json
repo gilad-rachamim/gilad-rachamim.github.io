@@ -1,0 +1,41 @@
+{
+ "page": "/kelim/briut/sorek-mazon/en/",
+ "inherit": false,
+ "mock": [
+  {
+   "url": "*world.openfoodfacts.org/*",
+   "json": {
+    "status": 1,
+    "product": {
+     "code": "7290000066318",
+     "product_name": "Test Snack 123",
+     "brands": "Osem"
+    }
+   }
+  }
+ ],
+ "steps": [
+  {
+   "fill": "#sm-code",
+   "value": "7290000066318"
+  },
+  {
+   "click": "#sm-form [type=submit]"
+  }
+ ],
+ "expect": {
+  "selector": "#sm-res",
+  "contains": "Test Snack 123"
+ },
+ "timeout": 30,
+ "heavy": [
+  {
+   "block": "*world.openfoodfacts.org/*",
+   "error": {
+    "selector": "#sm-info",
+    "matches_en": "The database is busy"
+   },
+   "within": 60
+  }
+ ]
+}

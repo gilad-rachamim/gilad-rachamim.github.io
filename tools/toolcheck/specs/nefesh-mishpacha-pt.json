@@ -1,0 +1,16 @@
+{
+ "page": "/nefesh/mishpacha/pt/",
+ "inherit": false,
+ "steps": [
+  {
+   "fill": "#p-from",
+   "value": "Ana"
+  }
+ ],
+ "expect": {
+  "selector": "#p-show",
+  "contains": "Um recado pessoal de Ana"
+ },
+ "timeout": 20,
+ "query": "#m=Oi&f=Ana"
+}

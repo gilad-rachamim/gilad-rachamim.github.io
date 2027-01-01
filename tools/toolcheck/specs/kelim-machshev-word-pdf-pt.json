@@ -1,0 +1,58 @@
+{
+ "page": "/kelim/machshev/word-pdf/pt/",
+ "inherit": false,
+ "steps": [
+  {
+   "upload": "#wp-file",
+   "file": "fixtures/pequeno.docx"
+  },
+  {
+   "click": "#wp-dl"
+  }
+ ],
+ "expect": {
+  "download": {
+   "min_bytes": 500,
+   "starts": "%PDF"
+  }
+ },
+ "timeout": 60,
+ "heavy": [
+  {
+   "block": "*/vendor/jszip/*",
+   "error": {
+    "selector": "#wp-msg",
+    "matches": "Não foi possível",
+    "matches_pt": "Não foi possível"
+   },
+   "within": 90
+  },
+  {
+   "block": "*/vendor/docx-preview/*",
+   "error": {
+    "selector": "#wp-msg",
+    "matches": "Não foi possível",
+    "matches_pt": "Não foi possível"
+   },
+   "within": 90
+  },
+  {
+   "block": "*/vendor/jspdf/*",
+   "error": {
+    "selector": "#wp-msg",
+    "matches": "Não foi possível",
+    "matches_pt": "Não foi possível"
+   },
+   "within": 90
+  },
+  {
+   "block": "*/vendor/html-to-image/*",
+   "error": {
+    "selector": "#wp-msg",
+    "matches": "Não foi possível",
+    "matches_pt": "Não foi possível"
+   },
+   "within": 90
+  }
+ ]
+}

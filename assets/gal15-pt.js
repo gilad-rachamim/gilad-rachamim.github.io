@@ -219,8 +219,8 @@
     if (m === "Av" && ((d === 9 && dow !== 6) || (d === 10 && dow === 0))) return "Tishá BeAv";
     return "";
   }
-  var GM = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
-  var DN = ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "Shabat"];
+  var GM = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"];
+  var DN = ["domingo", "segunda-feira", "terça-feira", "quarta-feira", "quinta-feira", "sexta-feira", "Shabat"];
   function calendar(root) {
     var yr = $("[data-year]", root), sc = $("[data-scope]", root), out = $("[data-cal]", root), showH = $("[data-heb]", root), showHol = $("[data-hol]", root), mon = $("[data-month]", root);
     var now = new Date(); yr.value = now.getFullYear(); mon.value = now.getMonth();
@@ -239,7 +239,7 @@
       }
       var tail = (lead + days) % 7; if (tail) for (var k = tail; k < 7; k++) cells += '<td class="g15-e"></td>';
       var names = Object.keys(hs).join(" · ");
-      return '<section class="g15-month"><h3>' + GM[mo] + " " + y + (showH.checked && names ? "<small>" + names + "</small>" : "") + "</h3><table><thead><tr>" + DN.map(function (n) { return "<th>" + n + "</th>"; }).join("") + "</tr></thead><tbody><tr>" + cells + "</tr></tbody></table></section>";
+      return '<section class="g15-month"><h3>' + GM[mo] + " " + y + (showH.checked && names ? "<small>" + names + "</small>" : "") + "</h3><table><thead><tr>" + DN.map(function (n) { return "<th>" + (n === "Shabat" ? n : n.charAt(0).toUpperCase() + n.slice(1, 3)) + "</th>"; }).join("") + "</tr></thead><tbody><tr>" + cells + "</tr></tbody></table></section>";
     }
     function render() {
       var y = parseInt(yr.value, 10); if (!(y >= 1900 && y <= 2200)) { out.innerHTML = "<p>Digite um ano entre 1900 e 2200.</p>"; return; }

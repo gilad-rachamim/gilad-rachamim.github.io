@@ -1,0 +1,14 @@
+{
+ "page": "/kelim/machshev/masach-shachor/pt/",
+ "inherit": false,
+ "steps": [
+  {
+   "click": "button[data-open]"
+  }
+ ],
+ "expect": {
+  "selector": "body",
+  "contains": "Toque na tela ou pressione Esc para sair"
+ },
+ "timeout": 30
+}

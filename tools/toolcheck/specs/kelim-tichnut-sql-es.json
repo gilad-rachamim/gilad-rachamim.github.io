@@ -1,0 +1,29 @@
+{
+ "page": "/kelim/tichnut/sql/es/",
+ "inherit": false,
+ "steps": [
+  {
+   "fill": "#sq-in",
+   "value": "SELECT 'resultado'||(6*7) AS r;"
+  },
+  {
+   "click": "#sq-run"
+  }
+ ],
+ "expect": {
+  "selector": "#sq-out",
+  "contains": "resultado42"
+ },
+ "timeout": 60,
+ "heavy": [
+  {
+   "block": "*/vendor/sqljs/*",
+   "error": {
+    "selector": "#sq-status",
+    "matches": "No se pudo|No fue posible",
+    "matches_es": "No se pudo|No fue posible"
+   },
+   "within": 60
+  }
+ ]
+}

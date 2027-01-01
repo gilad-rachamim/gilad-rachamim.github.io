@@ -1,0 +1,44 @@
+{
+ "page": "/kelim/tipul-post-trauma/pt/",
+ "inherit": false,
+ "mock": [
+  {
+   "url": "*kelim-metaplim*/list*",
+   "json": {
+    "items": [
+     {
+      "id": "1",
+      "name": "Ana Teste",
+      "role": "x",
+      "roleText": "y",
+      "area": "z",
+      "city": "c",
+      "why": "w",
+      "path": "p"
+     }
+    ]
+   }
+  }
+ ],
+ "steps": [
+  {
+   "fill": "#mp-q",
+   "value": "zzzz"
+  }
+ ],
+ "expect": {
+  "selector": "#mp-status",
+  "contains": "Nenhuma recomendação corresponde"
+ },
+ "timeout": 30,
+ "heavy": [
+  {
+   "block": "*kelim-metaplim*",
+   "error": {
+    "selector": "#mp-status",
+    "matches_pt": "Não conseguimos carregar"
+   },
+   "within": 40
+  }
+ ]
+}

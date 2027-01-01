@@ -1,0 +1,83 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "pt",
+ "crumb_root": "Ferramentas grátis",
+ "tool": "tochen_chotemet_pt",
+ "title": "Carimbo digital grátis para empresas | Gilad Rachamim",
+ "description": "Carimbo digital grátis: digite o nome e o número da empresa, escolha o formato e baixe um PNG transparente para notas e orçamentos. Sem cadastro e sem anúncios.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><style>.ct-grid{display:grid;grid-template-columns:1fr;gap:14px}@media(min-width:760px){.ct-grid{grid-template-columns:1fr 1fr}}.ct-f label{display:block;font-weight:700;margin:8px 0 3px}.ct-f input[type=text],.ct-f select{width:100%;padding:10px;border:1px solid #c9c9c9;border-radius:10px;font:inherit;background:#fff;color:#111}.ct-cv{display:block;max-width:100%;height:auto;margin:0 auto;border:1px dashed #bbb;border-radius:12px;background:repeating-conic-gradient(#f3f3f3 0 25%,#fff 0 50%) 0 0/20px 20px}.ct-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}@media print{.topbar,.site-foot,.crumbs,.no-print,.k-hero,.seo-txt,.seo-faq,.ct-f{display:none!important}.ct-cv{border:0;background:none;margin:0}}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Como criar um carimbo digital para uma empresa?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Digite o nome da empresa, o número e a linha de detalhes, escolha redondo ou retangular e a cor, e toque em baixar. Você recebe um arquivo PNG com fundo transparente, que pode colar em um documento.\"}}, {\"@type\": \"Question\", \"name\": \"Este carimbo tem a mesma validade de um carimbo oficial?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"O carimbo é uma imagem desenhada como um carimbo de borracha. Serve para notas fiscais, orçamentos e documentos internos, mas um órgão oficial pode exigir um carimbo físico ou uma assinatura eletrônica certificada. Nesse caso, pergunte a eles o que é necessário.\"}}, {\"@type\": \"Question\", \"name\": \"Como inserir o carimbo no Word ou em um PDF?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No Word: Inserir → Imagem, depois defina a quebra de texto como \\\"Na Frente do Texto\\\" para poder arrastá-la sobre a assinatura. Em um PDF: você pode colar a imagem no editor de arquivos que usa, ou imprimir, carimbar e digitalizar.\"}}, {\"@type\": \"Question\", \"name\": \"Por que o fundo é transparente?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Para que o carimbo pareça uma impressão na página e não um adesivo branco. O fundo transparente funciona em qualquer cor de página.\"}}, {\"@type\": \"Question\", \"name\": \"Vocês guardam os dados que eu digitei?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Não. Tudo acontece no seu navegador, e o texto fica salvo apenas neste dispositivo para que você o encontre na próxima vez. Você pode limpar os campos a qualquer momento.\"}}, {\"@type\": \"Question\", \"name\": \"Custa dinheiro?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Não. É grátis, sem cadastro, sem limite e sem anúncios.\"}}]}</script>",
+ "foot": "<script src=\"/assets/tochen-chotemet-pt.js\" defer></script>",
+ "og_title": "Carimbo digital grátis – Crie um carimbo empresarial",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Criar conteúdo",
+   "/kelim/tochen/pt/"
+  ],
+  [
+   "carimbo digital",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Carimbo digital: crie um carimbo empresarial grátis</h1>
+  <p class="chesed-line" style="background:#0a5cff;color:#fff;font-weight:700;border-radius:12px;padding:10px 14px;margin:10px 0;text-align:center">Um projeto de chéssed (bondade): grátis, ilimitado, sem cadastro e sem anúncios · <a href="/kelim/pt/" style="color:#fff;text-decoration:underline">e centenas de outras ferramentas grátis</a></p>
+  <p class="sub">Digite o nome da empresa e o número de osek murshe, escolha o formato e a cor, e baixe um carimbo com fundo transparente, pronto para colar em uma nota fiscal ou orçamento.</p>
+</header>
+<div class="tool" id="ct-app">
+  <div class="ct-grid">
+    <div class="ct-f">
+      <label for="ct-shape">Formato do carimbo</label>
+      <select id="ct-shape"><option value="round">Redondo</option><option value="rect">Retangular</option></select>
+      <label for="ct-l1">Linha superior (nome da empresa)</label>
+      <input type="text" id="ct-l1" dir="auto" maxlength="40" value="Estúdio Exemplo">
+      <label for="ct-l2">Linha central grande</label>
+      <input type="text" id="ct-l2" dir="auto" maxlength="30" value="João da Silva">
+      <label for="ct-l3">Linha central pequena (osek murshe (revendedor autorizado), telefone)</label>
+      <input type="text" id="ct-l3" dir="auto" maxlength="30" value="CNPJ 12.345.678/0001-90">
+      <label for="ct-l4">Linha inferior (cidade ou endereço)</label>
+      <input type="text" id="ct-l4" dir="auto" maxlength="40" value="São Paulo">
+      <label for="ct-color">Cor</label>
+      <select id="ct-color"><option value="blue">Azul</option><option value="red">Vermelho</option><option value="black">Preto</option></select>
+      <label for="ct-ring">Borda</label>
+      <select id="ct-ring"><option value="double">Múltiplo</option><option value="single">Unidade</option></select>
+      <label class="ct-chk"><input type="checkbox" id="ct-star" checked> Estrelas nas laterais (carimbo redondo)</label>
+    </div>
+    <div>
+      <canvas class="ct-cv" id="ct-cv" width="600" height="600" role="img" aria-label="Prévia do carimbo"></canvas>
+      <div class="ct-row no-print">
+        <a class="btn btn-gold" href="#" id="ct-dl" download>⬇ Baixar carimbo (PNG transparente)</a>
+        <button class="btn btn-line" type="button" id="ct-print">🖨 Imprimir</button>
+      </div>
+      <p class="tm-safe no-print">🔒 O carimbo é criado dentro do seu navegador. Nada é enviado a um servidor.</p>
+    </div>
+  </div>
+  <div class="share-row no-print"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Precisa de um carimbo para a sua empresa? Crie um carimbo digital grátis, com fundo transparente, sem cadastro:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envie esta ferramenta para um amigo</a></div>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Carimbo digital para empresa: o que é e por que usar</h2>
+  <p>Um carimbo digital é uma imagem que parece um carimbo de borracha, com o nome da empresa, o número do contribuinte e a cidade, e que você coloca no documento pelo computador em vez de carimbar com tinta. Um osek patur (contribuinte isento) que emite recibos, um freelancer que envia orçamentos e uma entidade sem fins lucrativos que produz certificados geralmente precisam da mesma coisa: uma marca profissional no pé da página, sem comprar um carimbo nem esperar pelo correio.</p>
+  <h3>Como criar um carimbo digital em três minutos</h3>
+  <p>Preencha a linha de cima, a linha do meio e os detalhes pequenos nos campos acima, e escolha entre um carimbo redondo ou retangular. O carimbo redondo escreve o nome da empresa em arco no anel superior e a cidade no arco inferior, enquanto o retangular organiza tudo em linhas retas. A pré-visualização é atualizada enquanto você digita. Quando estiver como deseja, toque em baixar e você receberá um arquivo PNG com fundo transparente.</p>
+  <h3>Onde colar o carimbo</h3>
+  <p>No Word e no Google Docs, adicione a imagem normalmente e desative a quebra de texto, para poder arrastá-la sobre a assinatura. Em arquivos PDF, você pode usá-la em qualquer programa que permita adicionar uma imagem, ou imprimir a página, assinar e carimbar à mão. Se você só precisa assinar, não precisa de carimbo nenhum: <a class="gold" href="/kelim/machshev/chatima-pdf/pt/">Assinar um PDF</a> faz isso com um clique, e <a class="gold" href="/kelim/tochen/ktav-yad/digitalit/pt/">a ferramenta de assinatura digital grátis</a> cria um arquivo de assinatura com fundo transparente.</p>
+  <h3>O que o carimbo não faz</h3>
+  <p>Este é um desenho de carimbo, não uma prova de identidade. Ele não substitui uma assinatura eletrônica certificada de uma empresa licenciada, e se um órgão público ou um banco exigir um carimbo original ou uma assinatura certificada, o carimbo digital não será aceito. Use-o em documentos em que um visual organizado basta: notas fiscais, orçamentos, cartas de recomendação e documentos internos. E não crie um carimbo em nome de outra organização ou pessoa.</p>
+  <h3>Qual cor e formato escolher</h3>
+  <p>O azul é a cor habitual dos carimbos de empresas e também fica bom na impressão em preto e branco. O vermelho combina com carimbos que devem chamar atenção, como "Pago" ou "Aprovado". O preto é a escolha limpa para documentos oficiais. Um carimbo redondo combina com um nome de empresa curto, e um retangular é melhor para nomes longos ou quando você quer três linhas.</p>
+  <h3>Mais ferramentas para um pequeno negócio</h3>
+  <p>Crie uma assinatura de e-mail com <a class="gold" href="/kelim/tochen/chatimat-mail/pt/">Assinatura de e-mail</a>, preencha formulários com <a class="gold" href="/kelim/machshev/milui-tofes-pdf/pt/">Preencher um formulário PDF</a> e reduza um arquivo pesado com Compactar PDF. Para criar uma assinatura manuscrita, há <a class="gold" href="/kelim/tochen/ktav-yad/pt/">Criar assinatura manuscrita</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Perguntas e respostas</h2>
+  <details><summary>Como criar um carimbo digital para uma empresa?</summary><p>Digite o nome da empresa, o número e a linha de detalhes, escolha redondo ou retangular e a cor, e toque em baixar. Você recebe um arquivo PNG com fundo transparente, que pode colar em um documento.</p></details>
+  <details><summary>Este carimbo tem a mesma validade de um carimbo oficial?</summary><p>O carimbo é uma imagem desenhada como um carimbo de borracha. Serve para notas fiscais, orçamentos e documentos internos, mas um órgão oficial pode exigir um carimbo físico ou uma assinatura eletrônica certificada. Nesse caso, pergunte a eles o que é necessário.</p></details>
+  <details><summary>Como inserir o carimbo no Word ou em um PDF?</summary><p>No Word: Inserir → Imagem, depois defina a quebra de texto como "Na Frente do Texto" para poder arrastá-la sobre a assinatura. Em um PDF: você pode colar a imagem no editor de arquivos que usa, ou imprimir, carimbar e digitalizar.</p></details>
+  <details><summary>Por que o fundo é transparente?</summary><p>Para que o carimbo pareça uma impressão na página e não um adesivo branco. O fundo transparente funciona em qualquer cor de página.</p></details>
+  <details><summary>Vocês guardam os dados que eu digitei?</summary><p>Não. Tudo acontece no seu navegador, e o texto fica salvo apenas neste dispositivo para que você o encontre na próxima vez. Você pode limpar os campos a qualquer momento.</p></details>
+  <details><summary>Custa dinheiro?</summary><p>Não. É grátis, sem cadastro, sem limite e sem anúncios.</p></details>
+</section>
+<!--/seo-txt-->

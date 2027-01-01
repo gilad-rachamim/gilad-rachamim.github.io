@@ -1,0 +1,36 @@
+{
+ "page": "/limudim/dapim/es/",
+ "inherit": false,
+ "steps": [
+  {
+   "click": "#dp-grade:has(option[value='7']), #dp-app [data-mxerr]"
+  },
+  {
+   "select": "#dp-grade",
+   "value": "7"
+  }
+ ],
+ "expect": {
+  "selector": "#dp-paper",
+  "contains": "Grado 7"
+ },
+ "heavy": [
+  {
+   "block": "*/limudim-math-es.js*",
+   "error": {
+    "selector": "#dp-app",
+    "matches_es": "No se pud",
+    "matches": "No se pud"
+   },
+   "within": 60
+  }
+ ],
+ "mock": [
+  {
+   "url": "*kartis.gilad4049.workers.dev/*",
+   "json": {
+    "ok": false
+   }
+  }
+ ]
+}

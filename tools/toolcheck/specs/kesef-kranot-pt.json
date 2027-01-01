@@ -1,0 +1,34 @@
+{
+ "page": "/kesef/kranot/pt/",
+ "inherit": false,
+ "steps": [
+  {
+   "select": "#f-corp",
+   "value": "אינפיניטי"
+  },
+  {
+   "select": "#f-fund",
+   "value": "13229"
+  },
+  {
+   "fill": "#f-bal",
+   "value": "100000"
+  }
+ ],
+ "expect": {
+  "selector": "#f-cost",
+  "matches": "Com [\\d.,]+%"
+ },
+ "timeout": 30,
+ "heavy": [
+  {
+   "block": "*/kesef/kranot.json*",
+   "error": {
+    "selector": "#f-src",
+    "matches": "Não conseguimos|Não foi possível",
+    "matches_pt": "Não conseguimos|Não foi possível"
+   },
+   "within": 30
+  }
+ ]
+}

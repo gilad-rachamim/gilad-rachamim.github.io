@@ -1,0 +1,15 @@
+{
+ "page": "/kelim/tochen/milim-nirdafot/es/",
+ "inherit": false,
+ "steps": [
+  {
+   "fill": "#sy-q",
+   "value": "perdido"
+  }
+ ],
+ "expect": {
+  "selector": "[data-res]",
+  "matches": "desaparecido"
+ },
+ "timeout": 30
+}

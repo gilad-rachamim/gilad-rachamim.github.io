@@ -3,7 +3,7 @@
   'use strict';
 
   var DAY = 864e5;
-  var WD = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
+  var WD = ['domingo', 'segunda-feira', 'terça-feira', 'quarta-feira', 'quinta-feira', 'sexta-feira', 'sábado'];
 
   function isLeap(y) { return y % 4 === 0 && (y % 100 !== 0 || y % 400 === 0); }
   function yearLen(y) { return isLeap(y) ? 366 : 365; }

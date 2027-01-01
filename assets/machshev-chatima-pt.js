@@ -8,23 +8,28 @@
 (function () {
   'use strict';
   // שפת הדף (13.12.2026): הדף העברי מתנהג כמו קודם; en/fr/ru מקבלים טקסטים, טופס לדוגמה ופריסה משמאל לימין.
-  var LANG = (document.documentElement.lang || 'he').slice(0, 2), RTL = LANG !== 'en' && LANG !== 'es' && LANG !== 'fr' && LANG !== 'ru', SFX = RTL ? '' : '_' + LANG;
+  var LANG = (document.documentElement.lang || 'he').slice(0, 2), RTL = false, SFX = '_pt';
   function tr(d) { return d[LANG] || d.he; }
-  var TOOL = 'machshev_chatima' + SFX, V = '/assets/vendor/', SAMPLE = '/assets/machshev-chatima-dugma' + (RTL ? '' : '-' + LANG) + '.pdf';
+  var TOOL = 'machshev_chatima' + SFX, V = '/assets/vendor/', SAMPLE = '/assets/machshev-chatima-dugma-en.pdf';
   var $ = function (id) { return document.getElementById(id); };
   var root = $('ch-app'); if (!root) return; if (root.dataset.tool) TOOL = root.dataset.tool;
   var sent = {};
   function used(how, x) { if (!window.toolUsed) return; var k = how + (x && x.type || ''); if (sent[k] && Date.now() - sent[k] < 30000) return; sent[k] = Date.now(); window.toolUsed(TOOL, Object.assign({ how: how }, x || {})); }
-  function script(src) {
+  // global: דף חסימה של סינון מחזיר 200 ו-onload נורה, לכן בודקים שהספרייה באמת נטענה
+  function script(src, global) {
     return new Promise(function (ok, bad) {
-      if (document.querySelector('script[src="' + src + '"]')) { ok(); return; }
-      var s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = function () { bad(new Error('load')); };
+      if (window[global]) { ok(); return; }
+      var s = document.createElement('script'); s.src = src;
+      // a failed tag must be removed, otherwise the next try treats it as loaded
+      function fail() { clearTimeout(t); s.onload = s.onerror = null; s.remove(); bad(new Error('load')); }
+      var t = setTimeout(fail, 45000);
+      s.onload = function () { if (!window[global]) { fail(); return; } clearTimeout(t); ok(); }; s.onerror = fail;
       document.head.appendChild(s);
     });
   }
   var libs = null;
   function loadLibs() {
-    if (!libs) libs = Promise.all([script(V + 'pdfjs/pdf.min.js'), script(V + 'pdf-lib/pdf-lib.min.js')]).then(function () {
+    if (!libs) libs = Promise.all([script(V + 'pdfjs/pdf.min.js', 'pdfjsLib'), script(V + 'pdf-lib/pdf-lib.min.js', 'PDFLib')]).then(function () {
       window.pdfjsLib.GlobalWorkerOptions.workerSrc = V + 'pdfjs/pdf.worker.min.js';
     });
     libs.catch(function () { libs = null; });
@@ -36,6 +41,10 @@
   if (root.dataset.start) { S.mode = root.dataset.start; [].forEach.call(root.querySelectorAll('#ch-modes button'), function (x) { x.setAttribute('aria-pressed', String(x.dataset.m === S.mode)); }); }
   var MODES = { text: tr({ he: 'Clique em uma linha em branco ou em qualquer parte da página e digite.', en: 'Click a blank line or anywhere on the page and type.', es: 'Clique em uma linha em branco ou em qualquer parte da página e digite.', ru: 'Нажмите на пустую строку или в любое место страницы и печатайте.' }), sig: tr({ he: 'Clique onde precisar assinar.', en: 'Click where you need to sign.', es: 'Clique onde precisar assinar.', ru: 'Нажмите там, где нужно подписаться.' }), date: tr({ he: 'Clique onde deve ir a data de hoje.', en: 'Click where today’s date should go.', es: 'Clique onde deve ir a data de hoje.', ru: 'Нажмите там, где нужно вписать сегодняшнюю дату.' }), check: tr({ he: 'Clique em um quadrado ou onde for preciso uma marca.', en: 'Click a checkbox or the spot that needs a tick.', es: 'Clique em um quadrado ou onde for preciso uma marca.', ru: 'Нажмите на квадратик или туда, где нужна галочка.' }), white: tr({ he: 'Clique no que quiser cobrir. Atenção: o retângulo branco apenas cobre, não apaga. O texto de baixo continua no arquivo.', en: 'Click on what you want to cover. Note: the white box only covers, it does not delete. The text underneath stays in the file.', es: 'Clique no que quiser cobrir. Atenção: o retângulo branco apenas cobre, não apaga. O texto de baixo continua no arquivo.', ru: 'Нажмите на то, что хотите закрыть. Внимание: белый прямоугольник только закрывает, а не удаляет. Текст под ним остаётся в файле.' }) };
   function msg(t, cls) { var m = $('ch-msg'); m.textContent = t || ''; m.className = 'ch-msg ' + (cls || ''); }
+  // כלי הסימון פעילים רק אחרי שקובץ נפתח
+  function modesOn(on) { [].forEach.call(document.querySelectorAll('#ch-modes button'), function (b) { b.disabled = !on; }); }
+  modesOn(false);
+  var seq = 0;   // the last file opened wins: the sample must not replace or unlock the user's file
   function hint() { $('ch-hint').textContent = MODES[S.mode]; }
   function today() { var d = new Date(); var sep = LANG === 'ru' ? '.' : '/'; return ('0' + d.getDate()).slice(-2) + sep + ('0' + (d.getMonth() + 1)).slice(-2) + sep + d.getFullYear(); }
   function isHeb(t) { return /[֐-׿]/.test(t); }
@@ -45,25 +54,32 @@
     if (!file) return;
     if (!/pdf$/i.test(file.type || '') && !/\.pdf$/i.test(file.name || '')) { msg(tr({ he: 'Este não é um arquivo PDF. Escolha um arquivo cujo nome termine em .pdf', en: 'This is not a PDF file. Choose a file whose name ends in .pdf', es: 'Este não é um arquivo PDF. Escolha um arquivo cujo nome termine em .pdf', ru: 'Это не PDF-файл. Выберите файл, имя которого заканчивается на .pdf' }), 'bad'); return; }
     if (S.dirty && !S.sample && !confirm(tr({ he: 'O arquivo anterior tem alterações não salvas. Abrir mesmo assim um arquivo novo?', en: 'The previous file has unsaved changes. Open a new file anyway?', es: 'O arquivo anterior tem alterações não salvas. Abrir mesmo assim um arquivo novo?', ru: 'В предыдущем файле есть несохранённые изменения. Всё равно открыть новый файл?' }))) return;
+    got = true; modesOn(false);
     file.arrayBuffer().then(function (buf) { open(new Uint8Array(buf), file.name || tr({ he: 'documento.pdf', en: 'document.pdf', es: 'documento.pdf', ru: 'документ.pdf' }), false, how); });
   }
   function open(bytes, name, sample, how) {
+    var my = ++seq;
     msg(tr({ he: 'Abrindo o arquivo…', en: 'Opening the file…', es: 'Abrindo o arquivo…', ru: 'Открываем файл…' }));
     return loadLibs().then(function () {
       return window.pdfjsLib.getDocument({ data: bytes.slice(0), isEvalSupported: false }).promise;
     }).then(function (doc) {
+      if (my !== seq) return;
       if (S.doc) try { S.doc.destroy(); } catch (e) {}
       S.doc = doc; S.bytes = bytes; S.name = name; S.sample = sample; S.items = []; S.sel = null; S.dirty = false; S.out = null;
       $('ch-out').hidden = true; $('ch-sample').hidden = !sample; $('ch-fname').textContent = sample ? '' : name;
       root.classList.add('has-doc');
       return renderAll();
     }).then(function () {
+      if (my !== seq) return;
+      modesOn(true);   // only now do the pages listen to clicks
       msg(sample ? '' : tr({ he: 'O arquivo está aberto. ', en: 'The file is open. ', es: 'O arquivo está aberto. ', ru: 'Файл открыт. ' }) + MODES[S.mode], sample ? '' : 'ok');
       if (!sample) { used('open', { src: how || 'file' }); }
       if (sample && !ls('chatima-seen' + SFX)) { ls('chatima-seen' + SFX, '1'); try { demo(); } catch (e) {} }
     }).catch(function (e) {
+      if (my !== seq) return;
+      if (S.doc) modesOn(true);
       var pw = e && e.name === 'PasswordException';
-      msg(pw ? tr({ he: 'O arquivo está protegido por senha. Primeiro abra-o com a senha e salve uma cópia sem senha.', en: 'The file is password-protected. Open it with the password first and save a copy without one.', es: 'O arquivo está protegido por senha. Primeiro abra-o com a senha e salve uma cópia sem senha.', ru: 'Файл защищён паролем. Сначала откройте его с паролем и сохраните копию без пароля.' }) : tr({ he: 'Não foi possível abrir o arquivo. Talvez esteja danificado ou não seja um PDF.', en: 'We could not open the file. It may be damaged, or it is not a PDF.', es: 'Não foi possível abrir o arquivo. Talvez esteja danificado ou não seja um PDF.', ru: 'Не удалось открыть файл. Возможно, он повреждён или это не PDF.' }), 'bad');
+      msg(e && e.message === 'load' ? tr({ he: 'Não foi possível carregar os componentes de leitura. Verifique a conexão e tente novamente.', en: 'We could not load the PDF components. Check your connection and try again.', es: 'Não foi possível carregar os componentes de PDF. Verifique sua conexão e tente de novo.', ru: 'Не удалось загрузить компоненты PDF. Проверьте подключение и попробуйте снова.' }) : pw ? tr({ he: 'O arquivo está protegido por senha. Primeiro abra-o com a senha e salve uma cópia sem senha.', en: 'The file is password-protected. Open it with the password first and save a copy without one.', es: 'O arquivo está protegido por senha. Primeiro abra-o com a senha e salve uma cópia sem senha.', ru: 'Файл защищён паролем. Сначала откройте его с паролем и сохраните копию без пароля.' }) : tr({ he: 'Não foi possível abrir o arquivo. Talvez esteja danificado ou não seja um PDF.', en: 'We could not open the file. It may be damaged, or it is not a PDF.', es: 'Não foi possível abrir o arquivo. Talvez esteja danificado ou não seja um PDF.', ru: 'Не удалось открыть файл. Возможно, он повреждён или это не PDF.' }), 'bad');
     });
   }
 
@@ -434,7 +450,7 @@
         return chain;
       }).then(function () { return pdf.save(); })
       .then(function (out) {
-        var nm = (S.sample ? tr({ he: 'formulario-ejemplo', en: 'sample-form', es: 'formulario-ejemplo', ru: 'образец-формы' }) : S.name.replace(/\.pdf$/i, '')) + tr({ he: '-firmado.pdf', en: '-signed.pdf', es: '-firmado.pdf', ru: '-подписано.pdf' });
+        var nm = (S.sample ? tr({ he: 'formulario-exemplo', en: 'sample-form', es: 'formulario-ejemplo', ru: 'образец-формы' }) : S.name.replace(/\.pdf$/i, '')) + tr({ he: '-assinado.pdf', en: '-signed.pdf', es: '-firmado.pdf', ru: '-подписано.pdf' });
         var blob = new Blob([out], { type: 'application/pdf' });
         S.out = new File([blob], nm, { type: 'application/pdf' });
         var a = $('ch-dl'); if (a.href && a.href.indexOf('blob:') === 0) URL.revokeObjectURL(a.href);

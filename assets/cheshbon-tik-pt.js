@@ -24,7 +24,7 @@
     { k: 'tashlumim', t: 'Antecipações, IVA e Bituaj Leumí que você pagou', h: 'Comprovantes de pagamento das antecipações do imposto de renda, do IVA e das contribuições ao Bituaj Leumí.', m: 1, o: 1 },
     { k: 'acher', t: 'Outros documentos', h: 'Tudo o que o contador pediu e não aparece aqui: cartas da Autoridade Tributária, herança, indenizações.' }
   ];
-  T.MONTHS = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+  T.MONTHS = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
   T.list = function (type) { return T.DRAWERS.filter(function (d) { return type === 'osek' || !d.o; }); };
   // המגירות של לקוח מסוים: מה שרואה החשבון בחר (או ברירת המחדל לסוג), ועוד הבקשות המיוחדות שלו
   T.forClient = function (c) {

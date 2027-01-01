@@ -1,0 +1,106 @@
+<!--meta {
+ "site": "limudim",
+ "nav": "matematika",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "krav_math_fr",
+ "title": "Duel de maths gratuit pour le Bagrout : défiez un ami",
+ "description": "Duel de maths pour le Bagrout : concours d'entraînement gratuit, sans inscription. Invitez un ami ou toute la classe sur les mêmes exercices.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/chashiva.css\"><link rel=\"stylesheet\" href=\"/assets/limudim-krav.css\"><link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Comment gagne-t-on des points ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Chaque exercice se résout étape par étape, comme sur un cahier. Une étape juste du premier coup : 2 points. Au deuxième essai : un point. Après deux erreurs, vous voyez la réponse et passez à la suite. Un exercice sans faute , sans la moindre erreur : 3 points de plus. Vitesse : un exercice résolu correctement en une minute (3 unités), une minute et demie (4 unités) ou deux minutes (5 unités) : 2 points de plus. Vous pouvez passer un exercice. Passer ne retire pas de points, mais n'en ajoute pas non plus. Les points sont enregistrés dans « Mes points » et conservés sur ce téléphone, avec les points du duel d'anglais et du quiz. Les exercices sont générés par ordinateur selon les thèmes des sujets du Bagrout (été 2025), et la réponse à chaque étape est calculée par le code. Avant l'examen, il est bon de vérifier le mikoud (la liste des sujets retenus pour l'examen) de cette année.\"}}, {\"@type\": \"Question\", \"name\": \"Combien de personnes puis-je inviter à une course ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Un ami ou toute la classe. Chaque personne qui rejoint par le lien reçoit les mêmes exercices jusqu'à la même heure de fin.\"}}, {\"@type\": \"Question\", \"name\": \"Comment gagne-t-on des points ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Une étape juste du premier coup : 2 points ; au deuxième essai : 1 point. Un exercice sans faute : 3 points de plus. Une résolution rapide : 2 points de plus. Passer ne retire pas de points.\"}}, {\"@type\": \"Question\", \"name\": \"Faut-il s'inscrire ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Non. Seulement un pseudo sur le classement, et même celui-ci est facultatif. Les points sont enregistrés sur votre téléphone.\"}}, {\"@type\": \"Question\", \"name\": \"Existe-t-il aussi un duel d'anglais ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Dans le duel d'anglais du Bagrout, vous vous affrontez sur le vocabulaire, les phrases à compléter et la compréhension de texte, selon la même méthode.\"}}, {\"@type\": \"Question\", \"name\": \"Cette page est-elle gratuite ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Tout est gratuit ici, sans inscription ni publicité.\"}}, {\"@type\": \"Question\", \"name\": \"Cela fonctionne-t-il aussi sur téléphone ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. La page s'ouvre dans le navigateur, sur téléphone comme sur ordinateur, et rien n'est à installer.\"}}]}</script>",
+ "foot": "<script type=\"text/mx\" src=\"/assets/limudim-math-fr.js\"></script><script type=\"text/mx\" src=\"/assets/limudim-krav-fr.js\"></script><script>(function(){var a=document.getElementById('kv-app'),shown,L='La page n’a pas pu se charger. Vérifiez votre connexion et rechargez-la.',W='La page n’a pas pu se charger. Vérifiez votre connexion et rechargez-la.';function fail(t){if(shown)return;shown=1;var p=document.createElement('p');p.className='panel';p.setAttribute('role','alert');p.setAttribute('data-mxerr','');p.textContent=t;a.insertBefore(p,a.firstChild)}[].forEach.call(document.querySelectorAll('script[type=\"text/mx\"]'),function(t){var s=document.createElement('script'),m=/limudim-math-/.test(t.getAttribute('src'));s.src=t.getAttribute('src');s.async=false;if(m){s.onerror=function(){fail(L)};s.onload=function(){if(!window.MX)fail(L);else{var x=a.querySelector('[data-mxerr]');if(x)x.remove()}}}document.body.appendChild(s)});setTimeout(function(){if(!window.MX)fail(W)},20000)})()</script><script src=\"/assets/chashiva-fr.js\" defer></script><script src=\"/assets/limudim-nekudot-fr.js\" defer></script>",
+ "og_title": "Duel de maths pour le Bagrout : qui en résoudra le plus dans la prochaine heure ?",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Duel de mathématiques du Bagrut",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>⚔️ Duel de maths pour le Bagrout</h1>
+  <p class="sub">Invitez un ami, ou toute la classe, et recevez exactement les mêmes exercices. Qui en résoudra le plus correctement à la fin de l'heure ? Chaque étape juste rapporte des points.</p>
+</header>
+
+<div class="tool" id="kv-app" data-subject="math">
+  <div id="mx-data" hidden></div>
+  <div id="kv-home">
+    <div class="kv-banner" id="kv-banner" hidden></div>
+    <div class="kv-resume" id="kv-resume" hidden></div>
+    <div class="kv-card">
+      <h2>Nouvelle course</h2>
+      <span class="kv-lbl">Combien d'unités ?</span>
+      <div class="kv-chips" id="kv-levels"></div>
+      <span class="kv-lbl">Combien de temps ?</span>
+      <div class="kv-chips" id="kv-durs"></div>
+      <span class="kv-lbl">Votre pseudo sur le tableau (facultatif)</span>
+      <input class="kv-nick" id="kv-nick" type="text" maxlength="20" placeholder="Pseudo uniquement, pas de nom complet" aria-label="Pseudonyme">
+      <button class="btn btn-gold kv-go" type="button" data-start>⚔️ Lancer une course</button>
+      <p class="kv-note">Après le départ, envoyez à votre ami le lien : il recevra les mêmes exercices jusqu'à la même heure de fin.</p>
+    </div>
+    <div data-pts></div>
+    <div id="kv-recent"></div>
+    <details class="kv-card">
+      <summary><b>Comment gagne-t-on des points ?</b></summary>
+      <ul class="kv-how">
+        <li>Chaque exercice se résout étape par étape, comme sur un cahier.</li>
+        <li><b>Une étape juste du premier coup : 2 points.</b> Au deuxième essai : un point. Après deux erreurs, vous voyez la réponse et passez à la suite.</li>
+        <li><b>Un exercice sans faute</b>, sans la moindre erreur : 3 points de plus.</li>
+        <li><b>Vitesse</b> : un exercice résolu correctement en une minute (3 unités), une minute et demie (4 unités) ou deux minutes (5 unités) : 2 points de plus.</li>
+        <li>Vous pouvez passer un exercice. Passer ne retire pas de points, mais n'en ajoute pas non plus.</li>
+        <li>Les points sont enregistrés dans « Mes points » et conservés sur ce téléphone, avec les points du duel d'anglais et du quiz.</li>
+      </ul>
+      <p class="kv-small">Les exercices sont générés par ordinateur selon les thèmes des sujets du Bagrout (été 2025), et la réponse à chaque étape est calculée par le code. Avant l'examen, il est bon de vérifier le mikoud (la liste des sujets retenus pour l'examen) de cette année.</p>
+    </details>
+  </div>
+
+  <div id="kv-play" hidden>
+    <div class="kv-hud"><span>⏱ Temps restant <b id="kv-clock">0:00</b></span><span>⭐ Points<b id="kv-pts">0</b></span><span>✓ Résolus<b id="kv-solved">0</b></span></div>
+    <div class="kv-tools"><button class="btn btn-line btn-sm" type="button" data-invite>📨 Inviter un ami à la course</button><button class="btn btn-line btn-sm" type="button" id="kv-stop">🏁 Terminer et voir le classement</button></div>
+    <div id="kv-invite" hidden></div>
+    <div class="kv-q" id="kv-q" aria-live="polite"></div>
+    <div class="kv-after" id="kv-after" hidden><p class="kv-gain" id="kv-gain"></p><button class="btn btn-gold" type="button" id="kv-next">Exercice suivant →</button></div>
+    <p style="text-align:center"><button class="btn btn-line btn-sm" type="button" id="kv-skip">Passer cet exercice</button></p>
+  </div>
+
+  <div id="kv-end" hidden></div>
+</div>
+
+<section class="k-sec">
+  <h2>À travailler encore</h2>
+  <div class="lcards">
+    <a href="/limudim/krav-anglit/fr/"><span class="em" aria-hidden="true">🇬🇧</span><b>Duel d'anglais du Bagrut</b><span class="d">Vocabulaire, compléter des phrases et compréhension de texte, dans le même type de course avec un ami.</span></a>
+    <a href="/kelim/chashiva/chidon/fr/"><span class="em" aria-hidden="true">❓</span><b>Quiz et questions culturelles avec un ami</b><span class="d">Dix questions par jour, et un défi à un ami sur le même quiz.</span></a>
+    <a href="/limudim/maslul/fr/"><span class="em" aria-hidden="true">🗺</span><b>Mon parcours en maths</b><span class="d">Entraînement personnel par sujet d'examen, avec des étoiles et des niveaux.</span></a>
+    <a href="/limudim/poter/fr/"><span class="em" aria-hidden="true">🧠</span><b>Le solveur : questions du bagrout</b><span class="d">Question difficile ? Obtenez une correction complète et détaillée.</span></a>
+  </div>
+</section>
+
+<div class="tool">
+  <div class="share-row"><a class="btn btn-gold btn-sm" href="#" data-share-tool="wa" data-text="Duel de maths pour le Bagrout : qui résoudra le plus d'exercices dans la prochaine heure ? Gratuit, sans inscription" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envoyer à un ami sur WhatsApp</a></div>
+  <p class="disclaimer">Partie de <a class="gold" href="/kelim/fr/">Projet d'outils de Gilad Rachamim</a> · Gratuit · Sans inscription · Seulement un pseudo, ni nom complet ni numéro de téléphone · Les points sont enregistrés sur votre téléphone</p>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Un concours de maths pour vous préparer au Bagrout</h2>
+  <p>Travailler seul est difficile. Face à un ami, cela devient un jeu. Le duel s'adresse aux lycéens préparant les niveaux 3, 4 ou 5 unités, à deux amis qui révisent ensemble pour un contrôle, et aux enseignants qui veulent transformer un cours de révision en compétition de classe.</p>
+  <h3>Comment jouer</h3>
+  <p>Choisissez le nombre d'unités et la durée, saisissez un pseudo si vous le souhaitez, puis lancez une course. Envoyez le lien à votre ami : il reçoit exactement les mêmes exercices jusqu'à la même heure de fin. Chaque exercice se résout étape par étape, comme sur un cahier. Une étape juste du premier coup rapporte 2 points, et au second essai 1 point. Un exercice sans aucune faute ajoute 3 points, et une résolution rapide ajoute 2 points de plus. Après deux erreurs, vous voyez la réponse et passez à la suite, ce qui vous permet d'apprendre aussi de vos erreurs. À la fin, le classement indique le vainqueur.</p>
+  <h3>Pour les parents et les enseignants</h3>
+  <p>Un enseignant peut ouvrir une courte course à la fin d'un cours et envoyer le lien au groupe de discussion de la classe. Les élèves rejoignent avec seulement un pseudo, sans nom complet ni numéro de téléphone. Les exercices sont générés selon les thèmes des sujets du Bagrout, et la réponse à chaque étape est calculée par le code. Consultez le mikoud (la liste des sujets retenus) de cette année pour savoir ce qui figure à l'examen.</p>
+  <h3>Pourquoi apprendre par la compétition</h3>
+  <p>Avec un chronomètre qui tourne et un ami en face, il est plus facile de se concentrer et de se lancer. Les petites étapes permettent de voir exactement où se situe l'erreur, et pour gagner des points il faut être précis tout en gagnant en rapidité, comme à l'examen. Vous pouvez passer un exercice difficile, et passer ne retire pas de points. Les points du duel sont regroupés dans « Mes points », avec ceux du duel d'anglais et du quiz. Tout est gratuit et ne demande aucune inscription.</p>
+  <h3>Niveaux par sujet d'examen</h3>
+  <p>Chaque sujet du Bagrout comporte des exercices à son propre niveau.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions et réponses</h2>
+  <details><summary>Combien de personnes puis-je inviter à une course ?</summary><p>Un ami ou toute la classe. Chaque personne qui rejoint par le lien reçoit les mêmes exercices jusqu'à la même heure de fin.</p></details>
+  <details><summary>Comment gagne-t-on des points ?</summary><p>Une étape juste du premier coup : 2 points ; au deuxième essai : 1 point. Un exercice sans faute : 3 points de plus. Une résolution rapide : 2 points de plus. Passer ne retire pas de points.</p></details>
+  <details><summary>Faut-il s'inscrire ?</summary><p>Non. Seulement un pseudo sur le classement, et même celui-ci est facultatif. Les points sont enregistrés sur votre téléphone.</p></details>
+  <details><summary>Existe-t-il aussi un duel d'anglais ?</summary><p>Oui. Dans le duel d'anglais du Bagrout, vous vous affrontez sur le vocabulaire, les phrases à compléter et la compréhension de texte, selon la même méthode.</p></details>
+  <details><summary>Cette page est-elle gratuite ?</summary><p>Oui. Tout est gratuit ici, sans inscription ni publicité.</p></details>
+  <details><summary>Cela fonctionne-t-il aussi sur téléphone ?</summary><p>Oui. La page s'ouvre dans le navigateur, sur téléphone comme sur ordinateur, et rien n'est à installer.</p></details>
+</section>
+<!--/seo-txt-->

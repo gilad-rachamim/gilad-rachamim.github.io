@@ -1,0 +1,22 @@
+{
+ "allow_console": [
+  "INFO: Created TensorFlow Lite"
+ ],
+ "page": "/kelim/briut/kaloriot/maachalim/es/",
+ "steps": [
+  {
+   "fill": "#g88-q",
+   "value": "Ana"
+  },
+  {
+   "fill": "#g88-qty",
+   "value": "3"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "Unidad (2 g)"
+ },
+ "inherit": false,
+ "timeout": 20
+}

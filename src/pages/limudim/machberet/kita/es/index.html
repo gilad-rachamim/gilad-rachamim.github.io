@@ -1,0 +1,92 @@
+<!--meta {
+ "site": "limudim",
+ "nav": "machshevon",
+ "lang": "es",
+ "crumb_root": "Herramientas gratis",
+ "tool": "machberet_kita_es",
+ "title": "Tarea en el cuaderno: los profesores la ven en vivo",
+ "description": "Asigne 3–4 ejercicios y vea en vivo quién los resolvió o está atascado. Cada línea se revisa automáticamente. Quien toca \"Me atasqué\". Gratis.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/vendor/katex/katex.min.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"➕ Nueva tarea\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Nombre de la tarea Los ejercicios, cada uno en su propia línea Pistas y respuestas preparadas (opcional; los estudiantes no las ven hasta que usted las libere) Una pista para cada ejercicio, en el mismo orden Una respuesta para cada ejercicio, en el mismo orden\"}}]}</script>",
+ "foot": "<script src=\"/assets/vendor/katex/katex.min.js\"></script><script src=\"/assets/limudim-machberet-math-es.js\"></script><script src=\"/assets/limudim-kita-hw-es.js\"></script>",
+ "og_title": "Tarea en el cuaderno – para profesores",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "El cuaderno",
+   "/limudim/machberet/es/"
+  ],
+  [
+   "Tarea – para el profesor",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Tarea en el cuaderno: página para profesores</h1>
+  <p class="sub">Asigne a su clase algunos ejercicios y vea en tiempo real quién los resolvió, quién está trabajando en ellos y quién está atascado. Un estudiante atascado toca "Estoy atascado", y usted envía una pista o libera la respuesta.</p>
+</header>
+
+<div class="tool" id="kh-app">
+  <!-- אין כיתה עדיין -->
+  <section class="panel" id="kh-new-class" hidden>
+    <h2>Abrir una clase (una vez)</h2>
+    <p>La clase se comparte con <a class="gold" href="/kelim/chashiva/kita/es/">Kita Mesacheket</a>: mismo código, mismos estudiantes, y un ejercicio resuelto en el cuaderno suma puntos al tablero de la clase.</p>
+    <label class="pt-lbl" for="kh-cname">Nombre de la clase</label><input class="kh-in" id="kh-cname" maxlength="40" placeholder="Por ejemplo: Matemáticas 8.º grado, Clase 2">
+    <label class="pt-lbl" for="kh-cteacher">Cómo firmar <small>(opcional)</small></label><input class="kh-in" id="kh-cteacher" maxlength="30" placeholder="Por ejemplo: Profesora Rachel">
+    <button type="button" class="btn btn-gold" id="kh-create">Abrir una clase</button>
+    <p class="pt-err" id="kh-cerr" hidden></p>
+  </section>
+
+  <section id="kh-main" hidden>
+    <div class="panel kh-class">
+      <div class="kh-row"><b id="kh-cls-name"></b><select id="kh-cls" aria-label="La clase" hidden></select></div>
+      <p>Código de clase: <b class="kh-code" id="kh-code" dir="ltr"></b> · <span id="kh-nst"></span></p>
+      <p>El enlace para los estudiantes (una sola vez para toda la clase):</p>
+      <div class="kh-link"><input class="kh-in" id="kh-slink" readonly dir="ltr"><button type="button" class="btn btn-sm" id="kh-copy">Copiar</button><a class="btn btn-sm" id="kh-wa" target="_blank" rel="noopener">WhatsApp a la clase</a></div>
+      <p class="note">⚠️ Guarde esta página (márquela como favorita). Su enlace es su llave a la clase: <a class="gold" id="kh-mylink" href="#">El enlace del profesor</a>.</p>
+    </div>
+
+    <details class="panel kh-newhw" id="kh-newhw" open>
+      <summary><b>➕ Nueva tarea</b></summary>
+      <label class="pt-lbl" for="kh-title">Nombre de la tarea</label><input class="kh-in" id="kh-title" maxlength="60" placeholder="Por ejemplo: Ecuaciones cuadráticas – tarea">
+      <label class="pt-lbl" for="kh-ex">Los ejercicios, cada uno en su propia línea</label>
+      <textarea class="kh-in" id="kh-ex" rows="4" dir="ltr" placeholder="x^2-5x+6=0&#10;2(x-3)=x+4&#10;f(x)=x^3-3x"></textarea>
+      <details class="kh-more"><summary>Pistas y respuestas preparadas (opcional; los estudiantes no las ven hasta que usted las libere)</summary>
+        <label class="pt-lbl" for="kh-hints">Una pista para cada ejercicio, en el mismo orden</label><textarea class="kh-in" id="kh-hints" rows="3" placeholder="Factorización: dos números cuyo producto sea 6 y cuya suma sea 5"></textarea>
+        <label class="pt-lbl" for="kh-ans">Una respuesta para cada ejercicio, en el mismo orden</label><textarea class="kh-in" id="kh-ans" rows="3" dir="ltr" placeholder="x=2 o x=3"></textarea>
+      </details>
+      <div class="kh-prev" id="kh-exprev"></div>
+      <button type="button" class="btn btn-gold" id="kh-send">Asignar a la clase</button>
+      <p class="pt-err" id="kh-err" hidden></p>
+    </details>
+
+    <section class="panel">
+      <h2>Las tareas</h2>
+      <ul class="kh-list" id="kh-list"><li class="note">Todavía no hay tareas.</li></ul>
+    </section>
+
+    <section class="panel kh-live" id="kh-live" hidden>
+      <div class="kh-row"><h2 id="kh-live-t"></h2><span class="kh-upd" id="kh-upd" aria-live="polite"></span></div>
+      <p class="note">✓ resuelto · ✏️ en progreso (y cuántas líneas con "?") · 🙋 atascado · · aún no iniciado. Toque una celda para ver la solución y enviar una pista.</p>
+      <div class="kh-gridwrap"><table class="kh-grid" id="kh-grid"></table></div>
+      <div class="kh-detail" id="kh-detail" hidden></div>
+      <div class="btns kh-hwacts">
+        <button type="button" class="btn btn-sm" id="kh-all">💬 Pista para toda la clase</button>
+        <button type="button" class="btn btn-sm" id="kh-close">Cerrar la tarea</button>
+        <button type="button" class="btn btn-sm" id="kh-del">Eliminar la tarea</button>
+      </div>
+    </section>
+  </section>
+
+  <section class="panel kh-how">
+    <h2>Cómo funciona</h2>
+    <ol class="cx-steps">
+      <li>Envíe a la clase el enlace para estudiantes. Cada estudiante elige un apodo, sin nombre completo y sin registro.</li>
+      <li>Asigne una tarea: 3–4 ejercicios. Los estudiantes la ven en el cuaderno, en la pestaña "Tarea".</li>
+      <li>Cada línea que escriben los estudiantes se verifica automáticamente contra la línea anterior, y usted ve el progreso aquí en tiempo real.</li>
+      <li>Un estudiante atascado toca "Estoy atascado". Usted ve 🙋 y le envía una pista o libera la respuesta.</li>
+      <li>Cada ejercicio resuelto correctamente suma 20 puntos al tablero de <a class="gold" href="/kelim/chashiva/kita/es/">Kita Mesacheket</a>.</li>
+    </ol>
+    <p class="note">🔒 Solo se guardan el nombre de la clase, los apodos y las líneas del cuaderno. No se guardan nombres completos, números de teléfono ni correos. Una clase sin actividad durante seis meses se elimina automáticamente, y usted puede eliminar una tarea con un solo clic. <a class="gold" href="/limudim/batei-sefer/es/">Una página para escuelas y padres</a></p>
+  </section>
+</div>

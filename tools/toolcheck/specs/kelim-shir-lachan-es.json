@@ -1,0 +1,20 @@
+{
+ "allow_console": [
+  "INFO: Created TensorFlow Lite"
+ ],
+ "page": "/kelim/shir/lachan/es/",
+ "steps": [
+  {
+   "click": "#sl-mood > button:nth-child(2)"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "Dm Bb F C"
+ },
+ "inherit": false,
+ "timeout": 20,
+ "unused_vendor": [
+  "assets/vendor/frequencywords-es/"
+ ]
+}

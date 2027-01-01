@@ -1,0 +1,138 @@
+<!--meta {
+ "site": "kesef",
+ "nav": "tlush",
+ "lang": "pt",
+ "crumb_root": "Ferramentas grátis",
+ "tool": "tlush_pt",
+ "title": "Holerite: confira se recebeu tudo que tem direito",
+ "description": "Você recebeu o que tem direito? Confira seu holerite: salário mínimo, previdência e férias. Seus dados ficam no seu celular.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"O que a ferramenta verifica em um holerite?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Se o seu salário está acima do salário mínimo, se há contribuição para a previdência, quanto foi descontado do bruto e os saldos de férias e de dias de doença. Também sugere perguntas para o seu empregador.\"}}, {\"@type\": \"Question\", \"name\": \"Meu holerite é enviado para a internet?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Não. O holerite não é enviado para lugar nenhum, e os números ficam salvos apenas no seu celular.\"}}, {\"@type\": \"Question\", \"name\": \"Posso preencher os campos a partir de um holerite em PDF?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. Há um botão que tenta preencher os campos a partir de um arquivo PDF do seu holerite. Confira com atenção se os números estão corretos.\"}}, {\"@type\": \"Question\", \"name\": \"Esta verificação substitui uma orientação jurídica?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Não. É uma verificação geral. Para dúvidas sobre seus direitos, procure o Kol-Zchut, a Histadrut ou um advogado trabalhista.\"}}, {\"@type\": \"Question\", \"name\": \"Esta página é grátis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. Tudo aqui é grátis, sem cadastro e sem anúncios.\"}}, {\"@type\": \"Question\", \"name\": \"Funciona também no celular?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. A página abre no navegador do celular e do computador, e não há nada para instalar.\"}}]}</script>",
+ "og_title": "Holerite: verificação gratuita de que você recebeu o que tem direito",
+ "priority": "0.6",
+ "crumbs": [
+  [
+   "Conferidor de holerite",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Holerite: uma verificação gratuita</h1>
+  <p class="chesed-line" style="background:#0a5cff;color:#fff;font-weight:700;border-radius:12px;padding:10px 14px;margin:10px 0;text-align:center">Um projeto de chéssed: grátis, sem limites, sem cadastro e sem anúncios · <a href="/kelim/pt/" style="color:#fff;text-decoration:underline">Mais centenas de ferramentas grátis</a></p>
+  <p class="sub">Copie alguns números do seu holerite e veja se as coisas importantes estão em ordem: salário mínimo, previdência, férias e dias de doença. Além do que perguntar ao seu empregador.</p>
+</header>
+
+<div class="tool" id="tlush">
+  <section class="sum" aria-live="polite">
+    <div class="lbl" id="p-lbl">Resultado</div>
+    <div class="big" id="p-big">Preencha abaixo</div>
+    <div class="sub2" id="p-sub"></div>
+    <div class="stats">
+      <div><b id="p-gross">₪0</b><span>bruto</span></div>
+      <div><b id="p-net">₪0</b><span>Líquido</span></div>
+      <div><b id="p-cut">-</b><span>Descontado do bruto</span></div>
+    </div>
+  </section>
+
+  <section class="box">
+    <h2>O cargo</h2>
+    <div class="seg" id="p-kind" role="group" aria-label="Tipo de cargo">
+      <button type="button" data-v="full" aria-pressed="true">Tempo integral</button>
+      <button type="button" data-v="part" aria-pressed="false">Meio período</button>
+      <button type="button" data-v="hour" aria-pressed="false">Por hora</button>
+    </div>
+    <div class="grid2" style="margin-top:.7rem">
+      <label class="field" id="p-pct-w" hidden><span>Percentual do cargo</span><input id="p-pct" class="num-in" inputmode="decimal" placeholder="50"></label>
+      <label class="field" id="p-hours-w" hidden><span>Horas por mês</span><input id="p-hours" class="num-in" inputmode="decimal" placeholder="120"></label>
+      <label class="field"><span>Quantos meses você trabalhou ali</span><input id="p-months" class="num-in" inputmode="numeric" placeholder="14"></label>
+    </div>
+  </section>
+
+  <section class="box">
+    <h2>Os números do seu holerite</h2>
+    <p class="note">Os nomes nos holerites variam de empregador para empregador. Ao lado de cada campo está o nome que costuma aparecer.</p>
+    <label class="add" for="p-pdf" style="display:block;text-align:center;margin-top:.6rem">📄 Tenho meu holerite em PDF – tente preencher a partir dele</label>
+    <input type="file" id="p-pdf" accept=".pdf,application/pdf" hidden>
+    <div class="cancel-box" id="p-pdf-out" hidden role="status"></div>
+    <div class="grid2" style="margin-top:.7rem">
+      <label class="field"><span>bruto <small class="note">“Total de proventos”</small></span><input id="p-g" class="num-in" inputmode="decimal" placeholder="₪"></label>
+      <label class="field"><span>Líquido <small class="note">“Salário líquido a pagar”</small></span><input id="p-n" class="num-in" inputmode="decimal" placeholder="₪"></label>
+      <label class="field"><span>Horas extras e deslocamento <small class="note">Valor combinado</small></span><input id="p-x" class="num-in" inputmode="decimal" placeholder="₪"></label>
+      <label class="field"><span>Previdência, descontada de você <small class="note">“Contribuição para fundo de previdência / benefícios do empregado”</small><small style="color:var(--good);font-weight:700">💰 Sua poupança, não uma despesa</small></span><input id="p-ee" class="num-in" inputmode="decimal" placeholder="₪"></label>
+      <label class="field"><span>Previdência, do empregador <small class="note">“Contribuição do empregador para benefícios”</small><small style="color:var(--good);font-weight:700">💰 Poupança em seu nome, do empregador</small></span><input id="p-er" class="num-in" inputmode="decimal" placeholder="₪"></label>
+      <label class="field"><span>Indenização, do empregador <small class="note">“Severance”</small></span><input id="p-pz" class="num-in" inputmode="decimal" placeholder="₪"></label>
+      <label class="field"><span>Keren hishtalmut (fundo de estudos), descontado de você<small style="color:var(--good);font-weight:700">💰 Sua poupança, não uma despesa</small></span><input id="p-he" class="num-in" inputmode="decimal" placeholder="₪ (se houver)"></label>
+      <label class="field"><span>Keren hishtalmut (fundo de estudos), do empregador<small style="color:var(--good);font-weight:700">💰 Poupança em seu nome, do empregador</small></span><input id="p-hr" class="num-in" inputmode="decimal" placeholder="₪ (se houver)"></label>
+      <label class="field"><span>Saldo de dias de férias</span><input id="p-vac" class="num-in" inputmode="decimal" placeholder="dias"></label>
+      <label class="field"><span>Saldo de dias de doença</span><input id="p-sick" class="num-in" inputmode="decimal" placeholder="dias"></label>
+    </div>
+  </section>
+
+  <section class="box" id="p-res" hidden>
+    <h2>O que encontramos</h2>
+    <ul class="why" id="p-list"></ul>
+  </section>
+
+  <section class="cancel-box" id="p-ask" hidden>
+    <b>O que perguntar ao seu empregador (ou a quem prepara os holerites)</b>
+    <ul id="p-ask-list"></ul>
+  </section>
+
+  <section class="box">
+    <h2>Holerite x holerite</h2>
+    <p class="note">Salve o holerite de cada mês e veja o que mudou em relação ao mês anterior.</p>
+    <div class="grid2" style="margin-top:.6rem;align-items:end">
+      <label class="field"><span>Mês do holerite</span><input type="month" id="p-month"></label>
+      <button class="big-btn" type="button" id="p-keep" style="margin:0">Salvar o mês</button>
+    </div>
+    <p class="saved" id="p-kept" role="status"></p>
+    <div id="p-hist-box" hidden>
+      <div class="cancel-box" id="p-diff" style="margin-top:.6rem"></div>
+      <div class="whatif"><table>
+        <thead><tr><th>Mês</th><th>bruto</th><th>Líquido</th><th></th></tr></thead>
+        <tbody id="p-hist"></tbody>
+      </table></div>
+    </div>
+  </section>
+
+  <button class="big-btn soft" type="button" id="p-print">Imprimir ou salvar como PDF</button>
+
+  <div class="local-note"><span class="ic2">ℹ️</span><span>Pela lei israelense, com dados atualizados até novembro de 2026: o salário mínimo é de ₪ 6.443,85 para um emprego em tempo integral, ₪ 35,40 por hora (a partir de abril de 2026). Previdência obrigatória: 6% do empregado e, do empregador, 6,5% de contribuições para previdência mais outros 6% para indenização. Em um setor com acordo coletivo ou ordem de extensão, você pode ter direito a mais.</span></div>
+  <div class="local-note"><span class="ic2">💰</span><span>Previdência e keren hishtalmut (fundo de estudos) são poupanças em seu nome. Parte do dinheiro da previdência vai para taxas de administração e seguros.</span></div>
+  <div class="local-note"><span class="ic2">📅</span><span>O salário mínimo é atualizado todo ano em 1º de abril. No seu holerite de abril e nos seguintes, confira se o valor aqui está atualizado.</span></div>
+  <div class="local-note"><span class="ic2">🔒</span><span>Salvo somente no seu celular. O holerite em si não é enviado para lugar nenhum.</span></div>
+  <div class="data-acts"><a class="linkish" href="https://www.kolzchut.org.il/he/%D7%AA%D7%9C%D7%95%D7%A9_%D7%A9%D7%9B%D7%A8" target="_blank" rel="noopener">Sobre holerites no Kol-Zchut (em hebraico)</a><button class="linkish" type="button" data-wipe="tlush">Apagar do celular</button></div>
+</div>
+
+<p class="not-advice"><b>Esta é uma calculadora, não uma consultoria.</b> Esta é uma verificação geral, com base nos dados que você inseriu. Para dúvidas sobre seus direitos: Kol-Zchut, Histadrut ou um advogado trabalhista.</p>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Como ler um holerite</h2>
+  <p>O holerite está cheio de números e siglas, e a maioria das pessoas olha apenas o valor final. Esta ferramenta ajuda você a verificar se as informações importantes estão corretas. Ela é para jovens em seu primeiro emprego, trabalhadores por hora e para quem quer entender o que o holerite diz.</p>
+  <h3>Como verificar</h3>
+  <p>Escolha o tipo de trabalho: integral, parcial ou por hora. Depois copie alguns números do seu holerite: bruto, líquido, o desconto da previdência do empregado, a contribuição do empregador, a indenização e os saldos de férias e de dias de doença. Os nomes no holerite variam entre empregadores, então ao lado de cada campo está escrito como ele costuma aparecer. Se você tiver o holerite em PDF, pode tentar preencher os campos a partir dele.</p>
+  <h3>O que você recebe</h3>
+  <p>A ferramenta mostra em linguagem simples o que encontrou: se o seu salário está acima do salário mínimo, se há contribuição para a previdência e quanto foi descontado do bruto. Ela também prepara uma lista de perguntas que vale fazer ao seu empregador ou a quem prepara os holerites. Você pode salvar o holerite de cada mês, ver o que mudou em relação ao mês anterior, imprimir ou salvar em PDF.</p>
+  <h3>Bom saber</h3>
+  <p>Esta é uma verificação geral, com base nos números que você inseriu e nas regras listadas na página, com a data de atualização. O salário mínimo é atualizado todos os anos, e setores com acordo coletivo podem ter direitos adicionais. Esta é uma calculadora, não uma consultoria: para dúvidas sobre seus direitos, procure o Kol-Zchut, a Histadrut ou um advogado trabalhista. O holerite em si não é enviado para lugar nenhum, e tudo fica salvo apenas no seu celular. Grátis, sem cadastro.</p>
+  <p>Quer verificar se vale a pena pedir restituição do imposto? <a class="gold" href="/kesef/hechzer/pt/">Verificação de restituição de imposto em poucas perguntas</a>.</p>
+  <h3>O que você vê em um holerite</h3>
+  <p>Dias de férias, contribuições para a previdência e pontos de crédito tributário.</p>
+  <p>Conhece alguém que lê russo e não consegue entender o holerite? Há um <a href="/kesef/tlush/ru/#obrazec" hreflang="ru">holerite de exemplo explicado em russo</a> (<span lang="ru" dir="ltr">Тлуш маскорет: образец</span>).</p>
+</section>
+<section class="k-sec">
+  <p>Quer comparar as horas do seu holerite com as horas que você trabalhou? <a class="gold" href="/kelim/asakim/shaon-nochechut/pt/">O relógio de ponto</a> salva essas informações no seu celular e gera um relatório.</p>
+<p>Veja também: <a class="gold" href="/kesef/yemei-machala/pt/">Quantos dias de doença você acumula</a></p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Perguntas e respostas</h2>
+  <details><summary>O que a ferramenta verifica em um holerite?</summary><p>Se o seu salário está acima do salário mínimo, se há contribuição para a previdência, quanto foi descontado do bruto e os saldos de férias e de dias de doença. Também sugere perguntas para o seu empregador.</p></details>
+  <details><summary>Meu holerite é enviado para a internet?</summary><p>Não. O holerite não é enviado para lugar nenhum, e os números ficam salvos apenas no seu celular.</p></details>
+  <details><summary>Posso preencher os campos a partir de um holerite em PDF?</summary><p>Sim. Há um botão que tenta preencher os campos a partir de um arquivo PDF do seu holerite. Confira com atenção se os números estão corretos.</p></details>
+  <details><summary>Esta verificação substitui uma orientação jurídica?</summary><p>Não. É uma verificação geral. Para dúvidas sobre seus direitos, procure o Kol-Zchut, a Histadrut ou um advogado trabalhista.</p></details>
+  <details><summary>Esta página é grátis?</summary><p>Sim. Tudo aqui é grátis, sem cadastro e sem anúncios.</p></details>
+  <details><summary>Funciona também no celular?</summary><p>Sim. A página abre no navegador do celular e do computador, e não há nada para instalar.</p></details>
+</section>
+<!--/seo-txt-->
+{{K:foot:Verificador de holerite: salário mínimo, previdência, férias e o que perguntar ao seu empregador. Uma ferramenta grátis}}

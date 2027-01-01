@@ -1,0 +1,26 @@
+{
+ "page": "/nefesh/tmicha/pt/",
+ "inherit": false,
+ "steps": [
+  {
+   "fill": "#t-n",
+   "value": "Ana"
+  },
+  {
+   "fill": "#t-p",
+   "value": "11999998888"
+  },
+  {
+   "fill": "#t-how-other",
+   "value": "escuta"
+  },
+  {
+   "click": "#t-form button[type=submit]"
+  }
+ ],
+ "expect": {
+  "selector": "#t-list",
+  "contains": "Me ajuda com"
+ },
+ "timeout": 20
+}

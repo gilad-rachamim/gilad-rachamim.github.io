@@ -1,0 +1,23 @@
+{
+ "page": "/kesef/shaot-nosafot/pt/",
+ "inherit": false,
+ "steps": [
+  {
+   "fill": "#ot-d0",
+   "value": "11"
+  },
+  {
+   "fill": "#ot-d1",
+   "value": "10"
+  },
+  {
+   "fill": "#ot-rate",
+   "value": "67"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "324,95"
+ },
+ "timeout": 30
+}

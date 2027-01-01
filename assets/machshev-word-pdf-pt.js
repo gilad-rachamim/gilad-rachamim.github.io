@@ -18,15 +18,20 @@
   function say(t, cls) { msg.textContent = t || ''; msg.className = 'wp-msg' + (cls ? ' ' + cls : ''); }
 
   var loaded = {};
-  function loadJs(src) {
+  var NOLOAD = 'Não foi possível carregar o conversor. Verifique sua conexão e tente novamente.';
+  // global: דף חסימה של סינון מחזיר 200 ו-onload נורה, לכן בודקים שהספרייה באמת נטענה
+  function loadJs(src, global) {
     if (loaded[src]) return loaded[src];
     return (loaded[src] = new Promise(function (res, rej) {
-      var s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = function () { delete loaded[src]; rej(new Error('load ' + src)); };
+      var s = document.createElement('script'); s.src = src;
+      var to = setTimeout(fail, 30000);
+      function fail() { clearTimeout(to); s.onload = s.onerror = null; s.remove(); delete loaded[src]; var e = new Error('load ' + src); e.load = true; rej(e); }
+      s.onload = function () { if (!window[global]) { fail(); return; } clearTimeout(to); res(); }; s.onerror = fail;
       document.head.appendChild(s);
     }));
   }
-  function libsView() { return loadJs(V + 'jszip/jszip-3.10.1.min.js').then(function () { return loadJs(V + 'docx-preview/docx-preview-0.4.1.min.js'); }); }
-  function libsPdf() { return Promise.all([loadJs(V + 'html-to-image/html-to-image-1.11.11.js'), loadJs(V + 'jspdf/jspdf-2.5.1.umd.min.js')]); }
+  function libsView() { return loadJs(V + 'jszip/jszip-3.10.1.min.js', 'JSZip').then(function () { return loadJs(V + 'docx-preview/docx-preview-0.4.1.min.js', 'docx'); }); }
+  function libsPdf() { return Promise.all([loadJs(V + 'html-to-image/html-to-image-1.11.11.js', 'htmlToImage'), loadJs(V + 'jspdf/jspdf-2.5.1.umd.min.js', 'jspdf')]); }
 
   async function render(it, host, styleHost) {
     await libsView();
@@ -56,7 +61,7 @@
     var it = items[i]; if (!it) { prev.innerHTML = ''; return; }
     say('Mostrando ' + it.name + '…');
     try { await render(it, prev, $('wp-style')); it.ok = true; say('✓ Assim vai ficar o PDF. Você pode baixá-lo ou imprimi-lo em um arquivo.', 'ok'); }
-    catch (e) { it.ok = false; prev.innerHTML = ''; say('Não consegui abrir o arquivo. Verifique se é um arquivo do Word no formato docx e se não está protegido por senha.', 'warn'); }
+    catch (e) { it.ok = false; prev.innerHTML = ''; say(e.load ? NOLOAD : 'Não consegui abrir o arquivo. Verifique se é um arquivo do Word no formato docx e se não está protegido por senha.', 'warn'); }
     ui();
   }
 
@@ -104,7 +109,7 @@
   $('wp-dl').addEventListener('click', async function () {
     var it = items[cur]; if (!it || !it.ok || busy) return; busy = true; ui();
     try { await download(it, prev); say('✓ O arquivo foi baixado. Procure-o na pasta Downloads.', 'ok'); used('download'); }
-    catch (e) { say('A conversão falhou neste navegador. Tente «Imprimir / Salvar como PDF».', 'warn'); }
+    catch (e) { say(e.load ? NOLOAD : 'A conversão falhou neste navegador. Tente «Imprimir / Salvar como PDF».', 'warn'); }
     busy = false; ui();
   });
   $('wp-all').addEventListener('click', async function () {
@@ -114,7 +119,7 @@
     try {
       for (var i = 0; i < d.length; i++) { say('Convertendo ' + d[i].name + '…'); await render(d[i], tmp, st); await download(d[i], tmp); await new Promise(function (r) { setTimeout(r, 400); }); }
       say('✓ Todos os arquivos foram baixados.', 'ok'); used('download');
-    } catch (e) { say('Falhou a conversão de um dos arquivos.', 'warn'); }
+    } catch (e) { say(e.load ? NOLOAD : 'Falhou a conversão de um dos arquivos.', 'warn'); }
     tmp.remove(); st.remove(); busy = false; ui();
   });
 
@@ -131,7 +136,7 @@
       await new Promise(function (r) { setTimeout(r, 400); });
       fr.contentWindow.focus(); fr.contentWindow.print(); used('print');
       say('Na janela de impressão, escolha o destino «Salvar como PDF» e clique em Salvar.', 'ok');
-    } catch (e) { say('Não consegui abrir a janela de impressão.', 'warn'); }
+    } catch (e) { say(e.load ? NOLOAD : 'Não consegui abrir a janela de impressão.', 'warn'); }
     setTimeout(function () { fr.remove(); }, 60000);
   });
 

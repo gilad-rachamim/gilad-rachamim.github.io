@@ -1,0 +1,15 @@
+{
+ "page": "/kelim/avoda/reayon/pt/",
+ "inherit": false,
+ "timeout": 40,
+ "steps": [
+  {
+   "fill": "#re-at",
+   "value": "Padaria Zq77, vaga de atendente"
+  }
+ ],
+ "expect": {
+  "selector": "#re-card",
+  "contains": "Padaria Zq77"
+ }
+}

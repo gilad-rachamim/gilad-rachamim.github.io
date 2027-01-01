@@ -19,7 +19,10 @@
   function lib() {
     return new Promise(function (ok, bad) {
       if (window.PDFLib) { ok(); return; }
-      var s = document.createElement('script'); s.src = LIB; s.onload = ok; s.onerror = function () { bad(new Error('load')); };
+      var s = document.createElement('script'); s.src = LIB;
+      var fail = function () { clearTimeout(to); s.onload = s.onerror = null; s.remove(); bad(new Error('load')); };
+      var to = setTimeout(fail, 20000);
+      s.onload = function () { if (!window.PDFLib) { fail(); return; } clearTimeout(to); ok(); }; s.onerror = fail;
       document.head.appendChild(s);
     });
   }

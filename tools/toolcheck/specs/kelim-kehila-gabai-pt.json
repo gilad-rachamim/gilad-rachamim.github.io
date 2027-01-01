@@ -1,0 +1,18 @@
+{
+ "page": "/kelim/kehila/gabai/pt/",
+ "inherit": false,
+ "steps": [
+  {
+   "fill": "#gb-new",
+   "value": "Zeta 4831"
+  },
+  {
+   "click": "#gb-add button"
+  }
+ ],
+ "expect": {
+  "selector": "#gb-list",
+  "contains": "Zeta 4831"
+ },
+ "timeout": 30
+}

@@ -1,0 +1,15 @@
+{
+ "page": "/limudim/hatzharat-koresh/en/",
+ "inherit": false,
+ "steps": [
+  {
+   "select": "#f-src",
+   "value": "aram"
+  }
+ ],
+ "expect": {
+  "selector": ".f101-print",
+  "contains": "דבחין דבחין"
+ },
+ "timeout": 30
+}

@@ -1,0 +1,44 @@
+{
+ "page": "/kelim/machshev/mehirut-internet/pt/",
+ "inherit": false,
+ "steps": [
+  {
+   "click": "#mi-go"
+  }
+ ],
+ "expect": {
+  "selector": "#mi-ip",
+  "contains": "203.0.113.7"
+ },
+ "timeout": 60,
+ "heavy": [
+  {
+   "block": "*speed.cloudflare.com/*",
+   "error": {
+    "selector": "#mi-stage",
+    "matches": "O teste falhou",
+    "matches_pt": "O teste falhou"
+   },
+   "within": 90
+  },
+  {
+   "block": "*/vendor/cf-speedtest/*",
+   "error": {
+    "selector": "#mi-stage",
+    "matches": "O teste falhou",
+    "matches_pt": "O teste falhou"
+   },
+   "within": 90
+  }
+ ],
+ "mock": [
+  {
+   "url": "*speed.cloudflare.com/cdn-cgi/trace*",
+   "body": "ip=203.0.113.7\nloc=BR\ncolo=GRU\n"
+  },
+  {
+   "url": "*speed.cloudflare.com/__*",
+   "body": "0"
+  }
+ ]
+}

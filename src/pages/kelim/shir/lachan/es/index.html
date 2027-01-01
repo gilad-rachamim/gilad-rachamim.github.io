@@ -1,0 +1,92 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "es",
+ "crumb_root": "Herramientas gratis",
+ "tool": "shir_lachan_es",
+ "title": "Ponga su letra en música | Herramientas de Gilad Rachamim",
+ "description": "Ponga su letra en música: escuche tres melodías por verso, tararee la suya y obtenga acordes, hoja para imprimir y MIDI. Pruébela gratis en su navegador.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/shir.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿Cómo se compone una canción sin saber música?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"La herramienta sugiere melodías para cada verso, y usted elige de oído.\"}}, {\"@type\": \"Question\", \"name\": \"¿Puedo tararear una melodía?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Usted tararea y la herramienta la convierte en notas.\"}}, {\"@type\": \"Question\", \"name\": \"¿Hay acordes?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí, y puede imprimir una hoja de acordes.\"}}, {\"@type\": \"Question\", \"name\": \"¿Se guarda lo que tarareo?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. Solo las notas que salieron de ahí.\"}}, {\"@type\": \"Question\", \"name\": \"¿Necesito saber leer música para componer?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. Elija un ánimo y un tempo, escuche las sugerencias y elija una. Puede cambiar notas con un toque, sin saber leer música.\"}}, {\"@type\": \"Question\", \"name\": \"¿Necesito tocar un instrumento para componer?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. La herramienta sugiere melodías, y también puede tararear, y convierte lo que tararea en notas.\"}}, {\"@type\": \"Question\", \"name\": \"¿Qué es un archivo MIDI?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Un archivo que contiene las notas en sí, no una grabación. Puede abrirlo en un programa de música y cambiar los instrumentos y el tempo.\"}}]}</script>",
+ "foot": "<script src=\"/assets/shir-core-es.js\" defer></script><script src=\"/assets/shir-music-es.js\" defer></script><script src=\"/assets/shir-lachan-es.js\" defer></script>",
+ "og_title": "Ponga su canción en música",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Mi canción",
+   "/kelim/shir/"
+  ],
+  [
+   "la composición",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero no-print">
+  <h1>Componga una melodía y acordes para su letra</h1>
+  <p class="sub">Una melodía para cada verso. La herramienta sugiere, y usted escucha y elige, tararea o corrige nota por nota.</p>
+</header>
+<div class="tool no-print">
+  <nav class="shr-steps" aria-label="Pasos de la canción"><a href="/kelim/shir/milim/es/"><b>1</b>Letra</a><a class="on" href="/kelim/shir/lachan/es/"><b>2</b>Melodía</a><a href="/kelim/shir/haklata/es/"><b>3</b>Grabar</a><a href="/kelim/shir/clip/es/"><b>4</b>Video musical</a></nav>
+  <div class="shr-top"><select id="sl-songs" aria-label="Mis canciones"></select><a class="shr-mini" href="/kelim/shir/milim/es/">Edite la letra</a></div>
+  <div class="shr-demo" id="sl-demo" hidden><span>Esta es la canción de muestra. Para componer música para su propia canción, escriba primero la letra.</span><a class="btn btn-gold btn-sm" href="/kelim/shir/milim/es/">Escribir mi propia canción</a></div>
+  <p class="shr-msg" id="sl-empty" hidden>Esta canción todavía no tiene versos. Escriba primero la letra y luego vuelva aquí.</p>
+
+  <div class="k-form">
+    <div class="field"><span class="label">Ánimo</span><div class="shr-chips" id="sl-mood"><button type="button" data-v="major">Alegre (mayor)</button><button type="button" data-v="minor">Conmovedor (menor)</button><button type="button" data-v="hijaz">Oriental (hiyaz)</button></div></div>
+    <div class="field"><span class="label">Tempo</span><div class="shr-chips" id="sl-tempo"><button type="button" data-v="slow">Lento</button><button type="button" data-v="mid">Media</button><button type="button" data-v="fast">Rápido</button></div></div>
+    <div class="field"><span class="label">Compás</span><div class="shr-chips" id="sl-meter"><button type="button" data-v="4">4/4 (estándar)</button><button type="button" data-v="3">3/4 (vals)</button></div></div>
+    <div class="field"><span class="label">Su registro vocal</span><div class="shr-chips" id="sl-range"><button type="button" data-v="low">Grave</button><button type="button" data-v="mid">Media</button><button type="button" data-v="high">Agudo</button></div></div>
+  </div>
+  <p class="hint" style="margin-top:.8rem">Toque una nota para seleccionarla, y luego muévala hacia arriba o hacia abajo, o hágala más larga o más corta.</p>
+  <div id="sl-parts"></div>
+  <p class="shr-msg" id="sl-msg" aria-live="polite"></p>
+  <div class="shr-play" id="sl-player">
+    <button class="btn btn-gold btn-sm" type="button" id="sl-play">▶ Reproducir la canción completa</button>
+    <button class="btn btn-line btn-sm" type="button" id="sl-stop" hidden>■ Detener</button>
+    <label class="shr-mini"><input type="checkbox" id="sl-lead" checked> Melodía</label>
+    <label class="shr-mini"><input type="checkbox" id="sl-acc" checked> Acompañamiento</label>
+  </div>
+</div>
+
+<div id="sl-card" class="shr-card t-klaf"></div>
+<div class="tool no-print">
+  <div class="shr-themes" id="sl-theme"><button type="button" data-t="lavan">Blanca, ahorra tinta</button><button type="button" data-t="zayit">Verde oliva</button><button type="button" data-t="klaf">Pergamino</button><button type="button" data-t="layla">Lila</button></div>
+  <div class="share-row">
+    <button class="btn btn-gold btn-sm" type="button" id="sl-print">Imprimir hoja de acordes</button>
+    <button class="btn btn-line btn-sm" type="button" id="sl-midi">Descargar MIDI</button>
+    <a class="btn btn-line btn-sm" href="#" id="sl-wa" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar letra y acordes</a>
+  </div>
+  <div class="shr-next"><a class="btn btn-gold" href="/kelim/shir/haklata/es/" id="sl-go">Siguiente paso: grabar →</a></div>
+  <p class="disclaimer">Todo funciona en su celular. Lo que tararee no se guarda ni se envía a ningún lado, solo las notas que salieron de ahí.</p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Una herramienta gratuita para componer su propia canción, con una melodía y acordes que encajen con la letra:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envíe la herramienta a un amigo</a></div>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Componga una melodía para su letra, sin saber leer música</h2>
+  <p>Elija un ánimo: alegre en mayor, conmovedor en menor u oriental en hiyaz. Elija un tempo y un registro vocal. Para cada verso, la herramienta sugiere melodías; escuche y elija, o tararee una melodía propia.</p>
+  <h3>Acordes y correcciones</h3>
+  <p>Toque una nota y muévala hacia arriba o hacia abajo, o hágala más larga o más corta. Reproduzca la canción completa, imprima una hoja de acordes, descargue el MIDI o envíe la letra y los acordes.</p>
+  <p>Todo funciona en su celular. Lo que tararee no se guarda ni se envía, solo las notas que salieron de ahí. Primero: <a class="gold" href="/kelim/shir/milim/es/">escriba la letra</a>. Luego: <a class="gold" href="/kelim/shir/haklata/es/">Grabe y cante</a>.</p>
+  <h3>Del ánimo a la melodía</h3>
+  <p>Elija un ánimo: alegre (mayor), conmovedor (menor) u oriental (hiyaz), un tempo, un compás de 4/4 o 3/4 (vals), y un registro vocal. Para cada verso, la herramienta sugiere melodías. Escuche y elija, o cambie nota por nota.</p>
+  <h3>Imprimir y descargar</h3>
+  <p>"Imprimir hoja de acordes" le da la letra con los acordes encima, para tocar en guitarra o piano. "Descargar MIDI" le da un archivo que puede abrir en un programa de música. Y desde aquí pasa a grabar.</p>
+  <h3>Por qué es gratis</h3>
+  <p>Las herramientas de Gilad Rachamim se hacen como un acto de jésed (bondad): sin pago, sin anuncios y sin registro, para que todos puedan usarlas. Si quiere ayudar, envíe esta página a un amigo al que le pueda servir. ¿Le falta una herramienta? Puede <a class="gold" href="/kelim/bakasha/es/">solicitar una nueva herramienta</a>.</p>
+  <h3>Cómo componer una canción cuando no sabe tocar un instrumento</h3>
+  <p>Empiece por la letra: lea cada verso en voz alta y sienta su ritmo y dónde caen los acentos. Elija un ánimo (alegre, tranquilo, conmovedor) y un tempo, y la herramienta sugiere tres melodías para cada verso. Escuche, elija y, si quiere, cambie nota por nota o tararee una melodía propia. Al final también obtiene los acordes, así que quien toque guitarra o piano puede acompañarle. Y después: <a class="gold" href="/kelim/shir/ulpan/es/">grabe</a> y <a class="gold" href="/kelim/shir/clip/es/">haga un video</a>.</p>
+  <h3>Acordes encima de la letra</h3>
+  <p>Los acordes se imprimen encima de la letra, en un lenguaje que todo músico conoce.</p>
+</section>
+<p style="max-width:40rem;margin:1.2rem auto;padding:0 1rem;text-align:center">Antes de componer: <a href="/kelim/shir/milim/es/">revise que las sílabas de sus versos estén equilibradas</a>.</p>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Preguntas y respuestas</h2>
+  <details><summary>¿Cómo se compone una canción sin saber música?</summary><p>La herramienta sugiere melodías para cada verso, y usted elige de oído.</p></details>
+  <details><summary>¿Puedo tararear una melodía?</summary><p>Sí. Usted tararea y la herramienta la convierte en notas.</p></details>
+  <details><summary>¿Hay acordes?</summary><p>Sí, y puede imprimir una hoja de acordes.</p></details>
+  <details><summary>¿Se guarda lo que tarareo?</summary><p>No. Solo las notas que salieron de ahí.</p></details>
+  <details><summary>¿Necesito saber leer música para componer?</summary><p>No. Elija un ánimo y un tempo, escuche las sugerencias y elija una. Puede cambiar notas con un toque, sin saber leer música.</p></details>
+  <details><summary>¿Necesito tocar un instrumento para componer?</summary><p>No. La herramienta sugiere melodías, y también puede tararear, y convierte lo que tararea en notas.</p></details>
+  <details><summary>¿Qué es un archivo MIDI?</summary><p>Un archivo que contiene las notas en sí, no una grabación. Puede abrirlo en un programa de música y cambiar los instrumentos y el tempo.</p></details>
+</section>
+<!--/seo-txt-->
