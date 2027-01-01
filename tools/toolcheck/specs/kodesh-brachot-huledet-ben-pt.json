@@ -1,0 +1,21 @@
+{
+ "page": "/kodesh/brachot/huledet-ben/pt/",
+ "steps": [
+  {
+   "select": "body > main:nth-child(7) > section:nth-child(2) > div:nth-child(1) > div:nth-child(1) > label:nth-child(1) > select:nth-child(1)",
+   "value": "mom"
+  },
+  {
+   "fill": "body > main:nth-child(7) > section:nth-child(2) > div:nth-child(1) > div:nth-child(1) > label:nth-child(3) > input:nth-child(1)",
+   "value": "Ana"
+  },
+  {
+   "click": "body > main:nth-child(7) > section:nth-child(2) > div:nth-child(1) > div:nth-child(3) > button:nth-child(1)"
+  }
+ ],
+ "expect": {
+  "selector": "body > main:nth-child(7) > section:nth-child(2) > div:nth-child(1) > p:nth-child(2)",
+  "contains": "Você fez algo incrível. Desejo uma recuperação tranquila e d"
+ },
+ "inherit": false
+}

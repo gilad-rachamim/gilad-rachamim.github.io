@@ -1,0 +1,26 @@
+{
+ "page": "/kodesh/kimcha-depischa/en/",
+ "steps": [
+  {
+   "fill": "#g109c-kppl",
+   "value": "10"
+  },
+  {
+   "fill": "#g109c-meal",
+   "value": "7"
+  },
+  {
+   "fill": "#g109c-meals",
+   "value": "2"
+  },
+  {
+   "fill": "#g109c-extra",
+   "value": "7"
+  }
+ ],
+ "expect": {
+  "selector": "body > main:nth-child(7) > section:nth-child(2) > div:nth-child(1) > div:nth-child(1) > p:nth-child(5)",
+  "contains": "People: 10, meals: 2, extra: 7.00 ₪. Total donation 147.00 ₪"
+ },
+ "inherit": false
+}
