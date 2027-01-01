@@ -1,10 +1,10 @@
 /* גל 43, קבוצה a: לוח לועזי, שעון קיץ/חורף, ראש חודש */
 (function () {
   'use strict';
-  var MONTHS = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+  var MONTHS = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
   var ES_M = { tishri: 'Tishrei', heshvan: 'Cheshvan', nisan: 'Nissan', sivan: 'Sivan' };
   function esMonth(m) { m = String(m).toLowerCase(); return ES_M[m] || m.replace(/^./, function (c) { return c.toUpperCase(); }).replace(/ i+$/i, function (r) { return r.toUpperCase(); }); }
-  var WD = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'Shabat'];
+  var WD = ['domingo', 'segunda-feira', 'terça-feira', 'quarta-feira', 'quinta-feira', 'sexta-feira', 'Shabat'];
   var DAY = 86400000;
   var heFmt = null;
 

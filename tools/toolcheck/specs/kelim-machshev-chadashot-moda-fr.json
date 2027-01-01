@@ -1,0 +1,14 @@
+{
+ "page": "/kelim/machshev/chadashot/moda/fr/",
+ "inherit": false,
+ "steps": [
+  {
+   "click": "#md-copy"
+  }
+ ],
+ "expect": {
+  "selector": "#md-txt",
+  "contains": "utm_source=share"
+ },
+ "timeout": 20
+}

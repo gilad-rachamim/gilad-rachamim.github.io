@@ -1,0 +1,78 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "pt",
+ "crumb_root": "Ferramentas grátis",
+ "tool": "cheshbon_osek_pt",
+ "title": "Verificar número de empresa e osek | Gilad Rachamim Tools",
+ "description": "Verifique número de empresa ou osek em Israel: dígito verificador, tipo, nome e situação no registro oficial. Também listas do Excel. Grátis, teste já.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/cheshbon.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Como sei se um número de empresa é válido?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Digite o número na ferramenta. Ela calcula o dígito verificador (o último número) e mostra se o número é válido. Para empresas e entidades sem fins lucrativos, ela também traz o nome e a situação da base de dados aberta do Registro de Empresas.\"}}, {\"@type\": \"Question\", \"name\": \"Qual é a diferença entre número de osek e número de identidade?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Para uma pessoa física, seja osek licenciado ou isento, o número de osek é o seu número de identidade. Para uma empresa, o número de osek é o número da empresa, que geralmente começa com 51.\"}}, {\"@type\": \"Question\", \"name\": \"O que significa um número que começa com 58 ou 51?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"58 costuma ser entidade sem fins lucrativos, 51 uma empresa limitada (Ltd.), 57 uma cooperativa e 55 uma sociedade registrada. É apenas uma dica baseada no prefixo; o nome e a situação exatos aparecem no resultado quando a entidade é encontrada na base de dados.\"}}, {\"@type\": \"Question\", \"name\": \"Um dígito verificador válido significa que o osek está registrado para o IVA?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Não. Significa apenas que o número está bem formado. O registro para o IVA é verificado no site da Autoridade Tributária de Israel, usando a consulta de osek licenciado.\"}}, {\"@type\": \"Question\", \"name\": \"Posso verificar muitos números de uma vez?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. No modo \\\"Lista do Excel\\\", cole uma coluna de números, com os nomes dos clientes ao lado, se quiser, e receba uma tabela que você pode baixar de volta para o Excel.\"}}, {\"@type\": \"Question\", \"name\": \"Os números são salvos ou enviados para algum lugar?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"O dígito verificador é calculado no seu navegador, e nenhuma lista é salva por nós. Somente quando você pede o nome e a situação, o número da empresa ou da entidade é enviado para consulta na base de dados aberta do governo, data.gov.il.\"}}]}</script>",
+ "foot": "<script src=\"/assets/cheshbon-pt.js\" defer></script><script src=\"/assets/cheshbon-osek-pt.js\" defer></script>",
+ "og_title": "Verificação de empresa e osek em Israel: nome e situação",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Contadores e consultores tributários",
+   "/kelim/cheshbon/pt/"
+  ],
+  [
+   "Conferência de número de empresa e de revendedor",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Verificar um número de osek licenciado ou de empresa</h1>
+  <p class="sub">Digite um número de empresa, osek ou documento e veja na hora se ele é válido, que tipo de entidade é e o que o Registro de Empresas informa sobre ele. Você também pode verificar centenas de números de uma vez, a partir do Excel.</p>
+</header>
+
+<div class="tool ch" id="osek">
+  <div class="seg no-print" id="os-mode" role="group" aria-label="Um número ou uma lista">
+    <button type="button" data-v="one" aria-pressed="true">Um número</button>
+    <button type="button" data-v="many" aria-pressed="false">Lista do Excel (para escritórios)</button>
+  </div>
+
+  <form class="k-form" id="os-one" novalidate>
+    <div class="field"><label for="os-in">Número de empresa, osek ou identidade</label>
+      <input id="os-in" class="num-in" type="text" inputmode="numeric" autocomplete="off" maxlength="40" placeholder="510529068"></div>
+    <p class="hint">Pessoa física que é osek licenciado ou isento: o número de osek é o seu número de identidade.</p>
+  </form>
+  <div class="res" id="os-res" aria-live="polite"></div>
+
+  <form class="k-form" id="os-many" novalidate hidden>
+    <h2>Vários números de uma vez</h2>
+    <div class="field"><label for="os-list">Cole uma coluna do Excel, um número por linha (você também pode colocar o nome do cliente na segunda coluna)</label>
+      <textarea id="os-list" spellcheck="false" placeholder="510529068	Cliente A
+580094068	Cliente B"></textarea></div>
+    <div class="chips"><label><input type="checkbox" id="os-reg" checked> Verificar também o nome registrado e a situação (para empresas e associações sem fins lucrativos)</label></div>
+    <div class="btns"><button class="btn btn-gold" type="button" id="os-go">Verificar a lista inteira</button></div>
+    <p class="msg" id="os-msg" aria-live="polite"></p>
+  </form>
+  <div id="os-out"></div>
+
+  <p class="src">Fontes: o dígito verificador é calculado no seu navegador. O nome e a situação vêm das bases de dados abertas do <a href="https://data.gov.il/" target="_blank" rel="noopener">data.gov.il</a> (Registro de Empresas e Registro de Entidades sem Fins Lucrativos), que são atualizadas de tempos em tempos. Para uma verificação oficial: <a href="https://ica.justice.gov.il/GenericCorporarionInfo/SearchCorporation?unit=8" target="_blank" rel="noopener">Registro de Empresas</a> · <a href="https://www.misim.gov.il/emosek/wHzanatTik.aspx" target="_blank" rel="noopener">Verificação de osek licenciado na Autoridade Tributária de Israel</a>.</p>
+  <div class="share-row no-print"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Verificação grátis de número de empresa e osek em Israel: dígito verificador, nome e situação da empresa, até uma lista inteira do Excel:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar para um amigo</a></div>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Como verificar um número de empresa ou de osek</h2>
+  <p>Todo número de identidade, de empresa e de entidade sem fins lucrativos em Israel tem nove dígitos, e o último é um dígito verificador: ele é calculado a partir dos dígitos anteriores. Quando um número é digitado com um dígito errado, ou com dois dígitos trocados de lugar, o dígito verificador quase sempre não confere, e a ferramenta marca em vermelho. Esta é a primeira verificação a fazer antes de cadastrar um novo cliente ou fornecedor na sua contabilidade, antes de emitir uma nota fiscal e antes de transferir dinheiro.</p>
+  <h3>O que mais a ferramenta mostra</h3>
+  <p>Os dois primeiros dígitos geralmente indicam o tipo de entidade: um número que começa com 51 é quase sempre uma empresa limitada (Ltd.), 58 é uma entidade sem fins lucrativos, 57 uma cooperativa e 55 uma sociedade registrada. Um número que começa com 0 a 4 costuma ser o número de identidade de uma pessoa, que também é o seu número de osek. Para empresas e entidades sem fins lucrativos, a ferramenta busca, na base de dados aberta do Registro de Empresas e do Registro de Entidades sem Fins Lucrativos, o nome registrado, a situação (ativa, baixada, em liquidação), o tipo de sociedade, a cidade e o ano do último relatório anual.</p>
+  <h3>Verificar uma lista inteira, para escritórios</h3>
+  <p>Um escritório de contabilidade com muitos clientes, ou um departamento contábil com uma longa lista de fornecedores, pode colar uma coluna inteira do Excel e receber uma tabela: válido ou não, tipo de entidade, nome e situação. Um clique baixa a tabela de volta para o Excel. É um jeito rápido de encontrar um fornecedor cujo número foi digitado errado, ou uma empresa que foi baixada mas ainda aparece nos seus cadastros de fornecedores.</p>
+  <h3>O que a ferramenta não verifica</h3>
+  <p>Um dígito verificador válido significa que o número está bem formado, não que o negócio está registrado para o IVA. Para saber se um osek está registrado como osek licenciado e ativo, use a consulta de osek licenciado no site da Autoridade Tributária de Israel. As bases de dados abertas são atualizadas de tempos em tempos; por isso, antes de uma decisão importante (um contrato, um pagamento alto), consulte também o site oficial do Registro de Empresas. Todos os números são verificados no seu navegador; somente o número de uma empresa ou de uma entidade sem fins lucrativos é enviado para consulta na base de dados aberta do governo.</p>
+  <p>Mais ferramentas para escritórios: <a class="gold" href="/kelim/cheshbon/shaar/pt/">Calculadora da taxa de câmbio representativa</a>, <a class="gold" href="/kelim/cheshbon/tik/pt/">Lista de documentos para a declaração anual de imposto</a>, <a class="gold" href="/kelim/cheshbon/hakzaa/pt/">Verificador de número de alocação</a>, <a class="gold" href="/kelim/cheshbon/mikdamot/pt/">Calculadora de declaração de IVA e adiantamentos de imposto</a>, <a class="gold" href="/kelim/cheshbon/moadim/pt/">Calendário de prazos para entrega de declarações de impostos</a>, e todas as <a class="gold" href="/kelim/cheshbon/pt/">ferramentas para contadores e consultores tributários</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Perguntas e respostas</h2>
+  <details><summary>Como sei se um número de empresa é válido?</summary><p>Digite o número na ferramenta. Ela calcula o dígito verificador (o último número) e mostra se o número é válido. Para empresas e entidades sem fins lucrativos, ela também traz o nome e a situação da base de dados aberta do Registro de Empresas.</p></details>
+  <details><summary>Qual é a diferença entre número de osek e número de identidade?</summary><p>Para uma pessoa física, seja osek licenciado ou isento, o número de osek é o seu número de identidade. Para uma empresa, o número de osek é o número da empresa, que geralmente começa com 51.</p></details>
+  <details><summary>O que significa um número que começa com 58 ou 51?</summary><p>58 costuma ser entidade sem fins lucrativos, 51 uma empresa limitada (Ltd.), 57 uma cooperativa e 55 uma sociedade registrada. É apenas uma dica baseada no prefixo; o nome e a situação exatos aparecem no resultado quando a entidade é encontrada na base de dados.</p></details>
+  <details><summary>Um dígito verificador válido significa que o osek está registrado para o IVA?</summary><p>Não. Significa apenas que o número está bem formado. O registro para o IVA é verificado no site da Autoridade Tributária de Israel, usando a consulta de osek licenciado.</p></details>
+  <details><summary>Posso verificar muitos números de uma vez?</summary><p>Sim. No modo "Lista do Excel", cole uma coluna de números, com os nomes dos clientes ao lado, se quiser, e receba uma tabela que você pode baixar de volta para o Excel.</p></details>
+  <details><summary>Os números são salvos ou enviados para algum lugar?</summary><p>O dígito verificador é calculado no seu navegador, e nenhuma lista é salva por nós. Somente quando você pede o nome e a situação, o número da empresa ou da entidade é enviado para consulta na base de dados aberta do governo, data.gov.il.</p></details>
+</section>
+<!--/seo-txt-->

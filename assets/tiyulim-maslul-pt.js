@@ -18,7 +18,7 @@
   function save() { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function heb(s) { if (!s) return ''; var p = s.split('-'); return p[2] + '/' + p[1] + '/' + p[0]; }
-  var DOW = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'Shabat'];
+  var DOW = ['domingo', 'segunda-feira', 'terça-feira', 'quarta-feira', 'quinta-feira', 'sexta-feira', 'Shabat'];
   function dow(s) { if (!s) return ''; var p = s.split('-'); return DOW[new Date(+p[0], +p[1] - 1, +p[2]).getDay()]; }
   function used(how) { if (window.toolUsed) window.toolUsed(TOOL, { how: how }); }
   function undemo() { if (st.demo) { st.demo = 0; $('ms-demo').hidden = true; } }

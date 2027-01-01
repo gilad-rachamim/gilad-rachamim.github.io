@@ -7,7 +7,7 @@
   var $ = function (id) { return document.getElementById(id); };
   if (!$('sh-days')) return;
   var KEY = 'kelim-shikum-shaot', TOOL = 'shikum_shaot';
-  var DN = ['Domingo', 'Segunda-feira', 'Terça-feira', 'Quarta-feira', 'Quinta-feira', 'Sexta-feira', 'Shabat'], DS = ['1', 'B', '3', '4', '5', '6', 'Sáb'];
+  var DN = ['Domingo', 'Segunda-feira', 'Terça-feira', 'Quarta-feira', 'Quinta-feira', 'Sexta-feira', 'Shabat'], DS = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
   var NOTES = ['chofesh (liberdade)', 'Doença', 'Feriado', 'Não funcionou'], ROM = ['', 'I', 'II', 'III'];
   var KIND = {
     liva: { r1: 'Pessoa assistida', r2: 'Acompanhante', r1s: 'Pessoa assistida', r2s: 'Acompanhante', title: 'Relatório de horas do acompanhante referente ao mês de', id2: 'Documento de identidade / passaporte do acompanhante' },
@@ -107,7 +107,7 @@
   function dayLabel(d) { return 'Dia ' + DN[wd(st.month, d)] + ' ' + d + '.' + +st.month.split('-')[1]; }
   function dayHtml(d) {
     var r = cur()[d], w = wd(st.month, d), m = dur(r), dl = dayLabel(d), np = npairs(r), h = '', sfx = ['', '2', '3'];
-    h += '<div class="ts-day' + (m ? ' work' : '') + (w === 6 ? ' sat' : '') + '" data-d="' + d + '" role="group" aria-label="' + dl + '"><div class="d" aria-hidden="true"><b>' + d + '.' + +st.month.split('-')[1] + '</b><small>Dia ' + DS[w] + '</small></div>' +
+    h += '<div class="ts-day' + (m ? ' work' : '') + (w === 6 ? ' sat' : '') + '" data-d="' + d + '" role="group" aria-label="' + dl + '"><div class="d" aria-hidden="true"><b>' + d + '.' + +st.month.split('-')[1] + '</b><small>' + DS[w] + '</small></div>' +
       '<input type="time" value="' + (r.a || '') + '" data-k="a" aria-label="' + dl + ', entrada' + (np > 1 ? ' primeira' : '') + '"><input type="time" value="' + (r.b || '') + '" data-k="b" aria-label="' + dl + ', saída' + (np > 1 ? ' primeira' : '') + '">' +
       '<span class="h"><span class="vh">Horas: </span>' + (m ? hm(m) : '–') + '</span>';
     for (var p = 2; p <= np; p++) {

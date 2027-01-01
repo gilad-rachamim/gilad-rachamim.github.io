@@ -1,0 +1,18 @@
+{
+ "allow_console": [
+  "INFO: Created TensorFlow Lite"
+ ],
+ "page": "/limudim/mispar-romi/pt/",
+ "steps": [
+  {
+   "select": "#main > section:nth-child(2) > div:nth-child(1) > label:nth-child(1) > select:nth-child(1)",
+   "value": "toN"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "Número romano"
+ },
+ "inherit": false,
+ "timeout": 20
+}

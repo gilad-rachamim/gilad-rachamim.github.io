@@ -13,8 +13,10 @@
   function used(x) { if (done[x]) return; done[x] = 1; if (window.toolUsed) window.toolUsed(document.body.getAttribute('data-tool') || 'machshev_sorek_qr', { action: x }); }
   function info(t, cls) { var m = $('sq-info'); m.textContent = t; m.className = 'kd-info' + (cls ? ' ' + cls : ''); }
   function loadScript(src) {
-    return new Promise(function (ok, bad) { var s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = bad; document.head.appendChild(s); });
+    return new Promise(function (ok, bad) { var s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = bad; document.head.appendChild(s); setTimeout(bad, 30000); });
   }
+  // מנוע תקוע (למשל קובץ wasm שלא יורד): לא ממתינים בלי סוף
+  function within(p, ms) { return new Promise(function (ok, bad) { var t = setTimeout(function () { bad(new Error('timeout')); }, ms); p.then(function (v) { clearTimeout(t); ok(v); }, function (e) { clearTimeout(t); bad(e); }); }); }
   function zx() {
     if (!zxP) zxP = loadScript(V + 'zxing-reader-3.1.8.js').then(function () {
       var Z = window.ZXingWASM;
@@ -126,7 +128,7 @@
     var url = URL.createObjectURL(blob), img = $('sq-img');
     img.onload = function () { URL.revokeObjectURL(url); };
     img.src = url; img.alt = 'A imagem escolhida para análise';
-    zx().then(function (Z) { return Z.readBarcodes(blob, { tryHarder: true, maxNumberOfSymbols: 8, formats: [] }); }).then(function (rs) {
+    within(zx().then(function (Z) { return Z.readBarcodes(blob, { tryHarder: true, maxNumberOfSymbols: 8, formats: [] }); }), 45000).then(function (rs) {
       rs = (rs || []).filter(function (r) { return r.isValid !== false && r.text; });
       if (!rs.length) { $('sq-res').hidden = true; info('Não foi encontrado nenhum código na imagem. Tente uma foto mais nítida, tirada mais de perto, ou recorte a imagem em volta do código.', 'warn'); return; }
       show(rs, src);

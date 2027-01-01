@@ -446,9 +446,10 @@
   var tb = $('tmicha');
   if (tb) {
     var MAP = load('map', []);
-    var GROUPS = ['Family', 'Friends', 'Doctor and health', 'Therapy (therapist, social worker)', 'Rehabilitation Department and rights', 'Support lines', 'Other'];
     function renderMap() {
       var box = $('t-list');
+      var GROUPS = $$('#t-g option').map(function (o) { return o.value; });
+      MAP.forEach(function (p) { if (GROUPS.indexOf(p.g) < 0) GROUPS.push(p.g); });
       if (!MAP.length) { box.innerHTML = '<p class="note" style="text-align:center">The map is still empty. Start with one person.</p>'; return; }
       box.innerHTML = GROUPS.map(function (g) {
         var list = MAP.filter(function (p) { return p.g === g; });

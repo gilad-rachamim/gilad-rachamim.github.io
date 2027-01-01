@@ -15,7 +15,7 @@
  ],
  "expect": {
   "selector": "#mk-res",
-  "contains": "Cliente de exemplo · enero–febrero 2026"
+  "contains": "Cliente de exemplo · janeiro–fevereiro 2026"
  },
  "inherit": false
 }

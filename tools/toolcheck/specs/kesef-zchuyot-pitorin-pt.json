@@ -1,0 +1,23 @@
+{
+ "page": "/kesef/zchuyot-pitorin/pt/",
+ "inherit": false,
+ "steps": [
+  {
+   "fill": "#zk-start",
+   "value": "2023-01-01"
+  },
+  {
+   "fill": "#zk-end",
+   "value": "2026-01-01"
+  },
+  {
+   "fill": "#zk-sal",
+   "value": "10000"
+  }
+ ],
+ "expect": {
+  "selector": "#zk-res",
+  "matches": "30[.,\\s]?0\\d\\d"
+ },
+ "timeout": 30
+}

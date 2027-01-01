@@ -1,0 +1,22 @@
+{
+ "allow_console": [
+  "INFO: Created TensorFlow Lite"
+ ],
+ "page": "/kelim/briut/kaloriot/maachalim/fr/",
+ "steps": [
+  {
+   "fill": "#g88-q",
+   "value": "Ana"
+  },
+  {
+   "fill": "#g88-qty",
+   "value": "3"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "rond/boule ("
+ },
+ "inherit": false,
+ "timeout": 20
+}

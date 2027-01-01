@@ -1,0 +1,40 @@
+{
+ "page": "/kelim/shiduchim/pt/",
+ "inherit": false,
+ "steps": [
+  {
+   "click": "#sh-join button[value=\"m\"]"
+  },
+  {
+   "fill": "#sh-join [name=\"age\"]",
+   "value": "30"
+  },
+  {
+   "select": "#sh-join [name=\"area\"]",
+   "value": "Norte"
+  },
+  {
+   "click": "#sh-join [name=\"agree\"]"
+  },
+  {
+   "fill": "#sh-join [name=\"email\"]",
+   "value": "test@example.com"
+  },
+  {
+   "click": "#sh-join [type=\"submit\"]"
+  }
+ ],
+ "expect": {
+  "selector": "#sh-join-msg",
+  "contains": "Este e-mail já está na lista"
+ },
+ "timeout": 30,
+ "mock": [
+  {
+   "url": "*shiduchim.gilad4049.workers.dev/*",
+   "json": {
+    "exists": true
+   }
+  }
+ ]
+}

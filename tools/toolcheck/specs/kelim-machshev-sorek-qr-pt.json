@@ -1,0 +1,34 @@
+{
+ "page": "/kelim/machshev/sorek-qr/pt/",
+ "inherit": false,
+ "steps": [
+  {
+   "click": "#sq-sample"
+  }
+ ],
+ "expect": {
+  "selector": "#sq-res",
+  "contains": "La casa de la familia"
+ },
+ "timeout": 60,
+ "heavy": [
+  {
+   "block": "*/vendor/zxing/zxing-reader*",
+   "error": {
+    "selector": "#sq-info",
+    "matches": "Não foi possível carregar o leitor",
+    "matches_pt": "Não foi possível carregar o leitor"
+   },
+   "within": 60
+  },
+  {
+   "block": "*/vendor/zxing/zxing_reader.wasm*",
+   "error": {
+    "selector": "#sq-info",
+    "matches": "Não foi possível carregar o leitor",
+    "matches_pt": "Não foi possível carregar o leitor"
+   },
+   "within": 60
+  }
+ ]
+}

@@ -99,7 +99,13 @@
   var dict = null, dictP = null;
   function loadDict() {
     if (dict) return Promise.resolve(dict);
-    if (!dictP) dictP = fetch('/assets/vendor/frequencywords-en/en-20k.txt').then(function (r) { return r.text(); }).then(function (t) { dict = t.split('\n').filter(Boolean); return dict; });
+    // חסום או תקוע: אחרי 15 שניות מוותרים, ומנסים שוב בלחיצה הבאה
+    if (!dictP) dictP = new Promise(function (res, rej) {
+      var to = setTimeout(function () { rej(new Error('timeout')); }, 15000);
+      fetch('/assets/vendor/frequencywords-en/en-20k.txt').then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
+        .then(function (t) { clearTimeout(to); dict = t.split('\n').filter(Boolean); res(dict); })
+        .catch(function (e) { clearTimeout(to); rej(e); });
+    }).catch(function (e) { dictP = null; throw e; });
     return dictP;
   }
   function lastWord(t) { var w = words(t); return w.length ? w[w.length - 1] : ''; }

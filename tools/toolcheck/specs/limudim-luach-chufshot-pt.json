@@ -1,0 +1,14 @@
+{
+ "page": "/limudim/luach-chufshot/pt/",
+ "inherit": false,
+ "steps": [
+  {
+   "select": "[data-year]",
+   "value": "2026"
+  }
+ ],
+ "expect": {
+  "selector": "[data-out]",
+  "matches": "Pessach[\\s\\S]*?quarta-feira 21 abril 2027"
+ }
+}

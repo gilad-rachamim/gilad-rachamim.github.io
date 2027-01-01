@@ -1,0 +1,22 @@
+{
+ "page": "/kelim/cheshbon/kefel-bamaunach/pt/",
+ "inherit": false,
+ "timeout": 40,
+ "steps": [
+  {
+   "fill": ".g42-in >> nth=0",
+   "value": "468"
+  },
+  {
+   "fill": ".g42-in >> nth=1",
+   "value": "37"
+  },
+  {
+   "click": ".g42-main"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "matches": "17[.,  ]?316"
+ }
+}

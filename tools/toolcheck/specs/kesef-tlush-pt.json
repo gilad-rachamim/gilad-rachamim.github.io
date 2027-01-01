@@ -1,0 +1,19 @@
+{
+ "page": "/kesef/tlush/pt/",
+ "inherit": false,
+ "steps": [
+  {
+   "fill": "#p-g",
+   "value": "10000"
+  },
+  {
+   "fill": "#p-n",
+   "value": "8000"
+  }
+ ],
+ "expect": {
+  "selector": "#p-cut",
+  "matches": "20([.,]0)?%"
+ },
+ "timeout": 30
+}

@@ -1,0 +1,255 @@
+<!--meta {
+ "site": "limudim",
+ "nav": "machshevon",
+ "lang": "pt",
+ "crumb_root": "Ferramentas grátis",
+ "tool": "kita_portal_pt",
+ "title": "Sala de Matemática Grátis: Exercícios | Ferramentas de Estudo",
+ "description": "Sala virtual de matemática para professores: um link por turma, exercícios, caderno que confere cada linha, pontos e medalhas. Grátis e sem cadastro. Abra sua turma!",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/limudim-kita-portal.css\"><link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Quanto custa?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Gratuito para todo professor, sem cadastro e sem anúncios. Uma escola que queira o portal para toda a equipe entra como parceira do projeto mediante uma contribuição simbólica.\"}}, {\"@type\": \"Question\", \"name\": \"E a privacidade dos alunos?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Apenas um código de turma e um apelido. Sem nome completo, telefone ou e-mail. O professor pode remover um aluno ou excluir uma atividade a qualquer momento, e uma turma sem atividade por meio ano é excluída automaticamente.\"}}]}</script>",
+ "foot": "<script src=\"/assets/limudim-kita-mora-pt.js\" defer></script>",
+ "og_title": "Sala virtual de matemática – Portal do professor",
+ "priority": "0.9",
+ "crumbs": [
+  [
+   "Sala de aula virtual de matemática",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero kp-hero">
+  <h1>Sala de aula virtual de matemática</h1>
+  <p class="sub">Portal do professor: todas as suas turmas e grupos de nível em um só lugar. Envie uma folha de exercícios e, para cada exercício, escolha uma calculadora, um vídeo tutorial e uma aula curta. Os alunos resolvem em um caderno que confere cada linha, perguntam à turma e acumulam pontos e medalhas. Grátis.</p>
+  <div class="actions">
+    <a class="btn btn-gold" href="#kp-app">Abrir uma turma</a>
+    <a class="btn btn-line" href="/limudim/kita/talmidim/">Login do aluno</a>
+  </div>
+</header>
+
+<div class="tool kp" id="kp-app">
+  <p class="note" id="kp-loading">Carregando turmas…</p>
+  <p class="pt-err" id="kp-hub-err" hidden></p>
+
+  <section class="panel kp-start" id="kp-start" hidden>
+    <h2>Comece em um minuto</h2>
+    <ol class="cx-steps">
+      <li>Abra uma turma ou grupo de nível (por exemplo, "9º ano, grupo A").</li>
+      <li>Envie aos alunos o link pelo WhatsApp. Cada um escolhe um apelido, sem cadastro.</li>
+      <li>Passe um exercício: envie uma folha de exercícios ou escreva os exercícios, e veja em tempo real quem resolveu e quem está travado.</li>
+    </ol>
+  </section>
+
+  <div class="kp-classes" id="kp-classes" aria-label="Minhas turmas"></div>
+
+  <section class="panel" id="kp-new" hidden>
+    <h2>Nova turma ou grupo de nível</h2>
+    <label class="pt-lbl" for="kp-cname">Nome</label><input class="kh-in" id="kp-cname" maxlength="40" placeholder="Por exemplo: 9º ano grupo A / 11º ano, 5 unidades">
+    <label class="pt-lbl" for="kp-cteacher">Como assinar <small>(opcional)</small></label><input class="kh-in" id="kp-cteacher" maxlength="30" placeholder="Por exemplo: Professora Rachel">
+    <button type="button" class="btn btn-gold" id="kp-create">Abrir</button>
+    <p class="pt-err" id="kp-cerr" hidden></p>
+  </section>
+
+  <section id="kp-class" hidden>
+    <div class="panel kp-clhead">
+      <div class="kh-row"><h2 id="kp-cl-name"></h2><span><button type="button" class="linkish" id="kp-rename">Renomear</button> · <button type="button" class="linkish" id="kp-remove">Remover do portal</button></span></div>
+      <p>Código da turma: <b class="kh-code" id="kp-code" dir="ltr"></b> · <span id="kp-nst"></span></p>
+      <div class="kh-link"><input class="kh-in" id="kp-slink" readonly dir="ltr" aria-label="Link do aluno"><button type="button" class="btn btn-sm" id="kp-copy">Copiar</button><button type="button" class="btn btn-sm" id="kp-wa">WhatsApp para a turma</button></div>
+    </div>
+
+    <div class="kp-tabs" role="tablist" aria-label="Gerenciar turma">
+      <button type="button" role="tab" id="kp-t-hw" aria-selected="true">📚 Exercícios passados</button>
+      <button type="button" role="tab" id="kp-t-forum" aria-selected="false">💬 Perguntas da turma</button>
+      <button type="button" role="tab" id="kp-t-kids" aria-selected="false">👥 Alunos e elogios</button>
+      <button type="button" role="tab" id="kp-t-fun" aria-selected="false">🎉 Diversão da turma</button>
+      <button type="button" role="tab" id="kp-t-par" aria-selected="false">📣 Pais</button>
+    </div>
+
+    <section id="kp-p-hw" role="tabpanel" aria-labelledby="kp-t-hw">
+      <details class="panel kp-bank" id="kp-bank">
+        <summary><b>📚 Biblioteca de aulas</b> <small>72 aulas prontas, da tabuada às provas do Bagrut – envie para sua turma em um clique</small></summary>
+        <p class="note">Cada aula funciona como um vídeo curto, com prática e dicas. Envie como "preparação de aula" ou como revisão, e veja quem já a concluiu.</p>
+        <div class="kp-chips" id="kp-bfilter" role="group" aria-label="Filtrar por série">
+          <button type="button" class="kp-chip-b" data-band="all" aria-pressed="true">Todas</button>
+          <button type="button" class="kp-chip-b" data-band="ys" aria-pressed="false">Ensino fundamental I (2º a 6º ano)</button>
+          <button type="button" class="kp-chip-b" data-band="zt" aria-pressed="false">Ensino fundamental II (7º a 9º ano)</button>
+          <button type="button" class="kp-chip-b" data-band="bg" aria-pressed="false">Ensino médio e Bagrut</button>
+        </div>
+        <input class="kh-in" id="kp-bq" type="search" placeholder="🔍 Pesquise um tema, por exemplo: frações" aria-label="Pesquisa de tema">
+        <div class="kp-bgrid" id="kp-bgrid"></div>
+      </details>
+      <details class="panel kp-newhw" id="kp-newhw">
+        <summary><b>➕ Novo exercício passado</b> <small>Folha de exercícios, lição de casa ou prática</small></summary>
+        <label class="pt-lbl" for="kp-title">Nome do exercício</label><input class="kh-in" id="kp-title" maxlength="60" placeholder="Por exemplo: Folha de exercícios – equações do 2º grau">
+        <div class="kp-2">
+          <div><label class="pt-lbl" for="kp-due">Prazo <small>(opcional)</small></label><input class="kh-in" type="date" id="kp-due"></div>
+          <div><label class="pt-lbl" for="kp-note">Instruções curtas <small>(opcional)</small></label><input class="kh-in" id="kp-note" maxlength="400" placeholder="Por exemplo: Resolva 1–4; o número 5 é opcional"></div>
+        </div>
+        <div class="kp-type" role="radiogroup" aria-label="Tipo de exercício">
+          <label><input type="radio" name="kp-kind" value="" checked> 📚 Exercícios / folha de exercícios</label>
+          <label><input type="radio" name="kp-kind" value="prep"> 🎬 Preparação para a próxima aula</label>
+        </div>
+        <div id="kp-prepparts" hidden>
+          <p class="note">Grave um vídeo curto no celular (2–5 minutos) explicando o conteúdo da próxima aula, envie-o ao YouTube como "Não listado" ou ao Google Drive e cole o link aqui. Os alunos assistem, respondem a perguntas curtas e chegam à aula preparados. Assistir = 10 pontos, cada resposta certa = 5.</p>
+          <label class="pt-lbl" for="kp-ptop">📚 Uma aula da nossa biblioteca</label>
+          <select class="kh-in" id="kp-ptop"></select>
+          <label class="pt-lbl" for="kp-pv">🎥 e/ou um link para o seu vídeo</label>
+          <input class="kh-in" id="kp-pv" dir="ltr" placeholder="https://youtu.be/… ou um link do Google Drive">
+          <h3>❓ Perguntas curtas de verificação <small>(opcional, até 3)</small></h3>
+          <div id="kp-pq"></div>
+        </div>
+        <div id="kp-hwparts">
+        <h3>📄 Folha de exercícios <small>(opcional)</small></h3>
+        <label class="kp-drop"><input type="file" id="kp-files" accept="image/*,application/pdf,.pdf" multiple><span>📎 Escolha um PDF ou tire uma foto da página</span><small>Até 20 páginas. Cada página vira uma imagem nítida para celulares.</small></label>
+        <p class="note" id="kp-pgst" aria-live="polite"></p>
+        <div class="kp-thumbs" id="kp-thumbs"></div><small class="note" id="kp-pgcount"></small>
+        <h3>✏️ Exercícios</h3>
+        <p class="note">Um exercício por linha. Para um exercício da folha, marque "Da folha de exercícios", e os alunos o copiam para o caderno. Em "Calculadora, vídeo…" escolha o que vai ajudar em cada exercício.</p>
+        <ol class="kp-exlist" id="kp-exlist"></ol>
+        <div class="btns"><button type="button" class="btn btn-sm" id="kp-exadd">➕ Outro exercício</button>
+          <span class="kp-pgq"><label for="kp-pgn">Quantas questões há na folha de exercícios?</label><input class="kh-in" type="number" id="kp-pgn" min="1" max="20" value="5"><button type="button" class="btn btn-sm" id="kp-pgadd">Adicionar</button></span></div>
+        <div class="kp-mar">
+          <label class="kp-switch"><input type="checkbox" id="kp-mar"> 🏃 Maratona de revisão para a prova – bônus da turma</label>
+          <p class="note" id="kp-mar-d" hidden>Mãe <select class="kh-in kp-inl" id="kp-marp" aria-label="Quantos da turma"><option value="50">metade</option><option value="70" selected>70%</option><option value="80">80%</option><option value="100">Todas</option></select> da turma termina todos os exercícios até o prazo – cada aluno que terminar ganha 20 pontos de bônus. Todos veem o progresso da turma e se incentivam.</p>
+        </div>
+        </div>
+        <button type="button" class="btn btn-gold" id="kp-send">Atribuir à turma</button> <span class="note" id="kp-sendst" aria-live="polite"></span>
+        <p class="pt-err" id="kp-err" hidden></p>
+      </details>
+      <h2>As tarefas</h2>
+      <div class="kp-cards" id="kp-hwlist"><p class="note">Carregando…</p></div>
+      <p class="note">Em "Acompanhamento ao vivo" você vê cada aluno em cada exercício: ✓ resolveu, ✏️ está resolvendo, 🙋 travado. Clique para ver a solução linha por linha, e envie uma dica ou libere uma resposta.</p>
+    </section>
+
+    <section id="kp-p-forum" role="tabpanel" aria-labelledby="kp-t-forum" hidden>
+      <div class="kh-row"><h2>Perguntas da turma</h2><span class="note" id="kp-fsum"></span></div>
+      <label class="kp-switch"><input type="checkbox" id="kp-fopen" checked> Os alunos podem perguntar e responder</label>
+      <p class="note">A turma inteira pode ver e responder. Links, números de telefone e palavrões são bloqueados automaticamente. Três denúncias ocultam uma mensagem até você decidir. ⭐ Excelente = 15 pontos para quem escreveu.</p>
+      <div class="panel kp-askbox">
+        <label class="pt-lbl" for="kp-fask">Uma pergunta ou mensagem para a turma</label>
+        <textarea class="kh-in" id="kp-fask" rows="2" maxlength="600" placeholder="Por exemplo: Quem pode explicar por que o exercício 3 tem duas soluções?"></textarea>
+        <button type="button" class="btn btn-gold" id="kp-fask-b">Publicar</button>
+      </div>
+      <div id="kp-posts"><p class="note">Carregando…</p></div>
+    </section>
+
+    <section id="kp-p-kids" role="tabpanel" aria-labelledby="kp-t-kids" hidden>
+      <div class="kh-row"><h2>Alunos e pontos</h2><span class="note" id="kp-ksum"></span></div>
+      <div class="panel kp-kudos" id="kp-kudos">
+        <h3>💐 Elogio público</h3>
+        <p class="note">Uma palavra gentil do professor faz muita diferença. O elogio aparece em letras grandes quando o aluno entra no portal, e você pode acrescentar pontos de bônus.</p>
+        <div class="kp-2">
+          <div><label class="pt-lbl" for="kp-kto">Para quem</label><select class="kh-in" id="kp-kto"><option value="*">Para a turma inteira</option></select></div>
+          <div><label class="pt-lbl" for="kp-kpts">Bônus</label><select class="kh-in" id="kp-kpts"><option value="0">Sem pontos</option><option value="5">5 pontos</option><option value="10" selected>10 pontos</option><option value="20">20 pontos</option></select></div>
+        </div>
+        <div class="kp-chips" id="kp-ktpl"></div>
+        <label class="pt-lbl" for="kp-ktext">Suas palavras</label>
+        <textarea class="kh-in" id="kp-ktext" rows="2" maxlength="300" placeholder="Por exemplo: Vi o esforço que você dedicou à folha de exercícios. Muito orgulho de você!"></textarea>
+        <div class="btns"><button type="button" class="btn btn-gold" id="kp-ksend">💐 Enviar elogio</button><a class="btn btn-sm" id="kp-kpar" target="_blank" rel="noopener" hidden>📲 Avise também os pais (WhatsApp)</a></div>
+        <details class="kp-more"><summary>Elogios que enviei</summary><ul class="kp-plain" id="kp-klist"></ul></details>
+      </div>
+      <div class="panel kp-roles">
+        <h3>🦸 Funções na turma</h3>
+        <p class="note">Uma função aparece ao lado do apelido no ranking e nas perguntas da turma. O "Ajudante da Semana" responde primeiro às perguntas e ganha uma medalha.</p>
+        <p class="kp-sugg" id="kp-rsugg" hidden></p>
+        <div class="kp-2">
+          <div><label class="pt-lbl" for="kp-rwho">Para quem</label><select class="kh-in" id="kp-rwho"></select></div>
+          <div><label class="pt-lbl" for="kp-rrole">Função</label><select class="kh-in" id="kp-rrole"><option>🦸 Ajudante da Semana</option><option>⭐ Aluno da Semana</option><option>📣 Líder de Perguntas</option><option>🧠 Campeão do Raciocínio</option><option>🏃 Líder da Maratona</option><option value="">— Remover função —</option></select></div>
+        </div>
+        <div class="btns"><button type="button" class="btn btn-gold" id="kp-rgo">Conceder</button></div>
+      </div>
+      <div id="kp-kids"><p class="note">Carregando…</p></div>
+      <div class="panel">
+        <label class="pt-lbl" for="kp-cmsg">📣 Aviso mostrado para toda a turma</label>
+        <div class="kh-link"><input class="kh-in" id="kp-cmsg" maxlength="140" placeholder="Por exemplo: Prova de equações amanhã. Boa sorte!"><button type="button" class="btn btn-sm" id="kp-cmsg-b">Salvar</button></div>
+        <label class="kp-switch"><input type="checkbox" id="kp-lock"> Impedir que novos alunos entrem</label>
+      </div>
+      <p><a class="btn btn-line" id="kp-live" href="/limudim/machberet/kita/pt/">📊 Acompanhamento ao vivo</a></p>
+    </section>
+
+    <section id="kp-p-fun" role="tabpanel" aria-labelledby="kp-t-fun" hidden>
+      <h2>Diversão da turma</h2>
+      <div class="panel kp-proj">
+        <h3>📺 Modo projetor para as aulas</h3>
+        <p class="note">Abra no computador da sala e projete: o ranking de pontos, o progresso dos exercícios, a maratona, a pausa para o raciocínio com um relógio grande e um código de entrada. Ele se atualiza sozinho a cada poucos segundos.</p>
+        <p><a class="btn btn-gold" id="kp-proj" target="_blank" rel="noopener" href="/limudim/kita/makren/">📺 Abrir modo projetor</a></p>
+      </div>
+      <div class="panel">
+        <h3>🧩 Pausa para o raciocínio</h3>
+        <p class="note">5 minutos de um jogo de raciocínio no meio da aula, ou como recompensa da turma. O jogo aparece para todos os alunos no portal, e cada vitória soma pontos no ranking.</p>
+        <div class="kp-2">
+          <div><label class="pt-lbl" for="kp-bgame">Jogo</label><select class="kh-in" id="kp-bgame"></select></div>
+          <div><label class="pt-lbl" for="kp-bmin">Por quanto tempo</label><select class="kh-in" id="kp-bmin"><option value="3">3 minutos</option><option value="5" selected>5 minutos</option><option value="10">10 minutos</option><option value="15">15 Dakot</option></select></div>
+        </div>
+        <div class="btns"><button type="button" class="btn btn-gold" id="kp-bgo">▶️ Iniciar pausa para o raciocínio</button><button type="button" class="btn btn-sm" id="kp-bstop" hidden>⏹ Parar</button><span class="note" id="kp-bst" aria-live="polite"></span></div>
+      </div>
+      <div class="panel">
+        <div class="kh-row"><h3>🏆 Competição entre as minhas turmas</h3><span class="note">Esta semana</span></div>
+        <p class="note">Todos os seus grupos de matemática, classificados pelos pontos desta semana. Calculado como média de pontos por aluno, para que uma turma pequena também possa vencer.</p>
+        <ol class="kp-top5" id="kp-race"></ol>
+        <div class="btns"><button type="button" class="btn btn-sm" id="kp-racewa">📲 Compartilhar os resultados</button></div>
+      </div>
+      <div class="panel">
+        <h3>🎁 Prêmios, certificados e um vale</h3>
+        <p>Além disso, <b>o projeto das ferramentas oferece um vale-presente</b> para o primeiro lugar de cada mês em uma turma ativa – com carinho.</p>
+        <p><a class="btn btn-gold" id="kp-gifts" href="/kelim/chashiva/kita/pt/">🎁 Prêmios, certificados e um vale</a></p>
+      </div>
+    </section>
+
+    <section id="kp-p-par" role="tabpanel" aria-labelledby="kp-t-par" hidden>
+      <h2>Atualizações para os pais</h2>
+      <p class="note">A mensagem fica salva na página de pais da turma, e você envia o link só uma vez para o grupo de WhatsApp dos pais. Não há números de telefone dos pais no site, e nenhum dado dos alunos na página dos pais.</p>
+      <div class="panel">
+        <label class="pt-lbl" for="kp-ptext">Mensagem para os pais</label>
+        <textarea class="kh-in" id="kp-ptext" rows="3" maxlength="600" placeholder="Por exemplo: Prezados pais, no domingo haverá uma prova sobre equações. Por favor, incentivem as meninas a praticar no portal. Obrigado!"></textarea>
+        <div class="btns"><button type="button" class="btn btn-gold" id="kp-psend">📣 Publicar e enviar pelo WhatsApp</button><button type="button" class="btn btn-sm" id="kp-pweek">📊 Escreva-me um resumo semanal</button></div>
+        <p class="note">Link para a página dos pais: <a class="gold" id="kp-plink" target="_blank" rel="noopener"></a></p>
+      </div>
+      <ul class="kp-plain" id="kp-plist"></ul>
+    </section>
+  </section>
+
+  <section class="panel kp-mine" id="kp-mine" hidden>
+    <h2>🔑 Seu link pessoal do portal</h2>
+    <p>Este link abre todas as suas turmas, em qualquer dispositivo. Guarde-o para você e não o envie aos alunos.</p>
+    <div class="kh-link"><input class="kh-in" id="kp-mylink" readonly dir="ltr" aria-label="Link pessoal do portal"><button type="button" class="btn btn-sm" id="kp-copymine">Copiar</button><button type="button" class="btn btn-sm" id="kp-wamine">Enviar para mim mesmo no WhatsApp</button></div>
+  </section>
+
+  <div class="kp-toast" id="kp-toast" role="status" aria-live="polite" hidden></div>
+</div>
+
+<!--demo-->
+<section class="k-sec seo-txt" aria-labelledby="kp-what">
+  <h2 id="kp-what">Uma sala de aula virtual feita para matemática</h2>
+  <p>A maioria das salas de aula virtuais é feita para todas as matérias: você envia um arquivo, o aluno entrega um arquivo, e o professor o corrige à noite. Isso não funciona bem em matemática. Um aluno trava na segunda linha, e ninguém percebe até de manhã. Esta sala funciona ao contrário. Cada linha que o aluno escreve no caderno é verificada na hora, em relação à linha anterior. O professor vê em tempo real quem resolveu, quem está no caminho e quem está travado. Um aluno que travou toca em "Estou travado" e recebe uma dica.</p>
+  <p>Para cada exercício, o professor decide o que vai ajudar: uma calculadora científica, uma calculadora gráfica, modo prova, ou nenhuma calculadora ao praticar para uma prova. Você pode adicionar um vídeo-tutorial do YouTube ou uma aula curta do site, entre 72 tópicos, da tabuada às integrais. Assim, os alunos recebem ajuda ao lado do exercício, sem precisar procurar.</p>
+
+  <h2>Listas, lição de casa e prática – em várias turmas e grupos de matemática</h2>
+  <p>Um professor de matemática geralmente leciona em várias turmas e em vários níveis. No portal, todas aparecem no topo, e você alterna entre elas com um clique. Cada turma tem seu próprio código, link para os alunos, atividades, perguntas e ranking de pontos. Um link pessoal abre todas as suas turmas pelo celular ou pelo computador. Envie uma lista em PDF ou tire uma foto dela, e cada página aparece com clareza no celular dos alunos. Informe quantas questões há na lista e, para cada uma, escolha uma página, uma calculadora e uma dica pronta.</p>
+
+  <h2>Perguntas da turma: aprender uns com os outros também</h2>
+  <p>Cada turma tem um blog de perguntas. Um aluno que travou pergunta, e a turma inteira pode responder. O professor também responde quando necessário. Uma pergunta pode ser vinculada a um exercício específico, e então aparece ao lado desse exercício. Um aluno cuja resposta ajudou ganha 10 pontos, e o professor pode marcá-la como "Resposta excelente". Para manter o espaço limpo, links, números de telefone e linguagem ofensiva são bloqueados automaticamente. Qualquer aluno pode denunciar uma mensagem, e três denúncias a ocultam até que o professor decida.</p>
+
+  <h2>Pontos, distintivos e bônus</h2>
+  <p>Um exercício resolvido corretamente rende 20 pontos. Os três primeiros a concluir uma atividade recebem um bônus de velocidade. Há 14 distintivos: primeiro passo, três dias seguidos, ajudar colegas, topo do ranking e mais. Os pontos vão para o ranking de <a class="gold" href="/kelim/chashiva/kita/pt/">Kita Mesacheket</a>, onde o professor escolhe prêmios e imprime certificados.</p>
+
+  <h2>Preparação de aula, reconhecimentos e pais – sem trabalho extra</h2>
+  <p>Antes da aula, grave um vídeo curto explicando a nova matéria e atribua-o como "Preparação de aula" com duas ou três perguntas curtas. Você vê quem assistiu e o que respondeu, e a aula começa de onde a turma realmente está. Quem não concluiu uma atividade recebe um lembrete pessoal com um clique. Um reconhecimento a um aluno ou a toda a turma aparece em letras grandes quando ele entra, com pontos de bônus, e você também pode enviá-lo aos pais pelo WhatsApp. Os pais têm uma página própria com suas mensagens e a lição de casa em aberto, além de um botão que escreve para você um resumo semanal pronto. E no meio da aula, uma "Pausa cerebral": sudoku, Wordle ou blocos numéricos por cinco minutos, com os resultados indo para o ranking da turma.</p>
+
+  <h2>Para escolas</h2>
+  <p>O portal é gratuito para todo professor. Uma escola que queira usá-lo com toda a sua equipe de matemática, com treinamento da equipe e espaço ilimitado para listas, entra como parceira do projeto mediante uma contribuição simbólica: dez vezes chai (180 ₪) por ano para a escola inteira. Uma escola que gostar também terá um portal como este para inglês e outras matérias. <a class="gold" href="/limudim/batei-sefer/pt/#portal">Detalhes para escolas</a>.</p>
+
+  <h2>Perguntas frequentes</h2>
+  <details><summary>Quanto custa?</summary><p>Gratuito para todo professor, sem cadastro e sem anúncios. Uma escola que queira o portal para toda a equipe entra como parceira do projeto mediante uma contribuição simbólica.</p></details>
+  <details><summary>Preciso me cadastrar ou dar um e-mail?</summary><p>Não. Você abre uma turma e recebe um link pessoal. Guarde-o, e ele abre todas as suas turmas em qualquer dispositivo.</p></details>
+  <details><summary>E a privacidade dos alunos?</summary><p>Apenas um código de turma e um apelido. Sem nome completo, telefone ou e-mail. O professor pode remover um aluno ou excluir uma atividade a qualquer momento, e uma turma sem atividade por meio ano é excluída automaticamente.</p></details>
+  <details><summary>Funciona no celular?</summary><p>Sim. Os alunos trabalham pelo celular, com um teclado matemático no caderno. O professor pode gerenciar pelo celular ou pelo computador.</p></details>
+  <details><summary>Dá para usar também durante a própria aula?</summary><p>Sim. Dê três exercícios no início da aula, e veja no quadro quem os resolveu e quem precisa de ajuda. Depois, passe para <a class="gold" href="/limudim/krav/pt/">um duelo de Bagrut</a> ou para <a class="gold" href="/limudim/kahoot/pt/">Quiz</a>.</p></details>
+
+  <h2>Mais ferramentas para professores de matemática</h2>
+  <div class="lcards">
+    <a href="/limudim/dapim/pt/"><span class="em" aria-hidden="true">📝</span><b>Gerador de Atividades</b><span class="d">Descreva com suas próprias palavras (ou grave um áudio) qual lista você precisa, e receba 3 listas para escolher. Cada turma recebe apenas os seus tópicos, com 5 questões sugeridas por tópico. Você pode enviar a lista diretamente em uma atividade.</span></a>
+    <a href="/limudim/machberet/pt/"><span class="em" aria-hidden="true">📓</span><b>O caderno</b><span class="d">Resolva linha por linha, e cada linha é verificada na hora.</span></a>
+    <a href="/limudim/matematika/pt/"><span class="em" aria-hidden="true">➗</span><b>Matemática Passo a Passo</b><span class="d">72 aulas curtas com prática e dicas.</span></a>
+    <a href="/limudim/machshevon/pt/"><span class="em" aria-hidden="true">🧮</span><b>Calculadora do Bagrut</b><span class="d">Uma calculadora científica (em hebraico), com gráficos e modo prova.</span></a>
+  </div>
+</section>

@@ -1,0 +1,460 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "shir_karaoke_en",
+ "title": "Hebrew Karaoke Songs: Free Library with Lyrics",
+ "description": "364 Hebrew karaoke songs, free, with lyrics on screen, with or without the singer's voice. Find a song, tap and get it on Telegram. No sign-up.",
+ "head": "<style>\n.ko-hero .btn{font-size:1.15rem;padding:1rem 1.5rem}\n.ko-cap{text-align:center;color:var(--muted);font-size:.9rem;margin-top:.6rem}\n.ko-steps{list-style:none;padding:0;counter-reset:s;display:grid;gap:.7rem}\n.ko-steps li{counter-increment:s;display:flex;gap:.8rem;align-items:flex-start;color:var(--body);font-size:1.05rem}\n.ko-steps li::before{content:counter(s);flex:0 0 2rem;height:2rem;border-radius:50%;background:var(--gold);color:var(--ink);font-weight:700;display:flex;align-items:center;justify-content:center}\n.ko-sec p{color:var(--body);margin-bottom:.8rem;font-size:1.05rem}\n.ko-why ul{list-style:none;padding:0;display:grid;gap:.75rem;margin:.6rem 0 1rem}\n.ko-why li{background:var(--card,rgba(255,255,255,.04));border:1px solid var(--line,#333);border-right:4px solid var(--gold);border-radius:.8rem;padding:.8rem .9rem;color:var(--body);font-size:1.03rem;line-height:1.6}\n.ko-why li b{display:block;color:var(--cream,var(--gold));font-size:1.08rem;margin-bottom:.2rem}\n.ko-list{list-style:none;padding:0;margin:.6rem 0 1rem;display:grid;gap:.4rem}\n.ko-list li{display:flex;flex-wrap:wrap;align-items:center;gap:.3rem .6rem;border:1px solid var(--line,#333);border-radius:.7rem;padding:.55rem .8rem;color:var(--body);font-size:1.03rem}\n.ko-list li a,.ko-list li b{color:var(--cream,var(--gold));font-weight:700}\n.ko-list li span{color:var(--muted);font-size:.95rem}\n.ko-get{display:inline-block;border:1px solid var(--gold);border-radius:2rem;padding:.25rem .9rem;font-size:.92rem;font-weight:600;color:var(--gold);text-decoration:none}\n.ko-list .ko-get{margin-inline-start:auto;white-space:nowrap}\n.ko-find{width:100%;font-size:1.1rem;padding:.8rem 1rem;border-radius:.8rem;border:1px solid var(--gold);background:var(--card,rgba(255,255,255,.04));color:var(--body);margin:.4rem 0}\n.ko-chips{display:flex;flex-wrap:wrap;gap:.5rem;list-style:none;padding:0;margin:.6rem 0 1rem}\n.ko-chips a{display:inline-block;border:1px solid var(--line,#333);border-radius:2rem;padding:.4rem .9rem;color:var(--body);text-decoration:none;font-size:1rem}\n.ko-song h3{margin:1.1rem 0 .3rem;font-size:1.15rem}\n.ko-end{text-align:center}\n.ko-small p{font-size:.92rem;color:var(--muted)}\n</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Are the karaoke songs here really free?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Every song in the library is free with no limit. A song that isn't in the library yet is made by the bot on request, up to 5 new songs a day for free. No sign-up and no ads.\"}}, {\"@type\": \"Question\", \"name\": \"How many karaoke songs are in the library?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"There are currently 364 Hebrew songs by 197 singers and bands in the library, and it keeps growing. Every song someone requests from the bot is saved and reaches the next person who asks for it right away.\"}}, {\"@type\": \"Question\", \"name\": \"How do I get a song from the list?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Tap \\\"Get it in the bot\\\" next to the song, the bot opens in Telegram, tap \\\"Start\\\" and the video arrives.\"}}, {\"@type\": \"Question\", \"name\": \"What if my song isn't on the list?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Send the bot the song's name or a YouTube link. The bot makes a karaoke video in a few minutes, whether the song came out this week or is an old one.\"}}, {\"@type\": \"Question\", \"name\": \"Do the karaoke videos include the singer's voice?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"You can choose. The regular video is without the singer. Under each video there's a \\\"Version with the singer's voice\\\" button, where the singer sings softly in the background and helps you get into the tune.\"}}, {\"@type\": \"Question\", \"name\": \"Which songs made it into the library?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Hebrew songs that people love to sing: Mizrahi, pop, Israeli rock, hip hop and oldies. We chose widely viewed songs we couldn't find karaoke for on YouTube.\"}}, {\"@type\": \"Question\", \"name\": \"Can I sing the karaoke songs on a TV?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. The video is a regular video file. Cast it from your phone to a smart TV, or open Telegram on a computer connected to the TV.\"}}, {\"@type\": \"Question\", \"name\": \"Are the song lyrics accurate?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"The lyrics of the library songs were checked in advance. If you still find a wrong word, tap \\\"Fix lyrics\\\" under the video and get a corrected video for free.\"}}]}</script>",
+ "foot": "<script>\ndocument.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-ko-copy]');if(!a)return;var t=a.getAttribute('data-ko-copy');try{navigator.clipboard.writeText(t)}catch(_){}var h=document.querySelector('[data-ko-hint]');if(h)h.textContent='Song title copied: '+t+'. Paste it in the bot and send.';});\n</script><script>\n(function(){var l=document.getElementById('ko-list'),f=document.getElementById('ko-find'),c=document.getElementById('ko-count');if(!l)return;var li=[].slice.call(l.children);\nli.forEach(function(x){var a=document.createElement('a');a.className='ko-get';var v=x.getAttribute('data-v');a.href=v?'https://t.me/GiladKaraokeBot?start=v_'+v:'https://t.me/GiladKaraokeBot?start=site_shirim';a.target='_blank';a.rel='noopener';a.setAttribute('data-mv','karaoke_lib_get');a.textContent='Get it in the bot';x.appendChild(a);});\nif(f)f.addEventListener('input',function(){var v=f.value.trim(),n=0;li.forEach(function(x){var ok=!v||x.getAttribute('data-q').toLowerCase().indexOf(v.toLowerCase())>-1;x.hidden=!ok;if(ok)n++;});c.textContent=v?(n?'Songs found: '+n:'This song is not in the library yet. You can ask the bot for it and it will prepare it.'):'';});})();\n</script>",
+ "og_title": "Hebrew karaoke songs: 364 ready songs, free",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "My Song",
+   "/kelim/shir/"
+  ],
+  [
+   "Karaoke on Telegram",
+   "/kelim/shir/karaoke/en/"
+  ],
+  [
+   "Karaoke songs",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero ko-hero">
+<h1>Hebrew karaoke songs – 364 ready songs, free</h1>
+<p class="sub">The karaoke bot's library: Hebrew songs prepared in advance, with the lyrics on screen. Find a song, tap, and get a video on Telegram. Free, with no sign-up and no ads.</p>
+<div class="actions"><a class="btn btn-gold" href="https://t.me/GiladKaraokeBot?start=site_shirim" target="_blank" rel="noopener" data-mv="karaoke_lib">🎤 Open the bot on Telegram</a></div>
+</header>
+<section class="k-sec ko-sec" aria-labelledby="ko-all">
+<h2 id="ko-all">All the karaoke songs in the library</h2>
+<p>The list has 364 songs by 197 singers and bands, sorted by the number of views of the original clip on YouTube. Type a song or singer name and the list narrows.</p>
+<label for="ko-find" class="sr-only">Search for a song or singer</label>
+<input class="ko-find" id="ko-find" type="search" placeholder="Search for a song or singer..." autocomplete="off">
+<p class="ko-cap" id="ko-count" aria-live="polite" data-ko-hint></p>
+<ul class="ko-list" id="ko-list">
+<li data-q="Eden Ben Zaken - Haim Sheli" data-v="qEEzKfGa1oY"><a href="/kelim/shir/karaoke/shirim/chaim-sheli/">Chaim Sheli</a><span>Eden Ben Zaken</span></li>
+<li data-q="Itay Levi - SheTisaref HaAhava" data-v="wxxFaxBLxog"><a href="/kelim/shir/karaoke/shirim/shetisraf-haahava/">SheTisaref HaAhava</a><span>Itai Levi</span></li>
+<li data-q="Eden Ben Zaken - LaZot SheNitzcha" data-v="vTDjXjZO_hk"><a href="/kelim/shir/karaoke/shirim/lazot-shenitzcha/">LaZot SheNitzcha</a><span>Eden Ben Zaken</span></li>
+<li data-q="Katrix and Doron Biton - Hofshiya" data-v="gtcBM63Brnk"><a href="/kelim/shir/karaoke/shirim/chofshiya/">Chofshiya</a><span>Katrix and Doron Biton</span></li>
+<li data-q="Eyal Golan - Laasot Itach Shalom" data-v="9PTH36lPuzg"><a href="/kelim/shir/karaoke/shirim/laasot-itach-shalom/">LaAsot Itach Shalom</a><span>Eyal Golan</span></li>
+<li data-q="Omer Adam - Levad Al HaMita" data-v="ckObp0fTNmU"><a href="/kelim/shir/karaoke/shirim/levad-al-hamita/">Levad Al HaMita</a><span>Omer Adam</span></li>
+<li data-q="Eyal Golan - Ir Namal" data-v="UAP9A-0HlqU"><a href="/kelim/shir/karaoke/shirim/ir-namal/">Ir Namal</a><span>Eyal Golan</span></li>
+<li data-q="Omer Adam - Baniti Alaich" data-v="xXnouhOqxz4"><a href="/kelim/shir/karaoke/shirim/baniti-alayich/">Baniti Alaich</a><span>Omer Adam</span></li>
+<li data-q="Osher Cohen - Hamishi Shishi" data-v="CRlNR8mdXK0"><a href="/kelim/shir/karaoke/shirim/chamishi-shishi/">Chamishi Shishi</a><span>Osher Cohen</span></li>
+<li data-q="Yonatan Kalimi - Mi At HaYom Biladai" data-v="oLAOEVYDcps"><a href="/kelim/shir/karaoke/shirim/mi-at-hayom-biladay/">Mi At HaYom Bil'adai</a><span>Yonatan Kalimi</span></li>
+<li data-q="Akiva - Pshutim" data-v="e8LX8SxYWdI"><a href="/kelim/shir/karaoke/shirim/pshutim/">Pshutim</a><span>Akiva</span></li>
+<li data-q="Amir Benayoun - Nitzacht Iti HaKol" data-v="pRQX6Xp2B48"><a href="/kelim/shir/karaoke/shirim/nitzacht-iti-hakol/">Nitzachta Iti HaKol</a><span>Amir Benayoun</span></li>
+<li data-q="Yam Refaeli - SheHaKeev Yimtza Lo Haverim" data-v="V44t_SxTbFE"><a href="/kelim/shir/karaoke/shirim/shehakeev-yimtza-lo-chaverim/">SheHaKe'ev Yimtza Lo Chaverim</a><span>Yam Refaeli</span></li>
+<li data-q="Itay Levi - Kaakua Al HaLev" data-v="UbDVJdM5u8E"><a href="/kelim/shir/karaoke/shirim/kaakua-al-halev/">Kaakua Al HaLev</a><span>Itai Levi</span></li>
+<li data-q="Eden Meiri - Lech Im HaEmet Shelach" data-v="yWDIcIVSsxM"><a href="/kelim/shir/karaoke/shirim/lech-im-haemet-shelcha/">Lech Im HaEmet Shelcha</a><span>Eden Meiri</span></li>
+<li data-q="Eden Hason - Hi" data-v="lkYpxD3SdSc"><a href="/kelim/shir/karaoke/shirim/hey-eden-hason/">Hey</a><span>Eden Hason</span></li>
+<li data-q="Tuna - Hey Babe" data-v="eDfcyn5jLII"><a href="/kelim/shir/karaoke/shirim/hey-babe/">Hey Babe</a><span>Tuna</span></li>
+<li data-q="Ravid Plotnik - Kapara Sheli" data-v="jP4XtOEs-1s"><a href="/kelim/shir/karaoke/shirim/kapara-sheli/">Kapara Sheli</a><span>Ravid Plotnik</span></li>
+<li data-q="Peer Tasi featuring Alon De Loco - Shatiti" data-v="SjHiX5vDI70"><a href="/kelim/shir/karaoke/shirim/shatiti/">Shatiti</a><span>Peer Tasi featuring Alon De Loco</span></li>
+<li data-q="Idan Rafael Haviv - Kmo Kol Yom" data-v="dneZjDLdFos"><a href="/kelim/shir/karaoke/shirim/kmo-kol-yom/">Kmo Kol Yom</a><span>Idan Rafael Haviv</span></li>
+<li data-q="Anna Zak - Kol HaBuzz" data-v="BYCndeezaTs"><a href="/kelim/shir/karaoke/shirim/kol-habuzz/">Kol HaBuzz</a><span>Anna Zak</span></li>
+<li data-q="Osher Cohen - Ose Li Balagan" data-v="q1BMUlbr0D0"><a href="/kelim/shir/karaoke/shirim/osa-li-balagan/">Ose Li Balagan</a><span>Osher Cohen</span></li>
+<li data-q="Eden Hason and Ella Lee - Simi Pause" data-v="makagfaxN3c"><a href="/kelim/shir/karaoke/shirim/simi-pas/">Simi Pas</a><span>Eden Hason and Ella-Lee</span></li>
+<li data-q="Osher Cohen - Eich SheAt Ohevet" data-v="jPjbleJ0qQo"><a href="/kelim/shir/karaoke/shirim/eich-sheat-ohevet/">Eich SheAt Ohevet</a><span>Osher Cohen</span></li>
+<li data-q="Itay Levi - Kol HaIr Yodaat" data-v="vNViGyjZpq0"><a href="/kelim/shir/karaoke/shirim/kol-hair-yodaat/">Kol HaIr Yodaat</a><span>Itai Levi</span></li>
+<li data-q="Noroz &amp;amp; Ido B and Tzuki - Magevet BaAvir" data-v="5_5PtfmoIQk"><a href="/kelim/shir/karaoke/shirim/magevet-baavir/">Magevet BaAvir</a><span>Noroz &amp; Ido B &amp; Tzuki</span></li>
+<li data-q="Osher Cohen - Shirim Shel Omer" data-v="huHM8JgX1Ag"><a href="/kelim/shir/karaoke/shirim/shirim-shel-omer/">Shirim Shel Omer</a><span>Osher Cohen</span></li>
+<li data-q="Liad Meir featuring Moran Mazor - Parparim BaBeten" data-v="GuVdnFfIriQ"><a href="/kelim/shir/karaoke/shirim/parparim-babeten/">Parparim BaBeten</a><span>Liad Meir featuring Moran Mazor</span></li>
+<li data-q="Ravid Plotnik - Bediyuk Kmo SheAni" data-v="XdpLasLSIAw"><a href="/kelim/shir/karaoke/shirim/bidiyuk-kmo-sheani/">BeDiyuk Kmo SheAni</a><span>Ravid Plotnik</span></li>
+<li data-q="Peled - Ma Ani Nir&#x27;e Lach" data-v="_sMjZrVEB9E"><a href="/kelim/shir/karaoke/shirim/ma-ani-nire-lach/">Ma Ani Nir'e Lach</a><span>Peled</span></li>
+<li data-q="Jasmin Moallem - Yihye Tov" data-v="qvdQ4mGMVkg"><a href="/kelim/shir/karaoke/shirim/yihye-tov/">Yihye Tov</a><span>Yasmin Moallem</span></li>
+<li data-q="Ahuva Ozeri - Tziltzulei Paamonim" data-v="fOF3lVtPRiY"><a href="/kelim/shir/karaoke/shirim/tziltzulei-paamonim/">Tziltzulei Paamonim</a><span>Ahuva Ozeri</span></li>
+<li data-q="Benel Ben Zion - Lo Chuki" data-v="RPQ4Qq7Xyb4"><a href="/kelim/shir/karaoke/shirim/lo-chuki/">Lo Chuki</a><span>Banel Ben Zion</span></li>
+<li data-q="Ishay Ribo - Miksha Achat Zahav" data-v="fPGimPUUiTs"><a href="/kelim/shir/karaoke/shirim/miksha-achat-zahav/">Miksha Achat Zahav</a><span>Ishay Ribo</span></li>
+<li data-q="HaUltras - Trio Brio" data-v="qjdBHZ_svyY"><a href="/kelim/shir/karaoke/shirim/trio-brio/">Trio Brio</a><span>HaUltras</span></li>
+<li data-q="Eyal Golan - Sof Yadua" data-v="AoxfdFwvL5o"><a href="/kelim/shir/karaoke/shirim/sof-yadua/">Sof Yadua</a><span>Eyal Golan</span></li>
+<li data-q="Omer Adam &amp;amp; Izzy - Hitorarti Im Namer" data-v="ucnJWiWFGaQ"><a href="/kelim/shir/karaoke/shirim/hitorarti-im-namer/">Hitorarti Im Namer</a><span>Omer Adam &amp; Izi</span></li>
+<li data-q="Hagar Yefet - Shuv Ani Nishberet" data-v="yFXU0b_wCsg"><a href="/kelim/shir/karaoke/shirim/shuv-ani-nishberet/">Shuv Ani Nishberet</a><span>Hagar Yefet</span></li>
+<li data-q="Moti Taka - Kesher Retzini" data-v="c2s4qeXMEaA"><a href="/kelim/shir/karaoke/shirim/kesher-retzini/">Kesher Retzini</a><span>Moti Taka</span></li>
+<li data-q="Marina Maximilian &amp;amp; Itay Galo - Ola Al Shulchanot" data-v="P6DRY4n9qik"><a href="/kelim/shir/karaoke/shirim/ola-al-shulchanot/">Ole Al Shulchanot</a><span>Marina Maximilian &amp; Itay Galo</span></li>
+<li data-q="Dudu Faruk - Eliran Sabag" data-v="y7auJNBA0bs"><a href="/kelim/shir/karaoke/shirim/eliran-sabag/">Eliran Sabag</a><span>Dudu Faruk</span></li>
+<li data-q="Kobi Maman - Ad SheNigmar" data-v="z7NHhggC5HM"><a href="/kelim/shir/karaoke/shirim/ad-shenigmar/">Ad SheNigmar</a><span>Kobi Maman</span></li>
+<li data-q="Itay Levi - New York City" data-v="INrqmhd4dYA"><a href="/kelim/shir/karaoke/shirim/new-york-city/">New York City</a><span>Itai Levi</span></li>
+<li data-q="Mosh Ben Ari - Kmo BaHaim" data-v="mKZoV8CTbJU"><a href="/kelim/shir/karaoke/shirim/kmo-bachaim/">Kmo BaChaim</a><span>Mosh Ben-Ari</span></li>
+<li data-q="Dudu Aharon - Romanti O Simpati" data-v="MqelD0ZNJUU"><a href="/kelim/shir/karaoke/shirim/romanti-o-simpati/">Romanti O Simpati</a><span>Dudu Aharon</span></li>
+<li data-q="Osher Cohen &amp;amp; Shahar Saul - BaSof Nirkod" data-v="fB-U_dJKxb8"><a href="/kelim/shir/karaoke/shirim/basof-nirkod/">BaSof Nirkod</a><span>Osher Cohen &amp; Shahar Saul</span></li>
+<li data-q="Sasson Ifram Shaulov - Mitoch Mahshavot" data-v="3Q7FkbQLlp8"><a href="/kelim/shir/karaoke/shirim/mitoch-machshavot/">Mitoch Machshavot</a><span>Sasson Ifram Shaulov</span></li>
+<li data-q="Omer Adam - Ma SheNafal MeHaYadaim" data-v="A09Bo93dveE"><a href="/kelim/shir/karaoke/shirim/ma-shenafal-mehayadaim/">Ma SheNafal MeHaYadayim</a><span>Omer Adam</span></li>
+<li data-q="Ravid Plotnik - Li VeLa" data-v="5Oo6dw2BZUI"><a href="/kelim/shir/karaoke/shirim/li-vela/">Li VeLa</a><span>Ravid Plotnik</span></li>
+<li data-q="Static and Ben El Tavori featuring Ran Danker - Robinson Crusoe" data-v="I9nJc6D0fco"><a href="/kelim/shir/karaoke/shirim/robinson-crusoe/">Robinson Crusoe</a><span>Static and Ben El Tavori featuring Ran Danker</span></li>
+<li data-q="Rinat Bar &amp;amp; Agam Buhbut - Kesher Mesukan" data-v="j_U2xOuWcBY"><a href="/kelim/shir/karaoke/shirim/kesher-mesukan/">Kesher Mesukan</a><span>Rinat Bar &amp; Agam Buhbut</span></li>
+<li data-q="Nadav Hantsis - Cut LaDavar HaBa" data-v="FuCCIq9h3G0"><a href="/kelim/shir/karaoke/shirim/kat-ladavar-haba/">Cut LaDavar HaBa</a><span>Nadav Hantsis</span></li>
+<li data-q="Shlomo Artzi - Ze Ma SheNishar" data-v="2zk_cTSeLUk"><a href="/kelim/shir/karaoke/shirim/ze-ma-shenishar/">Ze Ma SheNishar</a><span>Shlomo Artzi</span></li>
+<li data-q="Osher Cohen - Lo Koev Li" data-v="SlE5Dh9GkpQ"><a href="/kelim/shir/karaoke/shirim/lo-koev-li/">Lo Koev Li</a><span>Osher Cohen</span></li>
+<li data-q="Omer Adam - Tapas and Trifonas" data-v="fj2xuvTOziI"><a href="/kelim/shir/karaoke/shirim/tapas-vetrifons/">Tapas and Trifonas</a><span>Omer Adam</span></li>
+<li data-q="Amir Dadon - Boi Nedaber Beineinu" data-v="lainV5py0Rw"><a href="/kelim/shir/karaoke/shirim/boi-nedaber-beineinu/">Boi Nedaber Beineinu</a><span>Amir Dadon</span></li>
+<li data-q="Omer Adam - MiBat Yam VeAd HaNetzach" data-v="OudsUfjWbcM"><a href="/kelim/shir/karaoke/shirim/mibat-yam-vead-hanetzach/">MiBat Yam VeAd HaNetzach</a><span>Omer Adam</span></li>
+<li data-q="Shlomi Shabat and Itay Levi - HaYayin SheNishar" data-v="cVePUKEENbA"><a href="/kelim/shir/karaoke/shirim/hayain-shenishar/">HaYayin SheNishar</a><span>Shlomi Shabat and Itay Levi</span></li>
+<li data-q="Eden Hason - Boi Nishan Al Ze" data-v="lQEcOqtNAB0"><a href="/kelim/shir/karaoke/shirim/boi-nishan-al-ze/">Boi Nishan Al Ze</a><span>Eden Hason</span></li>
+<li data-q="Odeya with Izzy and Liad Meir - HaTov HaRa VeOdeya" data-v="1g-mwRXWxHk"><a href="/kelim/shir/karaoke/shirim/hatov-hara-veodeya/">HaTov HaRa VeOdeya</a><span>Odeya with Izi and Liad Meir</span></li>
+<li data-q="Dudu Faruk - Achotcha" data-v="djrPmzxfKKU"><a href="/kelim/shir/karaoke/shirim/achotcha/">Achotcha</a><span>Dudu Faruk</span></li>
+<li data-q="Eyal Golan - She&#x27;eriyot Min HaAvar" data-v="5UK2UkXlixw"><a href="/kelim/shir/karaoke/shirim/sheeriyot-min-haavar/">She'eriyot Min HaAvar</a><span>Eyal Golan</span></li>
+<li data-q="Ben Zini and Taylor featuring Lior Farhi - Tipus Romanti" data-v="Hc6uJx73sh4"><a href="/kelim/shir/karaoke/shirim/tipus-romanti/">Tipus Romanti</a><span>Ben Zini and Tayler featuring Lior Farhi</span></li>
+<li data-q="Ravid Plotnik - Gveret TikTok" data-v="JK2wtKG_DT4"><a href="/kelim/shir/karaoke/shirim/gveret-tiktok/">Gveret TikTok</a><span>Ravid Plotnik</span></li>
+<li data-q="Omer Adam, Roi Adam and Gal Adam - Leilot Yafim" data-v="YvoYeqcDFuc"><a href="/kelim/shir/karaoke/shirim/leilot-yafim/">Leilot Yafim</a><span>Omer Adam, Roi Adam and Gal Adam</span></li>
+<li data-q="Omer Adam - Ben 30" data-v="gpHrr-he4vA"><a href="/kelim/shir/karaoke/shirim/ben-30/">Ben 30</a><span>Omer Adam</span></li>
+<li data-q="Stephane Legar - Rak Ani Yodea" data-v="8znFbVYYVc0"><a href="/kelim/shir/karaoke/shirim/rak-ani-yodea/">Rak Ani Yodea</a><span>Stephane Legar</span></li>
+<li data-q="Kfir Tsafrir and Netta Barzilai - Natek Oti" data-v="mECyNzcHE-Q"><a href="/kelim/shir/karaoke/shirim/natek-oti/">Natek Oti</a><span>Kfir Tsafrir and Netta Barzilai</span></li>
+<li data-q="Ilai Elmakias - MiKol HaLeilot" data-v="yOlxurPMQ7w"><a href="/kelim/shir/karaoke/shirim/mikol-haleilot/">MiKol HaLeilot</a><span>Ilay Elmakias</span></li>
+<li data-q="Peer Tasi - Holech UMitrachek" data-v="tiRnCbOSfEs"><a href="/kelim/shir/karaoke/shirim/holech-umitrachek/">Holech UMitrachek</a><span>Peer Tasi</span></li>
+<li data-q="Omer Adam - Midbar Shel Sheket" data-v="suIbPZasPKc"><a href="/kelim/shir/karaoke/shirim/midbar-shel-sheket/">Midbar Shel Sheket</a><span>Omer Adam</span></li>
+<li data-q="Tuna - HaShem Yerachem" data-v="IZouzQhcXus"><a href="/kelim/shir/karaoke/shirim/hashem-yerachem/">Hashem Yerachem</a><span>Tuna</span></li>
+<li data-q="Nathan Goshen - Ein Harbe Ma Laasot" data-v="Zz1DrO0_aOg"><a href="/kelim/shir/karaoke/shirim/ein-harbe-ma-laasot/">Ein Harbe Ma Laasot</a><span>Nathan Goshen</span></li>
+<li data-q="Harel Skaat &amp;amp; Noroz - Baruch HaBa LaBalagan" data-v="4jhrux9DOz0"><a href="/kelim/shir/karaoke/shirim/baruch-haba-labalagan/">Baruch HaBa LaBalagan</a><span>Harel Skaat &amp; Noroz</span></li>
+<li data-q="Ehud Banai - El Adon Al Kol HaMaasim" data-v="DEJyRLt5M4s"><a href="/kelim/shir/karaoke/shirim/el-adon-al-kol-hamaasim/">El Adon Al Kol HaMaasim</a><span>Ehud Banai</span></li>
+<li data-q="Shaked Komemy - Simla BaRuach" data-v="mqQANKzL-Ms"><a href="/kelim/shir/karaoke/shirim/simla-baruach/">Simla BaRuach</a><span>Shaked Komemi</span></li>
+<li data-q="Omer Adam - Yesh Yoter Midai Shirim HaYom" data-v="LB2TYp7DTso"><a href="/kelim/shir/karaoke/shirim/yesh-yoter-miday-shirim-hayom/">Yesh Yoter Midai Shirim HaYom</a><span>Omer Adam</span></li>
+<li data-q="Ravid Plotnik - Olam Umlo&#x27;o" data-v="5SbnVxukAaI"><a href="/kelim/shir/karaoke/shirim/olam-umloo/">Olam UMeloo</a><span>Ravid Plotnik</span></li>
+<li data-q="Meir Ariel - Terminal Luminelt" data-v="GME1UyUpMPU"><a href="/kelim/shir/karaoke/shirim/terminal-luminalt/">Terminal Luminalt</a><span>Meir Ariel</span></li>
+<li data-q="Frida - Kacha Bul" data-v="_H5Sk-XBVhI"><a href="/kelim/shir/karaoke/shirim/kacha-bul/">Kacha Bul</a><span>Frida</span></li>
+<li data-q="Gal Adam - Magnet Shel Balagan" data-v="eWmdhy9DEkg"><a href="/kelim/shir/karaoke/shirim/magnet-shel-balagan/">Magnet Shel Balagan</a><span>Gal Adam</span></li>
+<li data-q="Ivri Lider - Ha&#x27;ahava Hazot Shelanu" data-v="XJrVizZpMIA"><a href="/kelim/shir/karaoke/shirim/haahava-hazot-shelanu/">HaAhava HaZot Shelanu</a><span>Ivri Lider</span></li>
+<li data-q="Meir Ariel - Shir Ke&#x27;ev" data-v="3Tesymr5OpU"><a href="/kelim/shir/karaoke/shirim/shir-keev/">Shir Keev</a><span>Meir Ariel</span></li>
+<li data-q="Berry Sakharof - Klum Ze Lo Stam" data-v="8KnKnd-cvRo"><a href="/kelim/shir/karaoke/shirim/klum-ze-lo-stam/">Klum Ze Lo Stam</a><span>Berry Sakharof</span></li>
+<li data-q="Peer Tasi - Gafrur" data-v="jVwBYbdGzlo"><a href="/kelim/shir/karaoke/shirim/gafrur/">Gafrur</a><span>Peer Tasi</span></li>
+<li data-q="Eden Hason &amp; Itay Galo - Hachaim Lefanai" data-v="CKVwhQtwiGc"><a href="/kelim/shir/karaoke/shirim/hachaim-lefanay/">HaChaim Lefanai</a><span>Eden Hason, Itay Galo</span></li>
+<li data-q="Gilad Segev - Isha Mehashamayim" data-v="5HM1gk6dkKU"><a href="/kelim/shir/karaoke/shirim/isha-mehashamaim/">Isha MeHaShamayim</a><span>Gilad Segev</span></li>
+<li data-q="Ravid Plotnik - Yom Kippur BiKfar Sirkin" data-v="TEaLbyPAloY"><a href="/kelim/shir/karaoke/shirim/yom-kipur-bikfar-sirkin/">Yom Kippur BiKfar Sirkin</a><span>Ravid Plotnik</span></li>
+<li data-q="Chen Porati &amp; Liad Meir - Takua Bein Dvarim" data-v="hA7z1PzPZ3E"><a href="/kelim/shir/karaoke/shirim/takua-bein-dvarim/">Takua Bein Dvarim</a><span>Chen Porti and Liad Meir</span></li>
+<li data-q="Osher Cohen - Ani Rotze Od Ahava" data-v="M0-t0KNFass"><a href="/kelim/shir/karaoke/shirim/ani-rotze-od-ahava/">Ani Rotze Od Ahava</a><span>Osher Cohen</span></li>
+<li data-q="Itay Levi - Meohav BaGeshem" data-v="ad19CBOEUjs"><a href="/kelim/shir/karaoke/shirim/meohav-bageshem/">Meohav BaGeshem</a><span>Itai Levi</span></li>
+<li data-q="Aviv Geffen - Ze Rak Halev Shekoev Lecha" data-v="PWM9Oe7UivU"><a href="/kelim/shir/karaoke/shirim/ze-rak-halev-shekoev-lach/">Ze Rak HaLev SheKoev Lach</a><span>Aviv Geffen</span></li>
+<li data-q="Elisha Banai and the Forty Thieves - San Diego" data-v="VDq_nVYvxZQ"><a href="/kelim/shir/karaoke/shirim/san-diego/">San Diego</a><span>Elisha Banai and the Forty Thieves</span></li>
+<li data-q="Harel Skaat &amp;amp; Anya Bukstein - Kol Hayom" data-v="0rxH40-gJ6Q"><a href="/kelim/shir/karaoke/shirim/kol-hayom/">All day</a><span>Harel Skaat &amp; Ania Bukstein</span></li>
+<li data-q="Peer Tasi - Rehov HaMashber" data-v="IiHgBN1TGqw"><a href="/kelim/shir/karaoke/shirim/rechov-hamashber/">Rehov HaMashber</a><span>Peer Tasi</span></li>
+<li data-q="Evyatar Banai - Otiyot Porchot Ba&#x27;avir" data-v="_bvyufA3gJk"><a href="/kelim/shir/karaoke/shirim/otiot-porchot-baavir/">Otiyot Porchot BaAvir</a><span>Evyatar Banai</span></li>
+<li data-q="Caplio - London Dubai" data-v="-i7LFIr0vhM"><a href="/kelim/shir/karaoke/shirim/london-dubai/">London Dubai</a><span>Caplio</span></li>
+<li data-q="Eden Hason - Kulanu Rotzim Ahava" data-v="GDE08MKkqgI"><a href="/kelim/shir/karaoke/shirim/kulanu-rotzim-ahava/">Kulanu Rotzim Ahava</a><span>Eden Hason</span></li>
+<li data-q="Meir Ariel - Mayim Metukim" data-v="UeHj6qfsVmM"><a href="/kelim/shir/karaoke/shirim/mayim-metukim/">Mayim Metukim</a><span>Meir Ariel</span></li>
+<li data-q="Harel Skaat - Kol Hatziporim" data-v="V_FJDCsXXLc"><a href="/kelim/shir/karaoke/shirim/kol-hatziporim/">Kol HaTziporim</a><span>Harel Skaat</span></li>
+<li data-q="Idan Raichel - Ein Lach De&#x27;agot" data-v="_qCtDKOAIvY"><a href="/kelim/shir/karaoke/shirim/ein-lecha-deagot/">Ein Lach Deagot</a><span>Idan Raichel</span></li>
+<li data-q="Liron Amram - Chalom Yashan" data-v="yzy_4AgnitY"><a href="/kelim/shir/karaoke/shirim/chalom-yashan/">Chalom Yashan</a><span>Liron Amram</span></li>
+<li data-q="Tuna feat. Shlomi Saranga - Lama Lo Achshav?" data-v="YkSoSfmo49c"><a href="/kelim/shir/karaoke/shirim/lama-lo-achshav/">Lama Lo Achshav?</a><span>Tuna featuring Shlomi Saranga</span></li>
+<li data-q="Eyal Golan - Hachaim Fanan" data-v="8jCg5hJNtcA"><a href="/kelim/shir/karaoke/shirim/hachaim-fanan/">HaChaim Fanan</a><span>Eyal Golan</span></li>
+<li data-q="Shai Tsabari - Me&#x27;alai Demama" data-v="LgSsT6JEAHI"><a href="/kelim/shir/karaoke/shirim/mealay-dmama/">Mealai Demama</a><span>Shai Tzabari</span></li>
+<li data-q="Itay Levi &amp; Kobi Peretz - Ma At Rotza Mimeni" data-v="0lGoje8J--o"><a href="/kelim/shir/karaoke/shirim/ma-at-rotza-mimeni/">Ma At Rotza Mimeni</a><span>Itay Levi and Kobi Peretz</span></li>
+<li data-q="Omer Adam - Malach Shel Kavod" data-v="4HXpfAZZF0E"><a href="/kelim/shir/karaoke/shirim/malach-shel-kavod/">Malach Shel Kavod</a><span>Omer Adam</span></li>
+<li data-q="Shiri Maimon - Yesh Li Hakol" data-v="_EHz2IhM5vw"><a href="/kelim/shir/karaoke/shirim/yesh-li-hakol/">Yesh Li HaKol</a><span>Shiri Maimon</span></li>
+<li data-q="Harel Skaat - Chazak Al Haritzpa" data-v="3gu2YciqjjE"><a href="/kelim/shir/karaoke/shirim/chazak-al-haritzpa/">Chazak Al HaRitzpa</a><span>Harel Skaat</span></li>
+<li data-q="Omer Adam &amp;amp; Static &amp; Ben El Tavori - Al Tadlik Oti Stam" data-v="M5Ie3b342yg"><a href="/kelim/shir/karaoke/shirim/al-tadlik-oti-stam/">Al Tadlik Oti Stam</a><span>Omer Adam &amp; Static and Ben El Tavori</span></li>
+<li data-q="Karakukli - Hakol Oto Davar" data-v="_4bhoCFGQ1k"><a href="/kelim/shir/karaoke/shirim/hakol-oto-davar/">HaKol Oto Davar</a><span>Karkukli</span></li>
+<li data-q="Peer Tasi - Breslev Meshugaim" data-v="xu6agr1pRY4"><a href="/kelim/shir/karaoke/shirim/breslev-meshugaim/">Breslov Meshugaim</a><span>Peer Tasi</span></li>
+<li data-q="Static - Bul Ba&#x27;emtza" data-v="MEeYZG1_sNQ"><a href="/kelim/shir/karaoke/shirim/bul-baemtza/">Bul BaEmtza</a><span>Static</span></li>
+<li data-q="Meir Ariel - Lo Titpos Oti" data-v="GdrtiQa7U08"><a href="/kelim/shir/karaoke/shirim/lo-titpos-oti/">Lo Titpos Oti</a><span>Meir Ariel</span></li>
+<li data-q="Caplio - Lipol VeLakum" data-v="sOQx1rARccc"><a href="/kelim/shir/karaoke/shirim/lipol-velakum/">Lipol VeLakum</a><span>Caplio</span></li>
+<li data-q="Idan Raichel &amp; Eden Ben Zaken - Mitga&#x27;aga&#x27;at Otcha" data-v="Db4M22V2kHE"><a href="/kelim/shir/karaoke/shirim/mitgaagaat-otcha/">Mitgaagaat Otcha</a><span>Idan Raichel and Eden Ben Zaken</span></li>
+<li data-q="Noroz &amp; Boi Acchi - Maztomeret" data-v="mU5V0dRhI9U"><a href="/kelim/shir/karaoke/shirim/mazotomeret/">Mazetomeret</a><span>Noroz and Boi Achi</span></li>
+<li data-q="Agam Buhbut - Shachor Taltan" data-v="8gx6aE95WOA"><a href="/kelim/shir/karaoke/shirim/shachor-tiltan/">Shahor Tiltan</a><span>Agam Buhbut</span></li>
+<li data-q="Raviv Kaner - Nisraf Ha&#x27;olam" data-v="21DvNvRFFB0"><a href="/kelim/shir/karaoke/shirim/nisraf-haolam/">Nisraf HaOlam</a><span>Raviv Kaner</span></li>
+<li data-q="Gal Adam - Itcha Ose Li Tov" data-v="OXpFa8hAv1w"><a href="/kelim/shir/karaoke/shirim/itach-ose-li-tov/">Itach Oseh Li Tov</a><span>Gal Adam</span></li>
+<li data-q="Amir Dadon - Adayin Yeled" data-v="WjD-EnYcU4M"><a href="/kelim/shir/karaoke/shirim/adain-yeled/">Adayin Yeled</a><span>Amir Dadon</span></li>
+<li data-q="Omer Adam - Rechov Hacharadot" data-v="fjDmvKCBS2s"><a href="/kelim/shir/karaoke/shirim/rechov-hacharadot/">Rehov HaHaradot</a><span>Omer Adam</span></li>
+<li data-q="Yishai &amp; Michael Swissa - Achsheli" data-v="p1ttnYBonGo"><a href="/kelim/shir/karaoke/shirim/achshili-2/">Achsheli</a><span>Yishai and Michael Swissa</span></li>
+<li data-q="Nunu - Golyat 2" data-v="qgMOny7mVO8"><a href="/kelim/shir/karaoke/shirim/golyat-2/">Golyat 2</a><span>Nunu</span></li>
+<li data-q="Odeya - Ata Er" data-v="9xPbaaZEEkM"><a href="/kelim/shir/karaoke/shirim/ata-er/">Ata Er</a><span>Odeya</span></li>
+<li data-q="Odeya - Layla Lo Ragua" data-v="LGj4rxfEPAA"><a href="/kelim/shir/karaoke/shirim/layla-lo-ragua/">Layla Lo Ragua</a><span>Odeya</span></li>
+<li data-q="Jane Bordeaux feat. Echo - Isha Kasha" data-v="9aj713Txvpo"><a href="/kelim/shir/karaoke/shirim/isha-kasha/">Isha Kasha</a><span>Jane Bordeaux featuring Echo</span></li>
+<li data-q="Guy Mazig - Im Rak Tedabri" data-v="vns3qn9fYXQ"><a href="/kelim/shir/karaoke/shirim/im-rak-tedabri/">Im Rak Tedabri</a><span>Guy Mazig</span></li>
+<li data-q="Ravid Plotnik with Sol J - Balada LaBayshan" data-v="btJtnOr-SZ8"><a href="/kelim/shir/karaoke/shirim/balada-labayshan/">Balada LaBayshan</a><span>Ravid Plotnik with Sol J</span></li>
+<li data-q="Berry Sakharof - Zman Shel Misparim" data-v="PCwDDGYely0"><a href="/kelim/shir/karaoke/shirim/zman-shel-misparim/">Zman Shel Misparim</a><span>Berry Sakharof</span></li>
+<li data-q="Shuli Rand - Ma Hatachlit" data-v="GmKoTZQQghw"><a href="/kelim/shir/karaoke/shirim/ma-hatachlit/">Ma HaTachlit</a><span>Shuli Rand</span></li>
+<li data-q="Arik Einstein - Ze Lo Bediyuk Ga&#x27;agua" data-v="UfbW4JI4JAk"><a href="/kelim/shir/karaoke/shirim/ze-lo-bediyuk-gaagua/">Ze Lo Bediyuk Gaagua</a><span>Arik Einstein</span></li>
+<li data-q="Young Buta - Gulgul Menakot" data-v="fnp0aYw-w1E"><a href="/kelim/shir/karaoke/shirim/golgol-menakot/">Gulgul Menakot</a><span>Young Bota</span></li>
+<li data-q="Osher Cohen &amp; Lior Narkis - Bachura Tova" data-v="2Mp2e_BPTRI"><a href="/kelim/shir/karaoke/shirim/bachura-tova/">Bachura Tova</a><span>Osher Cohen and Lior Narkis</span></li>
+<li data-q="Idan Amedi - Einsof" data-v="N-4A0o4OD2c"><a href="/kelim/shir/karaoke/shirim/einsof/">Ein Sof</a><span>Idan Amedi</span></li>
+<li data-q="Vibe Ish - Boi Lo" data-v="n-LLdO7FENM"><a href="/kelim/shir/karaoke/shirim/boi-lo/">Boi Lo</a><span>Vibe Ish</span></li>
+<li data-q="Ravid Plotnik - Medinat Mishtara" data-v="NvBvp9YHZd4"><a href="/kelim/shir/karaoke/shirim/medinat-mishtara/">Medinat Mishtara</a><span>Ravid Plotnik</span></li>
+<li data-q="Tuna - Ahavt Oti" data-v="CH18L6qXJGI"><a href="/kelim/shir/karaoke/shirim/ahavt-oti/">Ahavt Oti</a><span>Tuna</span></li>
+<li data-q="Shlomi Shabat - Ma Sheli Shelach" data-v="4wV51QyssS8"><a href="/kelim/shir/karaoke/shirim/ma-sheli-shelach/">Ma SheSheli Shelach</a><span>Shlomi Shabat</span></li>
+<li data-q="Hadag Nahash - Kuvlana Al Miflagot Yisrael" data-v="Yk7pPBpDDTo"><a href="/kelim/shir/karaoke/shirim/kuvlana-al-miflagot-israel/">Kuvlana Al Miflagot Yisrael</a><span>Hadag Nahash</span></li>
+<li data-q="Marina Maximilian - Yesh Po Bayit" data-v="TtSZJtbX_Yw"><a href="/kelim/shir/karaoke/shirim/yesh-po-bayit/">Yesh Po Bayit</a><span>Marina Maximilian</span></li>
+<li data-q="Eyal Golan - Trend" data-v="HeiRF9nIKA8"><a href="/kelim/shir/karaoke/shirim/trend/">Trend</a><span>Eyal Golan</span></li>
+<li data-q="Ran Danker - Chazara LaMetziut" data-v="TZq0TUfrA1Q"><a href="/kelim/shir/karaoke/shirim/chazara-lametziut/">Hazara LaMetziut</a><span>Ran Danker</span></li>
+<li data-q="Benaia Barabi - Chaim Korim" data-v="7fTkNIA1OGs"><a href="/kelim/shir/karaoke/shirim/chaim-korim/">Haim Korim</a><span>Benaia Barabi</span></li>
+<li data-q="Shiri Maimon - Mi Shafui Mi Meshuga" data-v="NvLni-QU4VU"><a href="/kelim/shir/karaoke/shirim/mi-shafuy-mi-meshuga/">Mi Shafuy Mi Meshuga</a><span>Shiri Maimon</span></li>
+<li data-q="Jane Bordeaux - T-Shirt" data-v="FEqu1RFSbzY"><a href="/kelim/shir/karaoke/shirim/ti-shirt-2/">T-Shirt</a><span>Jane Bordeaux</span></li>
+<li data-q="Dudu Tassa - Bayit BeYafo" data-v="zXwkMXMyYJc"><a href="/kelim/shir/karaoke/shirim/bayit-beyafo/">Bayit BeYafo</a><span>Dudu Tassa</span></li>
+<li data-q="Guy &amp; Yahel feat. Idan Raichel - Bamidbar Sheli Balev" data-v="XnFFu6q_U6M"><a href="/kelim/shir/karaoke/shirim/bamidbar-sheli-balev/">BaMidbar Sheli BaLev</a><span>Guy and Yahel featuring Idan Raichel</span></li>
+<li data-q="Vibe Ish - Geshem" data-v="TKSwQUAQ0-Q"><a href="/kelim/shir/karaoke/shirim/geshem/">Geshem</a><span>Vibe Ish</span></li>
+<li data-q="Odeya - Lo Tikach Li Et HaOsher" data-v="f-lTi6KDl24"><a href="/kelim/shir/karaoke/shirim/lo-tikach-li-et-haosher/">Lo Tikach Li Et HaOsher</a><span>Odeya</span></li>
+<li data-q="Hatikva 6 and Ravid Plotnik - Eize Mazal" data-v="ex1wk0vmSSo"><a href="/kelim/shir/karaoke/shirim/eize-mazal/">Eize Mazal</a><span>Hatikva 6 and Ravid Plotnik</span></li>
+<li data-q="Sasson Ifram Shaulov - Stam" data-v="kJSfgWW0wdc"><a href="/kelim/shir/karaoke/shirim/stam/">Stam</a><span>Sasson Ifram Shaulov</span></li>
+<li data-q="Ishay Ribo - Elul 5779" data-v="SHErQrvvftQ"><b>Elul 5779</b><span>Ishay Ribo</span></li>
+<li data-q="Shuli Rand - Ben Melech She&#x27;asui Me&#x27;avanim Tovot" data-v="rBr18UhT2fs"><b>Ben Melech SheAsuy MeAvanim Tovot</b><span>Shuli Rand</span></li>
+<li data-q="Tuna - Shuvo Shel Mordechai" data-v="qd1VGjkJcTY"><b>Shuvo Shel Mordechai</b><span>Tuna</span></li>
+<li data-q="Ivri Lider - Rak BiSmachot" data-v="TRBFg4BzkXA"><b>Rak BiSmachot</b><span>Ivri Lider</span></li>
+<li data-q="Hadag Nahash - Hine Ani Ba" data-v="JNwJFLkoX80"><a href="/kelim/shir/karaoke/shirim/hine-ani-ba/">Hineni Ani Ba</a><span>Hadag Nahash</span></li>
+<li data-q="Eyal Golan and Eden Ben Zaken - Haya Lanu Duet" data-v="OKbyJLHOZBc"><a href="/kelim/shir/karaoke/shirim/haya-lanu-duet/">Haya Lanu Duet</a><span>Eyal Golan and Eden Ben Zaken</span></li>
+<li data-q="Ravid Plotnik - Erev Tov Teroristim" data-v="y1AE9Xz9oNI"><b>Erev Tov Teroristim</b><span>Ravid Plotnik</span></li>
+<li data-q="Eden Hason - Lo Shote Lo Me&#x27;ashen" data-v="ieNpIeIvWtk"><b>Lo Shote Lo Meashen</b><span>Eden Hason</span></li>
+<li data-q="Aaron Razel - Ten Li Et Hayom Haze" data-v="e5-MSZrjz8A"><b>Ten Li Et HaYom HaZe</b><span>Aaron Razel</span></li>
+<li data-q="Shahar Saul - Teiku Teiku" data-v="BdZdhOT7lxU"><b>Teku Teku</b><span>Shahar Saul</span></li>
+<li data-q="Zehava Ben - Ani Shata" data-v="WEyEDqXm-gI"><b>Ani Shata</b><span>Zehava Ben</span></li>
+<li data-q="Peer Tasi - Omrim SheHitragalnu" data-v="58ZzLbyYK3w"><b>Omrim SheHitragalnu</b><span>Peer Tasi</span></li>
+<li data-q="Bar Tzabary - Le&#x27;at Le&#x27;at" data-v="w9Ig5Y-I2Lk"><a href="/kelim/shir/karaoke/shirim/leat-leat/">Le'at Le'at</a><span>Bar Tzabary</span></li>
+<li data-q="Hanan Ben Ari - Pardes Hanna" data-v="CQG33CFPJ3c"><a href="/kelim/shir/karaoke/shirim/pardes-chana/">Pardes Hanna</a><span>Hanan Ben Ari</span></li>
+<li data-q="Ehud Banai - Even Sapir" data-v="KBLHkHCH1Kc"><b>Even Sapir</b><span>Ehud Banai</span></li>
+<li data-q="Tuna - Bein Ha&#x27;ir LaPardes" data-v="R9cVn4bMjIk"><b>Bein HaIr LaPardes</b><span>Tuna</span></li>
+<li data-q="Jasmin Moallem - Harbe Zman" data-v="oRkMHrpDkCU"><b>Harbe Zman</b><span>Yasmin Moallem</span></li>
+<li data-q="Idan Rafael Haviv - Matos Kachol" data-v="8W9fpzPVGiI"><b>Matos Kachol</b><span>Idan Rafael Haviv</span></li>
+<li data-q="Ravid Plotnik - Golem" data-v="lZj8X48xmEY"><b>Golem</b><span>Ravid Plotnik</span></li>
+<li data-q="Tomer Yosef - Ke&#x27;ilu" data-v="NoTGPqivL40"><b>Kaelu</b><span>Tomer Yosef</span></li>
+<li data-q="Tuna - Echad LeSavta" data-v="0s-QsgzEm04"><b>Echad LeSavta</b><span>Tuna</span></li>
+<li data-q="Shahar Tabuch &amp;amp; Noam Kleinstein - LeHitchaten Iti" data-v="E0p8euakP3Q"><b>Lehitchaten Iti</b><span>Shahar Tavoch &amp; Noam Kleinstein</span></li>
+<li data-q="Nunu - Omigad" data-v="kySj4xeBKus"><b>OMG</b><span>Nunu</span></li>
+<li data-q="Bruchin Pre-Military Yeshiva - Ruach Vehatzala" data-v="LJgXuJvZZfc"><b>Ruach VeHatzala</b><span>Bruchin Pre-Military Yeshiva</span></li>
+<li data-q="Jasmin Moallem - Lo Haya Me&#x27;olam" data-v="VAh6EFwaF8Y"><b>Lo Haya MeOlam</b><span>Yasmin Moallem</span></li>
+<li data-q="Young Buta - Sod HaNeurim" data-v="8mhQz3kzvPw"><b>Sod HaNeurim</b><span>Young Bota</span></li>
+<li data-q="Shir Zoaretz - Aba Tatzil Oti" data-v="UB244IFUkYg"><b>Abba Tatzil Oti</b><span>Shir Zoaretz</span></li>
+<li data-q="Mia Suliman - Me&#x27;ushar Bil&#x27;adai" data-v="vnP6cDHhW80"><b>Meushar Biladai</b><span>Mia Suleiman</span></li>
+<li data-q="Peer Tasi - Ze Yakar" data-v="Jh7p4asiegg"><b>Ze Yakar</b><span>Peer Tasi</span></li>
+<li data-q="Peer Tasi - Kav HaDimyon" data-v="tcSuw30MWhA"><b>Kav HaDimyon</b><span>Peer Tasi</span></li>
+<li data-q="Yoshi - Ein Maspik Zman" data-v="4z8H6MNI5q8"><b>Ein Maspik Zman</b><span>Yoshi</span></li>
+<li data-q="Dudu Tassa - Na&#x27;amod BaZe" data-v="vAFcSblIWFg"><b>Naamod BaZe</b><span>Dudu Tassa</span></li>
+<li data-q="Odeya - Dizengoff 99" data-v="pMd16qAfU5w"><a href="/kelim/shir/karaoke/shirim/dizengoff-99/">Dizengoff 99</a><span>Odeya</span></li>
+<li data-q="Yehuda Poliker - Hatzel Va&#x27;ani" data-v="FrTR_lM_xeY"><b>HaTzel VaAni</b><span>Yehuda Poliker</span></li>
+<li data-q="Yizhar Ashdot - BeMerchak Negia MiKan" data-v="F78pD-cPccE"><a href="/kelim/shir/karaoke/shirim/bemerchak-negia-mikan/">BeMerchak Negia MiKan</a><span>Izhar Ashdot</span></li>
+<li data-q="Noam Kleinstein - Ten Li Zman" data-v="xmX4Z4G0jG8"><a href="/kelim/shir/karaoke/shirim/ten-li-zman/">Ten Li Zman</a><span>Noam Kleinstein</span></li>
+<li data-q="Kaveret - Yeled Mizdaken" data-v="CWkdudLsoPY"><b>Yeled Mizdaken</b><span>Kaveret</span></li>
+<li data-q="Peer Tasi - Sheon HaHol" data-v="vjiUIAjXTDU"><b>Sheon HaHol</b><span>Peer Tasi</span></li>
+<li data-q="Shiri Maimon - Ahava Mekulelet" data-v="V2QzQMyaKTU"><b>Ahava Mekulelet</b><span>Shiri Maimon</span></li>
+<li data-q="Yonatan Razel - Pote&#x27;ach Lev" data-v="H4xxoifGlDU"><b>Poteach Lev</b><span>Yonatan Razel</span></li>
+<li data-q="Jasmin Moallem - BeShem Hashem" data-v="vwT7PJTux2w"><b>BeShem HaShem</b><span>Yasmin Moallem</span></li>
+<li data-q="Miri Mesika - Okyanus" data-v="ngTz2SCC8Ik"><a href="/kelim/shir/karaoke/shirim/okyanus/">Okyanus</a><span>Miri Mesika</span></li>
+<li data-q="Shuli Rand &amp;amp; Amir Benayoun - Kshe&#x27;anachnu Menagnim" data-v="scjur_Kw5gY"><b>KesheAnachnu Menagnim</b><span>Shuli Rand &amp; Amir Benayoun</span></li>
+<li data-q="Ilai Elmakayes &amp; Maya Dadon - Chof Bli Af Echad" data-v="K0jzjQ2RH8I"><b>Hof Bli Af Echad</b><span>Ilai Elmakias and Maya Dadon</span></li>
+<li data-q="Peer Tasi - Milyard Fanatim" data-v="qLq3pQVTwJM"><b>Milyard Fanatim</b><span>Peer Tasi</span></li>
+<li data-q="Meir Ariel - Sdot Goldberg" data-v="qPtl8wj36mc"><b>Sdot Goldberg</b><span>Meir Ariel</span></li>
+<li data-q="Ariel Zilber - Le&#x27;an Panta Ahavatenu" data-v="NySbX9gXmEM"><b>Lean Panta Ahavatenu</b><span>Ariel Zilber</span></li>
+<li data-q="Eliad - Ktuva BaSfarim" data-v="0UqOGJR5TaA"><b>Ktuva BaSfarim</b><span>Eliad</span></li>
+<li data-q="Berry Sakharof - Mefane Makom" data-v="jj69P5rOwkQ"><b>Mefane Makom</b><span>Berry Sakharof</span></li>
+<li data-q="Arik Sinai &amp;amp; Rotem Cohen - Hashir Haze Nichtav Achshav Alayich" data-v="CWDlSL95CIU"><b>HaShir HaZe Nichtav Achshav Alaich</b><span>Arik Sinai &amp; Rotem Cohen</span></li>
+<li data-q="Berry Sakharof - Hachaim Shemimul" data-v="Hb36d77VWgc"><b>HaHaim SheMimul</b><span>Berry Sakharof</span></li>
+<li data-q="Avner Gadasi - Hagvarim Bochim BaLayla" data-v="s2atQAQF-Yk"><a href="/kelim/shir/karaoke/shirim/hagvarim-bochim-balayla/">HaGvarim Bochim BaLayla</a><span>Avner Gadasi</span></li>
+<li data-q="Yehuda Poliker - Shlosha Yamim" data-v="8snBhcBJI4U"><b>Shlosha Yamim</b><span>Yehuda Poliker</span></li>
+<li data-q="Ilanit - Lalechet Shevi Acharayich" data-v="3Fz56kP65_0"><a href="/kelim/shir/karaoke/shirim/lalechet-shevi-acharayich/">Lalechet Shevi Acharaich</a><span>Ilanit</span></li>
+<li data-q="Assaf Amdursky - 15 Dakot" data-v="U4iBVK7EAhU"><b>15 Dakot</b><span>Assaf Amdursky</span></li>
+<li data-q="Matti Caspi - Od Tir&#x27;i Et Haderech" data-v="p00mcqK319w"><a href="/kelim/shir/karaoke/shirim/od-tiri-et-haderech/">Od Tiri Et HaDerech</a><span>Matti Caspi</span></li>
+<li data-q="Eyal Golan and Sasson Shaulov - Erev Yom Shishi" data-v="_A9dRpprQbY"><a href="/kelim/shir/karaoke/shirim/erev-yom-shishi/">Erev Yom Shishi</a><span>Eyal Golan and Sasson Shaulov</span></li>
+<li data-q="Kobi Aflalo - Mahen Hamilim" data-v="RXEfhYRtw1w"><b>Mahen HaMilim</b><span>Koby Aflalo</span></li>
+<li data-q="Nati Levi &amp;amp; Pini Hadad - Ohev Aval Metziuti" data-v="kHVpm0hTp60"><b>Ohev Aval Metziuti</b><span>Nati Levi &amp; Pini Hadad</span></li>
+<li data-q="Kaveret - Ha&#x27;olam Sameach" data-v="KH7ZbTcDaNo"><b>HaOlam Sameach</b><span>Kaveret</span></li>
+<li data-q="Karakukli &amp;amp; Hapshutaim - Hagil Dofek BaDelet" data-v="grYFlbIA28Q"><b>HaGil Dofek BaDelet</b><span>Karkukli &amp; HaPshutA</span></li>
+<li data-q="Idan Amedi - Bli Livchor" data-v="fd_Ts-fYfcE"><b>Bli Livchor</b><span>Idan Amedi</span></li>
+<li data-q="Ravid Plotnik with Z.K - Laila Tov Ahuva" data-v="tQMfuUU3G5Q"><b>Laila Tov Ahuva</b><span>Ravid Plotnik with ZK</span></li>
+<li data-q="Ivri Lider - Harega Harek" data-v="_d592Oyy8z4"><b>HaRega HaReik</b><span>Ivri Lider</span></li>
+<li data-q="Tipex - Gever Romanti" data-v="PaToWPI28xA"><b>Gever Romanti</b><span>Teapacks</span></li>
+<li data-q="Yasmin Moallem - Mashehu BaShamayim" data-v="BZ6CZ4oFLu0"><b>Mashehu BaShamayim</b><span>Yasmin Moallem</span></li>
+<li data-q="Idan Amedi - Shum Davar Acher" data-v="F_B_hR5Mbdg"><b>Shum Davar Acher</b><span>Idan Amedi</span></li>
+<li data-q="Eyal Golan - Keevim Shel Ahava" data-v="1lKtarCdKE4"><a href="/kelim/shir/karaoke/shirim/keevim-shel-ahava/">Ke'evim Shel Ahava</a><span>Eyal Golan</span></li>
+<li data-q="Bar Tzabari and Benaia Barabi - Avraham Yitzchak Yaakov" data-v="yVI0er8SeUA"><a href="/kelim/shir/karaoke/shirim/avraham-yitzhak-yaakov/">Avraham Yitzchak Yaakov</a><span>Bar Tzabary and Benaia Barabi</span></li>
+<li data-q="Yuval Gold - Haya Nechmad" data-v="7XyFiUPK8S8"><a href="/kelim/shir/karaoke/shirim/haya-nechmad/">Haya Nechmad</a><span>Yuval Gold</span></li>
+<li data-q="Meydad Tasa - Kach Et Ha&#x27;or" data-v="ZoLyUiKWbBM"><b>Kach Et HaOr</b><span>Meydad Tasa</span></li>
+<li data-q="Tipex - Vehapa&#x27;am Shir Ahava" data-v="-nqLNpf1_is"><b>VeHaPaam Shir Ahava</b><span>Teapacks</span></li>
+<li data-q="Ziknei Tzfat - Rak Al Telchi" data-v="jJ6od1bdm9w"><a href="/kelim/shir/karaoke/shirim/rak-al-telchi/">Rak Al Telchi</a><span>Ziknei Tzfat</span></li>
+<li data-q="HaParvarim - Pa&#x27;am Hayu Sham Prachim" data-v="wwT63fmS-m8"><b>Paam Hayu Sham Prachim</b><span>HaParvarim</span></li>
+<li data-q="Haim Uliel &amp; Shaanan Streett - Tnu Lo Lalechet" data-v="AXW-QxpHQA0"><b>Tni Lo Lalechet</b><span>Haim Uliel and Shaanan Street</span></li>
+<li data-q="Banel Ben Zion - Baniti Lach Bayit" data-v="eZT-axR-8e8"><a href="/kelim/shir/karaoke/shirim/baniti-lecha-bayit/">Baniti Lach Bayit</a><span>Banel Ben Zion</span></li>
+<li data-q="Hatikva 6 &amp; Infected Mushroom - Yom Chadash Ole" data-v="DHpswFL5UUM"><b>Yom Hadash Ole</b><span>Hatikva 6 and Infected Mushroom</span></li>
+<li data-q="Ravid Plotnik with Michal Lotan - Et HaLevana" data-v="C9eH_-NsOFw"><b>Et HaLevana</b><span>Ravid Plotnik with Michal Lotan</span></li>
+<li data-q="Shlomo Artzi and Odeya - Boi LaEmet" data-v="2m0n7geeS9I"><a href="/kelim/shir/karaoke/shirim/boi-laemet/">Bo'i LaEmet</a><span>Shlomo Artzi and Odeya</span></li>
+<li data-q="Ofra Haza - Na&#x27;ara Ushma Kinneret" data-v="HrFVSZ6AI-g"><b>Naara UShma Kinneret</b><span>Ofra Haza</span></li>
+<li data-q="Shirei Mirpeset - Layla Shenishkach" data-v="yKvlSAe3TCw"><b>Layla SheNishkach</b><span>Shirei Mirpeset</span></li>
+<li data-q="Daklon &amp; Rami Danoch - Gedalia Reva Ish" data-v="TgnSHR0v9Bg"><b>Gedalia Reva Ish</b><span>Daklon and Rami Danoch</span></li>
+<li data-q="Yehoram Gaon - Shimri Li Al Hamangina" data-v="XQ6G_WG6gI0"><b>Shimri Li Al HaMangina</b><span>Yehoram Gaon</span></li>
+<li data-q="Bar Tzabary &amp; Micha Shitrit - Gulot" data-v="tXiAYL9wQ48"><b>Gulot</b><span>Bar Tzabary and Micha Shitrit</span></li>
+<li data-q="Atar Mayner - Me&#x27;a Shana" data-v="K_qBlnJQ8CQ"><b>Mea Shana</b><span>Atar Mayner</span></li>
+<li data-q="Yizhar Ashdot - Ten Li Ktzat Mimcha" data-v="pDxuq7r5XCg"><b>Ten Li Ktzat Mimcha</b><span>Izhar Ashdot</span></li>
+<li data-q="Tuna - Rosh LeMaala" data-v="Vjusx05G9sI"><b>Rosh LeMaala</b><span>Tuna</span></li>
+<li data-q="Yagel Oshri - Af Echad Lo Mushlam" data-v="J500yzmVPsA"><b>Af Echad Lo Mushlam</b><span>Yagel Oshri</span></li>
+<li data-q="Vibe Ish - Chashavti Alayich" data-v="HesNC9kj6NA"><b>Hashavti Alaich</b><span>Vibe Ish</span></li>
+<li data-q="Svika Pick - Shuv Natchil MeChadash" data-v="dd9XgJTJDDA"><b>Shuv Natchil MeHadash</b><span>Zvika Pick</span></li>
+<li data-q="Ravid Plotnik - Ein Ma Lechapes BaChutz" data-v="fA9hcqaW2o0"><b>Ein Ma Lechapes BaChutz</b><span>Ravid Plotnik</span></li>
+<li data-q="Sasson Ifram Shaulov - HaKol Alai" data-v="VbDRHJMI960"><a href="/kelim/shir/karaoke/shirim/hakol-alay/">HaKol Alai</a><span>Sasson Ifram Shaulov</span></li>
+<li data-q="Yoshi - Matai Yavo Machar" data-v="dxZI76aE76g"><b>Matai Yavo Machar</b><span>Yoshi</span></li>
+<li data-q="Alon Olearchik - Hi Holechet BaDrachim" data-v="-dBwCWegG5k"><b>Hi Holechet BaDrachim</b><span>Alon Olearchik</span></li>
+<li data-q="Berry Sakharof - Chaval Sheat Lo" data-v="g_khvMOruxg"><b>Haval SheAt Lo</b><span>Berry Sakharof</span></li>
+<li data-q="Tuna - Piratim" data-v="WQopNK-nwD4"><b>Piratim</b><span>Tuna</span></li>
+<li data-q="Tuna - Kesher BeTikshoret" data-v="au-R2XyvGRU"><b>Kesher BeTiktzoret</b><span>Tuna</span></li>
+<li data-q="Meir Ariel - Shir Tat-Muda Zmani" data-v="ybIOoeLtGa8"><b>Shir Tat-Muda Zmani</b><span>Meir Ariel</span></li>
+<li data-q="Yasmin Moallem - Yoshev Li Al HaLev" data-v="IC-QdLuCG44"><b>Yoshev Li Al HaLev</b><span>Yasmin Moallem</span></li>
+<li data-q="Yubi - Let&#x27;s Go!" data-v="aM1toBwOGRo"><b>Let's Go!</b><span>Yuvi</span></li>
+<li data-q="Duda - Gaaguim" data-v="YZnxF8zbt28"><a href="/kelim/shir/karaoke/shirim/gaaguim/">Gaaguim</a><span>Duda</span></li>
+<li data-q="Maor Cohen - Ma Yadua Al Hayom Haze" data-v="i7x1O7oQ7jw"><b>Ma Yadua Al HaYom HaZe</b><span>Maor Cohen</span></li>
+<li data-q="Anna Zak - Workaholic" data-v="65TmGrXRSUQ"><a href="/kelim/shir/karaoke/shirim/workaholic/">Workaholic</a><span>Anna Zak</span></li>
+<li data-q="Tipex - Od Shabbat" data-v="xV07bczRS-E"><b>Od Shabbat</b><span>Teapacks</span></li>
+<li data-q="Assaf Amdursky - Roch VaKoshi" data-v="xmSWPrNMA-U"><b>Roch VeKoshi</b><span>Assaf Amdursky</span></li>
+<li data-q="Ravid Plotnik - BaChashecha" data-v="zDNilHSQooo"><b>BaChashecha</b><span>Ravid Plotnik</span></li>
+<li data-q="Shimon Buskila - Hashir Shelo He&#x27;azti Lashir" data-v="jFBWIZHqMm4"><b>HaShir SheLo He'azti Lashir</b><span>Shimon Buskila</span></li>
+<li data-q="Aaron Razel - Asara Anashim" data-v="7LE607a6t8k"><b>Asara Anashim</b><span>Aaron Razel</span></li>
+<li data-q="Eden Ben Zaken and Gal Adam - Chozer BaChazara" data-v="kN6Gok2N1Sg"><a href="/kelim/shir/karaoke/shirim/chozer-bachazara/">Chozer BaChazara</a><span>Eden Ben Zaken and Gal Adam</span></li>
+<li data-q="Ariel Zilber - Hatimhoni" data-v="l-sVle51fB0"><b>HaTimhoni</b><span>Ariel Zilber</span></li>
+<li data-q="Sasson Ifram Shaulov - SheTed&#x27;i" data-v="Zs62FAbUdeU"><a href="/kelim/shir/karaoke/shirim/shetedi/">SheTed'i</a><span>Sasson Ifram Shaulov</span></li>
+<li data-q="Eden Meiri - Yeled Meguशam" data-v="0AfU_uQA5x0"><a href="/kelim/shir/karaoke/shirim/yeled-megushham/">Yeled Megusham</a><span>Eden Meiri</span></li>
+<li data-q="Alon Eder &amp; Band - Bitnua BaMabat" data-v="y5AOyYB-P0s"><a href="/kelim/shir/karaoke/shirim/bitnua-bemabat/">BiTnua BeMabat</a><span>Alon Eder and Band</span></li>
+<li data-q="Avishai Rosen - Ani Rotze La&#x27;uf" data-v="Sna5B5lvFfo"><b>Ani Rotze Lauf</b><span>Avishai Rozen</span></li>
+<li data-q="Nunu - Ohev Lo Ohev" data-v="PRj2wceTdyU"><b>Ohev Lo Ohev</b><span>Nunu</span></li>
+<li data-q="Shila Ben Saadon - Hayiti Mevater Alai" data-v="-YLBWekuVPg"><a href="/kelim/shir/karaoke/shirim/hayiti-mevater-alay/">Hayiti Mevater Alai</a><span>Shila Ben Saadon</span></li>
+<li data-q="Nahal Troupe - Ne&#x27;um Tshuva LeRav Chovel Italki" data-v="4DuZQ22fSvw"><b>Neum Tshuva LeRav Hovel Italki</b><span>Nahal Band</span></li>
+<li data-q="Atar Mayner - Od Va&#x27;od" data-v="fk8wHy5LvPs"><b>Odveod</b><span>Atar Mayner</span></li>
+<li data-q="Evyatar Banai - Sichot Shalom" data-v="soUczGwZZgw"><b>Sichot Shalom</b><span>Evyatar Banai</span></li>
+<li data-q="Idan Amedi - Chamesh Tzolvot Shnei Rimonim" data-v="1K89cq1ooKk"><b>Chamesh Tzolvot Shnei Rimonim</b><span>Idan Amedi</span></li>
+<li data-q="Gali Atari - Nepal" data-v="lk0Ec8lle4o"><b>Nepal</b><span>Gali Atari</span></li>
+<li data-q="Kaveret - Tango Tzfarde&#x27;im" data-v="Kax4yA6JqGk"><b>Tango Tzfardeim</b><span>Kaveret</span></li>
+<li data-q="Jasmin Moallem - Rak Hazman" data-v="5bhY9ey_31c"><b>Rak HaZman</b><span>Yasmin Moallem</span></li>
+<li data-q="Tuna - Yachta" data-v="BvAjmo5-ShA"><b>Yachta</b><span>Tuna</span></li>
+<li data-q="Eden Ben Zaken - Mar&#x27;a Shvura" data-v="HSb6X1eXEQQ"><a href="/kelim/shir/karaoke/shirim/mara-shvura/">Mar'a Shvura</a><span>Eden Ben Zaken</span></li>
+<li data-q="Eden Ben Zaken - Set Shel Mita Gami" data-v="giwRLA6bMzw"><a href="/kelim/shir/karaoke/shirim/set-shel-mita-gami/">Set Shel Mita Gami</a><span>Eden Ben Zaken</span></li>
+<li data-q="Eden Ben Zaken - Mishehu SheYire Oti BeEmet" data-v="-ODFniY90tI"><a href="/kelim/shir/karaoke/shirim/mishehu-sheyire-oti-beemet/">Mishehu SheYir'e Oti BeEmet</a><span>Eden Ben Zaken</span></li>
+<li data-q="Yossi Banai - Lo Avakesh Et Yadech" data-v="YE-4kWIUqwU"><b>Lo Avakesh Et Yadech</b><span>Yossi Banai</span></li>
+<li data-q="Eden Ben Zaken - Laila Tov" data-v="9OnRImijbEg"><a href="/kelim/shir/karaoke/shirim/layla-tov/">Laila Tov</a><span>Eden Ben Zaken</span></li>
+<li data-q="Balkan Beat Box &amp;amp; Berry Sakharof - Lobster" data-v="LC8E-0f3WKQ"><b>Lobster</b><span>Balkan Beat Box &amp; Berry Sakharof</span></li>
+<li data-q="Matti Caspi - Yom Shishi Chazar" data-v="ZQtOkcIxt5U"><b>Yom Shishi Chazar</b><span>Matti Caspi</span></li>
+<li data-q="Berry Sakharof &amp;amp; Dudu Tassa - Harega&#x27;im Ha&#x27;achronim Shel Ha&#x27;or" data-v="baDIw_c5xYg"><b>HaRegaim HaAcharonim Shel HaOr</b><span>Berry Sakharof &amp; Dudu Tassa</span></li>
+<li data-q="Omer Adam - Alcantara" data-v="85wEb_K5Xx8"><a href="/kelim/shir/karaoke/shirim/alkantara/">Alcantara</a><span>Omer Adam</span></li>
+<li data-q="Shirei Mirpeset - Hatzuk" data-v="Dg4IGTu1HRQ"><b>HaTzuk</b><span>Shirei Mirpeset</span></li>
+<li data-q="Yossi Banai &amp; Ilana Rovina - Hagvira BaChum" data-v="55XU6hBelQQ"><b>HaGvira BaHum</b><span>Yossi Banai and Ilana Rovina</span></li>
+<li data-q="Mooki &amp; Berry Sakharof - Min Atzvut Shekazo" data-v="3C0i0e9ZHKU"><b>Min Atzvut SheKazo</b><span>Muki and Berry Sakharof</span></li>
+<li data-q="Duda featuring Hanan Ben Ari - Od Shir Meule" data-v="CDxgi7p2owQ"><a href="/kelim/shir/karaoke/shirim/od-shir-meule/">Od Shir Meule</a><span>Duda featuring Hanan Ben Ari</span></li>
+<li data-q="Tuna - Ein LaZe Sof" data-v="joHqwzeu658"><b>Ein LaZe Sof</b><span>Tuna</span></li>
+<li data-q="Atar Mayner - Chadash Ba&#x27;ir" data-v="JJQNWCRvvHA"><b>Hadash BaIr</b><span>Atar Mayner</span></li>
+<li data-q="Tislam - Partzufa Shel Hamedina" data-v="MHhSpDzOn0s"><a href="/kelim/shir/karaoke/shirim/partzufa-shel-hamedina/">Partzufa Shel HaMedina</a><span>Tislam</span></li>
+<li data-q="Assaf Amdursky - Yoter Midai Prachim" data-v="mUmQQavDFYE"><b>Yoter Midai Prachim</b><span>Assaf Amdursky</span></li>
+<li data-q="Berry Sakharof &amp;amp; Dudu Tassa - Al Pi Habe&#x27;er" data-v="r_k0Rrs--nw"><b>Al Pi HaBe'er</b><span>Berry Sakharof &amp; Dudu Tassa</span></li>
+<li data-q="Nadav Hantsis - Laila Lavan" data-v="2p33q9pakYc"><a href="/kelim/shir/karaoke/shirim/laila-lavan/">Laila Lavan</a><span>Nadav Hantsis</span></li>
+<li data-q="Alon Eder &amp; Band - Na&#x27;avor Et Hamidbar" data-v="ZmWWZPBO-HQ"><b>Naavor Et HaMidbar</b><span>Alon Eder and Band</span></li>
+<li data-q="Duda - Higiena" data-v="MCcoNr_GaiU"><a href="/kelim/shir/karaoke/shirim/higyena/">Higyena</a><span>Duda</span></li>
+<li data-q="Shir Zoaretz - Rove" data-v="GU9gOFnCHSk"><a href="/kelim/shir/karaoke/shirim/rove/">Rove</a><span>Shir Zoaretz</span></li>
+<li data-q="Shila Ben Saadon - Hashgacha Elyona" data-v="LsR-XSb4qic"><a href="/kelim/shir/karaoke/shirim/hashgacha-elyona/">Hashgacha Elyona</a><span>Shila Ben Saadon</span></li>
+<li data-q="Mooki - Ma She&#x27;over Alai" data-v="ta61I0Ufw08"><a href="/kelim/shir/karaoke/shirim/ma-sheover-alay/">Ma SheOver Alai</a><span>Muki</span></li>
+<li data-q="Koby Aflalo - Minhag Kavua" data-v="bfjr9nDJ_hM"><a href="/kelim/shir/karaoke/shirim/minhag-kavua/">Minhag Kavua</a><span>Koby Aflalo</span></li>
+<li data-q="Berry Sakharof &amp;amp; Dudu Tassa - Le&#x27;et Erev" data-v="m4QkFwPgFf8"><a href="/kelim/shir/karaoke/shirim/leet-erev/">LeEt Erev</a><span>Berry Sakharof &amp; Dudu Tassa</span></li>
+<li data-q="Aviv Geffen &amp; Shlomi Shaban - Motek At Etzli BaRosh" data-v="fcjg11J68_8"><b>Motek At Etzli BaRosh</b><span>Aviv Geffen and Shlomi Shaban</span></li>
+<li data-q="Berry Sakharof &amp;amp; Dudu Tassa - Ma Asaper Lach" data-v="pQX0jXwUuhM"><b>Ma Asaper Lach</b><span>Berry Sakharof &amp; Dudu Tassa</span></li>
+<li data-q="Uzi Hitman - Ose Et Atzmi" data-v="QYgVN25j5Ro"><b>Ose Et Atzmi</b><span>Uzi Hitman</span></li>
+<li data-q="Yishai &amp; Michael Swissa - Zman Tas" data-v="JyT3EJMsZ64"><b>Zman Tas</b><span>Yishai and Michael Swissa</span></li>
+<li data-q="Moti Taka - Arba BaBoker" data-v="5QsDGy6DY8A"><a href="/kelim/shir/karaoke/shirim/arba-baboker/">Arba BaBoker</a><span>Moti Taka</span></li>
+<li data-q="Hadag Nahash - Dag Life" data-v="QpNxuQFNXqc"><b>Dag Life</b><span>Hadag Nahash</span></li>
+<li data-q="Vibe Ish - Kol Yom Ketzat" data-v="kcjsUPcJDbQ"><b>Kol Yom Ktzat</b><span>Vibe Ish</span></li>
+<li data-q="Haim Moshe - Kum Ben Adam" data-v="mznD-oHKSzE"><b>Kum Ben Adam</b><span>Haim Moshe</span></li>
+<li data-q="Karkukli - Stromae" data-v="gsVfohMiNVU"><a href="/kelim/shir/karaoke/shirim/stromae/">Stromae</a><span>Karkukli</span></li>
+<li data-q="Cookie Levana Yeled - Lama Hayiti Rotze?" data-v="bJ7jX4VWpAY"><b>Lama Hayiti Rotze?</b><span>Cookie Levana Yeled</span></li>
+<li data-q="Evyatar Banai - Mechapes Et Hakivun" data-v="GKJtvR2Ha8Y"><b>Mechapes Et HaKivun</b><span>Evyatar Banai</span></li>
+<li data-q="Danny Sanderson and the Band - Medina Ktana BeHesger" data-v="XcdTPRz3D38"><b>Medina Ktana BeHesger</b><span>Danny Sanderson and the Band</span></li>
+<li data-q="Mercedes Band - Lama Muzar" data-v="tF4e-GLvznU"><b>Lama Muzar</b><span>Mercedes Band</span></li>
+<li data-q="Yoshi - 3 Mishalot" data-v="e-gy4PmSU7w"><b>3 Mishalot</b><span>Yoshi</span></li>
+<li data-q="Corinne Allal - Ei Sham Balev" data-v="6jNevZHhmtA"><a href="/kelim/shir/karaoke/shirim/ey-sham-balev/">Ei Sham BaLev</a><span>Corinne Allal</span></li>
+<li data-q="Ariel Horowitz - Sigal Nachmias" data-v="d6Bm6FCZvhU"><b>Sigal Nachmias</b><span>Ariel Horowitz</span></li>
+<li data-q="Ravid Plotnik with Taboo Plus - Shigra BiZman Milchama" data-v="3kXnjsLfIVs"><b>Shigra BiZman Milchama</b><span>Ravid Plotnik with Tabu Plus</span></li>
+<li data-q="Alon Olearchik - Kol Halel Ani BeGanech" data-v="MtR6mLHglCw"><b>Kol HaLeil Ani BeGanech</b><span>Alon Olearchik</span></li>
+<li data-q="Knesiyat Hasekhel - Ha&#x27;aviv Hanitzchi" data-v="HnDbhHWTT_c"><b>HaAviv HaNitzchi</b><span>Knesiyat HaSechel</span></li>
+<li data-q="Corinne Allal - Emor Li" data-v="qTxqV-QqWBM"><b>Emor Li</b><span>Corinne Allal</span></li>
+<li data-q="Akiva - Ani Maamin" data-v="LtVYEAYLUUY"><a href="/kelim/shir/karaoke/shirim/ani-maamin/">Ani Maamin</a><span>Akiva</span></li>
+<li data-q="Knesiyat Hasekhel and Eitan Reiter - HaShir MeHaGan" data-v="qITrMgpZUU8"><b>HaShir MeHaGan</b><span>Knesiyat Hasekhel and Eitan Reiter</span></li>
+<li data-q="David Broza &amp; Tomer Yeshayahu - Susim Yafim" data-v="2UxpvqdfE8Q"><b>Susim Yafim</b><span>David Broza and Tomer Yeshayahu</span></li>
+<li data-q="Nadav Hantsis - Kvar Lo Kaze" data-v="PQ2RDiyyeYE"><a href="/kelim/shir/karaoke/shirim/kvar-lo-kaze/">Kvar Lo Kaze</a><span>Nadav Hantsis</span></li>
+<li data-q="Keren Peles - Ein Li Siba Lihyot Atzuva" data-v="wXECrizICa0"><a href="/kelim/shir/karaoke/shirim/ein-li-siba-lihyot-atzuva/">Ein Li Siba Lihyot Atzuva</a><span>Keren Peles</span></li>
+<li data-q="Alon Eder, Cohen &amp; Ariel Zilber - Haneshama Hachi Nitzchit Sheli" data-v="a-em8sgObSU"><b>HaNeshama Hachi Nitzchit Sheli</b><span>Alon Eder Cohen Ariel Zilber</span></li>
+<li data-q="Nadav Hantsis - At Al HaLev Sheli" data-v="SKFcAbSsjXg"><a href="/kelim/shir/karaoke/shirim/at-al-halev-sheli/">At Al HaLev Sheli</a><span>Nadav Hantsis</span></li>
+<li data-q="Ariel Zilber - Esh Esh" data-v="QnHt8Nf-Jw0"><b>Esh Esh</b><span>Ariel Zilber</span></li>
+<li data-q="Haim Uliel - Simanei Se&#x27;ara" data-v="uMrKPuBXm_A"><b>Simanei Seara</b><span>Haim Uliel</span></li>
+<li data-q="Mercedes Band - Chaverim MehaKibbutz" data-v="vJPCl6yD_bs"><b>Haverim MeHaKibbutz</b><span>Mercedes Band</span></li>
+<li data-q="Yagel Oshri - Zamar Shel Shir Echad" data-v="AC4597FkeiU"><a href="/kelim/shir/karaoke/shirim/zamar-shel-shir-echad/">Zamar Shel Shir Echad</a><span>Yagel Oshri</span></li>
+<li data-q="Akiva - Bein Kol HaAvudim" data-v="GVvjvkAIgRs"><a href="/kelim/shir/karaoke/shirim/bein-kol-haavudim/">Bein Kol HaAvudim</a><span>Akiva</span></li>
+<li data-q="Aharon Razel &amp;amp; Adi Ran - HaSimcha HaAmitit" data-v="VHXsnwdSNkU"><b>HaSimcha HaAmitit</b><span>Aharon Razel &amp; Adi Ran</span></li>
+<li data-q="Yoni Rechter - Ze Kol Ma Sheyesh" data-v="dpBDj8OilQQ"><b>Ze Kol Ma SheYesh</b><span>Yoni Rechter</span></li>
+<li data-q="Nadav Hantsis - Ketzat Yoter" data-v="nkIjjFjb_Jk"><a href="/kelim/shir/karaoke/shirim/ktzat-yoter/">Ktzat Yoter</a><span>Nadav Hantsis</span></li>
+<li data-q="Ehud Manor - Yemei Binyamina" data-v="n_0SSwbhqtQ"><a href="/kelim/shir/karaoke/shirim/yemey-binyamina/">Yemei Binyamina</a><span>Ehud Manor</span></li>
+<li data-q="Akiva - Nivchar BeAhava" data-v="KNxKYolBRc8"><a href="/kelim/shir/karaoke/shirim/nivchar-beahava/">Nivchar BeAhava</a><span>Akiva</span></li>
+<li data-q="Dudu Tassa - Shloshet Hakofim" data-v="3WIKyZPOuDs"><b>Shloshet HaKofim</b><span>Dudu Tassa</span></li>
+<li data-q="Alon Eder &amp; Tomer Yeshayahu - Sukar Televizia" data-v="rxJQctsIpDg"><b>Sukar Televizya</b><span>Alon Eder and Tomer Yeshayahu</span></li>
+<li data-q="Danny Sanderson - Fikshashti" data-v="-wepOptWlfg"><b>Pikshashti</b><span>Danny Sanderson</span></li>
+<li data-q="Corinne Allal - Tmuna BeKachol" data-v="aYTmk9Zzbys"><b>Tmuna BeKachol</b><span>Corinne Allal</span></li>
+<li data-q="Corinne Allal - Piramidot" data-v="hHlBavAOSc4"><b>Piramidot</b><span>Corinne Allal</span></li>
+<li data-q="Itay Levi - Lo Atzarnu" data-v="SF_IgMiLM6c"><b>Lo Atzarnu</b><span>Itai Levi</span></li>
+<li data-q="Eden Hason - Metapsim Al Hakirot" data-v="L2UV08m0DqY"><b>Metapsim Al HaKirot</b><span>Eden Hason</span></li>
+<li data-q="Shlomi Shabat &amp; Rotem Cohen - Gam Im Ta&#x27;iti" data-v="3PHsKI49B_g"><b>Gam Im Taiti</b><span>Shlomi Shabat and Rotem Cohen</span></li>
+<li data-q="Yagel Oshri - Lama Lecha Latus" data-v="0B3_F7ji3AI"><b>Lama Lach Latus</b><span>Yagel Oshri</span></li>
+<li data-q="Ofra Haza - Simanim Shel Ohavim" data-v="G4kiiBMBLRo"><b>Simanim Shel Ohavim</b><span>Ofra Haza</span></li>
+<li data-q="Ravid Plotnik - Burut Hi Bracha" data-v="CO5oDcJLiQw"><b>Burut Hi Bracha</b><span>Ravid Plotnik</span></li>
+<li data-q="Eliav Zohar - Tiftechi Chalon" data-v="-1QW0vWBX9s"><b>Tiftechi Halon</b><span>Eliav Zohar</span></li>
+<li data-q="Peer Tasi - Shemesh Yam" data-v="VRXt_uFWDvQ"><b>Shemesh Yam</b><span>Peer Tasi</span></li>
+<li data-q="Omer Adam - Chayal MiLevanon" data-v="5-V2W3KLSwk"><b>Hayal MiLevanon</b><span>Omer Adam</span></li>
+<li data-q="Dudu Faruk - Ba&#x27;ala Milemala" data-v="huiJiqsbb1M"><b>Baala MiLemala</b><span>Dudu Faruk</span></li>
+<li data-q="Omer Adam - Nitpotzetz Kmo Yeladim" data-v="UzIQGg1Wvc8"><b>Nitpotzetz Kmo Yeladim</b><span>Omer Adam</span></li>
+<li data-q="Tamid Ohev Oti - Harikud" data-v="9kEYkOmQexY"><a href="/kelim/shir/karaoke/shirim/harikud/">HaRikud</a><span>Tamid Ohev Oti</span></li>
+<li data-q="Omer Adam - Shneinu Hafachim" data-v="SwfJx3tqGcs"><b>Shneinu Hafachim</b><span>Omer Adam</span></li>
+<li data-q="Berry Sakharof &amp;amp; Dudu Tassa - Hachi Karov Sheyesh" data-v="H4mJsHsT2Os"><b>Hachi Karov SheYesh</b><span>Berry Sakharof &amp; Dudu Tassa</span></li>
+<li data-q="Boaz Sharabi - Kol Otam Zmanim" data-v="FGGNveCaGxg"><b>Kol Otam Zmanim</b><span>Boaz Sharabi</span></li>
+<li data-q="Yinon Eliya - Sach HaKol Yalda" data-v="GAcllzQ2eHc"><b>Sach HaKol Yalda</b><span>Yinon Eliya</span></li>
+<li data-q="Eyal Golan - Eize Boker" data-v="G6JVm6QojoM"><b>Eize Boker</b><span>Eyal Golan</span></li>
+<li data-q="Michael Swissa - Pashtida" data-v="iWP1gSsz_Ik"><b>Savory pie</b><span>Michael Swissa</span></li>
+<li data-q="Peled feat. Swissa and Cohen - Ani Ze Ani" data-v="0kSexJ_5Xq8"><b>Ani Ze Ani</b><span>Peled featuring Swissa and Cohen</span></li>
+<li data-q="Kobi Maman - Avud BaLeilot" data-v="JdkBE5WZggw"><b>Avud BaLeilot</b><span>Kobi Maman</span></li>
+</ul>
+</section>
+<section class="k-sec ko-sec" aria-labelledby="ko-how">
+<h2 id="ko-how">How to get a song from the library</h2>
+<ol class="ko-steps">
+<li>Find a song in the list and tap "Get it in the bot". The bot opens in Telegram.</li>
+<li>Tap "Start", and the song arrives. Didn't find a song? Send the bot its name and the singer's name, and it will make it.</li>
+<li>The song is already made, so the video arrives right away. Turn it up and sing.</li>
+</ol>
+<p>Songs from the library don't count toward the daily quota, and you can request as many as you like. The bot rests on Shabbat, and whatever you send waits until Saturday night.</p>
+</section>
+<section class="k-sec ko-sec" aria-labelledby="ko-zamar">
+<h2 id="ko-zamar">Karaoke songs by singer</h2>
+<p>Singers with several songs in the library have their own page, with all their songs in one place:</p><ul class="ko-chips"><li><a href="/kelim/shir/karaoke/zamar/ravid-plotnik/">Ravid Plotnik karaoke</a></li><li><a href="/kelim/shir/karaoke/zamar/omer-adam/">Omer Adam karaoke</a></li><li><a href="/kelim/shir/karaoke/zamar/tuna/">Tuna karaoke</a></li><li><a href="/kelim/shir/karaoke/zamar/berry-sakharof/">Berry Sakharof karaoke</a></li><li><a href="/kelim/shir/karaoke/zamar/peer-tasi/">Peer Tasi karaoke</a></li><li><a href="/kelim/shir/karaoke/zamar/eyal-golan/">Eyal Golan karaoke</a></li><li><a href="/kelim/shir/karaoke/zamar/eden-ben-zaken/">Eden Ben Zaken karaoke</a></li><li><a href="/kelim/shir/karaoke/zamar/osher-cohen/">Osher Cohen karaoke</a></li><li><a href="/kelim/shir/karaoke/zamar/dudu-tassa/">Dudu Tassa karaoke</a></li><li><a href="/kelim/shir/karaoke/zamar/itay-levi/">Itay Levi karaoke</a></li><li><a href="/kelim/shir/karaoke/zamar/yasmin-moallem/">Jasmin Moallem karaoke</a></li><li><a href="/kelim/shir/karaoke/zamar/eden-hason/">Eden Hason karaoke</a></li><li><a href="/kelim/shir/karaoke/zamar/meir-ariel/">Meir Ariel karaoke</a></li><li><a href="/kelim/shir/karaoke/zamar/odeya/">Odeya karaoke</a></li><li><a href="/kelim/shir/karaoke/zamar/idan-amedi/">Idan Amedi karaoke</a></li><li><a href="/kelim/shir/karaoke/zamar/vibe-ish/">Vibe Ish karaoke</a></li><li><a href="/kelim/shir/karaoke/zamar/ariel-zilber/">Ariel Zilber karaoke</a></li><li><a href="/kelim/shir/karaoke/zamar/corinne-allal/">Corinne Allal karaoke</a></li><li><a href="/kelim/shir/karaoke/zamar/ivri-lider/">Ivri Lider karaoke</a></li><li><a href="/kelim/shir/karaoke/zamar/evyatar-banai/">Evyatar Banai karaoke</a></li><li><a href="/kelim/shir/karaoke/zamar/hadag-nahash/">Hadag Nahash karaoke</a></li><li><a href="/kelim/shir/karaoke/zamar/yoshi/">Yoshi karaoke</a></li><li><a href="/kelim/shir/karaoke/zamar/shiri-maimon/">Shiri Maimon karaoke</a></li><li><a href="/kelim/shir/karaoke/zamar/assaf-amdursky/">Assaf Amdursky karaoke</a></li><li><a href="/kelim/shir/karaoke/zamar/kaveret/">Kaveret karaoke</a></li></ul>
+</section>
+<section class="k-sec ko-sec ko-why" aria-labelledby="ko-special">
+<h2 id="ko-special">What's special about the karaoke songs here</h2>
+<p>Many Hebrew songs have no karaoke version on YouTube. When we built the library, we looked for exactly those: beloved, widely viewed songs we couldn't find karaoke for, and we made them in advance. Others charge for each song or require signing up. Here everything is free.</p><ul>
+<li><b>🎵 The music without the singer</b>The singer's voice is removed, and the original music stays. You sing over the song's real backing track.</li>
+<li><b>🟡 The lyrics are colored as you sing</b>The lyrics appear on screen and are colored exactly when you need to sing them. The lyrics of library songs have been checked in advance.</li>
+<li><b>🎙 Version with the singer's voice</b>Under the video there's a "Version with the singer's voice" button: the same song, with the singer quietly in the background. That makes it easy to catch the melody and not get lost.</li>
+<li><b>✏️ Lyrics correction</b>Spotted a word that isn't accurate? Tap "Fix lyrics", correct it, and get a fixed video.</li>
+<li><b>📺 A regular video, for any screen</b>The video arrives in your Telegram chat. Sing on your phone or computer, or cast it to the TV. You can also save it and sing again without internet.</li>
+</ul>
+</section>
+<section class="k-sec ko-sec" aria-labelledby="ko-new">
+<h2 id="ko-new">New songs in the library</h2>
+<p>It usually takes a long time before someone makes karaoke for a new song. Here, new songs are added to the library all the time, and you can also request a song that came out this week and get it within a few minutes. The full list: <a href="/kelim/shir/karaoke/chadashim/en/">New karaoke songs</a>.</p><p>On November 19, 2026 we checked the new songs in the library one by one. For 39 of them we found no karaoke anywhere else, neither on YouTube nor on the big paid karaoke site. <a href="/kelim/shir/karaoke/chadashim/en/#ko-bli">See the list of songs we found no karaoke for</a>.</p>
+</section>
+<section class="k-sec ko-sec" aria-labelledby="ko-ask">
+<h2 id="ko-ask">Didn't find a song? Request it</h2>
+<p>The bot makes karaoke for any song, not just the songs in the library. Send it a song name or a YouTube link, wait a few minutes, and get a karaoke video. That goes for a song that came out this week, and also for an old song that no one ever made karaoke for.</p><p>Up to 5 new songs a day for free. A song that's already in the library arrives right away and doesn't count toward the quota. All the ready-made songs are in the <a href="/kelim/shir/karaoke/shirim/en/">Karaoke song library</a>, and the latest additions are in <a href="/kelim/shir/karaoke/chadashim/en/">New karaoke songs</a>.</p>
+</section>
+<section class="k-sec ko-sec" aria-labelledby="ko-erev">
+<h2 id="ko-erev">Karaoke songs for a party or a night with friends</h2>
+<p>Planning a birthday, a bar mitzvah or a night with friends? Pick the songs everyone knows from the list, request them ahead of time, and they'll be saved in your chat with the bot. The <a href="/kelim/shir/karaoke/erev/">karaoke night guide</a> explains how to connect to a TV and what to prepare. If you want to record yourself singing, open the <a href="/kelim/shir/ulpan/en/">Recording Studio</a>, and if you want to write your own song, start with <a href="/kelim/shir/">My Song</a>.</p>
+</section>
+<section class="k-sec" aria-labelledby="faq-h">
+<h2 id="faq-h">Questions and answers</h2>
+<details><summary>Are the karaoke songs here really free?</summary><p>Yes. Every song in the library is free with no limit. A song that isn't in the library yet is made by the bot on request, up to 5 new songs a day for free. No sign-up and no ads.</p></details>
+<details><summary>How many karaoke songs are in the library?</summary><p>There are currently 364 Hebrew songs by 197 singers and bands in the library, and it keeps growing. Every song someone requests from the bot is saved and reaches the next person who asks for it right away.</p></details>
+<details><summary>How do I get a song from the list?</summary><p>Tap "Get it in the bot" next to the song, the bot opens in Telegram, tap "Start" and the video arrives.</p></details>
+<details><summary>What if my song isn't on the list?</summary><p>Send the bot the song's name or a YouTube link. The bot makes a karaoke video in a few minutes, whether the song came out this week or is an old one.</p></details>
+<details><summary>Do the karaoke videos include the singer's voice?</summary><p>You can choose. The regular video is without the singer. Under each video there's a "Version with the singer's voice" button, where the singer sings softly in the background and helps you get into the tune.</p></details>
+<details><summary>Which songs made it into the library?</summary><p>Hebrew songs that people love to sing: Mizrahi, pop, Israeli rock, hip hop and oldies. We chose widely viewed songs we couldn't find karaoke for on YouTube.</p></details>
+<details><summary>Can I sing the karaoke songs on a TV?</summary><p>Yes. The video is a regular video file. Cast it from your phone to a smart TV, or open Telegram on a computer connected to the TV.</p></details>
+<details><summary>Are the song lyrics accurate?</summary><p>The lyrics of the library songs were checked in advance. If you still find a wrong word, tap "Fix lyrics" under the video and get a corrected video for free.</p></details>
+</section>
+<section class="k-sec ko-end" aria-labelledby="ko-go">
+<h2 id="ko-go">Ready to sing?</h2>
+<div class="actions" style="justify-content:center"><a class="btn btn-gold" href="https://t.me/GiladKaraokeBot?start=site_shirim" target="_blank" rel="noopener" data-mv="karaoke_lib">🎤 Open the bot on Telegram</a><button type="button" class="btn btn-ghost" data-share-tool="wa" data-text="Hebrew karaoke songs, free: 364 ready-made songs with lyrics, and any other song on request:">Send to a friend</button></div>
+<p><a href="/kelim/shir/karaoke/en/">More about the karaoke bot</a></p>
+</section>
+<section class="k-sec ko-sec ko-small" aria-labelledby="ko-rights">
+<h2 id="ko-rights">Copyright</h2>
+<p>This page doesn't display the song lyrics or the videos. The karaoke is a free community tool for personal use only: singing at home, with family and with friends. Are you a rights holder and want us to remove a song? Write to us in the feedback box at the bottom of the page, and we'll remove it right away.</p>
+</section>

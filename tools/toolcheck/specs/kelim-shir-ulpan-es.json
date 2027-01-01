@@ -1,0 +1,49 @@
+{
+ "page": "/kelim/shir/ulpan/es/",
+ "steps": [
+  {
+   "fill": "#ul-findq",
+   "value": "Sample song"
+  },
+  {
+   "click": "#ul-find button[type=submit]"
+  }
+ ],
+ "expect": {
+  "selector": "#ul-findmsg",
+  "matches": "no tenemos esta canción"
+ },
+ "timeout": 90,
+ "heavy": [
+  {
+   "block": "*workers.dev/kf/web/find*",
+   "error": {
+    "selector": "#ul-findmsg",
+    "matches": "La búsqueda falló",
+    "matches_es": "La búsqueda falló"
+   },
+   "within": 120
+  }
+ ],
+ "mock": [
+  {
+   "url": "*workers.dev/kf/web/find*",
+   "json": {
+    "found": false
+   }
+  },
+  {
+   "url": "https://i.ytimg.com/*",
+   "body": "",
+   "content_type": "image/jpeg"
+  }
+ ],
+ "unused_vendor": [
+  "assets/vendor/frequencywords-he/",
+  "assets/vendor/frequencywords-en/",
+  "assets/vendor/frequencywords-es/",
+  "assets/vendor/frequencywords-fr/",
+  "assets/vendor/frequencywords-pt/"
+ ],
+ "inherit": false
+}

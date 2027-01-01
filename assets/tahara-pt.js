@@ -5,6 +5,7 @@
    מצבים: <div data-th-app="vestot|tevila|luach|full">. */
 (function () {
   'use strict';
+  function art(w) { return w % 6 ? 'a ' : 'o '; }
   var KEY = 'kelim-tahara-v1';
   var C, H;
   var CITIES = [
@@ -54,11 +55,11 @@
   function zm(date) { var g = geo(); return new H.Zmanim(new H.GeoLocation('', g.lat, g.lng, 0, g.tz), date, false); }
   function when(abs, onah) {
     var d = C.describe(abs, onah);
-    if (onah === 'day') return 'o ' + C.DOW[d.dow] + ', ' + esc(d.hebrew) + ' (' + bd(d.greg) + ') – <b>de dia</b>, desde o nascer até o pôr do sol';
+    if (onah === 'day') return art(d.dow) + C.DOW[d.dow] + ', ' + esc(d.hebrew) + ' (' + bd(d.greg) + ') – <b>de dia</b>, desde o nascer até o pôr do sol';
     return '<b>Noite de</b> ' + esc(d.hebrew) + ' – desde o pôr do sol de ' + C.DOW[d.dowEve] + ' ' + bd(d.gregEve) + ' até o nascer do sol';
   }
   function heb(abs) { return esc(C.describe(abs, 'day').hebrew); }
-  function dayLine(abs) { var d = C.describe(abs, 'day'); return 'o ' + C.DOW[d.dow] + ', ' + esc(d.hebrew) + ' (' + bd(d.greg) + ')'; }
+  function dayLine(abs) { var d = C.describe(abs, 'day'); return art(d.dow) + C.DOW[d.dow] + ', ' + esc(d.hebrew) + ' (' + bd(d.greg) + ')'; }
   function monthOf(hebrew) { var a = hebrew.split(' '); return a.slice(1, -1).join(' '); }
 
   /* ---------- סיכום: בינונית → חודש → הפלגה (לפי סדר העדיפות) ---------- */
@@ -399,7 +400,7 @@
     var m = TEV = C.mikveh(S.cycle.start, p, S.cycle.hefsek);
     var zH = zm(m.hefsek.greg), zT = zm(m.tevila.gregEve);
     var h = (p.id === 'morocco' ? '<p class="th-alert">' + esc(p.dochak) + '</p>' : '') + '<div class="res th-tres"><p class="th-k">Noite de mikvê</p><p class="th-big">Noite de ' + esc(m.tevila.hebrew) + '</p>' +
-      '<p class="th-sub">Ao terminar o ' + C.DOW[m.tevila.dowEve] + ', ' + bd(m.tevila.gregEve) + ', depois do surgimento das estrelas (por volta das ' + hm(zT.tzeit()) + ' em ' + esc(city(S.city)[1]) + ')</p></div>' +
+      '<p class="th-sub">Ao terminar ' + art(m.tevila.dowEve) + C.DOW[m.tevila.dowEve] + ', ' + bd(m.tevila.gregEve) + ', depois do surgimento das estrelas (por volta das ' + hm(zT.tzeit()) + ' em ' + esc(city(S.city)[1]) + ')</p></div>' +
       '<ol class="th-steps">' +
       '<li><b>Hefsek tahará:</b> ' + C.DOW[m.hefsek.dow] + ', ' + esc(m.hefsek.hebrew) + ' (' + bd(m.hefsek.greg) + '), antes do pôr do sol (' + hm(zH.sunset()) + ') e, de preferência, antes da reza de Arvit da comunidade.' +
       (m.hefsekLate ? ' <span class="th-tag">Conforme a data inserida</span>' : ' <span class="th-sm">(dia ' + m.minDays + ', incluído o dia do período)</span>') + '</li>' +
@@ -430,7 +431,7 @@
     var box = $('th-cal-in'); if (!box) return;
     if (calY == null) { var n = new Date(); calY = n.getFullYear(); calM = n.getMonth(); }
     var M = marks(), first = new Date(calY, calM, 1), days = new Date(calY, calM + 1, 0).getDate(), td = todayYmd();
-    var GM = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+    var GM = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
     var h1 = new H.HDate(first), h2 = new H.HDate(new Date(calY, calM, days));
     var h = '<div class="th-calbar"><button type="button" class="th-nav" id="th-prevm" aria-label="Mês anterior">‹</button><p><b>' + GM[calM] + ' ' + calY + '</b><small>' +
       esc(({'Nisan':'Nissan','Iyyar':'Iyar','Sivan':'Sivan','Tamuz':'Tamuz','Av':'Av','Elul':'Elul','Tishrei':'Tishrei','Cheshvan':'Cheshvan','Kislev':'Kislev','Tevet':'Tevet','Sh\'vat':'Shevat','Adar':'Adar','Adar I':'Adar I','Adar II':'Adar II'})[h1.getMonthName()] + ' ' + h1.getFullYear()) + ' – ' + esc(({'Nisan':'Nissan','Iyyar':'Iyar','Sivan':'Sivan','Tamuz':'Tamuz','Av':'Av','Elul':'Elul','Tishrei':'Tishrei','Cheshvan':'Cheshvan','Kislev':'Kislev','Tevet':'Tevet','Sh\'vat':'Shevat','Adar':'Adar','Adar I':'Adar I','Adar II':'Adar II'})[h2.getMonthName()] + ' ' + h2.getFullYear()) + '</small></p><button type="button" class="th-nav" id="th-nextm" aria-label="Próximo mês">›</button></div>' +

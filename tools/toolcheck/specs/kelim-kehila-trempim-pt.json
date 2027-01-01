@@ -1,0 +1,64 @@
+{
+ "page": "/kelim/kehila/trempim/pt/",
+ "inherit": false,
+ "timeout": 40,
+ "steps": [
+  {
+   "fill": "#rd-from",
+   "value": "Jerusalem"
+  },
+  {
+   "fill": "#rd-to",
+   "value": "Tel Aviv"
+  },
+  {
+   "click": "#rd-form button[type=submit]"
+  }
+ ],
+ "expect": {
+  "selector": "#rd-list",
+  "matches": "(?i)ningu[eé]m|nenhum"
+ },
+ "mock": [
+  {
+   "url": "*trempim.gilad4049.workers.dev/*",
+   "json": {
+    "ok": true
+   }
+  },
+  {
+   "url": "*trempim.gilad4049.workers.dev/search*",
+   "json": {
+    "matches": []
+   }
+  },
+  {
+   "url": "*photon.komoot.io/*",
+   "json": {
+    "features": [
+     {
+      "properties": {
+       "countrycode": "IL",
+       "name": "Jerusalem",
+       "city": "Jerusalem",
+       "osm_key": "place",
+       "osm_value": "city",
+       "type": "city"
+      },
+      "geometry": {
+       "coordinates": [
+        35.21,
+        31.77
+       ]
+      }
+     }
+    ]
+   }
+  },
+  {
+   "url": "*accounts.google.com/gsi/client*",
+   "body": "",
+   "content_type": "text/javascript"
+  }
+ ]
+}

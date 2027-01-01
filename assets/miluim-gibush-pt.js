@@ -24,8 +24,8 @@
   function today() { var d = new Date(); return Math.round(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / DAY); }
   function iso(n) { return new Date(n * DAY).toISOString().slice(0, 10); }
   function heb(n) { var d = new Date(n * DAY); return d.getUTCDate() + '.' + (d.getUTCMonth() + 1); }
-  var WD = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'Shabat'];
-  function wday(n) { return 'dia ' + WD[new Date(n * DAY).getUTCDay()]; }
+  var WD = ['domingo', 'segunda-feira', 'terça-feira', 'quarta-feira', 'quinta-feira', 'sexta-feira', 'Shabat'];
+  function wday(n) { return WD[new Date(n * DAY).getUTCDay()]; }
 
   // ---------- המסלול ----------
   function plan(n) { return G.priority.slice(0, Math.max(1, Math.min(40, n))).sort(function (a, b) { return a - b; }); }

@@ -1,0 +1,52 @@
+{
+ "page": "/kelim/eich-lachsoch-kesef/pt/",
+ "inherit": false,
+ "steps": [
+  {
+   "fill": "[data-shaalot] [name=\"text\"]",
+   "value": "Pergunta de teste 4831"
+  },
+  {
+   "fill": "[data-shaalot] [name=\"nick\"]",
+   "value": "Ana"
+  },
+  {
+   "fill": "[data-shaalot] [name=\"email\"]",
+   "value": "teste@example.com"
+  },
+  {
+   "click": "[data-shaalot] button[type=\"submit\"]"
+  }
+ ],
+ "expect": {
+  "selector": "[data-shaalot-done]",
+  "contains": "Sua mensagem foi enviada"
+ },
+ "timeout": 30,
+ "mock": [
+  {
+   "url": "*kelim-shaalot.gilad4049.workers.dev/public*",
+   "json": {
+    "ok": true,
+    "items": []
+   }
+  },
+  {
+   "url": "*kelim-shaalot.gilad4049.workers.dev/send",
+   "json": {
+    "ok": true
+   }
+  }
+ ],
+ "heavy": [
+  {
+   "block": "*kelim-shaalot.gilad4049.workers.dev/*",
+   "error": {
+    "selector": "[data-shaalot] .sh-msg",
+    "matches": "Não foi possível enviar",
+    "matches_pt": "Não foi possível enviar"
+   },
+   "within": 40
+  }
+ ]
+}

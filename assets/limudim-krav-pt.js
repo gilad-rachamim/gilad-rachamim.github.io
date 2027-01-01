@@ -13,11 +13,11 @@
 
   // ---------- הגדרות לכל מקצוע ----------
   var CFG = {
-    math: { tool: 'krav_math', src: 'krav-math', name: 'Duelo de matemática', what: 'ejercicios', one: 'ejercicio', race: true,
+    math: { tool: 'krav_math', src: 'krav-math', name: 'Duelo de matemática', what: 'exercícios', one: 'exercício', race: true,
       levels: [[3, '3 unidades'], [4, '4 unidades'], [5, '5 unidades']], par: { 3: 60, 4: 90, 5: 120 } },
-    eng: { tool: 'krav_eng', src: 'krav-eng', name: 'Duelo de inglês', what: 'preguntas', one: 'pregunta', race: true,
+    eng: { tool: 'krav_eng', src: 'krav-eng', name: 'Duelo de inglês', what: 'perguntas', one: 'pergunta', race: true,
       levels: [[3, '3 unidades'], [4, '4 unidades'], [5, '5 unidades']], par: { 3: 15, 4: 15, 5: 15 } },
-    trivia: { tool: 'chashiva_chidon', src: 'chidon', name: 'Trivia e cultura geral', what: 'preguntas', one: 'pregunta', race: false, n: 10,
+    trivia: { tool: 'chashiva_chidon', src: 'chidon', name: 'Trivia e cultura geral', what: 'perguntas', one: 'pergunta', race: false, n: 10,
       levels: [[0, 'Tudo']], par: { 0: 12 } }
   }[SUBJ];
   if (!CFG) return;

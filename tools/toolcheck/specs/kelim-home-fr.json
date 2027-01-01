@@ -1,0 +1,14 @@
+{
+ "page": "/kelim/fr/",
+ "inherit": false,
+ "steps": [
+  {
+   "click": "[data-fav]"
+  }
+ ],
+ "expect": {
+  "selector": "[data-fav][aria-pressed=\"true\"]",
+  "matches": "★\\s*\\S+"
+ },
+ "timeout": 30
+}

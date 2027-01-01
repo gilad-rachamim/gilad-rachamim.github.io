@@ -1272,8 +1272,11 @@
 
     function loadXlsx(cb) {
       if (window.XLSX) return cb();
-      var s = document.createElement('script'); s.src = XLSX_URL; s.onload = cb;
-      s.onerror = function () { flash($('a-msg'), 'Impossible de charger le lecteur Excel. Vérifiez la connexion et réessayez.'); };
+      var s = document.createElement('script'); s.src = XLSX_URL;
+      var over = false, tm = setTimeout(function () { bad(); }, 20000);   // תקוע או דף חסימה: הודעה, לא המתנה בלי סוף
+      function bad() { if (over) return; over = true; clearTimeout(tm); s.remove(); flash($('a-msg'), 'Impossible de charger le lecteur Excel. Vérifiez la connexion et réessayez.'); }
+      s.onload = function () { if (over) return; if (!window.XLSX) return bad(); over = true; clearTimeout(tm); cb(); };
+      s.onerror = bad;
       document.head.appendChild(s);
     }
     function catOf(name, given) {
@@ -1544,17 +1547,22 @@
     function drawKinds() {
       $('f-kind').innerHTML = KINDS.map(function (k) { return '<button type="button" data-k="' + esc(k[0]) + '" aria-pressed="' + (st.kind === k[0]) + '">' + k[1] + '</button>'; }).join('');
     }
+    // שמות בתעתיק לטיני בדפים המתורגמים (kranot-names.json); בדף העברי NM נשאר ריק
+    var NM = null, LI = 2;
+    function co(c) { return NM && NM.co[c] || c; }
+    function sp(x) { return NM && NM.sp[x] ? NM.sp[x][LI] : x; }
+    function nm(f) { return NM ? sp(f.s) + (f.ss && f.ss !== f.s ? ', ' + sp(f.ss) : '') + ' · No. ' + f.i : f.n; }
     function drawCorps() {
       var corps = {}; D.funds.forEach(function (f) { if (f.k === st.kind) corps[f.c] = (corps[f.c] || 0) + 1; });
-      var names = Object.keys(corps).sort(function (a, b) { return a.localeCompare(b, 'he'); });
+      var names = Object.keys(corps).sort(function (a, b) { return co(a).localeCompare(co(b), NM ? 'en' : 'he'); });
       var cur = st.fund && byId[st.fund] && byId[st.fund].k === st.kind ? byId[st.fund].c : '';
-      $('f-corp').innerHTML = '<option value="">Choisissez une société…</option>' + names.map(function (n) { return '<option lang="he"' + (n === cur ? ' selected' : '') + '>' + esc(n) + '</option>'; }).join('');
+      $('f-corp').innerHTML = '<option value="">Choisissez une société…</option>' + names.map(function (n) { return '<option value="' + esc(n).replace(/"/g, '&quot;') + '"' + (n === cur ? ' selected' : '') + '>' + esc(co(n)) + '</option>'; }).join('');
       drawFunds();
     }
     function drawFunds() {
       var c = $('f-corp').value;
       var list = D.funds.filter(function (f) { return f.k === st.kind && f.c === c; });
-      $('f-fund').innerHTML = '<option value="">' + (c ? 'Choisissez une filière…' : 'D’abord la société') + '</option>' + list.map(function (f) { return '<option lang="he" value="' + f.i + '"' + (f.i === st.fund ? ' selected' : '') + '>' + esc(f.n) + '</option>'; }).join('');
+      $('f-fund').innerHTML = '<option value="">' + (c ? 'Choisissez une filière…' : 'D’abord la société') + '</option>' + list.map(function (f) { return '<option value="' + f.i + '"' + (f.i === st.fund ? ' selected' : '') + '>' + esc(nm(f)) + '</option>'; }).join('');
       show();
     }
     function show() {
@@ -1564,11 +1572,11 @@
       st.fund = f.i; save('kranot', st);
       // דומים: אותו סוג, אותה התמחות ותת-התמחות, פתוח לכלל האוכלוסייה (ותמיד כולל את שלך)
       var grp = D.funds.filter(function (g) { return g.k === f.k && g.s === f.s && g.ss === f.ss && (g.p === 'כלל האוכלוסיה' || g.i === f.i); });
-      $('f-name').textContent = f.c + ' · ' + f.n;
+      $('f-name').textContent = co(f.c) + ' · ' + nm(f);
       $('f-y1').textContent = pc(f.y1 != null ? f.y1 : f.ytd, true);
       $('f-sub').textContent = (f.y1 != null ? 'Rendement sur les 12 derniers mois' : 'Rendement depuis le début de l’année') + ', jusqu’à fin ' + per(D.period) + '. Après frais de gestion.';
       $('f-y3').textContent = pc(f.y3); $('f-y5').textContent = pc(f.y5); $('f-fee').textContent = pc(f.f);
-      $('f-grp').textContent = 'Comparaison avec ' + grp.length + ' filières du même type : ' + (f.s + (f.ss && f.ss !== f.s ? ', ' + f.ss : '')) + '. Place 1 = rendement le plus élevé, ou frais de gestion les plus bas.' +
+      $('f-grp').textContent = 'Comparaison avec ' + grp.length + ' filières du même type : ' + (sp(f.s) + (f.ss && f.ss !== f.s ? ', ' + sp(f.ss) : '')) + '. Place 1 = rendement le plus élevé, ou frais de gestion les plus bas.' +
         (isPen(f.k) ? ' Pour la retraite, la spécialité est déduite du nom de la filière. Les frais de gestion indiqués sont la moyenne du fonds, et chacun a ses propres frais (voir le relevé annuel).' : '');
       var mine = st.mine.filter(function (m) { return m.i === f.i; })[0];
       $('f-old').hidden = !(mine && ago(mine.d) >= YEAR);
@@ -1580,7 +1588,7 @@
         return '<tr><td>' + r[0] + '</td><td class="n ' + cls + '">' + pc(me) + '</td><td class="n">' + pc(md) + '</td><td>' + rank(grp, r[1], me, r[2]) + '</td></tr>';
       }).join('');
       $('f-all').innerHTML = grp.slice().sort(function (a, b) { return (b.y5 == null ? -99 : b.y5) - (a.y5 == null ? -99 : a.y5); }).map(function (g) {
-        return '<tr' + (g.i === f.i ? ' style="background:rgba(220,183,99,.15)"' : '') + '><td>' + esc(g.c) + '<br><small class="note">' + esc(g.n) + '</small></td><td class="n">' + pc(g.y5) + '</td><td class="n">' + pc(g.y1) + '</td><td class="n">' + pc(g.f) + '</td></tr>';
+        return '<tr' + (g.i === f.i ? ' style="background:rgba(220,183,99,.15)"' : '') + '><td>' + esc(co(g.c)) + '<br><small class="note">' + esc(nm(g)) + '</small></td><td class="n">' + pc(g.y5) + '</td><td class="n">' + pc(g.y1) + '</td><td class="n">' + pc(g.f) + '</td></tr>';
       }).join('');
       $('f-liq-box').hidden = f.k !== 'קרנות השתלמות';
       $('f-myfee').placeholder = f.f != null ? String(f.f) : '';
@@ -1630,7 +1638,7 @@
       $('f-mine').innerHTML = st.mine.map(function (m) {
         var f = byId[m.i], late = ago(m.d) >= YEAR;
         var low = f && flags(f).length;
-        return '<div><span><a href="#" class="gold" data-open="' + m.i + '">' + esc(f ? f.c + ' · ' + f.n : 'Filière ' + m.i) + '</a><br><small class="note">Enregistré le ' + esc(m.d) + (late ? ' · <b style="color:var(--bad)">un an a passé, à revérifier</b>' : '') + (low ? ' · 📊 à savoir' : '') + '</small></span><b>' + (f ? pc(f.y1, true) : '-') + '</b></div>';
+        return '<div><span><a href="#" class="gold" data-open="' + m.i + '">' + esc(f ? co(f.c) + ' · ' + nm(f) : 'Filière ' + m.i) + '</a><br><small class="note">Enregistré le ' + esc(m.d) + (late ? ' · <b style="color:var(--bad)">un an a passé, à revérifier</b>' : '') + (low ? ' · 📊 à savoir' : '') + '</small></span><b>' + (f ? pc(f.y1, true) : '-') + '</b></div>';
       }).join('');
     }
     $('f-kind').addEventListener('click', function (e) { var b = e.target.closest('[data-k]'); if (!b) return; st.kind = b.getAttribute('data-k'); st.fund = null; drawKinds(); drawCorps(); });
@@ -1649,9 +1657,9 @@
     });
     ['bal', 'myfee', 'open'].forEach(function (k) { if (st[k] != null) $('f-' + k).value = st[k]; });
     drawKinds();
-    fetch('/kesef/kranot.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (d) {
-      D = d; d.funds.forEach(function (f) { byId[f.i] = f; });
-      $('f-src').innerHTML = 'Données <span lang="he" dir="rtl">' + esc(d.source) + '</span>, à jour à fin ' + per(d.period) + '. ' + d.funds.length + ' filières.';
+    Promise.all(['/kesef/kranot.json', '/kesef/kranot-names.json'].map(function (u) { return fetch(u, { cache: 'no-cache' }).then(function (r) { return r.json(); }); })).then(function (x) {
+      var d = x[0]; NM = x[1]; D = d; d.funds.forEach(function (f) { byId[f.i] = f; });
+      $('f-src').innerHTML = 'Données Gemel Net, Pension Net (data.gov.il), à jour à fin ' + per(d.period) + '. ' + d.funds.length + ' filières.';
       drawCorps(); drawMine();
     }).catch(function () { $('f-src').textContent = 'Impossible de charger les données. Vérifiez la connexion et actualisez la page.'; });
   })();

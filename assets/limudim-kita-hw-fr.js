@@ -12,7 +12,9 @@
   var usedOnce = {};
   function used(a) { if (usedOnce[a]) return; usedOnce[a] = 1; if (window.toolUsed) window.toolUsed('machberet_kita', { action: a }); }
   function call(path, body) {
-    return fetch(API + path, body ? { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) } : {})
+    var ctl = window.AbortController ? new AbortController() : null; if (ctl) setTimeout(function () { ctl.abort(); }, 30000);
+    var opt = body ? { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) } : {}; if (ctl) opt.signal = ctl.signal;
+    return fetch(API + path, opt)
       .then(function (r) { return r.json().then(function (d) { d._s = r.status; if (/פעולה לא מוכרת/.test(d.error || '') || (r.status === 404 && d.error === 'Introuvable')) d.error = 'Les devoirs dans le cahier arrivent très bientôt. En attendant, vous pouvez ouvrir une classe et envoyer le lien à vos élèves.'; return d; }); })
       .catch(function () { return { _s: 0, error: 'Impossible de joindre le serveur pour le moment. Vérifiez votre connexion Internet et réessayez.' }; });
   }

@@ -1,0 +1,126 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "shir_milim_fr",
+ "title": "Écrire une chanson avec l'IA, gratuit | Outils de Gilad Rachamim",
+ "description": "Écrivez votre chanson étape par étape : thème, ambiance, rimes ou non. L'IA propose, vous choisissez. Gratuit, sans inscription, enregistrée chez vous.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/shir.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Comment commencer à écrire une chanson ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Écrivez une phrase sur le sujet de la chanson et répondez à quelques questions. Ensuite, l'outil vous aide à construire les couplets et un refrain.\"}}, {\"@type\": \"Question\", \"name\": \"Dois-je utiliser des rimes ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Non. Vous pouvez avoir des rimes, seulement dans le refrain, ou aucune.\"}}, {\"@type\": \"Question\", \"name\": \"L'outil écrit la chanson à ma place ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Non. Il propose quand vous le demandez, et vous choisissez. La chanson vous appartient.\"}}, {\"@type\": \"Question\", \"name\": \"Quelqu'un garde-t-il mes lignes ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"La chanson est enregistrée uniquement sur votre téléphone. Quand vous touchez « Proposer une ligne », les lignes sont envoyées à l'assistant seulement pour obtenir une suggestion, et ne sont pas conservées là-bas.\"}}, {\"@type\": \"Question\", \"name\": \"Est-ce une création de chanson par IA ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"En partie. Vous écrivez la chanson, et un assistant IA propose des lignes et des rimes quand vous touchez « Proposer une ligne ». Vous choisissez ce qui entre dans la chanson. Après les paroles, vous pouvez passer à la mélodie et à l'enregistrement dans les étapes suivantes de « Ma chanson ».\"}}]}</script>",
+ "foot": "<script src=\"/assets/hk-result-fr.js\" defer></script><script src=\"/assets/shir-core-fr.js\" defer></script><script src=\"/assets/shir-milim-fr.js\" defer></script><script src=\"/assets/shir-map-fr.js\" defer></script>",
+ "og_title": "Écrivez votre propre chanson, avec l'aide de l'outil",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Ma chanson",
+   "/kelim/shir/"
+  ],
+  [
+   "écrivez les paroles",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero no-print">
+  <h1>Écriture de chanson : écrire les paroles</h1>
+  <p class="sub">Votre chanson, étape par étape. L'outil demande et propose, et vous choisissez. La chanson vous appartient.</p>
+</header>
+<div class="tool no-print">
+  <nav class="shr-steps" aria-label="Étapes de la chanson"><a class="on" href="/kelim/shir/milim/fr/"><b>1</b>Paroles</a><a href="/kelim/shir/lachan/fr/"><b>2</b>Mélodie</a><a href="/kelim/shir/haklata/fr/"><b>3</b>Enregistrer</a><a href="/kelim/shir/clip/fr/"><b>4</b>Clip musical</a></nav>
+  <div class="shr-top">
+    <select id="sm-songs" aria-label="Mes chansons"></select>
+    <span><button class="shr-mini" type="button" id="sm-new">+ Nouvelle chanson</button> <button class="shr-mini" type="button" id="sm-del">Supprimer la chanson</button></span>
+  </div>
+  <div class="shr-demo" id="sm-demo" hidden><span>Voici un exemple de chanson, pour vous montrer à quoi elle ressemble. Vous pouvez la modifier ou commencer votre propre chanson.</span><button class="btn btn-gold btn-sm" type="button" id="sm-start">Commencer ma propre chanson</button></div>
+  <p class="hint" id="sm-where" aria-live="polite"></p>
+
+  <section class="shr-screen k-form" data-s="1">
+    <h2>De quoi parle la chanson ?</h2>
+    <p class="hint">Une phrase suffit. Vous pourrez la modifier plus tard.</p>
+    <div class="field"><label for="sm-topic">Thème</label><input id="sm-topic" type="text" maxlength="120" placeholder="Par exemple : un nouveau matin après une période difficile"></div>
+    <div class="field"><label for="sm-for">Pour qui est la chanson ? <span class="opt">(facultatif)</span></label><input id="sm-for" type="text" maxlength="60" placeholder="Pour moi / Maman / les amis de mon unité"></div>
+    <div class="field"><span class="label">Ambiance</span><div class="shr-chips" id="sm-mood"></div></div>
+  </section>
+
+  <section class="shr-screen k-form" data-s="2" hidden>
+    <h2>Des rimes ?</h2>
+    <div class="shr-big" id="sm-rhyme">
+      <button type="button" data-v="yes"><b>Oui, avec des rimes</b><span>La fin des vers rime. Cela donne une chanson « classique ».</span></button>
+      <button type="button" data-v="chorus"><b>Seulement dans le refrain</b><span>Les couplets sont libres, et le refrain rime et reste en mémoire.</span></button>
+      <button type="button" data-v="no"><b>Sans rimes</b><span>Dites exactement ce que vous ressentez, sans chercher à tout prix une rime.</span></button>
+    </div>
+    <h2 style="margin-top:1.1rem">Structure</h2>
+    <p class="hint">Couplet, refrain, couplet, refrain. Vous pouvez ajouter un pont ou un troisième couplet.</p>
+    <p class="shr-order" id="sm-order2"></p>
+    <div class="shr-add"><button class="shr-mini" type="button" data-add="bridge">+ Pont</button><button class="shr-mini" type="button" data-add="verse">+ Troisième couplet</button></div>
+  </section>
+
+  <section class="shr-screen k-form" data-s="3" hidden>
+    <h2>Quelques questions avant d'écrire</h2>
+    <p class="hint">Vos réponses sont la matière première de la chanson. Écrivez avec vos propres mots, sans penser aux rimes. Passez ce qui ne convient pas.</p>
+    <div id="sm-qs"></div>
+  </section>
+
+  <section class="shr-screen" data-s="4" hidden>
+    <h2>Écrivez</h2>
+    <p class="hint">Une ligne dans chaque case. À côté de chaque ligne : son nombre de syllabes (environ) et « Proposer une ligne ». Une suggestion n'est ajoutée que si vous la touchez.</p>
+    <details class="shr-raw" id="sm-raw" open><summary>Votre matière première</summary><ul id="sm-rawl"></ul></details>
+    <p class="shr-order" id="sm-order"></p>
+    <div id="sm-parts"></div>
+    <div class="shr-add"><button class="shr-mini" type="button" data-add="verse">+ Un autre couplet</button><button class="shr-mini" type="button" data-add="bridge">+ Pont</button><button class="shr-mini gold" type="button" id="sm-chorus-ai">Proposer un refrain</button></div>
+    <p class="shr-msg" id="sm-msg" aria-live="polite"></p>
+    <details class="shr-raw" id="sm-map" open hidden><summary>Plan de la chanson</summary><div id="sm-map-body"></div><div id="sm-map-bar"></div></details>
+  </section>
+
+  <section class="shr-screen" data-s="5" hidden>
+    <h2>Votre chanson</h2>
+    <div class="k-form">
+      <div class="field"><label for="sm-title">Titre de la chanson</label><input id="sm-title" type="text" maxlength="60" placeholder="Un matin nouveau"> <button class="shr-mini gold" type="button" id="sm-title-ai" style="margin-top:.4rem">Proposer un titre</button><div id="sm-title-sug"></div></div>
+      <div class="field"><label for="sm-author">Paroles : <span class="opt">(votre nom, affiché sur la page et dans la vidéo)</span></label><input id="sm-author" type="text" maxlength="50" placeholder="Votre prénom"></div>
+    </div>
+  </section>
+
+  <div class="shr-nav"><button class="btn btn-line" type="button" id="sm-prev">← Retour</button><button class="btn btn-gold" type="button" id="sm-next">Suivant →</button></div>
+</div>
+
+<div id="sm-final" hidden>
+  <div id="sm-card" class="shr-card t-klaf"></div>
+  <div class="tool no-print">
+    <div class="shr-themes" id="sm-theme"><button type="button" data-t="lavan">Blanc, économise l'encre</button><button type="button" data-t="zayit">Vert olive</button><button type="button" data-t="klaf">Parchemin</button><button type="button" data-t="layla">Lila</button></div>
+    <div class="share-row">
+      <a class="btn btn-gold btn-sm" href="#" id="sm-wa" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envoyer sur WhatsApp</a>
+      <button class="btn btn-line btn-sm" type="button" id="sm-print">Imprimer</button>
+    </div>
+    <div class="shr-next"><a class="btn btn-gold" href="/kelim/shir/lachan/fr/" id="sm-go">Étape suivante : mélodie →</a></div>
+  </div>
+</div>
+
+<div class="tool no-print">
+  <p class="disclaimer">La chanson est enregistrée uniquement sur ce téléphone. Quand vous touchez « Proposer une ligne », les lignes sont envoyées à l'assistant uniquement pour obtenir une suggestion, et ne sont pas conservées là-bas. Les rimes sont « approximatives » : sans nikoud (voyelles), on ne peut pas être certain.</p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Un outil gratuit pour écrire votre propre chanson, avec des suggestions de lignes et de rimes :" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envoyer l'outil à un ami</a></div>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Écrivez votre propre chanson, étape par étape</h2>
+  <p>Choisissez le thème de la chanson, à qui elle est destinée et l'ambiance. Choisissez des rimes tout au long de la chanson, seulement dans le refrain, ou pas de rimes du tout. La structure : couplet, refrain, couplet, refrain, et vous pouvez ajouter un pont ou un troisième couplet.</p>
+  <h3>Questions avant d'écrire</h3>
+  <p>Quelques questions simples, et vos réponses sont la matière première de la chanson. Écrivez une ligne dans chaque case, voyez son nombre de syllabes, et touchez « Proposer une ligne » quand vous bloquez. Une suggestion n'est ajoutée que si vous la touchez.</p>
+  <p>La chanson est enregistrée uniquement sur votre téléphone. L'étape suivante : <a class="gold" href="/kelim/shir/lachan/fr/">la composition</a>. Toutes les étapes : <a class="gold" href="/kelim/shir/">Ma chanson</a>.</p>
+  <h2>Écriture de chanson : par où commencer</h2>
+  <p>Ne commencez pas par une rime, commencez par ce que vous voulez dire. Écrivez une phrase sur le thème, choisissez à qui s'adresse la chanson et son ambiance, puis répondez à quelques questions avec vos propres mots. Vos réponses sont la matière première. Ensuite, vous construisez ligne après ligne : un couplet qui raconte l'histoire, un refrain qui se répète et reste en tête, et un autre couplet. À côté de chaque ligne, vous voyez à peu près combien de syllabes elle compte, pour que les lignes aient une longueur similaire et soient faciles à mettre en musique. Vous n'êtes pas obligé de finir d'un coup, et même si vous n'avez jamais écrit de chanson, vous pouvez commencer ici.</p>
+  <h2>Créer une chanson avec l'IA, sans renoncer à vos propres mots</h2>
+  <p>Certains outils écrivent une chanson entière en un clic, mais alors elle n'est plus vraiment la vôtre. Ici, l'IA est une aide : quand vous bloquez, touchez « Proposer une ligne » pour obtenir une suggestion de ligne, de refrain ou de titre. Une suggestion n'entre dans la chanson que si vous la touchez, et vous pouvez la modifier. Le résultat est une chanson pour un anniversaire, un mariage, un ami ou vous-même, qui ressemble à la personne qui l'a écrite.</p>
+  <h3>Plan de la chanson : rimes et longueur des lignes</h3>
+  <p>Le plan de la chanson apparaît sous l'éditeur. Les lignes dont le dernier mot se termine par les deux mêmes lettres sont colorées de la même couleur, pour voir tout de suite où il y a une rime et où il en manque une. Une ligne dont le nombre de syllabes diffère de deux ou plus de la longueur médiane des lignes de la chanson est marquée « Cette partie sera difficile à chanter », et il vaut la peine de la raccourcir ou de l'allonger avant de composer la mélodie. Le décompte et les rimes sont approximatifs, car le texte n'a pas de voyelles.</p>
+  <h3>Des paroles à une chanson enregistrée</h3>
+  <p>Les paroles sont la première des quatre étapes : paroles, mélodie, enregistrement et vidéo. Vous pouvez vous arrêter après les paroles, imprimer la chanson dans un beau design ou l'envoyer sur WhatsApp, ou continuer. Tout est gratuit, sans inscription ni publicité. La chanson est enregistrée uniquement sur votre téléphone, et vous pouvez revenir la reprendre quand vous le voulez.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions et réponses</h2>
+  <details><summary>Comment commencer à écrire une chanson ?</summary><p>Écrivez une phrase sur le sujet de la chanson et répondez à quelques questions. Ensuite, l'outil vous aide à construire les couplets et un refrain.</p></details>
+  <details><summary>Dois-je utiliser des rimes ?</summary><p>Non. Vous pouvez avoir des rimes, seulement dans le refrain, ou aucune.</p></details>
+  <details><summary>L'outil écrit la chanson à ma place ?</summary><p>Non. Il propose quand vous le demandez, et vous choisissez. La chanson vous appartient.</p></details>
+  <details><summary>Quelqu'un garde-t-il mes lignes ?</summary><p>La chanson est enregistrée uniquement sur votre téléphone. Quand vous touchez « Proposer une ligne », les lignes sont envoyées à l'assistant seulement pour obtenir une suggestion, et ne sont pas conservées là-bas.</p></details>
+  <details><summary>Est-ce une création de chanson par IA ?</summary><p>En partie. Vous écrivez la chanson, et un assistant IA propose des lignes et des rimes quand vous touchez « Proposer une ligne ». Vous choisissez ce qui entre dans la chanson. Après les paroles, vous pouvez passer à la mélodie et à l'enregistrement dans les étapes suivantes de « Ma chanson ».</p></details>
+</section>
+<!--/seo-txt-->

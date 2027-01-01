@@ -1,0 +1,102 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "pt",
+ "crumb_root": "Ferramentas grátis",
+ "tool": "shiduchim_tmuna_pt",
+ "title": "Foto para cartão de shidduch: recorte, luz e fundo",
+ "description": "Prepare a foto do cartão de shidduch: recorte automático no rosto, clareamento, fundo limpo ou desfocado e download. Grátis, sem envio a servidores.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/shiduchim.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Minha foto é enviada para algum servidor?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Não. Todo o processamento é feito no seu navegador, e a foto não é enviada para lugar nenhum.\"}}, {\"@type\": \"Question\", \"name\": \"É grátis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim, sem limite de número de fotos e sem marca d'água.\"}}, {\"@type\": \"Question\", \"name\": \"Qual tamanho de foto serve para o cartão?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"A proporção de retrato 4:5 serve para o cartão e para o WhatsApp. Você também pode escolher quadrado.\"}}, {\"@type\": \"Question\", \"name\": \"O fundo não foi recortado com precisão. O que devo fazer?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Tire a foto com um fundo claro e liso, escolha \\\"Desfocado\\\", que disfarça imprecisões, ou use o removedor de fundo do site.\"}}, {\"@type\": \"Question\", \"name\": \"A ferramenta suaviza a pele ou altera rostos?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Não. Apenas recorte, luz, contraste, calor e fundo. Assim, a outra parte vê você de verdade.\"}}, {\"@type\": \"Question\", \"name\": \"Quantas fotos devo colocar no cartão?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Uma boa foto é melhor do que várias medianas. Se o shadchan pedir mais, envie também uma foto de corpo inteiro.\"}}, {\"@type\": \"Question\", \"name\": \"Qual foto de perfil é adequada para um cartão de shidduch?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Uma foto recente e nítida, com luz do dia, sorriso natural e fundo simples. Uma boa foto é melhor do que várias medianas, e nela você deve aparecer como aparece na vida real.\"}}]}</script>",
+ "foot": "<script src=\"/assets/shiduchim-pt.js\" defer></script><script src=\"/assets/shiduchim-tmuna-pt.js\" defer></script>",
+ "og_title": "Uma foto para o seu cartão de shidduch, grátis e sem envio a servidor",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Shidduchim – um link para a vida",
+   "/kelim/shiduchim/pt/"
+  ],
+  [
+   "Foto do cartão",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Foto para cartão de shidduch: recorte, luz e fundo</h1>
+  <p class="sub">Escolha uma foto do seu celular, e a ferramenta recorta em volta do rosto, clareia e limpa o fundo. Tudo acontece no seu aparelho – a foto não é enviada para ninguém.</p>
+</header>
+<a class="sh-banner" data-sh-banner href="/kelim/shiduchim/hakdasha/pt/">Hoje está disponível para dedicação<small>Dedique um dia ou uma semana – um projeto de chéssed, sem fins lucrativos</small></a>
+<section class="k-sec" aria-label="Escolher uma foto">
+  <div class="k-form">
+    <label class="sh-f">Escolha uma foto (JPG ou PNG)<input type="file" id="st-file" accept="image/*"></label>
+    <p class="sh-msg" id="st-msg" role="status"></p>
+  </div>
+</section>
+<section class="k-sec" id="st-demo" aria-labelledby="st-demo-h">
+  <h2 id="st-demo-h">Exemplo: antes e depois (ilustração)</h2>
+  <div class="sh-ba">
+    <figure><canvas id="st-before" width="400" height="500" role="img" aria-label="Ilustração do antes: uma figura pequena e escura contra um fundo cheio de elementos"></canvas><figcaption>Antes: longe, escuro, fundo cheio de elementos</figcaption></figure>
+    <figure><canvas id="st-after" width="400" height="500" role="img" aria-label="Ilustração do depois: um rosto de perto e bem iluminado contra um fundo limpo"></canvas><figcaption>Depois: de perto, bem iluminado, fundo limpo</figcaption></figure>
+  </div>
+</section>
+<section class="k-sec" id="st-work" hidden aria-label="Editar a foto">
+  <canvas class="sh-stage" id="st-canvas" role="img" aria-label="Sua foto depois da edição"></canvas>
+  <div class="k-form" style="margin-top:1rem">
+    <div class="sh-row"><button type="button" class="btn btn-line" id="st-auto">Melhoria automática</button></div>
+    <div class="sh-f"><span>Fundo</span><div class="sh-chips" id="st-bg" role="group" aria-label="Fundo"><button type="button" value="orig" aria-pressed="true">Original</button><button type="button" value="blur" aria-pressed="false">Desfocado</button><button type="button" value="white" aria-pressed="false">Branco</button><button type="button" value="tchelet" aria-pressed="false">Azul claro</button><button type="button" value="krem" aria-pressed="false">Creme</button><button type="button" value="menta" aria-pressed="false">Menta</button></div></div>
+    <div class="sh-f"><span>Forma</span><div class="sh-chips" id="st-ratio" role="group" aria-label="Formato da foto"><button type="button" value="0.8" aria-pressed="true">Retrato 4:5</button><button type="button" value="1" aria-pressed="false">Quadrado</button></div></div>
+    <label class="sh-range">Claridade<input type="range" id="st-light" min="-40" max="60" value="0"></label>
+    <label class="sh-range">Contraste<input type="range" id="st-contrast" min="-30" max="30" value="0"></label>
+    <label class="sh-range">Calor<input type="range" id="st-warm" min="-60" max="60" value="0"></label>
+    <label class="sh-range">Zoom<input type="range" id="st-zoom" min="1" max="3" step="0.02" value="1"></label>
+    <label class="sh-range">Direita–esquerda<input type="range" id="st-dx" min="-60" max="60" value="0"></label>
+    <label class="sh-range">Cima–baixo<input type="range" id="st-dy" min="-60" max="60" value="0"></label>
+    <div class="sh-row"><button type="button" class="sh-big" id="st-card">Adicionar ao meu cartão</button><button type="button" class="btn btn-line" id="st-dl">Baixar a foto</button></div>
+  </div>
+</section>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Qual foto colocar no cartão de shidduch</h2>
+  <p>A foto do seu cartão deve mostrar você como estará no encontro: recente, nítida e agradável. Não precisa ser tirada por um fotógrafo. Um celular, boa luz e um amigo paciente bastam. Quem receber o cartão deve ver um rosto, olhos e um sorriso – não precisar procurar você em uma paisagem.</p>
+  <h3>Claridade</h3>
+  <p>Mais favorável: perto de uma janela, ou ao ar livre de manhã e na hora antes do pôr do sol, quando a luz é suave. Fique de frente para a luz, não de costas. O sol forte do meio-dia cria sombras duras, e o flash de perto achata o rosto.</p>
+  <h3>Distância e ângulo</h3>
+  <p>Câmera na altura dos olhos ou um pouco acima, a pelo menos 1,5 metro (5 pés) de distância. Uma selfie de perto aumenta o nariz e distorce. É melhor pedir a alguém que tire a foto, ou apoiar o celular e usar o temporizador.</p>
+  <h3>Fundo</h3>
+  <p>Uma parede de cor clara, vegetação ou um fundo distante e calmo. Se o fundo for cheio de elementos, escolha "Desfocado" ou uma cor sólida aqui. Para um recorte especialmente preciso, há também <a class="gold" href="/kelim/machshev/hasarat-reka/pt/">Remova o fundo de uma foto</a>.</p>
+  <h3>Roupa e expressão</h3>
+  <p>Roupa em que você se sinta bem, apresentável e familiar. Uma cor lisa funciona bem. Um sorriso verdadeiro surge quando você ri um instante antes do clique – tire várias e escolha uma.</p>
+  <h3>O que não usar</h3>
+  <p>Foto em grupo, foto recortada com a mão de outra pessoa ainda aparecendo, óculos escuros, filtros que mudam o rosto, ou uma foto antiga. Esta ferramenta só melhora luz, recorte e fundo – não altera as feições do rosto.</p>
+  <h3>Como a ferramenta funciona</h3>
+  <p>A detecção do rosto e a separação do fundo rodam dentro do seu navegador. Na primeira vez, são carregados alguns megabytes, então é melhor estar em uma boa conexão. Sem upload, sem conta e sem nada salvo do nosso lado.</p>
+  <h3>Tirar a foto com a ajuda de um amigo, passo a passo</h3>
+  <p>Reserve dez minutos com boa luz. Limpe a lente com um pano macio. Seu amigo fica a dois passos de distância, segura o celular na vertical na altura dos olhos e fotografa com a câmera traseira. Converse enquanto faz isso para que sua expressão fique natural, e tire vinte fotos seguidas. Depois escolha três e pergunte a alguém próximo qual delas mais parece com você num dia bom.</p>
+  <h3>Proporção e tamanho da foto</h3>
+  <p>Uma foto de retrato serve para a maioria dos cartões, porque o rosto ocupa mais espaço. Na ferramenta, escolha a proporção, depois ajuste o zoom e a posição até sobrar um pouco de espaço acima da cabeça e seus ombros aparecerem. Não corte muito de perto: no nosso cartão a foto aparece em círculo, e os cantos não ficam visíveis.</p>
+  <h3>Quanto ajustar</h3>
+  <p>Pouco. Um leve clareamento e um tom quente ajudam uma foto tirada em ambiente fechado. Se a pele ficar muito branca ou laranja, volte o controle. Depois de trocar o fundo, aproxime o zoom e confira a linha do cabelo e os ombros. Se o recorte não ficar limpo, é melhor escolher "Desfocado" ou manter o fundo original.</p>
+  <h3>Para quem enviar a foto</h3>
+  <p>Envie uma foto pessoal só para alguém em quem você confia, e pode pedir que não a repasse sem perguntar antes. Alguns preferem enviar primeiro um cartão sem foto e acrescentá-la quando os dois lados tiverem interesse. Isso também é perfeitamente normal.</p>
+  <h3>Foto para cartão de shidduch em um celular antigo</h3>
+  <p>Mesmo com um celular simples você consegue um bom resultado. Limpe a lente, fotografe perto de uma janela e use a câmera traseira. Se o arquivo for muito grande, sem problema: a ferramenta reduz sozinha para um tamanho adequado ao cartão, sem perda perceptível de nitidez. Se a detecção automática do rosto não funcionar, mova e aproxime o zoom manualmente; leva alguns segundos.</p>
+  <h3>Perguntas para fazer antes de escolher a foto</h3>
+  <p>Alguém que conhece você reconheceria você na hora? A foto foi tirada no último ano? Você está como costuma estar em um dia comum e feliz? Não há outras pessoas, documentos ou detalhes que identifiquem você no fundo, como portão de casa ou placa de rua? Se a resposta for sim para todas, a foto está pronta para o cartão.</p>
+  <h3>E depois da foto</h3>
+  <p>Ao tocar em "Adicionar ao meu cartão", a foto vai para <a class="gold" href="/kelim/shiduchim/kartis/pt/">Cartão de perfil para shidduch</a>. Dali você pode baixar e enviar, e participar do <a class="gold" href="/kelim/shiduchim/pt/">Kesher LaChaim – o site de shidduch</a>. Para alterar as dimensões e o tamanho do arquivo, há as <a class="gold" href="/kelim/machshev/tmuna/pt/">ferramentas de imagem</a>.</p>
+  <h3>Foto de perfil para shidduch</h3>
+  <p>A foto de perfil para shidduch deve ser simples: um rosto nítido, luz suave e um sorriso natural. Uma boa foto de perfil mostra você como costuma estar em um dia comum, por isso uma recente, do último ano, é a melhor. Isso vale para quem busca um relacionamento sério, em qualquer idade e estado civil, e também para quem recomeça depois de muito tempo e quer uma foto com a qual se sinta bem.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Perguntas e respostas</h2>
+  <details><summary>Minha foto é enviada para algum servidor?</summary><p>Não. Todo o processamento é feito no seu navegador, e a foto não é enviada para lugar nenhum.</p></details>
+  <details><summary>É grátis?</summary><p>Sim, sem limite de número de fotos e sem marca d'água.</p></details>
+  <details><summary>Qual tamanho de foto serve para o cartão?</summary><p>A proporção de retrato 4:5 serve para o cartão e para o WhatsApp. Você também pode escolher quadrado.</p></details>
+  <details><summary>O fundo não foi recortado com precisão. O que devo fazer?</summary><p>Tire a foto com um fundo claro e liso, escolha "Desfocado", que disfarça imprecisões, ou use o removedor de fundo do site.</p></details>
+  <details><summary>A ferramenta suaviza a pele ou altera rostos?</summary><p>Não. Apenas recorte, luz, contraste, calor e fundo. Assim, a outra parte vê você de verdade.</p></details>
+  <details><summary>Quantas fotos devo colocar no cartão?</summary><p>Uma boa foto é melhor do que várias medianas. Se o shadchan pedir mais, envie também uma foto de corpo inteiro.</p></details>
+  <details><summary>Qual foto de perfil é adequada para um cartão de shidduch?</summary><p>Uma foto recente e nítida, com luz do dia, sorriso natural e fundo simples. Uma boa foto é melhor do que várias medianas, e nela você deve aparecer como aparece na vida real.</p></details>
+</section>
+<!--/seo-txt-->
+
+<p class="sh-demo"><a class="gold" href="/kelim/shiduchim/takanon/pt/">Termos de uso do Kesher LaChaim</a> · <a class="gold" href="/kelim/pratiut/pt/#kesher">Privacidade</a></p>

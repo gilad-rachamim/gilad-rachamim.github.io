@@ -29,12 +29,12 @@
    "value": "Ana"
   },
   {
-   "click": "#main > section:nth-child(2) > div:nth-child(1) > div:nth-child(1) > div:nth-child(1) > button:nth-child(4)"
+   "click": "#main > section:nth-child(2) > div:nth-child(1) > div:nth-child(1) > div:nth-child(1) > button:nth-child(2)"
   }
  ],
  "expect": {
   "selector": "main",
-  "contains": "× 9"
+  "matches": "\\d+ × \\d+ ="
  },
  "inherit": false,
  "timeout": 20

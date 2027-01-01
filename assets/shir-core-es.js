@@ -101,7 +101,14 @@
   var dict = null, dictP = null;
   function loadDict() {
     if (dict) return Promise.resolve(dict);
-    if (!dictP) dictP = fetch('/assets/vendor/frequencywords-es/es-20k.txt').then(function (r) { return r.text(); }).then(function (t) { dict = t.split('\n').filter(Boolean); return dict; });
+    if (!dictP) {
+      var ctl = window.AbortController ? new AbortController() : null;
+      var to = setTimeout(function () { if (ctl) ctl.abort(); }, 20000);
+      dictP = fetch('/assets/vendor/frequencywords-es/es-20k.txt', ctl ? { signal: ctl.signal } : {}).then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); }).then(function (t) {
+        if (/^\s*</.test(t)) throw new Error('html');
+        clearTimeout(to); dict = t.split('\n').filter(Boolean); return dict;
+      }).catch(function (e) { clearTimeout(to); dictP = null; throw e; });
+    }
     return dictP;
   }
   function lastWord(t) { var w = words(t); return w.length ? w[w.length - 1] : ''; }

@@ -1,0 +1,29 @@
+{
+ "page": "/kelim/tichnut/tzaad/pt/",
+ "inherit": false,
+ "steps": [
+  {
+   "click": "#tz-editbtn"
+  },
+  {
+   "select": "#tz-lang",
+   "value": "py"
+  }
+ ],
+ "expect": {
+  "selector": "#tz-count",
+  "contains": "Passo 1 de"
+ },
+ "timeout": 120,
+ "heavy": [
+  {
+   "block": "*/vendor/pyodide/*",
+   "error": {
+    "selector": "main",
+    "matches": "Não foi possível carregar o Python",
+    "matches_pt": "Não foi possível carregar o Python"
+   },
+   "within": 90
+  }
+ ]
+}

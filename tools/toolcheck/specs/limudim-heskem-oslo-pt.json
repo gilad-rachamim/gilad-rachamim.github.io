@@ -1,0 +1,13 @@
+{
+ "page": "/limudim/heskem-oslo/pt/",
+ "steps": [
+  {
+   "click": ".g109a-tl button >> nth=1"
+  }
+ ],
+ "expect": {
+  "selector": ".g109a-info",
+  "contains": "1991: A Conferência de Madri. A Conferência"
+ },
+ "timeout": 30
+}

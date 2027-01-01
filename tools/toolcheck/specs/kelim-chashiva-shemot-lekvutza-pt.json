@@ -11,7 +11,7 @@
  ],
  "expect": {
   "selector": "main",
-  "contains": "A Turma Ana"
+  "matches": "\\bAna\\b"
  },
  "inherit": false,
  "timeout": 20

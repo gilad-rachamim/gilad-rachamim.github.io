@@ -1,0 +1,20 @@
+{
+ "page": "/kelim/tochen/chotemet-digitalit/pt/",
+ "inherit": false,
+ "steps": [
+  {
+   "fill": "#ct-l1",
+   "value": "Padaria Lua"
+  },
+  {
+   "click": "#ct-dl"
+  }
+ ],
+ "expect": {
+  "download": {
+   "min_bytes": 5000,
+   "starts": "PNG"
+  }
+ },
+ "timeout": 30
+}

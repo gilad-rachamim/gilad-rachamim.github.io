@@ -1,0 +1,47 @@
+{
+ "page": "/kelim/cheshbon/shaar/pt/",
+ "inherit": false,
+ "steps": [
+  {
+   "fill": "#sh-amt",
+   "value": "100"
+  }
+ ],
+ "expect": {
+  "selector": "#sh-res",
+  "matches": "370"
+ },
+ "timeout": 30,
+ "mock": [
+  {
+   "url": "*kelim-shaar*",
+   "json": {
+    "rates": [
+     {
+      "c": "USD",
+      "v": 3.7,
+      "u": 1,
+      "d": "2026-12-31"
+     },
+     {
+      "c": "EUR",
+      "v": 4,
+      "u": 1,
+      "d": "2026-12-31"
+     }
+    ]
+   }
+  }
+ ],
+ "heavy": [
+  {
+   "block": "*kelim-shaar*",
+   "error": {
+    "selector": "#sh-today",
+    "matches": "não foi possível obter",
+    "matches_pt": "não foi possível obter"
+   },
+   "within": 40
+  }
+ ]
+}

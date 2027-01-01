@@ -443,10 +443,10 @@
 
   /* תוצאות הבחירות לכנסת ה-26, 27.10.2026. מקור: ועדת הבחירות המרכזית */
   var K26 = [
-    { name: 'Machal – Likud', v: 1167591, pair: 'A' }, { name: 'Derech – Yashar!', v: 913629, pair: 'Bet' }, { name: 'Rak – Together', v: 532018, pair: 'Gimel' },
-    { name: 'Vadam – Joint List', v: 500755, pair: 'Dalet' }, { name: 'Emet – The Democrats', v: 366278, pair: 'Bet' }, { name: 'Am – Ra\'am', v: 337720, pair: 'Dalet' },
-    { name: 'Lamed – Yisrael Beiteinu', v: 337450, pair: 'Gimel' }, { name: 'Bet – Otzma Yehudit', v: 326793, pair: '' }, { name: 'Gimel – United Torah Judaism', v: 312632, pair: 'H' },
-    { name: 'Shas – Shas', v: 299533, pair: 'H' }, { name: 'Tet – Religious Zionism', v: 290549, pair: 'A' }, { name: 'Dai – The Reservists', v: 155199, pair: '' },
+    { name: 'Machal – Likud', v: 1167591, pair: 'A' }, { name: 'Derech – Yashar!', v: 913629, pair: 'B' }, { name: 'Rak – Beyachad', v: 532018, pair: 'C' },
+    { name: 'Vadam – Lista Conjunta', v: 500755, pair: 'D' }, { name: 'Emet – Os Democratas', v: 366278, pair: 'B' }, { name: 'Am – Ra\'am', v: 337720, pair: 'D' },
+    { name: 'Lamed – Israel Beiteinu', v: 337450, pair: 'C' }, { name: 'Bet – Otzma Yehudit', v: 326793, pair: '' }, { name: 'Gimel – Judaísmo Unido da Torá', v: 312632, pair: 'E' },
+    { name: 'Shas – Shas', v: 299533, pair: 'E' }, { name: 'Tet – Sionismo Religioso', v: 290549, pair: 'A' }, { name: 'Dai – Os Reservistas', v: 155199, pair: '' },
     { name: 'Kaf final – Amcha Yisrael', v: 95764, pair: '' }
   ];
   var K26_OTHER = 55515;
@@ -617,7 +617,7 @@
   /* ----- מנדטים ----- */
   function mandat(box) {
     var rows = $(box, 'rows'), other = $(box, 'other'), out = $(box, 'out'), table = $(box, 'result'), info = $(box, 'info'), last = '';
-    var PAIRS = ['', 'A', 'Bet', 'Gimel', 'Dalet', 'H', 'e o', 'Zayin'];
+    var PAIRS = ['', 'A', 'B', 'C', 'D', 'E', 'F', 'G'];
     function row(l) {
       var d = doc.createElement('div');
       d.className = 'md-row';

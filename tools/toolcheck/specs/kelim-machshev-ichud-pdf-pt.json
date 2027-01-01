@@ -1,0 +1,32 @@
+{
+ "page": "/kelim/machshev/ichud-pdf/pt/",
+ "inherit": false,
+ "allow_console": [
+  "INFO: Created TensorFlow Lite"
+ ],
+ "steps": [
+  {
+   "upload": "#ip-file",
+   "file": "fixtures/hebrew.pdf"
+  },
+  {
+   "click": "#ip-go"
+  }
+ ],
+ "expect": {
+  "selector": "#ip-size",
+  "matches": "\\d"
+ },
+ "timeout": 60,
+ "heavy": [
+  {
+   "block": "*/vendor/pdf-lib/*",
+   "error": {
+    "selector": "#ip-msg",
+    "matches": "carregar a ferramenta",
+    "matches_pt": "carregar a ferramenta"
+   },
+   "within": 60
+  }
+ ]
+}

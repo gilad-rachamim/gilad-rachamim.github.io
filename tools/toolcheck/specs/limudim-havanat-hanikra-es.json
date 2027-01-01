@@ -1,0 +1,18 @@
+{
+ "allow_console": [
+  "INFO: Created TensorFlow Lite"
+ ],
+ "page": "/limudim/havanat-hanikra/es/",
+ "steps": [
+  {
+   "select": "#g89-story",
+   "value": "g3b"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "Cómo las abejas hacen miel ("
+ },
+ "inherit": false,
+ "timeout": 20
+}

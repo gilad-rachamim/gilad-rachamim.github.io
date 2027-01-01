@@ -83,7 +83,7 @@
   function localIdeas(task, p, i) {
     // בלי עוזר: שאלה מנחה, או חרוזים מהמילון
     var l = p.lines[i] || { t: '' };
-    if (task === 'rhymes' || (task === 'next_line' && rhymeTarget(p, i))) return S.rhymes(task === 'rhymes' ? S.lastWord(l.t) : rhymeTarget(p, i), 12);
+    if (task === 'rhymes' || (task === 'next_line' && rhymeTarget(p, i))) return S.rhymes(task === 'rhymes' ? S.lastWord(l.t) : rhymeTarget(p, i), 12).catch(function () { return []; });
     var ans = QS.map(function (q) { return (song.answers || {})[q[0]]; }).filter(Boolean);
     return Promise.resolve(ans.length ? ans.slice(0, 3) : ['What do you see there?', 'What do you hear?', 'What would you say to yourself?']);
   }
@@ -100,12 +100,13 @@
       S.save(); used('pick_' + task); drawEditor();
     };
     var line = { text: l.t, section: S.partName(song, p), syllables: S.lineSyl(l), rhymeWith: rhymeTarget(p, i), word: S.lastWord(l.t) };
-    var local = task === 'rhymes' ? S.rhymes(S.lastWord(l.t), 14) : null;
+    var dictFail = '';
+    var local = task === 'rhymes' ? S.rhymes(S.lastWord(l.t), 14).catch(function () { dictFail = 'The rhyme dictionary could not load. Check your internet connection (or filter) and try again.'; return []; }) : null;
     var ai = S.ask(task, song, line);
     Promise.all([local || Promise.resolve([]), ai.catch(function (e) { return { err: e && e.msg || S.REST }; })]).then(function (r) {
       busy = false;
       var aiOpts = Array.isArray(r[1]) ? r[1] : [];
-      if (task === 'rhymes') { sugBox(row, title, aiOpts.concat(r[0]).slice(0, 16), pick, aiOpts.length ? '' : (r[1].err || '')); used('rhymes'); return; }
+      if (task === 'rhymes') { sugBox(row, title, aiOpts.concat(r[0]).slice(0, 16), pick, aiOpts.length ? '' : (dictFail || r[1].err || '')); used('rhymes'); return; }
       if (aiOpts.length) { sugBox(row, title, aiOpts, pick); used('ai_' + task); return; }
       localIdeas(task, p, i).then(function (ideas) {
         sugBox(row, task === 'next_line' && rhymeTarget(p, i) ? 'The next line should rhyme with "' + rhymeTarget(p, i) + '". Words that fit:' : 'Ideas from what you shared:', ideas,

@@ -1,0 +1,150 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "pt",
+ "crumb_root": "Ferramentas grátis",
+ "tool": "tochen_hakraa_kraynut_pt",
+ "title": "Locução com IA em hebraico grátis | Gilad Rachamim",
+ "description": "Locução com IA em hebraico grátis: digite o texto, escolha a voz e baixe um MP3 para vídeo, slides, URA ou podcast. Sem cadastro e sem créditos.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/tochen-hakraa.css\"><link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Existe uma narração em hebraico com IA gratuita?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. Digite um roteiro, escolha um narrador masculino ou feminino e baixe um MP3, sem cadastro e sem comprar minutos.\"}}, {\"@type\": \"Question\", \"name\": \"Posso usar a narração no meu vídeo?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"O arquivo que você produziu é seu: para um vídeo, uma apresentação ou uma mensagem de voz. Você é responsável pelo conteúdo do roteiro e, em plataformas que exigem a identificação de conteúdo artificial, deve identificá-lo.\"}}, {\"@type\": \"Question\", \"name\": \"Em que formato vem a narração?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Um único MP3 para o roteiro inteiro, que funciona em qualquer editor de vídeo comum.\"}}, {\"@type\": \"Question\", \"name\": \"Como faço para adicionar uma pausa longa?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"O jeito seguro: produza cada parte separadamente e deixe um intervalo entre elas na edição.\"}}, {\"@type\": \"Question\", \"name\": \"Posso ter música de fundo?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"A ferramenta produz apenas fala. Adicione música na edição, usando somente clipes que você tem permissão para usar.\"}}, {\"@type\": \"Question\", \"name\": \"Posso clonar a minha própria voz?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Não. Há duas vozes prontas, uma masculina e uma feminina.\"}}, {\"@type\": \"Question\", \"name\": \"Serve para um comercial?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Para um anúncio curto em redes sociais, sim. Para uma grande transmissão, recomendamos comparar com um narrador profissional.\"}}]}</script>",
+ "foot": "<script src=\"/assets/ocr-engine-pt.js\" defer></script><script src=\"/assets/hakraa-ocr-pt.js\" defer></script><script src=\"/assets/tochen-hakraa-pt.js\" defer></script>",
+ "og_title": "Locução com IA em hebraico – Grátis",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Criar conteúdo",
+   "/kelim/tochen/pt/"
+  ],
+  [
+   "Texto em hebraico para fala",
+   "/kelim/tochen/hakraa/pt/"
+  ],
+  [
+   "Locução com IA em hebraico",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Locução com IA em hebraico – vozes masculina e feminina</h1>
+  <p class="sub">Digite seu texto, escolha uma voz de narrador masculina ou feminina e baixe a locução em hebraico como arquivo <bdi>MP3</bdi> MP3: para um vídeo, uma apresentação, uma URA telefônica ou um podcast.</p>
+  <p class="hk-free">Grátis · Sem cadastro · Sem anúncios · Compatível com leitor de tela e teclado</p>
+</header>
+<div class="tool hk" id="hk-app">
+  <section class="hk-step" aria-labelledby="hk-s1">
+    <h2 id="hk-s1">1. O texto a ler</h2>
+    <div class="hk-row">
+      <button type="button" class="btn btn-gold" id="hk-pick">Envie um arquivo ou fotos</button>
+      <button type="button" class="btn btn-line" id="hk-cam">📷 Fotografar uma página</button>
+      <input type="file" id="hk-camfile" accept="image/*" capture="environment" hidden aria-hidden="true" tabindex="-1">
+      <input type="file" id="hk-file" accept=".pdf,.docx,.txt,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain,image/*" multiple hidden aria-hidden="true" tabindex="-1">
+      <span class="hk-fname" id="hk-fname"></span>
+    </div>
+    <p class="note">PDF (inclusive digitalizado), Word, texto ou fotos de páginas da sua galeria. Digitalizações e fotos são lidas no seu aparelho.</p>
+    <label for="hk-src">Ou cole o texto aqui:</label>
+    <textarea id="hk-src" class="hk-src" rows="6" dir="auto"></textarea>
+    <p class="hk-count" id="hk-count" aria-live="off"></p>
+  </section>
+
+  <fieldset class="hk-step">
+    <legend>2. Quem lê</legend>
+    <div class="hk-opts">
+      <label class="hk-opt"><input type="radio" name="hk-voice" value="m" checked> Voz masculina</label>
+      <label class="hk-opt"><input type="radio" name="hk-voice" value="f"> Voz feminina</label>
+    </div>
+  </fieldset>
+
+  <fieldset class="hk-step">
+    <legend>3. O que ler</legend>
+    <div class="hk-opts">
+      <label class="hk-opt"><input type="radio" name="hk-mode" value="full" checked> Leitura completa, palavra por palavra</label>
+      <label class="hk-opt"><input type="radio" name="hk-mode" value="skira"> Resumo curto em áudio do documento</label>
+    </div>
+  </fieldset>
+
+  <div class="hk-go-row">
+    <button type="button" class="btn btn-gold hk-go" id="hk-go">Converter em arquivo de áudio</button>
+    <button type="button" class="btn btn-line" id="hk-stop" hidden>Parar a conversão</button>
+    <button type="button" class="btn btn-line" id="hk-device" hidden>Leitura em voz alta com a voz do seu aparelho</button>
+  </div>
+  <p class="hk-status" id="hk-status" role="status" aria-live="polite"></p>
+  <progress class="hk-prog" id="hk-prog" max="100" value="0" hidden aria-label="Progresso da conversão"></progress>
+  <p class="hk-prog-t" id="hk-prog-t"></p>
+
+  <section class="hk-player" id="hk-player" hidden aria-labelledby="hk-p-h">
+    <h2 id="hk-p-h">Player</h2>
+    <p class="hk-title" id="hk-title"></p>
+    <audio id="hk-audio" preload="auto"></audio>
+    <div class="hk-ctl">
+      <button type="button" class="btn btn-gold hk-play" id="hk-play" aria-pressed="false">▶ Tocar</button>
+      <button type="button" class="btn btn-line" id="hk-back">Voltar 15 segundos</button>
+      <button type="button" class="btn btn-line" id="hk-fwd">Avançar 15 segundos</button>
+      <button type="button" class="btn btn-line" id="hk-prev">Capítulo anterior</button>
+      <button type="button" class="btn btn-line" id="hk-next">Próximo capítulo</button>
+    </div>
+    <div class="hk-row">
+      <label class="hk-rate-l" for="hk-rate">Velocidade de leitura</label>
+      <select id="hk-rate" class="hk-rate">
+        <option value="0.75">Lenta, 0,75x</option>
+        <option value="1" selected>Normal, 1x</option>
+        <option value="1.25">1,25x</option>
+        <option value="1.5">1,5x</option>
+        <option value="2">2x</option>
+        <option value="2.5">2,5x</option>
+        <option value="3">3x</option>
+      </select>
+      <button type="button" class="btn btn-gold" id="hk-dl">Baixar como arquivo MP3</button>
+    </div>
+    <p class="hk-where" id="hk-where"></p>
+    <div id="hk-ch-box" hidden>
+      <h3 id="hk-ch-h">Capítulos</h3>
+      <ol class="hk-chapters" id="hk-chapters" aria-labelledby="hk-ch-h"></ol>
+    </div>
+    <button type="button" class="btn btn-line btn-sm" id="hk-showtext" aria-expanded="false" aria-controls="hk-text">Mostrar o texto que está sendo lido</button>
+    <div class="hk-text" id="hk-text" hidden dir="auto" tabindex="0" aria-label="O texto que está sendo lido"></div>
+  </section>
+
+  <section class="hk-step" id="hk-mine-box" hidden aria-labelledby="hk-m-h">
+    <h2 id="hk-m-h">Minhas leituras</h2>
+    <p class="note">Salvas somente neste aparelho. Abra uma e continue ouvindo de onde parou.</p>
+    <ul class="hk-mine" id="hk-mine"></ul>
+  </section>
+
+  <details class="hk-embed-box">
+    <summary>Incorpore a ferramenta no seu site (ONGs, bibliotecas e instituições)</summary>
+    <p class="note">Copie esta linha para uma página do seu site, e a ferramenta aparece ali exatamente como está: grátis, sem cadastro e sem anúncios.</p>
+    <label for="hk-embed-code" class="sr">Linha de incorporação</label>
+    <textarea id="hk-embed-code" class="hk-embed-code" rows="3" readonly></textarea>
+    <button type="button" class="btn btn-line btn-sm" id="hk-embed-copy">Copiar a linha</button>
+  </details>
+  <p class="hk-by">Uma ferramenta de <a class="gold" href="https://hakelim.com/kelim/tochen/hakraa/pt/" target="_blank" rel="noopener">Projeto de ferramentas de Gilad Rachamim</a> – grátis, para todos.</p>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Locução com IA em hebraico com som natural</h2>
+  <p>Uma locução com IA é criada por um modelo de inteligência artificial, em vez de gravada em estúdio. Em hebraico, isso foi fraco por anos e melhorou muito recentemente: a tonicidade está correta, há respirações e soa como uma pessoa lendo uma página. Para um vídeo curto ou um tutorial, ela economiza o estúdio, o microfone e as gravações repetidas.</p>
+  <h3>Narração para vídeos, apresentações e URAs telefônicas</h3>
+  <p>Escreva o roteiro, baixe a trilha de voz e coloque-a na linha do tempo de qualquer editor de vídeo. Numa apresentação, adicione um clipe de áudio a cada slide. Uma pequena empresa pode preparar uma saudação para o seu sistema telefônico, "Você ligou para..." mais o horário de funcionamento, e trocá-la antes de cada feriado.</p>
+  <h3>Dicas para uma narração com som profissional</h3>
+  <p>Escreva do jeito que você fala. Uma vírgula dá uma respiração, um ponto dá uma pausa, e uma linha em branco separa as ideias. Escreva o nome de marca ou termo estrangeiro em letras hebraicas, do jeito que se pronuncia. Cada frase de um anúncio deve se sustentar sozinha, para que possa ser cortada na edição.</p>
+  <h3>Narrador masculino ou feminino: como escolher</h3>
+  <p>Gere a frase de abertura uma vez em cada voz e ouça num alto-falante de celular, porque é aí que está a maioria dos espectadores. Conteúdo de treinamento longo pede uma voz calma; um anúncio de vinte segundos se beneficia de um ritmo um pouco mais rápido. Mudar a velocidade no player afeta apenas a escuta, então, se você quiser outro ritmo no vídeo, ajuste no seu editor de vídeo.</p>
+  <h3>Quanto tempo você tem em cada texto</h3>
+  <p>Em um ritmo normal de fala, cerca de cento e quarenta palavras em hebraico preenchem um minuto. Um anúncio de meio minuto tem cerca de setenta palavras, e um vídeo explicativo de três minutos, cerca de quatrocentas. Meça o clipe resultante antes de montar suas imagens em cima dele.</p>
+  <h3>Quando você ainda precisa de um narrador humano</h3>
+  <p>Para uma grande campanha, dublagem, canto ou um personagem com uma emoção precisa, uma pessoa em estúdio é melhor. E quando um contrato ou plataforma exige informar que a voz é artificial, informe. Não apresente um narrador de IA como uma pessoa específica e não imite a voz de ninguém.</p>
+  <h3>Sem créditos e sem pacotes</h3>
+  <p>Serviços comerciais de narração vendem minutos. Aqui não há carteira nem assinatura; existe uma cota diária para todo o público, e o que você conseguiu produzir continua sendo seu. O roteiro é enviado ao servidor de voz do Google apenas para gerar o áudio e não é armazenado por nós, então não digite um lançamento confidencial antes da data de divulgação.</p>
+  <p>Para continuar sua produção: <a class="gold" href="/kelim/tochen/pt/">Ferramentas para vídeos e conteúdo</a>, <a class="gold" href="/kelim/tochen/tirgum/koli/pt/">Tradução por voz</a>, <a class="gold" href="/kelim/tochen/hakraa/tekst-ledibur/pt/">Texto em voz</a>, <a class="gold" href="/kelim/tochen/hakraa/pt/">Leitura em voz alta em hebraico</a>, <a class="gold" href="/kelim/tamlul/pt/">Transcrever para legendas</a>. <a class="gold" href="/kelim/pratiut/pt/">Privacidade</a> · <a class="gold" href="/kelim/pt/">O projeto completo</a></p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Perguntas e respostas</h2>
+  <details><summary>Existe uma narração em hebraico com IA gratuita?</summary><p>Sim. Digite um roteiro, escolha um narrador masculino ou feminino e baixe um MP3, sem cadastro e sem comprar minutos.</p></details>
+  <details><summary>Posso usar a narração no meu vídeo?</summary><p>O arquivo que você produziu é seu: para um vídeo, uma apresentação ou uma mensagem de voz. Você é responsável pelo conteúdo do roteiro e, em plataformas que exigem a identificação de conteúdo artificial, deve identificá-lo.</p></details>
+  <details><summary>Em que formato vem a narração?</summary><p>Um único MP3 para o roteiro inteiro, que funciona em qualquer editor de vídeo comum.</p></details>
+  <details><summary>Como faço para adicionar uma pausa longa?</summary><p>O jeito seguro: produza cada parte separadamente e deixe um intervalo entre elas na edição.</p></details>
+  <details><summary>Posso ter música de fundo?</summary><p>A ferramenta produz apenas fala. Adicione música na edição, usando somente clipes que você tem permissão para usar.</p></details>
+  <details><summary>Posso clonar a minha própria voz?</summary><p>Não. Há duas vozes prontas, uma masculina e uma feminina.</p></details>
+  <details><summary>Serve para um comercial?</summary><p>Para um anúncio curto em redes sociais, sim. Para uma grande transmissão, recomendamos comparar com um narrador profissional.</p></details>
+</section>

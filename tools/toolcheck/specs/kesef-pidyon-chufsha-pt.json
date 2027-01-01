@@ -1,0 +1,27 @@
+{
+ "page": "/kesef/pidyon-chufsha/pt/",
+ "inherit": false,
+ "steps": [
+  {
+   "fill": "#vc-start",
+   "value": "2023-01-01"
+  },
+  {
+   "fill": "#vc-end",
+   "value": "2026-01-01"
+  },
+  {
+   "fill": "#vc-used",
+   "value": "10"
+  },
+  {
+   "fill": "#vc-sal",
+   "value": "10000"
+  }
+ ],
+ "expect": {
+  "selector": "#vc-res",
+  "matches": "11[.,\\s]?998"
+ },
+ "timeout": 30
+}
