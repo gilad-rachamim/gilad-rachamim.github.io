@@ -1,0 +1,13 @@
+{
+ "page": "/kelim/shir/menad-kol/ru/",
+ "steps": [
+  {
+   "click": "[data-tab=\"history\"]"
+  }
+ ],
+ "expect": {
+  "selector": "#kv-history",
+  "contains": "результаты появятся здесь"
+ },
+ "inherit": false
+}

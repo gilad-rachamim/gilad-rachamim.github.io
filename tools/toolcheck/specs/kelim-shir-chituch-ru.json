@@ -1,0 +1,30 @@
+{
+ "allow_console": [
+  "INFO: Created TensorFlow Lite"
+ ],
+ "page": "/kelim/shir/chituch/ru/",
+ "steps": [
+  {
+   "upload": "#ch-file",
+   "file": "fixtures/tamlul-speech.wav"
+  },
+  {
+   "select": "#ch-fin",
+   "value": "1"
+  },
+  {
+   "select": "#ch-fout",
+   "value": "1"
+  },
+  {
+   "select": "#ch-q",
+   "value": "192"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "tamlul-speech.wav ·"
+ },
+ "inherit": false,
+ "timeout": 20
+}
