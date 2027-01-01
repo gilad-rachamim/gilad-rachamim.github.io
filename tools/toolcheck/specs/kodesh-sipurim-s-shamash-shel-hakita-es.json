@@ -1,0 +1,17 @@
+{
+ "page": "/kodesh/sipurim/s/shamash-shel-hakita/es/",
+ "steps": [
+  {
+   "select": "#st-sleep",
+   "value": "5"
+  },
+  {
+   "click": "#st-say"
+  }
+ ],
+ "expect": {
+  "selector": "#st-say",
+  "contains": "⏹ Detener"
+ },
+ "inherit": false
+}

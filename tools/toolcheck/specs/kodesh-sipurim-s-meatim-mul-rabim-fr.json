@@ -1,0 +1,17 @@
+{
+ "page": "/kodesh/sipurim/s/meatim-mul-rabim/fr/",
+ "steps": [
+  {
+   "select": "#st-sleep",
+   "value": "5"
+  },
+  {
+   "click": "#st-say"
+  }
+ ],
+ "expect": {
+  "selector": "#st-say",
+  "contains": "⏹ Arrêter"
+ },
+ "inherit": false
+}
