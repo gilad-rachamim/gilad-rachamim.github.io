@@ -207,6 +207,72 @@ def pro_layer(h, cfg, slug, tool, logo_url, v):
     return h
 
 
+# ---------- ערכת "מפוארת": דף מתנה אישי (brand.json: "lux") ----------
+def lux_layer(h, cfg, slug, tool, logo_url, v):
+    lux = cfg["lux"]
+
+    def e(s):
+        return html.escape(s or "", quote=True)
+
+    hero = ('<header class="k-hero lx-hero"><div class="lx-frame"><p class="lx-kick">%s</p>'
+            '<img class="lx-logo" src="%s" alt="הסמל של %s" width="176" height="176"><h1>%s</h1>'
+            '<p class="lx-sub">%s</p><ul class="lx-chips">%s</ul></div></header>') % (
+        e(lux.get("kick")), e(logo_url), e(cfg["name"]), e(cfg["name"]), e(lux.get("sub")),
+        "".join("<li>%s</li>" % e(c) for c in lux.get("chips", [])))
+    h, n = re.subn(r'<header class="k-hero">.*?</header>', lambda m: hero, h, count=1, flags=re.S)
+    if not n:
+        raise SystemExit("ערכה מפוארת: לא נמצאה כותרת הכלי")
+    # בלי קישורי השפות, קידום התוסף והקוביות של האתר
+    h = re.sub(r'<nav class="hk-lang.*?</nav>\s*', "", h, flags=re.S)
+    h = re.sub(r'<aside class="hk-ext-tip.*?</aside>\s*', "", h, flags=re.S)
+    steps = "".join('<li><b>%s</b><span>%s</span></li>' % (e(a), e(b)) for a, b in lux.get("steps", []))
+    letter = "".join("<p>%s</p>" % e(x) for x in lux.get("letter", []))
+    after = ('<section class="lx-steps" aria-labelledby="lx-s"><h2 id="lx-s">%s</h2><ol>%s</ol></section>'
+             '<section class="lx-letter" aria-labelledby="lx-l"><h2 id="lx-l">%s</h2>%s<p class="lx-sign">%s</p>'
+             '<button type="button" class="lx-save">%s</button><p class="lx-hint" role="status">%s</p></section>') % (
+        e(lux.get("steps_title")), steps, e(lux.get("letter_title")), letter, e(lux.get("sign")), e(lux.get("save")), e(lux.get("save_hint")))
+    if "</main>" not in h:
+        raise SystemExit("ערכה מפוארת: מבנה הדף לא צפוי")
+    at = h.find('<div class="hk-card ')  # הקוביות של האתר מוסתרות: הקטעים שלנו לפניהן
+    at = at if 0 < at < h.index("</main>") else h.index("</main>")
+    h = h[:at] + after + h[at:]
+    # בלי ערכת העיצוב והתוספות של האתר (צבעים אחרים), ובלי פיקסל מטא גם כשהוא בקובץ חיצוני; GA4 חוזר לתוך הדף
+    h = re.sub(r'<link rel="stylesheet" href="/assets/(?:itzuv|hk-chadash|yukra|madrich|lang-switch)\.css[^"]*">', "", h)
+    h = re.sub(r'<script src="/assets/(?:itzuv|hk-chadash|lang-hint|fx)\.js[^"]*" defer></script>\s*', "", h)
+    h = re.sub(r"\bhk-iz(?:-tamlul)? ", "", h)
+    h = re.sub(r'\bhk-iz(?:-tamlul)?(?=")', "", h)
+
+    def hashed(m):
+        js = (ROOT / m.group(1).lstrip("/")).read_text(encoding="utf-8")
+        if "fbevents" in js:
+            return ""
+        if "G-4QR4583VST" in js:
+            js = js.replace("gtag('config','G-4QR4583VST');",
+                            "gtag('config','G-4QR4583VST',{brand:'%s'});gtag('set',{brand:'%s'});" % (slug, slug), 1)
+            return "<script>%s</script>" % js
+        return m.group(0)
+    h = re.sub(r'<script src="(/assets/hk/[0-9a-f]+\.js)"></script>', hashed, h)
+    url = "%s/kelim/b/%s/%s/" % (SITE, slug, tool)
+    og = SRC_B / slug / "og.jpg"
+    (OUT_B / slug).mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(og, OUT_B / slug / "og.jpg")
+    title = "%s – תמלול הקלטות" % cfg["name"]
+    meta = {"og:title": lux.get("og_title") or title, "og:description": lux.get("og_description"),
+            "description": lux.get("og_description"), "og:site_name": cfg["name"], "og:url": url,
+            "og:image": "%s/kelim/b/%s/og.jpg?v=%s" % (SITE, slug, v), "og:image:alt": title}
+    meta["twitter:image"] = meta["og:image"]
+    for k, val in meta.items():
+        h = re.sub(r'(<meta (?:property|name)="%s" content=")[^"]*(")' % re.escape(k),
+                   lambda m: m.group(1) + e(val) + m.group(2), h)
+    h = re.sub(r"<title>.*?</title>", lambda m: "<title>%s</title>" % e(title), h, count=1, flags=re.S)
+    h = h.replace("</head>", '<link rel="stylesheet" href="/assets/brand-lux.css?v=%s">\n</head>' % v, 1)
+    h = h.replace("</body>", '<script src="/assets/brand-lux.js?v=%s" defer></script>\n</body>' % v, 1)
+    h, n = re.subn(r'(<body\b[^>]*?class=")', lambda m: m.group(1) + "hk-lux ", h, count=1)
+    if not n:
+        raise SystemExit("ערכה מפוארת: ל-body אין class")
+    return h
+
+
 def asset_v():
     return datetime.date.today().strftime("%Y%m%d")
 
@@ -265,6 +331,8 @@ def build_brand(slug):
         h = inject(h, brand, s)
         if cfg.get("pro"):
             h = pro_layer(h, cfg, slug, s, logo_url, v)
+        elif cfg.get("lux"):
+            h = lux_layer(h, cfg, slug, s, logo_url, v)
         elif mode != "free" and cfg.get("logo") and (src / cfg["logo"]).exists():
             h = share_meta(h, cfg, slug, src / cfg["logo"], out, v)  # תצוגה מקדימה בוואטסאפ: הלוגו והשם של העסק
         d = out / s
