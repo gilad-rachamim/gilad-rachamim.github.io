@@ -1,0 +1,14 @@
+{
+ "page": "/kodesh/tisporet/",
+ "steps": [
+  {
+   "fill": "[data-pk=\"q\"]",
+   "value": "תספורת בחול המועד"
+  }
+ ],
+ "expect": {
+  "selector": "[data-pk=\"res\"]",
+  "contains": "הרב"
+ },
+ "inherit": false
+}

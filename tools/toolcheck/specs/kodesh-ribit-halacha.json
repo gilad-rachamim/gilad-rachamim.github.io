@@ -1,0 +1,14 @@
+{
+ "page": "/kodesh/ribit-halacha/",
+ "steps": [
+  {
+   "fill": "[data-pk=\"q\"]",
+   "value": "לעגל כלפי מעלה"
+  }
+ ],
+ "expect": {
+  "selector": "[data-pk=\"res\"]",
+  "contains": "הרב"
+ },
+ "inherit": false
+}

@@ -85,7 +85,7 @@
       c.appendChild(el('p', 'g49-out hk-' + it[2], CODES[it[2]]));
       c.appendChild(el('p', 'g49-note', it[3]));
         var p = el('p', 'g49-note');
-      p.appendChild(el('strong', '', 'לפי הרב שאול עזריאל')); p.appendChild(doc.createTextNode(' · ')); p.appendChild(link(it[4], 'לתשובת הרב על זה', 'gold'));
+      p.appendChild(el('strong', '', 'לפי הרב שאול עזריאל')); if (it[4]) { p.appendChild(doc.createTextNode(' · ')); p.appendChild(link(it[4], 'לתשובת הרב על זה', 'gold')); }
       p.appendChild(link('https://wa.me/972525439581?text=' + encodeURIComponent('שלום הרב, שאלה על הכשרת ' + it[0] + ': '), 'שאלה לרב', 'gold'));
       c.appendChild(p);
     pnBlock(c, it[5]);

@@ -1,0 +1,14 @@
+{
+ "page": "/kodesh/rosh-chodesh/",
+ "steps": [
+  {
+   "fill": "[data-pk=\"q\"]",
+   "value": "הלל בראש חודש: ברכה"
+  }
+ ],
+ "expect": {
+  "selector": "[data-pk=\"res\"]",
+  "contains": "הרב"
+ },
+ "inherit": false
+}

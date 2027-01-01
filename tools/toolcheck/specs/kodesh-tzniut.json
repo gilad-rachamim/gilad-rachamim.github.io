@@ -1,0 +1,14 @@
+{
+ "page": "/kodesh/tzniut/",
+ "steps": [
+  {
+   "fill": "[data-pk=\"q\"]",
+   "value": "כיסוי ראש בתוך הבית"
+  }
+ ],
+ "expect": {
+  "selector": "[data-pk=\"res\"]",
+  "contains": "הרב"
+ },
+ "inherit": false
+}

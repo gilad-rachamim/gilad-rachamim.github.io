@@ -1,0 +1,14 @@
+{
+ "page": "/kodesh/tachanun/",
+ "steps": [
+  {
+   "fill": "[data-pk=\"q\"]",
+   "value": "בית האבל"
+  }
+ ],
+ "expect": {
+  "selector": "[data-pk=\"res\"]",
+  "contains": "הרב"
+ },
+ "inherit": false
+}

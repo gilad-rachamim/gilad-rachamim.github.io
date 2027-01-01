@@ -1,0 +1,21 @@
+{
+ "page": "/kodesh/brachot/tvilat-kelim/",
+ "steps": [
+  {
+   "fill": "[data-tv=\"q\"]",
+   "value": "קומקום"
+  }
+ ],
+ "expect": {
+  "selector": "[data-tv=\"res\"]",
+  "contains": "הרב"
+ },
+ "inherit": false,
+ "mock": [
+  {
+   "url": "*i.ytimg.com/*",
+   "body": "",
+   "content_type": "image/jpeg"
+  }
+ ]
+}

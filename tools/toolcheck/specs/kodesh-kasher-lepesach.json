@@ -1,0 +1,14 @@
+{
+ "page": "/kodesh/kasher-lepesach/",
+ "steps": [
+  {
+   "fill": "[data-pk=\"q\"]",
+   "value": "אורז"
+  }
+ ],
+ "expect": {
+  "selector": "[data-pk=\"res\"]",
+  "contains": "הרב"
+ },
+ "inherit": false
+}

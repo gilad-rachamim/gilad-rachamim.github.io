@@ -1,0 +1,14 @@
+{
+ "page": "/kodesh/arvit/",
+ "steps": [
+  {
+   "fill": "[data-pk=\"q\"]",
+   "value": "שכחתי להתפלל ערבית"
+  }
+ ],
+ "expect": {
+  "selector": "[data-pk=\"res\"]",
+  "contains": "הרב"
+ },
+ "inherit": false
+}

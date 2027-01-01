@@ -1,0 +1,14 @@
+{
+ "page": "/kodesh/shavuot-halacha/",
+ "steps": [
+  {
+   "fill": "[data-pk=\"q\"]",
+   "value": "מאכלי חלב"
+  }
+ ],
+ "expect": {
+  "selector": "[data-pk=\"res\"]",
+  "contains": "הרב"
+ },
+ "inherit": false
+}

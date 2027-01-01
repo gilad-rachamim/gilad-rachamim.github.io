@@ -1,0 +1,14 @@
+{
+ "page": "/kodesh/omer/",
+ "steps": [
+  {
+   "fill": "[data-pk=\"q\"]",
+   "value": "שכחתי לספור בלילה"
+  }
+ ],
+ "expect": {
+  "selector": "[data-pk=\"res\"]",
+  "contains": "הרב"
+ },
+ "inherit": false
+}

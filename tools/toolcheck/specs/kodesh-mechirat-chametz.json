@@ -1,0 +1,14 @@
+{
+ "page": "/kodesh/mechirat-chametz/",
+ "steps": [
+  {
+   "fill": "[data-pk=\"q\"]",
+   "value": "חמץ גמור"
+  }
+ ],
+ "expect": {
+  "selector": "[data-pk=\"res\"]",
+  "contains": "הרב"
+ },
+ "inherit": false
+}

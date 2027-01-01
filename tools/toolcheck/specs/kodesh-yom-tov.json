@@ -1,0 +1,14 @@
+{
+ "page": "/kodesh/yom-tov/",
+ "steps": [
+  {
+   "fill": "[data-pk=\"q\"]",
+   "value": "להדליק גפרור"
+  }
+ ],
+ "expect": {
+  "selector": "[data-pk=\"res\"]",
+  "contains": "הרב"
+ },
+ "inherit": false
+}
