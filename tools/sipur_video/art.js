@@ -161,14 +161,15 @@
   }
 
   function mouth(c, k, st) {
-    const m = st.mouth || 0, x = (st.look || 0) * 6, em = st.emotion || 'warm', t = st.t || 0;
+    let m = st.mouth || 0; m = m > 0 ? Math.min(3, Math.ceil(m * 3)) : 0;  // עוצמת הקול 0..1 ← 4 צורות פה
+    const x = (st.look || 0) * 6, em = st.emotion || 'warm', t = st.t || 0;
     const y = (k.beard === 'long' || k.beard === 'short') ? 47 : 45;
     if (em === 'cry') { // בכי בקול: פה פעור רחב, לשון, רעד
       const w = 27 + Math.sin(t * 9) * 2.5, h = 29 + (m ? m * 2 : 0) + Math.sin(t * 9) * 2;
       ell(c, x, y + 14, w + 3, h + 3, '#4a1210'); ell(c, x, y + 14, w, h, '#8c2420'); ell(c, x, y + 28, w * 0.7, h * 0.4, '#f0707e'); rr(c, x - w * 0.6, y - 12, w * 1.2, 9, 3, '#fff');
       return;
     }
-    if (m <= 0) {
+    if (m <= 0 || (em === 'joy' && m <= 1)) {  // צחוק נשאר צחוק גם כשהדיבור חלש
       if (em === 'worry') { P(c, `M${x - 22} ${y + 10} Q${x - 11} ${y - 4} ${x} ${y + 7} Q${x + 11} ${y - 4} ${x + 22} ${y + 10}`, null, '#8a2f2a', 7); }
       else if (em === 'angry') { rr(c, x - 27, y - 4, 54, 21, 7, '#2b1410'); rr(c, x - 24, y - 2, 48, 17, 5, '#fff'); [-12, 0, 12].forEach(d => line(c, [x + d, y - 2, x + d, y + 15], '#b9b0b0', 2.4)); line(c, [x - 24, y + 6, x + 24, y + 6], '#b9b0b0', 2.4); line(c, [x - 30, y + 16, x, y - 12, x + 30, y + 16], '#8a2f2a', 5); }
       else if (em === 'wow') { ell(c, x, y + 8, 17, 24, '#4a1210'); ell(c, x, y + 8, 14, 21, '#8c2420'); ell(c, x, y + 22, 9, 6, '#f0707e'); }
@@ -200,7 +201,7 @@
       c.save(); c.translate(52, -86); c.rotate(0.35); ell(c, -17, 0, 19, 13, k.bow, -0.4); ell(c, 17, 0, 19, 13, k.bow, 0.4); ell(c, 0, 0, 8, 8, shade(k.bow, -0.2)); c.restore();
     } else if (k.hat === 'mitpachat') {
       P(c, 'M-90 -34 C-86 -128 86 -128 90 -34 Q0 -92 -90 -34 Z', k.cloth); line(c, [-86, -40, 0, -90, 86, -40], shade(k.cloth, -0.18), 7);
-      [[-56, -84], [-20, -104], [20, -104], [56, -84], [0, -118]].forEach(p => ell(c, p[0], p[1], 7, 7, '#fff3c4'));
+      [[-56, -84], [-20, -98], [20, -98], [56, -84], [0, -101]].forEach(p => ell(c, p[0], p[1], 7, 7, '#fff3c4'));
     } else if (k.hat === 'keffiyeh') {
       P(c, 'M-92 -40 C-90 -132 90 -132 92 -40 Q0 -88 -92 -40 Z', k.cloth); line(c, [-90, -48, 0, -92, 90, -48], k.band, 14);
       if (k.kip) { P(c, 'M-62 -102 C-54 -170 54 -170 62 -102 Q0 -120 -62 -102 Z', k.kip); line(c, [-58, -104, 0, -122, 58, -104], '#ffffff', 5); }
@@ -258,7 +259,7 @@
       line(c, [-50, -40, -56, -100, -48, -128], shade(col, -0.18), 5);
       if (st.barefoot) { [-1, 1].forEach(sd => { ell(c, sd * 46, -8, 34, 15, k.skin); for (let q = 0; q < 5; q++) { ell(c, sd * (22 + q * 13), 4, 9, 11, shade(k.skin, -0.35)); ell(c, sd * (22 + q * 13), 3, 6.5, 8.5, k.skin); } }); }
       else { ell(c, -44, -10, 32, 14, '#6b4226'); ell(c, 44, -10, 32, 14, '#6b4226'); }
-      if (k.tzit) { [-1, 1].forEach((sd, i) => { // כנף לבנה שיוצאת מתחת לאבנט, והחוטים תלויים ממנה על הגלימה
+      if (k.tzit && st.tzit !== 0) { [-1, 1].forEach((sd, i) => { // כנף לבנה שיוצאת מתחת לאבנט, והחוטים תלויים ממנה על הגלימה
         const sw = Math.sin((st.t || 0) * 2 + i) * 3, kx = sd * 58, ky = k.sash ? -136 : -146;
         P(c, `M${kx - 17} ${ky - 6} L${kx + 17} ${ky - 6} L${kx + 13} ${ky + 20} L${kx - 13} ${ky + 20} Z`, '#fffdf6', '#8fa9d6', 3);
         for (let q = 0; q < 4; q++) { const o = (q - 1.5) * 6, pts = [kx + o, ky + 18, kx + o * 1.2 + sw, ky + 40, kx + o * 1.4 + sw * 1.3, ky + 62, kx + o * 1.6 + sw, ky + 82]; line(c, pts, '#2a5f9e', 7); line(c, pts, q === 1 ? '#bcd6ff' : '#ffffff', 4); }
@@ -266,7 +267,7 @@
     } else {
       const pc = st.pj && k.pajama ? shade(k.pajama, -0.1) : k.pants;
       rr(c, -66, -138, 54, 132, 22, pc); rr(c, 12, -138, 54, 132, 22, pc);
-      ell(c, -42, -9, 36, 15, st.pj ? '#f0d9b5' : '#4a2f1d'); ell(c, 42, -9, 36, 15, st.pj ? '#f0d9b5' : '#4a2f1d');
+      ell(c, -42, -9, 36, 15, st.pj && !st.shoes ? '#f0d9b5' : '#4a2f1d'); ell(c, 42, -9, 36, 15, st.pj && !st.shoes ? '#f0d9b5' : '#4a2f1d');
       P(c, 'M-70 -304 C-94 -260 -90 -180 -86 -118 Q0 -98 86 -118 C90 -180 94 -260 70 -304 Q0 -330 -70 -304 Z', col);
       P(c, 'M30 -312 C58 -250 62 -180 58 -112 Q72 -114 86 -118 C90 -180 94 -260 70 -304 Z', shade(col, -0.11));
       if (k.tzitzit && !st.pj) {
@@ -293,12 +294,18 @@
     const walk = o.walk ? Math.abs(Math.sin(t * 5 + ph)) * -12 : 0;
     c.translate(0, walk);
     if (o.lean) c.rotate(o.lean);
-    const st = { barefoot: o.barefoot, mouth: o.mouth || 0, blink: blinkAt(t, ph), emotion: o.emotion || 'warm', look: o.look || 0, t: t, pj: o.pj };
+    const st = { barefoot: o.barefoot, mouth: o.mouth || 0, blink: o.emotion === 'wow' ? 0 : blinkAt(t, ph), emotion: o.emotion || 'warm', look: o.look || 0, t: t, pj: o.pj, shoes: o.shoes, tzit: o.tzit };
     torso(c, k, st);
     const col = st.pj && k.pajama ? k.pajama : (k.tzitzit ? '#f4f1e8' : k.top);
     const front = [], rightHand = -(o.face || 1);
+    const bz = o.hold === 'batzek' ? (o.holdSide || -1) : 0; // בצק בצרור על הכתף: מצויר מאחורי הראש כדי לא להסתיר פנים
+    if (bz) { const x = bz * 132;
+      P(c, `M${x - 62} -322 C${x - 66} -368 ${x - 26} -392 ${x} -376 C${x + 30} -396 ${x + 68} -366 ${x + 62} -322 Z`, '#fbe7b5', '#b98a45', 6);
+      P(c, `M${x - 74} -326 Q${x} -304 ${x + 74} -326 C${x + 72} -270 ${x + 36} -250 ${x} -250 C${x - 36} -250 ${x - 72} -270 ${x - 74} -326 Z`, '#e9ddc0', '#9a7a4a', 7);
+      line(c, [x - 46, -310, x - 36, -262], '#c1483c', 11); line(c, [x + 46, -310, x + 36, -262], '#c1483c', 11); }
     [-1, 1].forEach(side => {
-      if (o.skip === side || o.skip === 'both') return; // הזרוע הזו מצוירת בנפרד (חיבוק)
+      if (side === bz) return; // היד האוחזת בצרור מצוירת בנפרד
+      if (o.skip === side || o.skip === 'both' || o.hold === 'baby' || o.hold === 'tof' || o.hold === 'levena' || o.hold === 'tziur') return; // הזרוע הזו מצוירת בנפרד (חיבוק)
       const pose = o.pose || 'down';
       const a = armsFor(pose, side, t + ph, rightHand);
       const sx = side * 66, sy = -272;
@@ -314,7 +321,27 @@
     if (o.pose === 'shikul') front.reverse(); // יד ימין מעל
     front.forEach(f => f());
     if (o.choshen) { line(c, [-52, -300, -44, -240], '#f1c232', 9); line(c, [52, -300, 44, -240], '#f1c232', 9); breastplate(c, { x: 0, y: -128, s: 0.86 }); }
-    if (o.hold) { // חפץ ביד: נע ומתהפך יחד עם הדמות
+    if (bz) { // היד עולה אל הכתף ואוחזת בצרור
+      arm(c, bz * 66, -272, bz * 158, -214, bz * 150, -274, col, k.skin, 38);
+    } else if (o.hold === 'baby') { // תינוק בחיק: שתי הזרועות מצוירות מעליו ותומכות בו מלמטה
+      const bs = k.kid ? 1.1 : 0.95;
+      baby(c, { x: 24, y: -190, s: bs, t: t, kippa: 1, cry: o.babyCry, yawn: o.babyYawn, reach: o.babyReach, awake: o.babyAwake, laugh: o.babyLaugh, clap: o.babyClap, name: o.babyName, fist: o.babyFist, wrap: '#ffd27a' });
+      const lf = o.babyCry ? [-1, -168, -138, -46, -190 + 60 * bs] : [-1, -124, -158, -48, -190 + 46 * bs]; // תינוק בוכה: הזרוע עוקפת את הפנים מלמטה
+      [lf, [1, 126, -158, 62, -190 + 46 * bs]].forEach(a => arm(c, a[0] * 66, -272, a[1], a[2], a[3], a[4], col, k.skin, 38));
+    } else if (o.hold === 'tof') { // תוף מוחזק בשתי ידיים מול החזה
+      window.ART.EXTRA.tof(c, { x: 0, y: -196, s: 0.95, t: t });
+      [-1, 1].forEach(sd => arm(c, sd * 66, -272, sd * 126, -196, sd * 74, -184, col, k.skin, 38));
+    } else if (o.hold === 'levena') { // לבנה בשתי ידיים
+      rr(c, -62, -214, 124, 62, 8, '#b5603a'); line(c, [-48, -196, 44, -196], '#d9855a', 5);
+      [-1, 1].forEach(sd => arm(c, sd * 66, -272, sd * 118, -200, sd * 66, -180, col, k.skin, 38));
+    } else if (o.hold === 'tziur') { // ציור ילדים (פרח והר) בשתי ידיים
+      rr(c, -70, -236, 140, 100, 8, '#ffffff'); line(c, [-58, -152, -20, -196, 8, -164, 34, -188, 58, -152], '#5a8f3c', 7);
+      ell(c, -34, -212, 11, 11, '#ffb02e'); ell(c, 30, -214, 14, 14, '#e8697d'); ell(c, 30, -214, 5, 5, '#ffd166');
+      [-1, 1].forEach(sd => arm(c, sd * 66, -272, sd * 122, -206, sd * 68, -184, col, k.skin, 38));
+    } else if (o.hold === 'tik') { // תיק על הכתף: רצועה מהכתף אל התיק
+      line(c, [-30, -240, -66, -314, -100, -232], '#7a3a22', 17);
+      window.ART.EXTRA.tik(c, { x: -100, y: -122, s: 0.8, t: t });
+    } else if (o.hold) { // חפץ ביד: נע ומתהפך יחד עם הדמות
       const a = armsFor(o.pose || 'down', 1, t + ph, rightHand), hx = 66 + a[1][0], hy = -272 + a[1][1];
       if (o.hold === 'cup') cup(c, hx, hy + 24, 1.3, o.cupCol || '#4fb8f5');
       else if (o.hold === 'staff') { line(c, [hx, hy + 196, hx, hy - 330], '#6b4122', 17); ell(c, hx, hy - 336, 21, 21, '#f1c232'); }
@@ -497,8 +524,9 @@
   /* ---------- שמות: תינוק עטוף, תיבת גומא, קנים וכלי מריחה ---------- */
   function baby(c, o) {
     const s = o.s || 1, t = o.t || 0; c.save(); c.translate(o.x || 0, o.y || 0); c.scale(s, s); c.rotate(Math.sin(t * 1.3) * 0.03);
-    ell(c, 24, 0, 82, 42, '#f7f1e3'); line(c, [-4, -36, 22, 2, 8, 38], '#8fc3e8', 11); line(c, [44, -38, 68, 0, 52, 37], '#8fc3e8', 11);
-    ell(c, -56, -6, 45, 43, '#f7f1e3'); ell(c, -56, -3, 34, 33, SKIN);
+    const wr = o.wrap || '#f7f1e3'; if (o.wrap) { ell(c, 24, 0, 88, 48, shade(wr, -0.3)); ell(c, -56, -6, 51, 49, shade(wr, -0.3)); }
+    ell(c, 24, 0, 82, 42, wr); line(c, [-4, -36, 22, 2, 8, 38], '#8fc3e8', 11); line(c, [44, -38, 68, 0, 52, 37], '#8fc3e8', 11);
+    ell(c, -56, -6, 45, 43, wr); ell(c, -56, -3, 34, 33, SKIN);
     if (o.cry) {
       ell(c, -56, -3, 34, 33, 'rgba(238,92,84,.38)');
       line(c, [-76, -20, -60, -11, -76, -2], INK, 6); line(c, [-36, -20, -52, -11, -36, -2], INK, 6);
@@ -507,8 +535,16 @@
       [-1, 1].forEach((sd, i) => { const x0 = -56 + sd * 22; line(c, [x0, -4, x0 + sd * 11, 16, x0 + sd * 8, 40], '#2f8fd0', 12); line(c, [x0, -4, x0 + sd * 11, 16, x0 + sd * 8, 40], '#9fe0ff', 8);
         for (let j = 0; j < 2; j++) { const d = ((t * 1.3 + j * 0.5 + i * 0.3) % 1); ell(c, -56 + sd * (36 + d * 40), -10 - d * 22 + d * d * 56, 6 * (1 - d * 0.5), 9 * (1 - d * 0.5), 'rgba(150,222,255,' + (1 - d) + ')'); } });
     }
+    else if (o.yawn) { line(c, [-73, -10, -66, -5, -59, -10], INK, 4); line(c, [-52, -10, -45, -5, -38, -10], INK, 4); ell(c, -56, 14, 10, 13, '#6e1f1c'); ell(c, -56, 20, 6, 4, '#f0707e'); }
+    else if (o.laugh) { line(c, [-75, -5, -67, -15, -59, -5], INK, 5); line(c, [-53, -5, -45, -15, -37, -5], INK, 5); const g = Math.abs(Math.sin(t * 8)) * 3; // צחוק: פה רחב בצורת D (שפה עליונה ישרה, פינות מורמות), לא עיגול כמו פיהוק
+      P(c, `M-80 3 Q-56 11 -32 3 C-34 ${31 + g} -78 ${31 + g} -80 3 Z`, '#6e1f1c', INK, 3); ell(c, -56, 20 + g * 0.6, 12, 5, '#f0707e'); line(c, [-70, 9, -56, 11, -42, 9], '#fff', 4); }
+    else if (o.awake) { [-70, -42].forEach(x => { ell(c, x, -7, 11, 13, INK); ell(c, x, -7, 9.5, 11.5, '#fff'); ell(c, x, -6, 6, 7.5, INK); ell(c, x - 2, -9, 2, 2.5, '#fff'); }); ell(c, -57, 15, 7, 8, '#8a2f2a'); }
     else { line(c, [-73, -8, -66, -14, -59, -8], INK, 4); line(c, [-52, -8, -45, -14, -38, -8], INK, 4); line(c, [-64, 9, -56, 17, -48, 9], '#8a2f2a', 4); }
     ell(c, -76, 6, 7, 5, 'rgba(239,111,108,.5)'); ell(c, -36, 6, 7, 5, 'rgba(239,111,108,.5)');
+    if (o.fist) ell(c, -50, 20, 15, 14, shade(SKIN, -0.08));
+    if (o.kippa) { P(c, 'M-86 -20 C-80 -48 -32 -48 -26 -20 Q-56 -32 -86 -20 Z', '#2d6a4f', '#1f4a37', 3); }
+    if (o.name) { c.save(); rr(c, -2, -17, 76, 30, 12, '#ffffff'); c.font = 'bold 24px Arial'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.direction = 'rtl'; c.fillStyle = '#3a1768'; c.fillText(o.name, 36, -1); c.restore(); }
+    if (o.reach) { line(c, [-8, 12, 62, 40, 128, 22], shade(wr, -0.22), 30); line(c, [-8, 12, 62, 40, 128, 22], wr, 22); ell(c, 140, 20, 17, 15, SKIN); }
     if (o.clap) { const g = 3 + Math.abs(Math.sin(t * 7)) * 12; [-1, 1].forEach(sd => { line(c, [-56 + sd * 42, 30, -56 + sd * g, 42], '#f7f1e3', 16); ell(c, -56 + sd * g, 42, 11, 14, SKIN, sd * 0.4); }); }
     c.restore();
   }
@@ -544,6 +580,12 @@
   function pot(c, o) {
     const s = o.s || 1; c.save(); c.translate(o.x || 0, o.y || 0); c.scale(s, s);
     ell(c, 0, 0, 70, 12, 'rgba(0,0,0,.22)');
+    if (o.drum) { // סיר הפוך כתוף: כף מכה על התחתית, עם קווי צליל
+      P(c, 'M-40 -96 C-76 -84 -80 -34 -56 0 L56 0 C80 -34 76 -84 40 -96 Z', '#b5603a'); ell(c, 0, 0, 56, 9, '#8a4526'); ell(c, 0, -96, 40, 11, '#cf7a4e');
+      line(c, [18, -103, 62, -176], '#7a4a22', 11); ell(c, 14, -104, 20, 10, '#9a6a3a', -0.5);
+      line(c, [-16, -118, -34, -140], '#fff3c4', 7); line(c, [-30, -104, -58, -112], '#fff3c4', 7); line(c, [4, -124, -2, -150], '#fff3c4', 7);
+      c.restore(); return;
+    }
     P(c, 'M-48 -92 C-88 -60 -70 0 -36 0 L36 0 C70 0 88 -60 48 -92 Z', '#b5603a'); ell(c, 0, -92, 52, 15, '#8a4526'); ell(c, 0, -92, 40, 10, o.col || '#2a1c15');
     line(c, [6, -96, 62, -176], '#7a4a22', 11); ell(c, 4, -93, 14, 8, o.col || '#2a1c15');
     c.restore();
@@ -622,7 +664,7 @@
     rr(c, -150, -128, 300, 30, 10, '#e2b266'); // מזרן
     P(c, 'M-140 -112 Q0 -80 140 -112 L140 -96 Q0 -66 -140 -96 Z', '#fff4d8');
     // חריצי מוביל כוכבים מעל
-    line(c, [0, -304, 0, -400], '#9a7a4a', 4);
+    line(c, [0, -250, 0, -400], '#9a7a4a', 8); line(c, [-66, -400, 66, -400], '#9a7a4a', 8);
     [[-60, -340], [0, -372], [60, -340]].forEach((p, i) => { const sw = Math.sin(t * 1.6 + i) * 5; line(c, [p[0], -400, p[0] + sw, p[1]], '#9a7a4a', 3); star5(c, p[0] + sw, p[1] + 14, 20, ['#ffd23f', '#ff8fb0', '#7ec8f0'][i]); });
     // מעקה קדמי נמוך כדי שהתינוק ייראה
     for (let x = -130; x <= 130; x += 30) line(c, [x, -60, x, 0], '#d9a35a', 9);
@@ -972,9 +1014,9 @@
     },
     /* היאור */
     yeor: {
-      back(c, V, t) {
+      back(c, V, t, noPyr) {
         sky(c, V, [[0, '#4a86c8'], [0.7, '#ffd59a'], [1, '#ffe9bd']]); glow(c, 520, -520, 330, 'rgba(255,230,150,.7)'); ell(c, 520, -520, 70, 70, '#fff2c0');
-        poly(c, [[-700, -250], [-470, -520], [-230, -250]], '#d9a460'); poly(c, [[-470, -520], [-230, -250], [-400, -250]], '#bb8442'); poly(c, [[-330, -250], [-170, -430], [0, -250]], '#e4b470');
+        if (!noPyr) { poly(c, [[-700, -250], [-470, -520], [-230, -250]], '#d9a460'); poly(c, [[-470, -520], [-230, -250], [-400, -250]], '#bb8442'); poly(c, [[-330, -250], [-170, -430], [0, -250]], '#e4b470'); }
         c.fillStyle = '#c9a258'; c.fillRect(V.l, -260, V.r - V.l, 60); [-60, 240, 650, 820, -860].forEach((x, i) => palm(c, x, -225, 0.36 + (i % 3) * .05, t));
       },
       mid(c, V, t) {
@@ -985,6 +1027,7 @@
       front(c, V, t) { const r = rnd(9); for (let i = 0; i < 70; i++) { const x = (i % 2 ? V.l : V.r - 300) + r() * 300, h = 180 + r() * 260, sw = Math.sin(t * 1.3 + i) * 16; line(c, [x, V.b, x, V.b - h * .6, x + sw, V.b - h], '#3d7a3a', 10); if (i % 3 === 0) ell(c, x + sw, V.b - h - 24, 13, 34, '#8a5a2b'); } }
     }
   };
+  BG.yam_suf = Object.assign({}, BG.yeor, { back: (c, V, t) => BG.yeor.back(c, V, t, true) });
   /* וריאציות לפי שעה: לפני שבת = אור אחר הצהריים; סעודת ליל שבת = לילה */
   BG.shulchan_yom = Object.assign({}, BG.shulchan, { back: (c, V, t) => BG.shulchan.back(c, V, t, { sky: DAYSKY, day: true }) });
   BG.shulchan_delet = Object.assign({}, BG.shulchan, { back: (c, V, t) => BG.shulchan.back(c, V, t, { sky: DAYSKY, day: true, door: true }) });
@@ -1046,7 +1089,7 @@
       // תנור חימר
       P(c, 'M-780 -2 C-800 -150 -720 -250 -640 -250 C-560 -250 -480 -150 -500 -2 Z', '#c27a4a'); ell(c, -640, -110, 62, 56, '#3a2417'); ell(c, -640, -250, 26, 10, '#a35f33');
       // חבל כביסה
-      line(c, [-980, -520, -240, -470, 330, -520], '#6b4f35', 5); [[-760, '#e8697d'], [-560, '#6aa9d8'], [-380, '#ffd166'], [-130, '#8ac98a']].forEach((a, i) => { const sw = Math.sin(t * 1.8 + i) * 6; P(c, `M${a[0] - 36} -498 L${a[0] + 36} -498 L${a[0] + 30 + sw} -400 L${a[0] - 30 + sw} -400 Z`, a[1]); });
+      line(c, [-980, -520, -240, -470, 593, -505], '#6b4f35', 5); [[-760, '#e8697d'], [-560, '#6aa9d8'], [-380, '#ffd166'], [-130, '#8ac98a']].forEach((a, i) => { const sw = Math.sin(t * 1.8 + i) * 6, ry = x => { const u = (-1480 + Math.sqrt(1480 * 1480 + 372 * (x + 980))) / 186; return (1 - u) * (1 - u) * -520 + 2 * u * (1 - u) * -470 + u * u * -505; }, yl = ry(a[0] - 36) - 3, yr = ry(a[0] + 36) - 3; P(c, `M${a[0] - 36} ${yl} L${a[0] + 36} ${yr} L${a[0] + 30 + sw} -400 L${a[0] - 30 + sw} -400 Z`, a[1]); });
     },
     front(c, V, t) { const r = rnd(19); for (let i = 0; i < 70; i++) { const x = V.l + r() * (V.r - V.l); if (Math.abs(x) < 420) continue; line(c, [x, V.b, x + Math.sin(t * 1.6 + i) * 8, V.b - 60 - r() * 90], r() > .5 ? '#5a8f3c' : '#6fa648', 8); } }
   };

@@ -1,0 +1,3 @@
+{"duration": 3.44, "engine": "runpod ivrit-ai/whisper-large-v3-turbo-ct2"}
+{"start": 0.0, "end": 1.42, "text": "ושאלה לשולחן השבת,", "words": [{"word": " ושאלה", "start": 0.0, "end": 0.54, "probability": 0.995}, {"word": " לשולחן", "start": 0.54, "end": 1.04, "probability": 0.999}, {"word": " השבת,", "start": 1.04, "end": 1.42, "probability": 1.0}]}
+{"start": 1.76, "end": 3.44, "text": "מי שומר עליכם בלילה?", "words": [{"word": " מי", "start": 1.76, "end": 2.3, "probability": 0.998}, {"word": " שומר", "start": 2.3, "end": 2.54, "probability": 0.999}, {"word": " עליכם", "start": 2.54, "end": 2.92, "probability": 1.0}, {"word": " בלילה?", "start": 2.92, "end": 3.44, "probability": 1.0}]}

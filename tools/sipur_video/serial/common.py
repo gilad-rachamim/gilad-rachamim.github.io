@@ -28,6 +28,8 @@ def present_keys(actors):
     for a in actors:
         k = a.get('k')
         out.add(k)
+        if a.get('hold') == 'baby':
+            out.add('baby')
         if k == 'tzfardeim':
             out.add('tzfardea')
         elif k == 'moshek':
@@ -78,7 +80,10 @@ def mention_problems(spec, tokens):
 WEEKS = {
     'shemot': ('שמות', 'פרשת שמות לילדים', '210 בחודש'),
     'vayechi': ('ויחי', 'פרשת ויחי לילדים', '140 בחודש (מתכנן מילות המפתח, research-2026-12-10-sipurim.md)'),
-    'vaera': ('וארא', 'פרשת וארא לילדים', ''),
+    'vaera': ('וארא', 'פרשת וארא לילדים', '170 בחודש (מתכנן מילות המפתח, 29.12.2026)'),
+    'bo': ('בא', 'פרשת בא לילדים', 'למדוד לפני אריזה'),
+    'beshalach': ('בשלח', 'פרשת בשלח לילדים', 'למדוד לפני אריזה'),
+    'yitro': ('יתרו', 'פרשת יתרו לילדים', 'למדוד לפני אריזה'),
 }
 
 
@@ -91,14 +96,15 @@ def week_info(week):
 
 # --- גיאומטריית הפריים (משותף ל-build, gate, plan)
 NON_PERSON = {'cat', 'q', 'tzon', 'teiva', 'reeds', 'beer', 'sneh', 'bowl', 'mateh', 'gedi', 'arisa', 'kubiyot', 'lapid', 'choshen', 'baby', 'camel', 'wagon', 'foot', 'sandals',
-              'tzfardea', 'tzfardeim', 'kinim', 'para', 'kivsa', 'sus', 'tanin', 'matot', 'kubiya', 'migdal', 'yad', 'levenim', 'mapa_goshen', 'tanur', 'avak', 'anan', 'barad', 'chita', 'refet', 'shaar'}
+              'tzfardea', 'tzfardeim', 'kinim', 'para', 'kivsa', 'sus', 'tanin', 'matot', 'kubiya', 'migdal', 'yad', 'levenim', 'mapa_goshen', 'tanur', 'avak', 'anan', 'barad', 'chita', 'refet', 'shaar',
+              'chagav', 'arbe', 'etz', 'choshech', 'menora_ktana', 'levana', 'chalon', 'luach', 'mekarer', 'petach', 'matzot', 'maror', 'seder', 'batzek', 'tzrur', 'kelim_kesef', 'makel', 'tik', 'tziur_matza'}
 FEET_MAX = 885   # קו הרצפה המקסימלי (פיקסלים): נשאר רווח של 40+ עד תיבת הכתובית
 TOP_MIN = 16
 
 
 def cast_heights():
     out = {}
-    for name in ('art.js', 'art_vaera.js'):
+    for name in ['art.js'] + sorted(f for f in os.listdir(os.path.dirname(HERE)) if f.startswith('art_') and f.endswith('.js')):
         with open(os.path.join(os.path.dirname(HERE), name), encoding='utf-8') as f:
             out.update({m.group(1): float(m.group(2)) for m in re.finditer(r"\n    (\w+):\s*\{ h: ([\d.]+)", f.read())})
     return out
@@ -262,3 +268,9 @@ def cap_word(t, say):
         if norm(t) == norm(a):
             return t.replace(a, b)
     return t
+
+
+def unquote(x):
+    """מסיר מרכאות של ציטוט מכתוביות (ציטוט מתחלק לכמה כתוביות). גרשיים בתוך מילה (רש"י, ט״ו) נשארים."""
+    import re
+    return re.sub('(?<![א-ת])["“”„״]|["“”„״](?![א-ת])', '', x)

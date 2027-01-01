@@ -1,0 +1,4 @@
+{"duration": 5.9, "engine": "runpod ivrit-ai/whisper-large-v3-turbo-ct2"}
+{"start": 0.0, "end": 1.34, "text": "פרשת בוא לילדים,", "words": [{"word": " פרשת", "start": 0.0, "end": 0.44, "probability": 0.999}, {"word": " בוא", "start": 0.44, "end": 0.72, "probability": 0.936}, {"word": " לילדים,", "start": 0.72, "end": 1.34, "probability": 0.921}]}
+{"start": 1.5, "end": 2.9, "text": "סיפור בהמשכים", "words": [{"word": " סיפור", "start": 1.5, "end": 2.22, "probability": 1.0}, {"word": " בהמשכים", "start": 2.22, "end": 2.9, "probability": 1.0}]}
+{"start": 3.82, "end": 5.9, "text": "מה הראה השם למשה בשמיים?", "words": [{"word": " מה", "start": 3.5, "end": 4.0, "probability": 0.28}, {"word": " הראה", "start": 4.0, "end": 4.4, "probability": 0.999}, {"word": " השם", "start": 4.4, "end": 4.8, "probability": 0.932}, {"word": " למשה", "start": 4.8, "end": 5.3, "probability": 1.0}, {"word": " בשמיים?", "start": 5.3, "end": 5.9, "probability": 0.966}]}

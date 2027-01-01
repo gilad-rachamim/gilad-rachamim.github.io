@@ -1,0 +1,4 @@
+{"duration": 5.34, "engine": "runpod ivrit-ai/whisper-large-v3-turbo-ct2"}
+{"start": 0.0, "end": 1.58, "text": "פרשת בשלח לילדים,", "words": [{"word": " פרשת", "start": 0.0, "end": 0.44, "probability": 0.997}, {"word": " בשלח", "start": 0.44, "end": 0.96, "probability": 0.994}, {"word": " לילדים,", "start": 0.96, "end": 1.58, "probability": 0.999}]}
+{"start": 1.72, "end": 3.26, "text": "סיפור בהמשכים", "words": [{"word": " סיפור", "start": 1.72, "end": 2.52, "probability": 1.0}, {"word": " בהמשכים", "start": 2.52, "end": 3.26, "probability": 0.999}]}
+{"start": 3.98, "end": 5.34, "text": "מאיפה הגיעו התופים?", "words": [{"word": " מאיפה", "start": 3.92, "end": 4.44, "probability": 0.729}, {"word": " הגיעו", "start": 4.44, "end": 4.88, "probability": 1.0}, {"word": " התופים?", "start": 4.88, "end": 5.34, "probability": 0.999}]}

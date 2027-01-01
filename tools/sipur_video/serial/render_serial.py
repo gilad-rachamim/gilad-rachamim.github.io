@@ -29,10 +29,14 @@ def main():
     try:
         _old = json.load(open(os.path.join(a.out, 'build-info.json'), encoding='utf-8'))
         _keep = {k: _old[k] for k in ('sheet_frames', 'sheets') if k in _old}
+        # lint נשמר רק כשהשוטים לא השתנו מאז ה-sheet (אחרת השער ידרוש sheet מחדש)
+        _sig = [(s.get('t0'), s.get('bg'), [(x.get('k'), x.get('x')) for x in s.get('a', [])]) for s in data['shots']]
+        if 'lint' in _old and _old.get('lint_sig') == json.loads(json.dumps(_sig)):
+            _keep.update(lint=_old['lint'], lint_sig=_old['lint_sig'])
     except Exception:
         pass
     with open(os.path.join(a.out, 'build-info.json'), 'w', encoding='utf-8') as f:
-        json.dump({**_keep, 'pre': info['pre'], 'dur': info['dur'], 'end0': info['end0'], 'total': info['total'], 'tokens': info['tokens'], 'srt': info['srt'], 'intro': info['intro'], 'hide': info['hide'], 'table_on_card': bool(data['end'].get('table')),
+        json.dump({**_keep, 'pre': info['pre'], 'dur': info['dur'], 'end0': info['end0'], 'total': info['total'], 'tokens': info['tokens'], 'srt': info['srt'], 'intro': info['intro'], 'outro': info['outro'], 'hide': info['hide'], 'table_on_card': bool(data['end'].get('table')),
                    'shots': [{k: s[k] for k in ('t0', 't1', 'bg', 'at', 'cam', 'dy') if k in s} | {'a': [{q: x[q] for q in ('k', 'x', 'y', 's', 'face') if q in x} for x in s.get('a', [])]} | {'actors': [x['k'] for x in s.get('a', [])]} for s in data['shots']],
                    'caps': data['caps'], 'starts': info['starts']}, f, ensure_ascii=False)
     print('אורך %.1f שניות, %d שוטים' % (info['total'], len(data['shots'])))
@@ -62,13 +66,15 @@ def main():
             for si in sorted(first):
                 sg = segs[first[si]]
                 pick.append((int((sg['t0'] + (sg['t1'] - sg['t0']) * 0.55) * FPS), 'shot'))
-                if any(x.get('emotion') in EMO or x.get('cry') for x in sg.get('a', [])):
-                    lg = segs[last[si]]
-                    pick.append((int((lg['t0'] + (lg['t1'] - lg['t0']) * 0.92) * FPS), 'peak'))
+                lg = segs[last[si]]  # סוף כל שוט: אחרי כניסות ותנועות
+                pick.append((int((lg['t0'] + (lg['t1'] - lg['t0']) * 0.92) * FPS), 'peak'))
+                if any(x.get('from') is not None for x in sg.get('a', [])):
+                    pick.append((int((sg['t0'] + (sg['t1'] - sg['t0']) * 0.15) * FPS), 'move'))
             pick.append((data['frames'] - 20, 'end'))
             pick = sorted(set(pick))
             bi = json.load(open(os.path.join(a.out, 'build-info.json'), encoding='utf-8'))
-            bi['sheet_frames'] = []
+            bi['sheet_frames'] = []; bi['lint'] = page.evaluate('lint()')
+            bi['lint_sig'] = [(s.get('t0'), s.get('bg'), [(x.get('k'), x.get('x')) for x in s.get('a', [])]) for s in data['shots']]
             for old in os.listdir(a.out):
                 if old.startswith(('eye_', 'sheet')):
                     os.remove(os.path.join(a.out, old))
@@ -87,7 +93,7 @@ def main():
                     f.write(base64.b64decode(page.evaluate('a => sheet(a[0], a[1], a[2], a[3])', [[pick[i][0] for i in ids], 2, 960, ids])))
                 bi['sheets'].append({'file': os.path.join(a.out, nm), 'frames': ids})
             json.dump(bi, open(os.path.join(a.out, 'build-info.json'), 'w', encoding='utf-8'), ensure_ascii=False)
-            print('%d פריימים לעין' % len(pick))
+            print('%d פריימים לעין, %d ממצאי קוד' % (len(pick), len(bi['lint'])))
         else:
             wav = os.path.join(a.out, '_mix.wav')
             R.save_wav(wav, R.mix(track, data['shots'], data['wows'], info['end0']))

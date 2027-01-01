@@ -1,0 +1,4 @@
+{"duration": 5.08, "engine": "runpod ivrit-ai/whisper-large-v3-turbo-ct2"}
+{"start": 0.0, "end": 1.58, "text": "פרשת בשלח לילדים,", "words": [{"word": " פרשת", "start": 0.0, "end": 0.44, "probability": 0.997}, {"word": " בשלח", "start": 0.44, "end": 0.94, "probability": 0.992}, {"word": " לילדים,", "start": 0.94, "end": 1.58, "probability": 0.997}]}
+{"start": 1.72, "end": 3.18, "text": "סיפור בהמשכים", "words": [{"word": " סיפור", "start": 1.72, "end": 2.48, "probability": 1.0}, {"word": " בהמשכים", "start": 2.48, "end": 3.18, "probability": 0.998}]}
+{"start": 3.84, "end": 5.08, "text": "מה ירד מהשמיים?", "words": [{"word": " מה", "start": 3.36, "end": 4.0, "probability": 0.168}, {"word": " ירד", "start": 4.0, "end": 4.4, "probability": 0.999}, {"word": " מהשמיים?", "start": 4.4, "end": 5.08, "probability": 0.967}]}

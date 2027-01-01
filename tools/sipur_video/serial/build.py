@@ -1,4 +1,5 @@
 """בונה את data לבמה מתוך: תזמוני מילים + MP3 קיים + מפרט הפרק (scenes). בלי TTS, בלי הקלטה מחדש."""
+import re
 import base64, json, os, sys
 import numpy as np
 from common import *
@@ -20,6 +21,16 @@ def load_intro(spec, n):
     wk = spec['week']; base = os.path.join(HERE, 'intro', '%s-%d' % (wk, n))
     if not spec.get('intro') or not os.path.exists(base + '.json'):
         return None
+    j = json.load(open(base + '.json', encoding='utf-8'))
+    j['mp3'] = base + '.mp3'
+    return j
+
+
+def load_outro(spec, n):
+    """קליפ "שאלה לשולחן השבת" שנאמר על כרטיס הסיום (outro.py), או None כשאין."""
+    if not spec.get('outro'):
+        return None
+    base = os.path.join(HERE, 'intro', 'outro-%s-%d' % (spec['week'], n))
     j = json.load(open(base + '.json', encoding='utf-8'))
     j['mp3'] = base + '.mp3'
     return j
@@ -120,7 +131,9 @@ def build(spec, src, n, vertical=False):
     dur = len(track_v) / SR
     hide = {i for i, t in enumerate(tokens) if norm(t) in {norm(x) for x in spec.get('cap_hide', [])}}
     end0 = pre + dur + 0.6
-    total = end0 + OUT_TAIL
+    outro = load_outro(spec, n)
+    out_at = end0 + 0.3
+    total = max(end0 + OUT_TAIL, out_at + outro['dur'] + 2.0) if outro else end0 + OUT_TAIL
     # עוגני שוטים
     pos, starts = 0, []
     for sh in spec['shots']:
@@ -155,6 +168,9 @@ def build(spec, src, n, vertical=False):
     if intro:
         iv = decode(intro['mp3']); j0 = int(INTRO_LEAD * SR)
         track[j0:j0 + len(iv)] += iv[:len(track) - j0]
+    if outro:
+        ov = decode(outro['mp3']); k0 = int(out_at * SR)
+        track[k0:k0 + len(ov)] += ov[:len(track) - k0]
     track = track[:int(n_f / FPS * SR)]
     hop = SR // FPS
     env = [float(np.sqrt(np.mean(track[i * hop:(i + 1) * hop] ** 2))) if i * hop < len(track) else 0 for i in range(n_f)]
@@ -188,9 +204,17 @@ def build(spec, src, n, vertical=False):
     for a_, b_ in zip(srt, srt[1:]):
         if 0 < b_[0] - a_[1] <= 0.8:
             a_[1] = b_[0]
+    if outro:  # ב-SRT בלבד: על המסך כרטיס הסיום כבר מציג את השאלה
+        srt += [[c['t0'], c['t1'], ' '.join(w['w'] for w in c['words'])] for c in caption_groups(outro['text'].split(), outro['words'], out_at)]
+    # מרכאות של ציטוט לא מוצגות בכתוביות: ציטוט מתחלק לכמה כתוביות ומרכאה בודדת נראית כטעות. גרשיים בתוך מילה (רש"י, ט״ו) נשארים
+    unq = unquote
+    for c in caps:
+        for w in c['words']:
+            w['w'] = unq(w['w'])
+    srt = [[a_, b_, unq(t_)] for a_, b_, t_ in srt]
     srt = srt_times(srt)
     data = {'vertical': vertical, 'fps': FPS, 'frames': n_f, 'shots': seg, 'caps': caps, 'wows': wows, 'env': env, 'fonts': fonts, 'mark': 'hakelim.com',
             'open': {'t1': pre, 'q': co['q'], 'tag': co.get('tag'), 'shot': co['shot']},
             'end': {'t0': end0, 'q': nxt['q'], 'sub': nxt['sub'], 'sub_at': 1.0, 'url': 'hakelim.com/kodesh/sipurim/shavua',
                     'more': 'עוד סיפור לשבת', 'table': spec.get('table_question'), 'next': '%s: %s' % (nxt['q'].split(':')[0], nxt['sub']), 'parents': 'להורים: המקורות באתר'}}
-    return data, track, dict(pre=pre, srt=srt, intro=intro['text'] if intro else None, hide=sorted(hide), dur=dur, end0=end0, total=total, tokens=tokens, words=words, starts=[(i, a) for i, a, _ in starts])
+    return data, track, dict(pre=pre, srt=srt, intro=intro['text'] if intro else None, outro=outro['text'] if outro else None, hide=sorted(hide), dur=dur, end0=end0, total=total, tokens=tokens, words=words, starts=[(i, a) for i, a, _ in starts])

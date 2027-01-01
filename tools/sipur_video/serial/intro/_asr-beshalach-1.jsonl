@@ -1,0 +1,4 @@
+{"duration": 5.08, "engine": "runpod ivrit-ai/whisper-large-v3-turbo-ct2"}
+{"start": 0.0, "end": 1.58, "text": "פרשת בשלח לילדים,", "words": [{"word": " פרשת", "start": 0.0, "end": 0.44, "probability": 0.997}, {"word": " בשלח", "start": 0.44, "end": 0.96, "probability": 0.992}, {"word": " לילדים,", "start": 0.96, "end": 1.58, "probability": 0.999}]}
+{"start": 1.76, "end": 3.18, "text": "סיפור בהמשכים", "words": [{"word": " סיפור", "start": 1.76, "end": 2.48, "probability": 1.0}, {"word": " בהמשכים", "start": 2.48, "end": 3.18, "probability": 1.0}]}
+{"start": 3.94, "end": 5.08, "text": "איך הולכים בחושך?", "words": [{"word": " איך", "start": 3.6, "end": 4.14, "probability": 0.531}, {"word": " הולכים", "start": 4.14, "end": 4.54, "probability": 1.0}, {"word": " בחושך?", "start": 4.54, "end": 5.08, "probability": 0.999}]}

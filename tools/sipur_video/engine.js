@@ -40,7 +40,7 @@
       c.fillStyle = '#8fbf52'; c.fillRect(-160, -90, 320, 90);
     } else for (let i = 0; i < 9; i++) A.ell(c, -130 + (i * 97) % 270, -600 + (i * 61) % 230, 5, 5, '#fff3b0');
     A.P(c, 'M160 -630 L262 -596 L262 22 L160 0 Z', '#a8692f'); A.ell(c, 244, -300, 11, 11, '#f1c232');
-    c.save(); c.translate(-175, -535); c.rotate(0.22); A.rr(c, -15, -52, 30, 104, 12, '#2b1708'); A.rr(c, -11, -48, 22, 96, 9, '#f4f6fa'); A.line(c, [0, -34, 0, 34], '#d9a21b', 6); c.restore();
+    if (!o.nomez) { c.save(); c.translate(-175, -535); c.rotate(0.22); A.rr(c, -15, -52, 30, 104, 12, '#2b1708'); A.rr(c, -11, -48, 22, 96, 9, '#f4f6fa'); A.line(c, [0, -34, 0, 34], '#d9a21b', 6); c.restore(); }
     c.restore();
   }
   function chair(c, o) {
@@ -122,9 +122,14 @@
     const x = (it.from != null ? it.from + (it.x - it.from) * ease(clamp(k * 1.7, 0, 1)) : it.x || 0) * vx;
     const y = (it.y || 0) - (it.hop ? Math.abs(Math.sin(t * 5.2 + (it.x || 0))) * 46 : 0);
     const o = Object.assign({}, it, { x, y, t });
+    if (window.FACES) { const C = A.CAST && A.CAST[it.k], T = c.getTransform(), s = it.s || 1; let p = null;
+      if (C) p = [x, y - 402 * s * C.h, 92 * s * C.h * (C.kid ? 1.14 : 1)];
+      else if (it.k === 'cat') p = [x, y - 95 * s, 75 * s];
+      else if (it.k === 'baby') p = [x - 56 * s, y, 40 * s];
+      if (p) window.FACES.push({ k: it.k, x: T.a * p[0] + T.c * p[1] + T.e, y: T.b * p[0] + T.d * p[1] + T.f, r: p[2] * T.a }); }
     if (A.EXTRA && A.EXTRA[it.k]) return A.EXTRA[it.k](c, o);
     switch (it.k) {
-      case 'baby': return A.baby(c, o);
+      case 'baby': return A.baby(c, Object.assign({ kippa: 1 }, o));
       case 'sandals': return A.sandals(c, o);
       case 'teiva': return A.teiva(c, o);
       case 'reeds': return A.reeds(c, o);
@@ -326,6 +331,26 @@
     D.caps.forEach(cap => { let px = D.vertical ? 98 : (cap.intro ? 120 : 92); const meas = () => { c.font = FONT(px); return cap.words.reduce((a, w) => a + c.measureText(sh(w.w)).width, 0) + px * 0.3 * (cap.words.length - 1); };
       c.letterSpacing = Math.round(px * 0.05) + 'px'; let m = meas(); while (m > W * 0.9 && px > 40) { px -= 4; m = meas(); } worst = Math.max(worst, (m + 28) / W); });
     c.restore(); return worst;
+  };
+  /* בדיקות קוד (31.12): פנים חתוכות או מוסתרות, תינוק בלי ידיים שמחזיקות, יום באמצע לילה */
+  window.lint = () => {
+    const W = cv.width, H = cv.height, off = document.createElement('canvas'); off.width = W; off.height = H;
+    const c = off.getContext('2d'), out = new Set(), night = s => /_layla$/.test(s.bg || '') || s.bg === 'cheder', day = s => /_yom$/.test(s.bg || '');
+    D.shots.forEach((sh, i) => {
+      const where = 'שוט ' + (i + 1) + ' (שנייה ' + sh.t0.toFixed(1) + ', ' + (sh.bg || 'shulchan') + ')';
+      if ((sh.a || []).some(a => a.k === 'baby')) out.add(where + ': תינוק חופשי בסצנה, להשתמש ב-hold="baby"');
+      const p = D.shots[i - 1], q = D.shots[i + 1];
+      if (day(sh) && p && q && night(p) && night(q)) out.add(where + ': רקע יום בין שני שוטי לילה');
+      [0.6, 0.999].forEach(k => {
+        window.FACES = []; scene(c, W, H, sh, k, sh.t0 + (sh.t1 - sh.t0) * k, 0);
+        const F = window.FACES; window.FACES = null;
+        F.forEach((f, a) => {
+          if (f.x - f.r * 0.8 < 0 || f.x + f.r * 0.8 > W || f.y - f.r * 0.8 < 0 || f.y + f.r * 0.8 > H) out.add(where + ': הפנים של ' + f.k + ' נחתכות בשוליים');
+          F.slice(a + 1).forEach(g => { if (Math.hypot(f.x - g.x, f.y - g.y) < (f.r + g.r) * 0.55) out.add(where + ': הפנים של ' + f.k + ' ושל ' + g.k + ' חופפות'); });
+        });
+      });
+    });
+    return [...out];
   };
   window.jpg = n => { window.draw(n); return cv.toDataURL('image/jpeg', 0.92).slice(23); };
 

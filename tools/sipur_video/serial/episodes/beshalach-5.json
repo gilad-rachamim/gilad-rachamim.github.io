@@ -1,0 +1,869 @@
+{
+ "week": "beshalach",
+ "n": 5,
+ "title": "המים המתוקים",
+ "cold_open": {
+  "dur": 3.0,
+  "q": "מה ירד מהשמים?",
+  "tag": "פרשת בשלח · פרק 5",
+  "shot": {
+   "bg": "midbar",
+   "cam": [
+    0,
+    1.2,
+    0,
+    1.4
+   ],
+   "a": [
+    {
+     "k": "man",
+     "x": 0,
+     "y": -20,
+     "w": 1300,
+     "h": 100
+    },
+    {
+     "k": "child",
+     "x": -250,
+     "emotion": "wow",
+     "pose": "cheeks"
+    },
+    {
+     "k": "achot",
+     "x": 250,
+     "emotion": "wow",
+     "pose": "point"
+    }
+   ]
+  }
+ },
+ "intro": true,
+ "table_question": "איזה אוכל הכי טעים לכם?",
+ "recap": "אתמול מצאו מים במדבר, ואי אפשר היה לשתות.",
+ "driving_question": {
+  "text": "מה ירד מהשמים?",
+  "asked_at": "פרק חמישי",
+  "answer_episode": 6,
+  "asked_in": "cold_open"
+ },
+ "riddle_kids": "איך נעשו המים המרים למתוקים?",
+ "wink_adults": "למבוגרים: תלונה היא לפעמים רק רעב. קודם אוכל, אחר כך שיחה.",
+ "hidden": {
+  "k": "cat",
+  "hint": "חפשו את החתול בכל פרק"
+ },
+ "cliffhanger": {
+  "type": "closeup",
+  "from": "מה זה",
+  "teaser_line": "מחר: מה ירד מהשמים?"
+ },
+ "next": {
+  "q": "מחר: מה ירד מהשמים?",
+  "sub": "פרק 6: מתנה כפולה"
+ },
+ "wows": [
+  "משה השליך",
+  "בבוקר הם"
+ ],
+ "thumb": {
+  "title": [
+   "מה",
+   "ירד?"
+  ],
+  "pill": "פרשת בשלח · פרק 5",
+  "free": 1,
+  "shot": {
+   "bg": "midbar",
+   "cam": [
+    0,
+    1.15,
+    0,
+    1.15
+   ],
+   "a": [
+    {
+     "k": "ach",
+     "x": -250,
+     "emotion": "wow",
+     "pose": "open"
+    },
+    {
+     "k": "sal_man",
+     "x": 0
+    },
+    {
+     "k": "q",
+     "x": -40,
+     "y": -320
+    }
+   ]
+  },
+  "lines": [
+   "מה",
+   "ירד?"
+  ]
+ },
+ "shots": [
+  {
+   "at": "פרק חמישי",
+   "bg": "shulchan_yom",
+   "cam": [
+    0,
+    1.05,
+    0,
+    1.18
+   ],
+   "focus": 0,
+   "a": [
+    {
+     "k": "shira",
+     "x": -420,
+     "emotion": "joy",
+     "pose": "wave"
+    },
+    {
+     "k": "yoav",
+     "x": -150,
+     "emotion": "joy",
+     "s": 1.1
+    },
+    {
+     "k": "ima",
+     "x": 420,
+     "emotion": "warm",
+     "pose": "open",
+     "talk": 1
+    }
+   ],
+   "banner": "פרק 5: המים המתוקים"
+  },
+  {
+   "at": "אתמול בני",
+   "bg": "midbar",
+   "cam": [
+    0,
+    1.0,
+    0,
+    1.12
+   ],
+   "focus": 0,
+   "a": [
+    {
+     "k": "maayan",
+     "x": 330,
+     "y": -10
+    },
+    {
+     "k": "moshe",
+     "x": -430,
+     "emotion": "worry",
+     "pose": "chin"
+    },
+    {
+     "k": "ach",
+     "x": -160,
+     "emotion": "worry",
+     "pose": "cheeks"
+    },
+    {
+     "k": "child",
+     "x": 60,
+     "emotion": "cry"
+    }
+   ]
+  },
+  {
+   "at": "המים היו",
+   "bg": "cheder",
+   "cam": [
+    0,
+    1.15,
+    0,
+    1.3
+   ],
+   "focus": 0,
+   "a": [
+    {
+     "k": "ima",
+     "x": -230,
+     "emotion": "warm",
+     "pose": "gesture",
+     "talk": 1,
+     "look": 0.7
+    },
+    {
+     "k": "yoav",
+     "x": 190,
+     "emotion": "worry",
+     "look": -0.6
+    },
+    {
+     "k": "shira",
+     "x": 420,
+     "emotion": "worry",
+     "look": -0.6
+    }
+   ]
+  },
+  {
+   "at": "ולכן קראו",
+   "bg": "midbar",
+   "cam": [
+    0,
+    1.15,
+    0,
+    1.3
+   ],
+   "focus": 0,
+   "a": [
+    {
+     "k": "achot",
+     "x": -250,
+     "emotion": "cry",
+     "pose": "cheeks"
+    },
+    {
+     "k": "maayan",
+     "x": 130,
+     "y": -10
+    },
+    {
+     "k": "cat",
+     "x": 500,
+     "s": 0.6
+    }
+   ]
+  },
+  {
+   "at": "יואב עיקם",
+   "bg": "cheder",
+   "cam": [
+    0,
+    1.3,
+    0,
+    1.5
+   ],
+   "focus": 0,
+   "a": [
+    {
+     "k": "yoav",
+     "x": -120,
+     "emotion": "worry",
+     "pose": "gesture",
+     "s": 1.25,
+     "talk": 1
+    },
+    {
+     "k": "shira",
+     "x": 250,
+     "emotion": "joy",
+     "look": -0.7
+    }
+   ]
+  },
+  {
+   "at": "העם התלונן",
+   "bg": "midbar",
+   "cam": [
+    0,
+    1.05,
+    0,
+    1.2
+   ],
+   "focus": 0,
+   "a": [
+    {
+     "k": "ach",
+     "x": -340,
+     "emotion": "angry",
+     "pose": "hips",
+     "talk": 1,
+     "look": 0.7
+    },
+    {
+     "k": "achot2",
+     "x": -50,
+     "emotion": "worry",
+     "pose": "open"
+    },
+    {
+     "k": "moshe",
+     "x": 310,
+     "emotion": "worry",
+     "pose": "heart",
+     "look": -0.7
+    }
+   ]
+  },
+  {
+   "at": "ומשה צעק",
+   "bg": "midbar",
+   "cam": [
+    0,
+    1.2,
+    0,
+    1.4
+   ],
+   "focus": 0,
+   "a": [
+    {
+     "k": "moshe",
+     "x": 0,
+     "emotion": "worry",
+     "pose": "raise",
+     "talk": 1
+    }
+   ]
+  },
+  {
+   "at": "והשם הראה",
+   "bg": "midbar",
+   "cam": [
+    0,
+    1.1,
+    0,
+    1.3
+   ],
+   "focus": 0,
+   "a": [
+    {
+     "k": "moshe",
+     "x": -220,
+     "emotion": "wow",
+     "pose": "point",
+     "look": 0.8
+    },
+    {
+     "k": "anaf",
+     "x": 190,
+     "y": -90,
+     "s": 1.6
+    },
+    {
+     "k": "reeds",
+     "x": 500,
+     "w": 170,
+     "n": 6
+    }
+   ]
+  },
+  {
+   "at": "משה השליך",
+   "bg": "midbar",
+   "cam": [
+    0,
+    1.05,
+    0,
+    1.18
+   ],
+   "focus": 0,
+   "a": [
+    {
+     "k": "moshe",
+     "x": -340,
+     "emotion": "joy",
+     "pose": "reach",
+     "look": 0.8
+    },
+    {
+     "k": "maayan",
+     "x": 230,
+     "y": -10
+    },
+    {
+     "k": "anaf",
+     "x": 200,
+     "y": -45,
+     "s": 1.2
+    }
+   ]
+  },
+  {
+   "at": "והמים נעשו",
+   "bg": "midbar",
+   "cam": [
+    0,
+    1.05,
+    0,
+    1.2
+   ],
+   "focus": 0,
+   "a": [
+    {
+     "k": "ach",
+     "x": -430,
+     "emotion": "joy",
+     "pose": "hold",
+     "hold": "cup"
+    },
+    {
+     "k": "achot",
+     "x": -180,
+     "emotion": "joy",
+     "pose": "raise"
+    },
+    {
+     "k": "maayan",
+     "x": 200,
+     "y": -10
+    },
+    {
+     "k": "child",
+     "x": 520,
+     "emotion": "joy",
+     "pose": "raise"
+    }
+   ]
+  },
+  {
+   "at": "עץ הפך",
+   "bg": "cheder",
+   "cam": [
+    0,
+    1.2,
+    0,
+    1.4
+   ],
+   "focus": 0,
+   "a": [
+    {
+     "k": "shira",
+     "x": -140,
+     "emotion": "wow",
+     "pose": "raise",
+     "s": 1.2,
+     "talk": 1
+    },
+    {
+     "k": "ima",
+     "x": 270,
+     "emotion": "joy",
+     "look": -0.7
+    }
+   ]
+  },
+  {
+   "at": "כשהשם עוזר",
+   "bg": "cheder",
+   "cam": [
+    0,
+    1.2,
+    0,
+    1.4
+   ],
+   "focus": 0,
+   "a": [
+    {
+     "k": "ima",
+     "x": -170,
+     "emotion": "warm",
+     "pose": "heart",
+     "talk": 1,
+     "look": 0.6
+    },
+    {
+     "k": "yoav",
+     "x": 200,
+     "emotion": "pray",
+     "pose": "heart",
+     "s": 1.1,
+     "look": -0.6
+    }
+   ]
+  },
+  {
+   "at": "אחר כך",
+   "bg": "sade",
+   "cam": [
+    0,
+    1.0,
+    0,
+    1.1
+   ],
+   "focus": 0,
+   "a": [
+    {
+     "k": "moshe",
+     "x": -440,
+     "emotion": "joy",
+     "pose": "point"
+    },
+    {
+     "k": "ach",
+     "x": -170,
+     "emotion": "joy"
+    },
+    {
+     "k": "achot",
+     "x": 80,
+     "emotion": "joy",
+     "pose": "open"
+    },
+    {
+     "k": "child",
+     "x": 300,
+     "emotion": "joy",
+     "pose": "wave"
+    },
+    {
+     "k": "camel",
+     "x": 570,
+     "s": 0.95
+    }
+   ]
+  },
+  {
+   "at": "היו שם",
+   "bg": "sade",
+   "cam": [
+    0,
+    1.0,
+    0,
+    1.1
+   ],
+   "focus": 0,
+   "a": [
+    {
+     "k": "maayan",
+     "x": -550,
+     "y": -90,
+     "s": 0.3
+    },
+    {
+     "k": "maayan",
+     "x": -330,
+     "y": -90,
+     "s": 0.3
+    },
+    {
+     "k": "maayan",
+     "x": -110,
+     "y": -90,
+     "s": 0.3
+    },
+    {
+     "k": "maayan",
+     "x": 110,
+     "y": -90,
+     "s": 0.3
+    },
+    {
+     "k": "maayan",
+     "x": 330,
+     "y": -90,
+     "s": 0.3
+    },
+    {
+     "k": "maayan",
+     "x": 550,
+     "y": -90,
+     "s": 0.3
+    },
+    {
+     "k": "maayan",
+     "x": -550,
+     "y": -10,
+     "s": 0.3
+    },
+    {
+     "k": "maayan",
+     "x": -330,
+     "y": -10,
+     "s": 0.3
+    },
+    {
+     "k": "maayan",
+     "x": -110,
+     "y": -10,
+     "s": 0.3
+    },
+    {
+     "k": "maayan",
+     "x": 110,
+     "y": -10,
+     "s": 0.3
+    },
+    {
+     "k": "maayan",
+     "x": 330,
+     "y": -10,
+     "s": 0.3
+    },
+    {
+     "k": "maayan",
+     "x": 550,
+     "y": -10,
+     "s": 0.3
+    },
+    {
+     "k": "ohalim",
+     "x": 0,
+     "y": -190,
+     "s": 0.5
+    }
+   ]
+  },
+  {
+   "at": "שירה ספרה",
+   "bg": "cheder",
+   "cam": [
+    0,
+    1.15,
+    0,
+    1.3
+   ],
+   "focus": 0,
+   "a": [
+    {
+     "k": "shira",
+     "x": -240,
+     "emotion": "joy",
+     "pose": "raise",
+     "s": 1.2
+    },
+    {
+     "k": "yad",
+     "x": 130,
+     "y": -130,
+     "n": 5,
+     "s": 0.85,
+     "col": "#e8697d",
+     "bubble": 1
+    },
+    {
+     "k": "yoav",
+     "x": 430,
+     "emotion": "joy",
+     "look": -0.6
+    }
+   ]
+  },
+  {
+   "at": "ואז המשיכו",
+   "bg": "midbar",
+   "cam": [
+    0,
+    1.05,
+    0,
+    1.2
+   ],
+   "focus": 0,
+   "a": [
+    {
+     "k": "ach",
+     "x": -330,
+     "emotion": "worry",
+     "pose": "reach"
+    },
+    {
+     "k": "pot",
+     "x": -30,
+     "y": -10,
+     "s": 1.8
+    },
+    {
+     "k": "achot3",
+     "x": 300,
+     "emotion": "worry",
+     "pose": "chin"
+    },
+    {
+     "k": "cat",
+     "x": 540,
+     "s": 0.6
+    }
+   ]
+  },
+  {
+   "at": "הבטן קרקרה",
+   "bg": "midbar",
+   "cam": [
+    0,
+    1.15,
+    0,
+    1.35
+   ],
+   "focus": 0,
+   "a": [
+    {
+     "k": "child",
+     "x": -230,
+     "emotion": "cry",
+     "pose": "hold",
+     "s": 1.15
+    },
+    {
+     "k": "ach2",
+     "x": 70,
+     "emotion": "angry",
+     "pose": "hips",
+     "talk": 1
+    },
+    {
+     "k": "achot6",
+     "x": 340,
+     "emotion": "worry",
+     "pose": "hold"
+    }
+   ]
+  },
+  {
+   "at": "והשם אמר",
+   "bg": "midbar",
+   "cam": [
+    0,
+    1.15,
+    0,
+    1.3
+   ],
+   "focus": 0,
+   "a": [
+    {
+     "k": "moshe",
+     "x": -40,
+     "emotion": "wow",
+     "pose": "open"
+    },
+    {
+     "k": "cat",
+     "x": 420,
+     "s": 0.6
+    }
+   ]
+  },
+  {
+   "at": "לחם מהשמים",
+   "bg": "cheder",
+   "cam": [
+    0,
+    1.25,
+    0,
+    1.45
+   ],
+   "focus": 0,
+   "a": [
+    {
+     "k": "yoav",
+     "x": -130,
+     "emotion": "wow",
+     "pose": "raise",
+     "s": 1.2,
+     "talk": 1
+    },
+    {
+     "k": "shira",
+     "x": 240,
+     "emotion": "wow",
+     "pose": "cheeks",
+     "look": -0.6
+    }
+   ]
+  },
+  {
+   "at": "אמא צחקה",
+   "bg": "cheder",
+   "cam": [
+    0,
+    1.1,
+    0,
+    1.25
+   ],
+   "focus": 0,
+   "a": [
+    {
+     "k": "arisa",
+     "x": 250
+    },
+    {
+     "k": "ima",
+     "x": -110,
+     "emotion": "joy",
+     "talk": 0,
+     "hold": "baby",
+     "babyAwake": 1
+    }
+   ]
+  },
+  {
+   "at": "בבוקר הם",
+   "bg": "midbar",
+   "cam": [
+    0,
+    1.0,
+    0,
+    1.12
+   ],
+   "focus": 0,
+   "a": [
+    {
+     "k": "ohalim",
+     "x": 0,
+     "y": -40,
+     "s": 0.75
+    },
+    {
+     "k": "man",
+     "x": 0,
+     "y": -10,
+     "w": 1400,
+     "h": 80
+    },
+    {
+     "k": "achot",
+     "x": -270,
+     "emotion": "wow",
+     "pose": "cheeks"
+    },
+    {
+     "k": "child",
+     "x": 90,
+     "emotion": "wow",
+     "pose": "point"
+    },
+    {
+     "k": "ach",
+     "x": 420,
+     "emotion": "wow",
+     "pose": "open"
+    }
+   ]
+  },
+  {
+   "at": "מה זה",
+   "bg": "midbar",
+   "cam": [
+    0,
+    1.72,
+    0,
+    1.9
+   ],
+   "focus": 0,
+   "a": [
+    {
+     "k": "man",
+     "x": 0,
+     "y": -120,
+     "w": 700,
+     "h": 160,
+     "n": 60
+    },
+    {
+     "k": "child",
+     "x": -190,
+     "emotion": "wow",
+     "pose": "chin",
+     "s": 1.15
+    },
+    {
+     "k": "efraim",
+     "x": 190,
+     "emotion": "wow",
+     "pose": "cheeks",
+     "s": 1.15,
+     "face": -1
+    }
+   ]
+  }
+ ],
+ "outro": "ושאלה לשולחן השבת: איזה אוכל הכי טעים לכם?"
+}
