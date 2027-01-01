@@ -3447,6 +3447,7 @@ function ny27Send() {
     try {
       var m = ny27Mail_(o.name, o.slug); m.to = o.to;
       cell.setValue(addNote_(old, NY27_TAG));   // מסמנים לפני השליחה: עדיף לפספס אחד מאשר לשלוח פעמיים
+      SpreadsheetApp.flush();
       sesSend_(m);
       sesCount_();
       n++; fail = 0;
