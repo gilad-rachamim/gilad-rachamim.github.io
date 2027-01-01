@@ -1,0 +1,21 @@
+{
+ "page": "/kodesh/shabat/pt/",
+ "inherit": false,
+ "steps": [
+  {
+   "select": "#sb-place",
+   "value": "haifa"
+  }
+ ],
+ "expect": {
+  "selector": "#sb-res .sb-st",
+  "matches": "^Haifa · Shabat,"
+ },
+ "mock": [
+  {
+   "url": "*i.ytimg.com/*",
+   "body": "",
+   "content_type": "image/jpeg"
+  }
+ ]
+}

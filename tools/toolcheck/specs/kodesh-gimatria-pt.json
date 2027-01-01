@@ -1,0 +1,29 @@
+{
+ "page": "/kodesh/gimatria/pt/",
+ "steps": [
+  {
+   "fill": "#gm-n",
+   "value": "26"
+  },
+  {
+   "fill": "#gm-t",
+   "value": "שלום"
+  }
+ ],
+ "expect": {
+  "selector": "#gm-b",
+  "contains": "376"
+ },
+ "inherit": false,
+ "heavy": [
+  {
+   "block": "*kodesh-tanach.txt*",
+   "error": {
+    "selector": ".gm-load",
+    "matches": "Não foi possível carregar o Tanakh",
+    "matches_pt": "Não foi possível carregar o Tanakh"
+   },
+   "within": 60
+  }
+ ]
+}

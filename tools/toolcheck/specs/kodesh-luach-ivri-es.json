@@ -1,0 +1,21 @@
+{
+ "page": "/kodesh/luach-ivri/es/",
+ "steps": [
+  {
+   "select": "#li-month",
+   "value": "3"
+  }
+ ],
+ "expect": {
+  "selector": "#li-grid [data-d$='-04-15']",
+  "matches": "\\d\\d"
+ },
+ "mock": [
+  {
+   "url": "*i.ytimg.com/*",
+   "body": "",
+   "content_type": "image/jpeg"
+  }
+ ],
+ "inherit": false
+}

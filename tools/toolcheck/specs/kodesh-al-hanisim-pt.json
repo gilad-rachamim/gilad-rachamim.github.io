@@ -1,0 +1,17 @@
+{
+ "page": "/kodesh/al-hanisim/pt/",
+ "inherit": false,
+ "steps": [
+  {
+   "click": "[data-set-hol=\"pu\"]"
+  },
+  {
+   "click": "#hn-eve"
+  }
+ ],
+ "expect": {
+  "selector": "#hn-date",
+  "matches": "Dia .+ em .+\\(após o pôr do sol\\)"
+ },
+ "query": "?d=2026-12-05"
+}

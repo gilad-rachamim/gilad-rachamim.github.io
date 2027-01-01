@@ -1,0 +1,13 @@
+{
+ "page": "/kodesh/birkat-hamazon/ashkenaz/pt/",
+ "inherit": false,
+ "steps": [
+  {
+   "click": "#kr-dark"
+  }
+ ],
+ "expect": {
+  "selector": "#kr-dark[aria-label=\"Fundo claro\"]",
+  "matches": "☀️"
+ }
+}

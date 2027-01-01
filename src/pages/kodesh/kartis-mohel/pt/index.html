@@ -1,0 +1,115 @@
+<!--meta {
+ "site": "kodesh",
+ "nav": "mohalim",
+ "lang": "pt",
+ "crumb_root": "Ferramentas judaicas",
+ "tool": "kartis_mohel_pt",
+ "title": "Cartão de visita digital gratuito para mohel: crie agora",
+ "description": "Cartão de visita digital para mohel com botões de salvar contato, WhatsApp e ligar, e imagem QR. Informe seus dados e crie grátis, sem cadastro.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><style>.km{margin-top:1rem;padding:1.6rem 1.2rem 1.2rem;border:1px solid var(--gold-soft);border-radius:22px;background:linear-gradient(170deg,rgba(212,176,98,.16),rgba(212,176,98,.03) 60%);text-align:center}.km .bsd{display:block;text-align:right;color:var(--gold);font-size:.85rem}.km-ph{width:112px;height:112px;border-radius:50%;object-fit:cover;border:2px solid var(--gold);display:block;margin:.2rem auto .6rem;background:#fff}.km h2{font-family:var(--serif);color:var(--cream);font-size:clamp(1.8rem,7.5vw,2.4rem);line-height:1.2}.km-sm{color:var(--gold);font-size:1.15rem;margin-top:.25rem}.km-area{color:var(--body);margin-top:.35rem}.km-nus{display:flex;flex-wrap:wrap;justify-content:center;gap:.35rem;margin-top:.7rem}.km-nus span{border:1px solid var(--gold-soft);border-radius:99px;padding:.15rem .7rem;font-size:.9rem;color:var(--parchment)}.km-note{margin-top:.9rem;color:var(--parchment);font-family:var(--serif);font-size:1.12rem}.km-btns{display:grid;grid-template-columns:1fr 1fr;gap:.55rem;margin-top:1.2rem}.km-btns .btn{justify-content:center;font-size:1rem}.km-btns .km-wide{grid-column:1/-1}.km-share{display:inline-block;margin-top:.8rem;background:none;border:0;color:var(--gold);font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}body.km-view #fb,body.km-view .k-hero{display:none}.km-credit{margin-top:1.3rem;color:var(--muted);font-size:.8rem}.km-credit a{color:var(--muted);text-decoration:underline;text-decoration-color:rgba(212,176,98,.45);text-underline-offset:3px}fieldset.field{border:0;padding:0;margin-inline:0}fieldset.field legend{font-weight:700;color:var(--cream);margin-bottom:.4rem}.km-checks{display:flex;flex-wrap:wrap;gap:.4rem .9rem}.km-checks label{display:flex;align-items:center;gap:.35rem;font-weight:400;color:var(--body)}.km-row{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}#km-link{direction:ltr;font-size:.85rem}#km-canvas{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line);margin-top:1rem;background:#000}#km-photo-clear{margin-top:.4rem}.km-h{font-family:var(--serif);color:var(--cream);font-size:1.3rem;margin-top:1.8rem}#kc-print{display:none}@media print{@page{size:A5;margin:0}body>*:not(#kc-print){display:none!important}#kc-print{display:block}#kc-print img{width:100%;height:auto;display:block}}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Como um mohel recebe um cartão de visita digital?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Preencha seus dados e toque em \\\"Criar meu cartão\\\". Você recebe um link na hora.\"}}, {\"@type\": \"Question\", \"name\": \"Os pais podem me salvar nos contatos?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim, com um toque no cartão.\"}}, {\"@type\": \"Question\", \"name\": \"Existe uma versão para imprimir?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. Uma imagem com QR code, em página A5 ou para o seu status e WhatsApp.\"}}, {\"@type\": \"Question\", \"name\": \"Os dados são guardados?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Com o link curto, o cartão fica guardado somente para que o link possa abri-lo, e você pode pedir para excluí-lo. Também há um link longo, sem nada guardado.\"}}, {\"@type\": \"Question\", \"name\": \"Posso imprimir o cartão?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. Escolha o tamanho \\\"Página A5\\\" para imprimir, com um QR code que leva ao cartão.\"}}, {\"@type\": \"Question\", \"name\": \"Esta página é grátis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. Tudo aqui é grátis, sem cadastro e sem anúncios.\"}}]}</script>",
+ "foot": "<script src=\"/assets/vendor/qrcodejs/qrcode-1.0.0.min.js\" defer></script><script src=\"/assets/kcard-pt.js\" defer></script><script src=\"/assets/kartis-mohel-pt.js\" defer></script>",
+ "og_title": "Cartão de visita digital para mohel – grátis, em um minuto",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Ferramentas para mohelim",
+   "/kodesh/mohalim/pt/"
+  ],
+  [
+   "Cartão de visita para mohel",
+   null
+  ]
+ ]
+} -->
+<div id="km-build">
+<header class="k-hero">
+  <h1>Cartão de visita digital para mohel</h1>
+  <p class="sub">Preencha uma vez e tenha seu próprio cartão: os pais tocam para salvar você nos contatos, mandam mensagem pelo WhatsApp ou ligam. Há também uma imagem com QR code para imprimir e colocar no seu status, caso você não tenha site.</p>
+</header>
+<div class="tool">
+  <form class="k-form lead-form" id="km-form" novalidate>
+    <div class="field"><label for="km-name">Nome</label><input id="km-name" name="name" type="text" required maxlength="50" placeholder="Por exemplo: Moshe Cohen"></div>
+    <div class="field"><label for="km-smicha">Certificação</label><input id="km-smicha" name="smicha" type="text" maxlength="70" value="מוהל מוסמך" placeholder="Mohel certificado"></div>
+    <div class="km-row">
+      <div class="field"><label for="km-phone">Telefone (também para WhatsApp)</label><input id="km-phone" name="phone" type="tel" inputmode="tel" required maxlength="20" placeholder="050-0000000" dir="ltr" style="text-align:right"></div>
+      <div class="field"><label for="km-area">Cidade ou região</label><input id="km-area" name="area" type="text" maxlength="50" placeholder="Região de Jerusalém"></div>
+    </div>
+    <fieldset class="field"><legend>Nusachot (ritos de oração) <span class="opt">(opcional)</span></legend>
+      <div class="km-checks">
+        <label><input type="checkbox" name="nusach" value="נוסח ספרדי"> Sefardi</label>
+        <label><input type="checkbox" name="nusach" value="נוסח עדות המזרח"> Edot HaMizrach</label>
+        <label><input type="checkbox" name="nusach" value="נוסח אשכנזי"> Asquenazi</label>
+        <label><input type="checkbox" name="nusach" value="נוסח תימני"> Iemenita</label>
+        <label><input type="checkbox" name="nusach" value="נוסח חב״ד"> Chabad</label>
+      </div>
+    </fieldset>
+    <div class="field"><label for="km-note">Linha pessoal <span class="opt">(opcional)</span></label><input id="km-note" name="note" type="text" maxlength="90" placeholder="Uma brit com alegria, amor e calma"></div>
+    <div class="field"><label for="km-photo">Foto ou logotipo <span class="opt">(opcional)</span></label><input id="km-photo" type="file" accept="image/*"><button class="btn btn-line btn-sm" type="button" id="km-photo-clear" hidden>Remover foto</button></div>
+    <button class="btn btn-gold btn-block" type="submit">Criar meu cartão</button>
+    <p class="privacy">Você recebe um link curto: eu guardo o cartão somente para que o link possa abri-lo, e você pode pedir para excluí-lo a qualquer momento. Prefere não guardar nada? Também há um link longo, com os dados dentro dele.</p>
+    <div class="res" id="km-ready" hidden>
+      <h3>Seu cartão está pronto!</h3>
+      <div class="field"><input id="km-link" type="text" readonly aria-label="Link do cartão"></div>
+      <div class="share-row"><button class="btn btn-gold btn-sm" type="button" id="km-copy">Copiar link</button><a class="btn btn-line btn-sm" id="km-wa" href="#" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar pelo WhatsApp</a><a class="btn btn-line btn-sm" id="km-open" href="#">Abrir o cartão</a></div>
+      <p class="note" id="km-kind"></p>
+      <button class="km-share" type="button" id="km-long">Prefere um link longo, sem que eu guarde nada?</button>
+      <p class="note">Dica: coloque o link no perfil do WhatsApp, na assinatura e no status. Dados alterados = novo link.</p>
+    </div>
+    <h2 class="km-h">Como o cartão vai aparecer em um celular</h2>
+  </form>
+</div>
+</div>
+<div class="tool"><div id="km-card" hidden></div>
+  <p id="km-mine" class="disclaimer" hidden><a class="gold" href="/kodesh/kartis-mohel/?utm_source=kartis_mohel&amp;utm_medium=card">Você também é mohel? Crie um cartão como este, de graça ←</a></p>
+</div>
+<div class="tool" id="km-img">
+  <h2 class="km-h">Imagem do cartão com QR code, para impressão e WhatsApp</h2>
+  <p>Sem site? Envie a imagem pelo WhatsApp, publique no seu status ou imprima. Ao escanear o código, o cartão é aberto.</p>
+  <form class="k-form" id="km-imgform" novalidate>
+    <div class="km-row">
+      <div class="field"><label for="km-theme">Design</label><select id="km-theme" name="theme"><option value="night">Azul e dourado</option><option value="black">Preto e dourado</option><option value="parch">Pergaminho</option><option value="paper">Branco limpo (economiza tinta)</option><option value="sky">Azul claro</option></select></div>
+      <div class="field"><label for="km-size">Tamanho</label><select id="km-size" name="size"><option value="story">Status (retrato)</option><option value="square">Quadrado (para WhatsApp)</option><option value="a5">Página A5 para imprimir</option></select></div>
+    </div>
+  </form>
+  <canvas id="km-canvas" width="1080" height="1080" role="img" aria-label="Prévia da imagem do cartão"></canvas>
+  <div class="share-row">
+    <button class="btn btn-gold btn-sm" type="button" id="km-share"><svg class="ic"><use href="#wa"/></svg> Compartilhar como imagem</button>
+    <button class="btn btn-line btn-sm" type="button" id="km-dl">Salvar imagem</button>
+    <button class="btn btn-line btn-sm" type="button" id="km-print">Imprimir</button>
+  </div>
+  <p class="ios-tip" id="km-tip" hidden>A imagem foi salva no seu celular.</p>
+  <p class="disclaimer">Antes de imprimir, escaneie o código com seu celular e confirme que ele abre o cartão. Sua foto não é colocada dentro do código, então ele continua fácil de escanear.</p>
+  <p class="disclaimer">Parte de <a class="gold" href="/kodesh/mohalim/pt/">Ferramentas para mohalim</a>. Falta algo no cartão? <a class="gold" href="/kelim/bakasha/pt/">Me conte</a>.</p>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Cartão de visita digital gratuito para mohelim</h2>
+  <p>Preencha seu nome, certificação, telefone, região e nusach, e depois acrescente uma linha pessoal e uma foto ou logotipo. Você recebe seu próprio cartão: os pais tocam para salvar você nos contatos, mandam mensagem pelo WhatsApp ou ligam.</p>
+  <h3>Imagem com QR code</h3>
+  <p>Sem site? Uma imagem de cartão com QR code para o seu status, WhatsApp ou impressão em página A5. Ao escanear o código, o cartão é aberto. Cinco designs.</p>
+  <p>Dica: coloque o link no perfil do WhatsApp, na assinatura e no status. Mais para mohelim: <a class="gold" href="/kodesh/tofes-brit/pt/">Formulário de dados do brit</a> e um <a class="gold" href="/kodesh/hachlama/pt/">Mensagens de recuperação para os pais</a>.</p>
+  <h3>O que os pais veem</h3>
+  <p>Nome, certificação, região, nusach e uma linha pessoal. Além de botões para ligar, mandar mensagem pelo WhatsApp e salvar você nos contatos com um toque. Assim, os pais que receberam o cartão de um amigo conseguem encontrar você até meses depois.</p>
+  <h3>Link ou imagem</h3>
+  <p>O link serve para assinaturas, biografias e mensagens. A imagem com QR code serve para status, grupos e impressão em página A5 para deixar na sinagoga. Escolha um de cinco designs e um tamanho: status, quadrado ou página para imprimir.</p>
+  <h3>Atualizando os dados</h3>
+  <p>Mudou algum dado? Preencha o formulário de novo e crie um novo cartão. Se preferir não guardar seus dados no servidor, você pode escolher um link longo com todos os dados escritos dentro dele. O cartão funciona em qualquer celular, sem precisar de aplicativo.</p>
+  <h3>Por que é gratuita?</h3>
+  <p>As ferramentas do Klei Kodesh são feitas como um ato de chéssed (bondade), para rabinos, gabaim, sinagogas e toda a família: sem pagamento, sem anúncios e sem cadastro. Se quiser ajudar, envie esta página para alguém que possa se beneficiar.</p>
+  <h3>O que o cartão deve conter</h3>
+  <p>Nome completo, telefone e WhatsApp com um toque, região de atendimento e certificação. Os pais salvam o cartão nos contatos com um toque e podem repassá-lo a amigos que procuram um mohel. Para o formulário de dados da brit: <a class="gold" href="/kodesh/tofes-brit/pt/">Formulário de dados do brit</a>.</p>
+  <h3>Atualize sem reimprimir</h3>
+  <p>Novo número ou nova região? Crie um cartão atualizado em um minuto e troque o link no seu perfil, na assinatura e no status. Sem reimprimir um monte de cartões e sem esperar a gráfica.</p>
+  <h3>Como os pais encontram um mohel</h3><p>A maioria dos pais encontra um mohel por recomendação de amigos, familiares ou da sinagoga. Quando pais satisfeitos repassam um cartão digital, e não apenas um número de telefone, quem recebe vê imediatamente o nome, a região e o nusach, e salva os dados com um toque. Assim, a recomendação não se perde entre as mensagens.</p><h3>Ideias para sua linha pessoal</h3><p>A linha pessoal é o lugar para dizer em uma frase o que mais importa que os pais saibam. Por exemplo: sua disponibilidade para dúvidas antes e depois da brit, as regiões que você atende ou os idiomas que fala com as famílias. Seja breve e acolhedor, e deixe os detalhes mais longos para a conversa com os pais.</p><h3>Foto ou logotipo</h3><p>Uma foto nítida do seu rosto, com fundo liso, ajuda os pais a reconhecer você quando chegar à brit. Se preferir não usar foto, você pode enviar um logotipo ou deixar o cartão sem imagem. De qualquer forma, confira como o cartão aparece em um celular antes de enviar.</p><h3>Um cartão impresso na sinagoga</h3><p>Você pode imprimir a imagem com o QR code em uma página A5 e deixá-la na sinagoga, na seção das mulheres ou em uma loja de artigos para bebês do bairro, com a permissão deles. Os pais escaneiam o código com o celular e vão direto ao cartão, sem digitar nenhum número.</p>
+  <h3>Enviando o cartão depois da brit</h3><p>Depois da brit, muitos pais querem agradecer e recomendar você a amigos. Envie a eles o link do seu cartão junto com uma mensagem de mazal tov. Assim, eles têm algo prático para repassar, e os amigos que esperam um bebê recebem seus dados com clareza, com telefone e região, em um toque.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Perguntas e respostas</h2>
+  <details><summary>Como um mohel recebe um cartão de visita digital?</summary><p>Preencha seus dados e toque em "Criar meu cartão". Você recebe um link na hora.</p></details>
+  <details><summary>Os pais podem me salvar nos contatos?</summary><p>Sim, com um toque no cartão.</p></details>
+  <details><summary>Existe uma versão para imprimir?</summary><p>Sim. Uma imagem com QR code, em página A5 ou para o seu status e WhatsApp.</p></details>
+  <details><summary>Os dados são guardados?</summary><p>Com o link curto, o cartão fica guardado somente para que o link possa abri-lo, e você pode pedir para excluí-lo. Também há um link longo, sem nada guardado.</p></details>
+  <details><summary>Posso imprimir o cartão?</summary><p>Sim. Escolha o tamanho "Página A5" para imprimir, com um QR code que leva ao cartão.</p></details>
+  <details><summary>Esta página é grátis?</summary><p>Sim. Tudo aqui é grátis, sem cadastro e sem anúncios.</p></details>
+</section>
+<!--/seo-txt-->

@@ -1,0 +1,86 @@
+<!--meta {
+ "site": "kodesh",
+ "nav": "rabanim",
+ "lang": "pt",
+ "crumb_root": "Ferramentas judaicas",
+ "tool": "psak_pt",
+ "title": "Resumo de halachá com fontes: preencha o modelo",
+ "description": "Resumo de halachá: pergunta, fontes, opiniões, decisão prática e notas. Preencha no celular e gere uma página para imprimir ou enviar. Comece agora.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/daf-print.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Como resumo um tema de Halachá?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Pergunta, fontes, opiniões e decisão prática. O modelo organiza tudo em uma página.\"}}, {\"@type\": \"Question\", \"name\": \"Posso imprimir?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim, imprima ou salve como PDF.\"}}, {\"@type\": \"Question\", \"name\": \"A ferramenta emite decisões halachicas?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Não. É um modelo para organizar o seu estudo. Para questões práticas, pergunte ao seu rabino.\"}}, {\"@type\": \"Question\", \"name\": \"O resumo fica salvo?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim, no seu celular.\"}}, {\"@type\": \"Question\", \"name\": \"Como resumo um tema halájico?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Escreva a pergunta, organize as fontes em ordem, apresente as opiniões e, por fim, escreva qual é a decisão prática e o que continua em aberto. O modelo da página transforma isso em uma página com design.\"}}, {\"@type\": \"Question\", \"name\": \"Esta página é grátis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. Tudo aqui é grátis, sem cadastro e sem anúncios.\"}}]}</script>",
+ "foot": "<script src=\"/assets/daf-print-pt.js\" defer></script>",
+ "og_title": "Da fonte à halachá – modelo de resumo",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Da fonte à halachá",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero no-print">
+  <h1>Da fonte à halachá: um modelo para resumir um tema de halachá</h1>
+  <p class="sub">Um modelo organizado para resumir um tema: a pergunta, as fontes, as opiniões e a decisão prática. Preencha e gere uma página organizada para um shiur, para revisar para uma prova ou para enviar.</p>
+</header>
+<div class="tool no-print">
+  <form class="k-form" data-key="kodesh-psak" novalidate>
+    <div class="field"><label for="ps-title">Tema</label><input id="ps-title" name="title" data-out="title" type="text" maxlength="80" placeholder="A berachá das velas de Shabat: antes de acender ou depois?"></div>
+    <div class="field"><label for="ps-q">A pergunta</label><textarea id="ps-q" name="q" data-out="q" rows="2" placeholder="Para todas as mitzvot, a berachá é recitada antes de cumpri-las. Mas, com as velas de Shabat, se ela recitar a berachá antes de acender, ela já não terá aceitado o Shabat?"></textarea></div>
+    <div class="field"><label for="ps-src">Fontes, uma linha por fonte</label><textarea id="ps-src" name="src" data-out="src" data-lines="list" rows="4" placeholder="Pessachim 7b – Para todas as mitzvot, recita-se a berachá antes de cumpri-las
+Rema Orach Chaim 263:5 – Ela acende, cobre os olhos e recita a berachá"></textarea>
+      <p class="mk-ex">Quer o texto completo das fontes? <a class="gold" href="/kodesh/mekorot/pt/">Folha de fontes para shiur</a> busca no Sefaria.</p></div>
+    <div class="field"><label for="ps-shitot">Opiniões, uma linha por opinião</label><textarea id="ps-shitot" name="shitot" data-out="shitot" data-lines="list" rows="4" placeholder="Opinião A: Ela recita a berachá e depois acende, porque acender não é considerado aceitar o Shabat
+Opinião B (o Rema): Ela acende, cobre os olhos e recita a berachá"></textarea></div>
+    <div class="field"><label for="ps-psak">Na prática</label><textarea id="ps-psak" name="psak" data-out="psak" rows="3" placeholder="O costume ashkenazi comum segue o Rema. Entre os sefaradim, muitos têm o costume de recitar a berachá antes de acender. Cada pessoa deve seguir o costume da sua família."></textarea></div>
+    <div class="field"><label for="ps-notes">Notas e dúvidas em aberto <span class="opt">(opcional)</span></label><textarea id="ps-notes" name="notes" data-out="notes" rows="2"></textarea></div>
+    <div class="dp-row">
+      <div class="field"><label for="ps-sig">Assinatura <span class="opt">(opcional)</span></label><input id="ps-sig" name="sig" data-out="sig" type="text" maxlength="60" placeholder="Resumo: Moshe Cohen · Kollel da noite"></div>
+      <div class="field"><label for="ps-theme">Design</label><select id="ps-theme" name="theme"><option value="klaf">Pergaminho e dourado</option><option value="kachol">Azul</option><option value="zayit">Verde-oliva</option><option value="lavan">Branco (economiza tinta)</option></select></div>
+    </div>
+  </form>
+  <div class="share-row">
+    <button class="btn btn-gold btn-sm" type="button" id="dp-print">Imprimir / salvar como PDF</button>
+    <button class="btn btn-line btn-sm" type="button" id="dp-wa"><svg class="ic"><use href="#wa"/></svg> Enviar pelo WhatsApp</button>
+    <button class="btn btn-line btn-sm" type="button" id="dp-copy">Copiar como texto</button>
+  </div>
+</div>
+<div id="dp-sheet" class="dp-sheet" dir="rtl">
+  <div class="dp-head"><span class="bsd">BS"D</span><p class="dp-kicker">Da fonte à halachá</p><h2 data-in="title"></h2></div>
+  <div class="dp-sec"><h3>A pergunta</h3><p data-in="q"></p></div>
+  <div class="dp-sec"><h3>Fontes</h3><div data-in="src"></div></div>
+  <div class="dp-sec"><h3>Opiniões</h3><div data-in="shitot"></div></div>
+  <div class="dp-sec dp-box"><h3>Na prática</h3><p data-in="psak"></p></div>
+  <div class="dp-sec" data-opt><h3>Notas</h3><p data-in="notes"></p></div>
+  <p class="dp-sig" data-in="sig"></p>
+</div>
+<div class="tool no-print">
+  <p class="disclaimer">Este é um modelo para organizar o seu estudo. A decisão halachica pertence a quem a assina e, na prática, pergunte ao seu rabino.</p>
+  <p class="disclaimer">Seu resumo fica salvo no seu celular. Parte de <a class="gold" href="/kodesh/pt/">Klei Kodesh</a>. Quer outro modelo? <a class="gold" href="/kelim/bakasha/pt/">Me conte</a>.</p>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Modelo para resumir um tema de halachá</h2>
+  <p>Preencha o tema, a pergunta, as fontes, as opiniões e a decisão prática e as notas, e obtenha uma página organizada e com design: para um shiur, para revisar para uma prova ou para enviar ao seu chavrutá.</p>
+  <h3>Para impressão e WhatsApp</h3>
+  <p>Quatro designs, incluindo um branco que economiza tinta. Imprima ou salve como PDF, envie pelo WhatsApp ou copie como texto. Quer o texto completo das fontes? <a class="gold" href="/kodesh/mekorot/pt/">Folha de fontes para shiur</a> busca o texto.</p>
+  <p>Este é um modelo para organizar o seu estudo. A decisão pertence a quem a assina e, para qualquer questão prática, pergunte ao seu rabino. Seu resumo fica salvo no seu celular.</p>
+  <h3>Estrutura do resumo</h3>
+  <p>Uma pergunta clara no topo da página. Depois, as fontes em ordem, do Guemará passando pelos Rishonim até o Shulchan Aruch. Em seguida, as opiniões, uma por linha, e no final "Na prática". O que ainda não estiver claro vai para "Notas e dúvidas em aberto", para que você possa voltar a isso.</p>
+  <h3>Para quem é</h3>
+  <p>Para avrechim e alunos de yeshivá que resumem um tema antes de uma prova rabínica, para um rabino que prepara um shiur de Halachá e para um chavrutá que quer uma página compartilhada. Quando o resumo segue um modelo fixo, fica fácil comparar temas e revisá-los.</p>
+  <h3>Bom saber</h3>
+  <p>Este é um modelo para organizar o seu raciocínio, não uma decisão haláchica. Para a decisão prática, pergunte ao seu rabino. Para incluir o texto completo das fontes, use a folha de fontes do shiur.</p>
+  <h3>Grátis, em benefício do público</h3>
+  <p>Não há pagamento, assinatura nem anúncios, e não é preciso se cadastrar. A página foi feita para que qualquer pessoa use com facilidade, no celular ou computador. Se ajudou você, compartilhe com sua comunidade ou família.</p>
+  <h3>Da fonte à conclusão, em ordem fixa</h3>
+  <p>O resumo é montado do jeito que estudamos: a pergunta, a fonte no Guemará, os Rishonim, o Shulchan Aruch e os Acharonim, e por fim a conclusão prática, como o rabino a escreve. Uma ordem fixa ajuda a revisar o tema antes de uma prova e a enviá-lo ao seu chavrutá. A ferramenta não emite decisões – ela organiza o que o rabino escreveu em uma página organizada para impressão e em uma imagem para o WhatsApp.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Perguntas e respostas</h2>
+  <details><summary>Como resumo um tema de Halachá?</summary><p>Pergunta, fontes, opiniões e decisão prática. O modelo organiza tudo em uma página.</p></details>
+  <details><summary>Posso imprimir?</summary><p>Sim, imprima ou salve como PDF.</p></details>
+  <details><summary>A ferramenta emite decisões halachicas?</summary><p>Não. É um modelo para organizar o seu estudo. Para questões práticas, pergunte ao seu rabino.</p></details>
+  <details><summary>O resumo fica salvo?</summary><p>Sim, no seu celular.</p></details>
+  <details><summary>Como resumo um tema halájico?</summary><p>Escreva a pergunta, organize as fontes em ordem, apresente as opiniões e, por fim, escreva qual é a decisão prática e o que continua em aberto. O modelo da página transforma isso em uma página com design.</p></details>
+  <details><summary>Esta página é grátis?</summary><p>Sim. Tudo aqui é grátis, sem cadastro e sem anúncios.</p></details>
+</section>
+<!--/seo-txt-->

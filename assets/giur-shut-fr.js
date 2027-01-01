@@ -28,7 +28,7 @@
       if (words.length && ok && shown <= 8) d.setAttribute('data-auto', '1');
     });
     cats.forEach(function (s) { s.hidden = !s.querySelector('details.sh-q:not([hidden])'); });
-    if (count) count.textContent = (words.length || stage !== 'all') ? G.t({ he: 'Affichage de' + shown + ' sur' + items.length + ' questions', en: 'Showing ' + shown + ' of ' + items.length + ' questions', ru: 'Показано ' + shown + ' из ' + items.length + ' вопросов' }) : G.t({ he: items.length + ' questions-réponses', en: items.length + ' questions and answers', ru: items.length + ' вопросов и ответов' });
+    if (count) count.textContent = (words.length || stage !== 'all') ? G.t({ he: 'Affichage de ' + shown + ' sur ' + items.length + ' questions', en: 'Showing ' + shown + ' of ' + items.length + ' questions', ru: 'Показано ' + shown + ' из ' + items.length + ' вопросов' }) : G.t({ he: items.length + ' questions-réponses', en: items.length + ' questions and answers', ru: items.length + ' вопросов и ответов' });
     if (none) none.hidden = shown !== 0;
   }
 

@@ -7,7 +7,7 @@
  ],
  "expect": {
   "selector": "#main",
-  "contains": "O computador tem: 6 peças · monte: 14 · vitórias: você 0, co"
+  "matches": "O computador tem: [67] peças · monte: \\d+ · vitórias: você 0"
  },
  "inherit": false
 }

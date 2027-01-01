@@ -1,0 +1,13 @@
+{
+ "page": "/kodesh/giur/brachot/en/",
+ "inherit": false,
+ "steps": [
+  {
+   "click": "#pq-o .gr-opt:nth-child(1)"
+  }
+ ],
+ "expect": {
+  "selector": "#pq-e",
+  "matches": "Correct, well done|Almost, and that"
+ }
+}
