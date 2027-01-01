@@ -28,8 +28,8 @@
    "block": "https://cdn.jsdelivr.net/npm/abcjs@6.4.4/dist/abcjs-basic-min.js*",
    "error": {
     "selector": "main",
-    "matches": "Loading\\ the\\ sheet\\ music…",
-    "matches_en": "Loading\\ the\\ sheet\\ music…"
+    "matches": "The\\ graphic\\ notation\\ didn",
+    "matches_en": "The\\ graphic\\ notation\\ didn"
    },
    "within": 60
   }

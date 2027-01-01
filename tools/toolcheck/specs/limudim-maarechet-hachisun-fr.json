@@ -1,0 +1,13 @@
+{
+ "page": "/limudim/maarechet-hachisun/fr/",
+ "steps": [
+  {
+   "click": ".g109e-next"
+  }
+ ],
+ "expect": {
+  "selector": ".g109e-info",
+  "contains": "Phagocytose et inflammation: Les phagocytes,"
+ },
+ "timeout": 30
+}

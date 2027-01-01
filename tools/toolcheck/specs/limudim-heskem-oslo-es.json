@@ -1,0 +1,13 @@
+{
+ "page": "/limudim/heskem-oslo/es/",
+ "steps": [
+  {
+   "click": ".g109a-tl button >> nth=1"
+  }
+ ],
+ "expect": {
+  "selector": ".g109a-info",
+  "contains": "1991: La Conferencia de Madrid. La"
+ },
+ "timeout": 30
+}

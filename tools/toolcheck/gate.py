@@ -338,7 +338,12 @@ def check(browser, base, url, spec, seen, tested=()):
         r.overflow()
         r.steps()
         if not r.wait(r.passed, limit):
-            fails.append(f"הפלט הצפוי לא התקבל תוך {limit} שניות")
+            seen_now = []   # אבחון: מה כתוב על המסך ברגע הכשל (כשל שקורה רק ב-CI)
+            for sel in dict.fromkeys([spec["expect"].get("selector")] + [h["error"]["selector"] for h in heavy]):
+                if sel:
+                    with contextlib.suppress(Exception):
+                        seen_now.append(f"{sel}={r.text(sel)[:160]!r}")
+            fails.append(f"הפלט הצפוי לא התקבל תוך {limit} שניות. על המסך: {', '.join(seen_now)}")
         r.overflow()
         for h in heavy:
             rx = h["error"].get("matches_" + lang) if lang in LANGS else h["error"]["matches"]

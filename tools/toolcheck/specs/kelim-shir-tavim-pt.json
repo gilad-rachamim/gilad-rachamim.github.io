@@ -28,8 +28,8 @@
    "block": "https://cdn.jsdelivr.net/npm/abcjs@6.4.4/dist/abcjs-basic-min.js*",
    "error": {
     "selector": "main",
-    "matches": "Carregando\\ a\\ partitura…",
-    "matches_pt": "Carregando\\ a\\ partitura…"
+    "matches": "A\\ notação\\ gráfica\\ não\\ car",
+    "matches_pt": "A\\ notação\\ gráfica\\ não\\ car"
    },
    "within": 60
   }

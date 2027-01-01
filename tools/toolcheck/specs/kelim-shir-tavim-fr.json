@@ -28,8 +28,8 @@
    "block": "https://cdn.jsdelivr.net/npm/abcjs@6.4.4/dist/abcjs-basic-min.js*",
    "error": {
     "selector": "main",
-    "matches": "Chargement\\ de\\ la\\ partition…",
-    "matches_fr": "Chargement\\ de\\ la\\ partition…"
+    "matches": "La\\ notation\\ graphique\\ ne\\ ",
+    "matches_fr": "La\\ notation\\ graphique\\ ne\\ "
    },
    "within": 60
   }

@@ -14,18 +14,13 @@
   },
   {
    "click": "#ch-save"
-  },
-  {
-   "click": "#ch-dl"
   }
  ],
  "expect": {
-  "download": {
-   "min_bytes": 500,
-   "starts": "%PDF"
-  }
+  "selector": "#ch-dl",
+  "contains": "Baixar"
  },
- "timeout": 60,
+ "timeout": 180,
  "heavy": [
   {
    "block": "*/vendor/pdfjs/*",

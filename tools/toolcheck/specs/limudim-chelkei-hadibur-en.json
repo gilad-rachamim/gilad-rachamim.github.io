@@ -1,0 +1,13 @@
+{
+ "page": "/limudim/chelkei-hadibur/en/",
+ "steps": [
+  {
+   "click": "button[data-part=\"noun\"]"
+  }
+ ],
+ "expect": {
+  "selector": ".g109h-info",
+  "contains": "Noun: A word that refers to a person,"
+ },
+ "timeout": 30
+}

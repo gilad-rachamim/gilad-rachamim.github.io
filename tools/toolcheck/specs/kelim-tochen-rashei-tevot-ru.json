@@ -1,0 +1,14 @@
+{
+ "page": "/kelim/tochen/rashei-tevot/ru/",
+ "steps": [
+  {
+   "fill": "#rt-q",
+   "value": "צהל"
+  }
+ ],
+ "expect": {
+  "selector": "[data-count]",
+  "contains": "Найдено:"
+ },
+ "inherit": false
+}
