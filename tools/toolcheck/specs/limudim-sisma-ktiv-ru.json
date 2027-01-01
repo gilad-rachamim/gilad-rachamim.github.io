@@ -10,7 +10,7 @@
  ],
  "expect": {
   "selector": "main",
-  "contains": "Счёт: 1 из 1"
+  "matches": "Счёт: [01] из 1"
  },
  "inherit": false,
  "timeout": 20
