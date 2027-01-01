@@ -32,7 +32,7 @@
     var src = root.getAttribute("data-src"), full = !src, loading = null;
     function fetchAll() {
       if (full) return Promise.resolve();
-      if (!loading) loading = fetch(src).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (j) {
+      if (!loading) loading = fetch(src, window.AbortSignal && AbortSignal.timeout ? { signal: AbortSignal.timeout(30000) } : {}).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (j) {
         items = []; index = Object.create(null);
         j.forEach(function (x) {
           var d = x[1].join(", ") + (x[1].length && x[2].length ? " | " : "") + (x[2].length ? "Противоположное: " + x[2].join(", ") : "");
