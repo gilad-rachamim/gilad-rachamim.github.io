@@ -1111,7 +1111,7 @@
   }
 
   // ---------- יצירת PDF בדפדפן: עותק של הדף ברוחב A4, תמונה, וחיתוך לעמודים בין שאלות ----------
-  function loadJs(src) { return new Promise(function (ok, no) { var x = document.createElement('script'); x.src = src; x.onload = ok; x.onerror = no; document.head.appendChild(x); }); }
+  function loadJs(src) { return new Promise(function (ok, no) { var x = document.createElement('script'); x.src = src; x.onload = ok; x.onerror = no; setTimeout(no, 30000); document.head.appendChild(x); }); }
   function makePdf(sh) {
     var src = $('dp-paper').querySelector('.dp-paper'); if (!src) return Promise.reject(new Error('paper'));
     var W = 711, PH = 1039, MM = 188 / W; // תוכן העמוד: 188x275 מ"מ (שוליים 11 מ"מ, כמו בהדפסה)
@@ -1120,6 +1120,8 @@
     // קוד הסריקה: קנבס לא מועתק עם התוכן שלו – מחליפים בתמונה
     var srcC = src.querySelectorAll('canvas'), dstC = pap.querySelectorAll('canvas');
     for (var ci = 0; ci < dstC.length; ci++) { try { var im = new Image(); im.src = srcC[ci].toDataURL(); im.style.cssText = srcC[ci].style.cssText; dstC[ci].parentNode.replaceChild(im, dstC[ci]); } catch (e) {} }
+    // תמונה בלי src (ה-img הריק של קוד הסריקה, לפני שהתמלא) מפילה את יצירת ה-PDF
+    pap.querySelectorAll('img:not([src]), img[src=""]').forEach(function (x) { x.remove(); });
     var libs = [window.htmlToImage ? 0 : loadJs('/assets/vendor/html-to-image/html-to-image-1.11.11.js'), window.jspdf ? 0 : loadJs('/assets/vendor/jspdf/jspdf-2.5.1.umd.min.js')];
     return Promise.all(libs).then(function () { return document.fonts ? document.fonts.ready : 0; }).then(function () {
       var top0 = pap.getBoundingClientRect().top, H = Math.ceil(pap.scrollHeight);
