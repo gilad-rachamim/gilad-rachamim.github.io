@@ -153,3 +153,6 @@ body[data-tool=kelim_home] .h-erka .he-kids a{display:inline-flex;align-items:ce
 .h-xlist{list-style:none;margin:.8rem 0;padding:0;text-align:start;display:grid;gap:.45rem}
 body[data-tool=kelim_home] .h-ext :is(.h-xlist li,.h-xfine,.h-xfine a){color:#fff}
 .h-xfine{font-size:.92rem}
+/* איורי הכרטיסים בדפי הבית בשפות (data-tool שונה מ-kelim_home), כולל מצב כהה */
+.o-card .a-clip p{margin:0;color:#fff!important;font-weight:900;font-size:1.2rem}
+html[data-theme="dark"] main .o-card .a-stack b,html[data-theme="dark"] main .o-card .a-phone b{color:#0b1330!important}
