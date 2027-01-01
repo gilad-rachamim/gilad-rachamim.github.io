@@ -250,6 +250,116 @@
     return bare && /^(n|v|c|deg)$/.test(a.t) ? '{' + s + '}' : '\\left(' + s + '\\right)';
   }
 
+  // ---------------- תרגיל במילים ברוסית (זיהוי דיבור ru-RU) -> כתיב מחשבון ----------------
+  // "корень из шестнадцати плюс три четвертых" -> sqrt 16 + 3 / 4. זורק Err על מילה לא מוכרת.
+  var RU_NUM = {};
+  [[0, 'ноль нуль нуля нулю'], [1, 'один одна одно одну одного одной одним одному'], [2, 'два две двух двум двумя'], [3, 'три трех трем тремя'],
+   [4, 'четыре четырех четырем четырьмя'], [5, 'пять пяти пятью'], [6, 'шесть шести шестью'], [7, 'семь семи семью'], [8, 'восемь восьми восемью восьмью'],
+   [9, 'девять девяти девятью'], [10, 'десять десяти десятью'], [11, 'одиннадцать одиннадцати'], [12, 'двенадцать двенадцати'], [13, 'тринадцать тринадцати'],
+   [14, 'четырнадцать четырнадцати'], [15, 'пятнадцать пятнадцати'], [16, 'шестнадцать шестнадцати'], [17, 'семнадцать семнадцати'], [18, 'восемнадцать восемнадцати'],
+   [19, 'девятнадцать девятнадцати'], [20, 'двадцать двадцати'], [30, 'тридцать тридцати'], [40, 'сорок сорока'], [50, 'пятьдесят пятидесяти'],
+   [60, 'шестьдесят шестидесяти'], [70, 'семьдесят семидесяти'], [80, 'восемьдесят восьмидесяти'], [90, 'девяносто девяноста'], [100, 'сто ста'],
+   [200, 'двести двухсот'], [300, 'триста трехсот'], [400, 'четыреста четырехсот'], [500, 'пятьсот пятисот'], [600, 'шестьсот шестисот'],
+   [700, 'семьсот семисот'], [800, 'восемьсот восьмисот'], [900, 'девятьсот девятисот']].forEach(function (p) { p[1].split(' ').forEach(function (w) { RU_NUM[w] = p[0]; }); });
+  // מכנים של שברים / מעריכים: "четвертых", "пятой", "треть", "половина"
+  var RU_ORD = [['втор', 2], ['четверт', 4], ['пят', 5], ['шест', 6], ['седьм', 7], ['восьм', 8], ['девят', 9], ['десят', 10], ['одиннадцат', 11], ['двенадцат', 12],
+    ['тринадцат', 13], ['четырнадцат', 14], ['пятнадцат', 15], ['шестнадцат', 16], ['семнадцат', 17], ['восемнадцат', 18], ['девятнадцат', 19], ['двадцат', 20],
+    ['тридцат', 30], ['сороков', 40], ['пятидесят', 50], ['сот', 100], ['тысячн', 1000]];
+  function ruDen(w) {
+    if (/^(половин(а|ы|у|ой)?|пол)$/.test(w)) return 2;
+    if (/^трет(ь|и|ей|ью|я|ьей|ью|ьих|ьи|ьими)$/.test(w)) return 3;
+    if (/^четверт(ь|и|ей|ью)$/.test(w)) return 4;
+    for (var i = 0; i < RU_ORD.length; i++) if (w.indexOf(RU_ORD[i][0]) === 0 && /^(ая|ой|ую|ых|ые|ыми|ом|ым)$/.test(w.slice(RU_ORD[i][0].length))) return RU_ORD[i][1];
+    return 0;
+  }
+  var RU_PHRASE = [
+    ['квадратный корень из', 'sqrt'], ['корень квадратный из', 'sqrt'], ['кубический корень из', 'cbrt'], ['корень кубический из', 'cbrt'], ['корень из', 'sqrt'], ['корень', 'sqrt'],
+    ['умножить на', '*'], ['помножить на', '*'], ['умноженное на', '*'], ['умножить', '*'], ['разделить на', '/'], ['поделить на', '/'], ['делить на', '/'], ['деленное на', '/'], ['разделенное на', '/'], ['дробь', '/'],
+    ['плюс', '+'], ['прибавить', '+'], ['минус', '-'], ['отнять', '-'], ['вычесть', '-'],
+    ['открыть скобку', '('], ['открыть скобки', '('], ['скобка открывается', '('], ['открывается скобка', '('], ['открывающая скобка', '('], ['левая скобка', '('],
+    ['закрыть скобку', ')'], ['закрыть скобки', ')'], ['скобка закрывается', ')'], ['закрывается скобка', ')'], ['закрывающая скобка', ')'], ['правая скобка', ')'],
+    ['в квадрате', '^ 2'], ['в кубе', '^ 3'], ['в степени', '^'],
+    ['процентов от', '/ 100 *'], ['процента от', '/ 100 *'], ['процент от', '/ 100 *'], ['проценты от', '/ 100 *'],
+    ['натуральный логарифм', 'ln'], ['логарифм', 'log'], ['синус', 'sin'], ['косинус', 'cos'], ['тангенс', 'tan'], ['факториал', '!'],
+    ['равняется', '='], ['равно', '='], ['равен', '='], ['равна', '='], ['икс', 'x'], ['игрек', 'y'], ['пи', 'pi']
+  ].map(function (p) { return [p[0].split(' '), p[1]]; }).sort(function (a, b) { return b[0].length - a[0].length; });
+  var RU_SKIP = /^(ответ|это|будет|получится|получается|получаем|выходит|вычисли|вычислить|посчитай|посчитать|реши|решить|уравнение|пожалуйста|градус(а|ов)?|число|мне|кажется|думаю|значит|из|от)$/;
+  function ruToExpr(text, opt) {
+    opt = opt || {};
+    var s = String(text).toLowerCase().replace(/ё/g, 'е').replace(/[«»"]/g, ' ').replace(/(\d),(?=\d)/g, '$1.').replace(/[?!,;]+(?=\s|$)/g, ' ').replace(/\.(?=\s|$)/g, ' ')
+      .replace(/(\d)-(?:х|ти|и|я|ю|й|ая|ой|ых|ую)(?![а-я])/g, '$1').replace(/([+\-−*\/×÷·:^()=%])/g, ' $1 ');
+    var w = s.split(/\s+/).filter(Boolean), out = [], i = 0, groups = [], last = 0;
+    function cur() { return groups.reduce(function (z, g) { return z + g; }, 0); }
+    function flush() { if (groups.length > 1) throw new Err('Не понял число. Можно исправить вручную.'); if (groups.length) out.push(String(groups[0])); groups = []; last = 0; }
+    function emit(t) { flush(); out.push(t); }
+    function addNum(v) { // "сто двадцать пять" הוא מספר אחד; "три двадцать" הם שניים (מונה ומכנה)
+      var fits = groups.length && (last >= 1000 ? v < 1000 : last >= 100 ? v < 100 : last >= 20 ? v > 0 && v < 10 : false);
+      if (fits) groups[groups.length - 1] += v; else groups.push(v);
+      last = v;
+    }
+    function frac(num, den) { var prev = out[out.length - 1], par = prev === '/' || prev === '^'; if (par) out.push('('); out.push(num, '/', String(den)); if (par) out.push(')'); }
+    function isNum(t) { return t != null && (/^\d/.test(t) || RU_NUM[t] != null || !!ruDen(t) || /^(икс|игрек|x|y|х|у|минус)$/.test(t)); }
+    while (i < w.length) {
+      var x = w[i], hit = null;
+      for (var p = 0; p < RU_PHRASE.length && !hit; p++) {
+        var ph = RU_PHRASE[p][0], ok = true;
+        for (var q = 0; q < ph.length; q++) if (w[i + q] !== ph[q]) { ok = false; break; }
+        if (ok) hit = RU_PHRASE[p];
+      }
+      if (hit) { emit(hit[1]); i += hit[0].length; continue; }
+      // "в третьей степени" / "в пятой степени"
+      if (x === 'в' && ruDen(w[i + 1] || '') && /^степен/.test(w[i + 2] || '')) { emit('^'); out.push(String(ruDen(w[i + 1]))); i += 3; continue; }
+      if (/^\d+(\.\d+)?$/.test(x)) { flush(); out.push(x); i++; continue; }
+      if (RU_NUM[x] != null) { addNum(RU_NUM[x]); i++; continue; }
+      if (/^тысяч(а|и|у)?$/.test(x)) { var k = groups.length ? groups.pop() : 1; groups.push(k * 1000); last = 1000; i++; continue; }
+      var den = ruDen(x);
+      if (den) {
+        if (groups.length === 2 && den < 10 && groups[1] >= 20 && groups[1] % 10 === 0) { den += groups.pop(); }
+        if (groups.length > 1) throw new Err('Не понял дробь. Можно исправить вручную.');
+        var n = groups.length ? String(groups[0]) : /^\d+$/.test(out[out.length - 1] || '') ? out.pop() : '1';
+        groups = []; last = 0; frac(n, den); i++; continue;
+      }
+      if (/^(целая|целых|целые)$/.test(x)) { flush(); if (isNum(w[i + 1]) || w[i + 1] === 'и') out.push('+'); i++; if (w[i] === 'и') i++; continue; }
+      if (x === 'и') {
+        var prevNum = groups.length || /^(\d|\))/.test(out[out.length - 1] || ''), nx = w[i + 1] || '';
+        // "два и одна треть" = חיבור; "икс равно 2 и икс равно 3" = שתי תשובות
+        if (prevNum && isNum(nx) && !/^(икс|игрек|x|y|х|у)$/.test(nx)) emit('+'); else emit(';');
+        i++; continue;
+      }
+      if (x === 'запятая' || x === 'точка') {
+        var whole = groups.length ? cur() : /^\d+$/.test(out[out.length - 1] || '') ? +out.pop() : 0, dec = '';
+        groups = []; last = 0; i++;
+        while (i < w.length) {
+          var d = w[i];
+          if (/^\d+$/.test(d)) { dec += d; i++; continue; }
+          if (RU_NUM[d] == null) break;
+          var v = RU_NUM[d]; i++;
+          if (v >= 20 && v < 100 && RU_NUM[w[i]] > 0 && RU_NUM[w[i]] < 10) { v += RU_NUM[w[i]]; i++; }
+          dec += v;
+        }
+        if (!dec) throw new Err('После слова «запятая» нужны цифры');
+        out.push(whole + '.' + dec); continue;
+      }
+      if (/^(процент|процента|процентов|проценты|%)$/.test(x)) { flush(); if (!opt.dropPct) out.push('/ 100'); i++; continue; }
+      if (x === 'х' || x === 'x') { // בין שני מספרים זה סימן כפל
+        var before = groups.length || /^\d/.test(out[out.length - 1] || ''), after = /^\d/.test(w[i + 1] || '') || RU_NUM[w[i + 1]] != null;
+        emit(before && after ? '*' : 'x'); i++; continue;
+      }
+      if (x === 'у') { emit('y'); i++; continue; }
+      if (x === ':' || x === '÷') { emit('/'); i++; continue; }
+      if (x === '·' || x === '×') { emit('*'); i++; continue; }
+      if (x === '−') { emit('-'); i++; continue; }
+      if (/^[+\-*\/^()=;]$/.test(x)) { emit(x); i++; continue; }
+      if (RU_SKIP.test(x)) { i++; continue; }
+      if (/^[a-z]+$/.test(x) || x === 'π' || x === '√') { emit(x); i++; continue; }
+      throw new Err('Не понял слово "' + x + '". Можно исправить вручную.');
+    }
+    flush();
+    var e = out.join(' ').trim();
+    if (!e) throw new Err('Я не услышал пример. Попробуйте ещё раз, например: «корень из 16 плюс 3»');
+    return e;
+  }
+
   // ---------------- קריאת שורה ----------------
   // kind: text | expr | eq | chain | sol | def | deriv | ineq | empty | bad
   var REL = /≤|≥|<=|>=|<|>|≠|!=/;
@@ -258,8 +368,10 @@
     opt = opt || {};
     var s = String(raw == null ? '' : raw).trim();
     if (!s) return { kind: 'empty' };
-    if (/[א-ת]/.test(s.replace(/\s(או|וגם)\s/g, ' ')) ) return { kind: 'text', text: s };
-    s = clean(s);
+    // "x=2 или x=-3", "x=1 и y=2"; х/у שהוקלדו במקלדת רוסית; כל מילה רוסית אחרת -> הערה בטקסט
+    var q = s.replace(/(^|[^а-яё])х(?![а-яё])/gi, '$1x').replace(/(^|[^а-яё])у(?![а-яё])/gi, '$1y').replace(/\s+(?:или|либо)\s+/gi, ' או ').replace(/\s+и\s+/gi, ' ; ');
+    if (/[а-яё]/i.test(q) || /[א-ת]/.test(q.replace(/\s(או|וגם)\s/g, ' ')) ) return { kind: 'text', text: s };
+    s = clean(q);
     var deg = opt.deg || /°/.test(s);
     try {
       // פתרונות: x=2 או x=-3 / x=2, x=3 / x1=2 ; x2=3
@@ -1010,7 +1122,7 @@
     var res = checkAll(lines, opt), lastI = -1;
     for (var i = lines.length - 1; i >= 0; i--) if (String(lines[i] || '').trim()) { lastI = i; break; }
     if (lastI < 0) return null;
-    for (var w = 1; w <= lastI; w++) if (res[w].mark === 'warn' && !/פתרון זר/.test(res[w].msg)) return { fix: w };
+    for (var w = 1; w <= lastI; w++) if (res[w].mark === 'warn' && !/посторонн|פתרון זר/i.test(res[w].msg)) return { fix: w };
     var r = res[lastI], I = r.info, raw = squash(clean(lines[lastI]));
     var num0 = function (a) { return a.t === 'n' || (a.t === 'neg' && a.a.t === 'n'); }, plain = function (a) { return num0(a) || (a.t === 'neg' && plain(a.a)) || (a.t === '/' && num0(a.a) && num0(a.b)); };
     if (I.kind === 'sol' && !I.param && !I.vals.every(plain)) {
@@ -1094,14 +1206,14 @@
     });
     if (maths.length === 2 && maths.every(function (q) { return q.split('=').length === 2; }) && !/^f\(/.test(maths[0])) line = maths.join(' ; '); // מערכת
     else { line = maths[0] || ''; ask = maths.slice(1).concat(ask); }
-    if (!line && ask.length === 1 && /^[^א-ת]*=\s*\?\s*$/.test(ask[0])) { line = ask[0].replace(/=\s*\?\s*$/, '').trim(); ask = ['Вычислите']; } // log_10 100000 = ?
-    if (!line && maths.length === 0 && ask.length && !/[א-ת]/.test(s.replace(/<[^>]+>/g, '')) && !/\?/.test(s)) { line = ask.join(' '); ask = []; } // 4(x − 2)
+    if (!line && ask.length === 1 && /^[^א-תа-яё]*=\s*\?\s*$/i.test(ask[0])) { line = ask[0].replace(/=\s*\?\s*$/, '').trim(); ask = ['Вычислите']; } // log_10 100000 = ?
+    if (!line && maths.length === 0 && ask.length && !/[א-ת]|[а-яё]{2}/i.test(s.replace(/<[^>]+>/g, '')) && !/\?/.test(s)) { line = ask.join(' '); ask = []; } // 4(x − 2)
     line = line.replace(/−/g, '-').replace(/(sin|cos|tan)\s+(\d*\.?\d*[a-z])/g, '$1($2)').replace(/log_(\d+)\s+([\d.]+)/g, 'log_$1($2)').replace(/÷/g, '/').replace(/\s+/g, ' ').trim();
     return { line: line, ask: ask.join(' ').replace(/−/g, '−').trim() };
   }
 
   var sameExpr = memo('x', sameExpr0), sameEq = memo('e', sameEq0), solCheck = memo('s', solCheck0);
   var API = { readLine: readLine, checkAll: checkAll, parse: parse, tex: tex, ev: ev, vars: vars, namesOf: namesOf, has: has, sameExpr: sameExpr, sameEq: sameEq,
-    roots: roots, eqFn: eqFn, topics: topics, polyDeg: polyDeg, nice: nice, clean: clean, Err: Err, polyCoef: polyCoef, polyStr: polyStr, nextStep: nextStep, fromMx: fromMx };
+    roots: roots, eqFn: eqFn, topics: topics, polyDeg: polyDeg, nice: nice, clean: clean, Err: Err, polyCoef: polyCoef, polyStr: polyStr, nextStep: nextStep, fromMx: fromMx, ruToExpr: ruToExpr };
   if (typeof module !== 'undefined' && module.exports) module.exports = API; else root.MbMath = API;
 })(typeof window !== 'undefined' ? window : this);

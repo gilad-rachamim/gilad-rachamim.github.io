@@ -1,0 +1,172 @@
+<!--meta {
+ "site": "limudim",
+ "nav": "maslul",
+ "lang": "ru",
+ "crumb_root": [
+  "Главная",
+  "/ru/"
+ ],
+ "tool": "maslul_ru",
+ "title": "Математика с нуля: свой маршрут, бесплатно",
+ "description": "Математика с нуля: личный маршрут до багрута бесплатно, без регистрации. Шеэлоны 35172, 35371, 35372, 35471, 35472, 35571, 35572. Начните сейчас.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Для каких шеэлонов есть маршрут?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Есть маршрут по основам и маршруты для шеэлонов багрута 35172, 35371, 35372, 35471, 35472, 35571 и 35572, то есть на 3, 4 и 5 единиц.\"}}, {\"@type\": \"Question\", \"name\": \"Чем маршрут отличается от тренажера по математике шаг за шагом?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"В тренажере по математике шаг за шагом изучают одну тему с коротким уроком. Маршрут проходит весь шеэлон, подстраивает сложность, подтягивает слабые темы и даёт ежедневное испытание и экзамен на повышение.\"}}, {\"@type\": \"Question\", \"name\": \"Можно продолжить на другом устройстве?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да. Кнопкой «Перенести прогресс на другое устройство» создайте ссылку с прогрессом и откройте её на втором устройстве.\"}}, {\"@type\": \"Question\", \"name\": \"Маршрут платный?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Нет. Он бесплатный, без регистрации и без рекламы.\"}}, {\"@type\": \"Question\", \"name\": \"На телефоне тоже работает?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да. Страница открывается в браузере телефона и компьютера, устанавливать ничего не нужно.\"}}]}</script>",
+ "foot": "<script src=\"/assets/limudim-machberet-math-ru.js\"></script><script src=\"/assets/limudim-math-ru.js\"></script><script src=\"/assets/limudim-maslul-ru.js\"></script>",
+ "og_title": "Математика с нуля – уровень за уровнем до багрута",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Личный маршрут по математике",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Математика с нуля – мой маршрут</h1>
+  <p class="sub">Поднимайся уровень за уровнем, от маленького примера до вопроса размером с багрут. Каждый верный ответ продвигает вперёд, близкий ответ даёт полузвезду, а отвечать можно и голосом.</p>
+</header>
+
+<div class="tool" id="ms-app">
+  <div class="ms-hud" id="ms-hud" aria-live="polite">
+    <span class="ms-chip" title="Звёзды"><b id="ms-stars">0</b> ⭐</span>
+    <span class="ms-chip" title="Дней тренировки подряд"><b id="ms-days">0</b> 🔥</span>
+    <span class="ms-chip" title="Значки"><b id="ms-badges-n">0</b> 🏅</span>
+    <button type="button" class="ms-chip ms-btn" id="ms-snd" aria-pressed="true">🔔 Звук</button>
+  </div>
+
+  <div class="ms-import" id="ms-import" hidden></div>
+
+  <!-- ===== בית: בחירת מסלול ומפה ===== -->
+  <section id="ms-home">
+    <div class="ms-pick" role="group" aria-label="Что я учу" id="ms-pick"></div>
+    <p class="ms-daymsg" id="ms-daymsg"></p>
+    <div class="ms-sum" id="ms-sum"></div>
+    <div class="ms-cards" id="ms-cards" hidden>
+      <div class="ms-card ms-rank" id="ms-rank"></div>
+      <div class="ms-card" id="ms-daily"></div>
+      <div class="ms-card" id="ms-train"></div>
+    </div>
+    <h3 class="mx-sec">🗺 Карта моего маршрута</h3>
+    <div class="ms-map" id="ms-map" role="list" aria-label="Карта маршрута"></div>
+
+    <div class="panel">
+      <h3>🏅 Мои значки</h3>
+      <div class="ms-badges" id="ms-badges"></div>
+    </div>
+
+    <div class="panel">
+      <h3>📲 Перенести прогресс на другое устройство</h3>
+      <p class="note">Прогресс хранится только на этом телефоне. Чтобы продолжить на компьютере или другом телефоне, отправь себе ссылку и открой её там. Нам ничего не отправляется.</p>
+      <div class="ms-row2">
+        <button type="button" class="btn btn-gold btn-sm" id="ms-share">🔗 Ссылка с моим прогрессом</button>
+        <span class="status" id="ms-share-st" aria-live="polite"></span>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3>Как это работает</h3>
+      <ol class="mx-how">
+        <li><b>Выбери маршрут.</b> Основы или твой шеэлон багрута. Каждая тема – это станция на карте.</li>
+        <li><b>Шесть уровней в каждой теме.</b> Разминка, продвинутый, вызов, а в конце уровень багрута. Каждый пройденный уровень открывает следующий.</li>
+        <li><b>Сложность растёт вместе с тобой.</b> Три верных ответа подряд, и следующий пример уже посложнее.</li>
+        <li><b>«Почти» тоже считается.</b> Не тот знак, небольшое округление или несокращённая дробь: ты получаешь полузвезду и исправляешь.</li>
+        <li><b>Моя тренировка.</b> Маршрут запоминает, какие темы даются тебе трудно, отмечает их значком 💪 и предлагает короткую тренировку именно по ним. Можно и самому выбрать, что подтянуть.</li>
+        <li><b>Ступени и экзамен на повышение.</b> Начинающие, тренирующиеся, продвинутые, эксперты и так до «готов к багруту». Когда ты достаточно продвинешься по маршруту, откроется экзамен на повышение: без подсказок и с таймером. Сдашь – перейдёшь на следующую ступень.</li>
+        <li><b>Ежедневное испытание и недельная цель.</b> Пять новых примеров каждый день, одно и то же испытание для всех, кто учит этот шеэлон, и цель – пять занятий в неделю.</li>
+        <li><b>Отвечать можно голосом.</b> Нажми 🎤 и скажи, например, «минус три четверти». Ответ запишется и проверится.</li>
+      </ol>
+      <p class="note">Хочешь сначала короткий урок по теме? Он есть здесь: <a class="gold" href="/limudim/matematika/ru/">Тренажер по математике, шаг за шагом</a>. А для вычислений есть  <a class="gold" href="/limudim/machshevon/ru/">калькулятор для багрута</a>.</p>
+    </div>
+  </section>
+
+  <!-- ===== נושא: שישה שלבים ===== -->
+  <section id="ms-topic" hidden>
+    <div class="ms-top">
+      <button type="button" class="linkish" id="ms-back">← К карте</button>
+      <a class="linkish" id="ms-lesson" href="/limudim/matematika/ru/">📺 Короткий урок по теме</a>
+    </div>
+    <h2 class="ms-h" id="ms-topic-h"></h2>
+    <p class="ms-sub" id="ms-topic-sub"></p>
+    <div class="ms-map ms-stages" id="ms-stages" role="list" aria-label="Уровни темы"></div>
+  </section>
+
+  <!-- ===== משחק ===== -->
+  <section id="ms-play" hidden>
+    <div class="ms-top">
+      <button type="button" class="linkish" id="ms-quit">← К уровням</button>
+      <span class="ms-clock" id="ms-clock" hidden></span>
+      <span class="ms-combo" id="ms-combo" aria-live="polite"></span>
+      <span class="ms-chip ms-pts" id="ms-pts" title="очков на этом уровне">⭐ <b>0</b></span>
+    </div>
+    <div class="ms-phead">
+      <b id="ms-play-h"></b>
+      <div class="ms-dots" id="ms-dots" aria-label="Прогресс на уровне"></div>
+    </div>
+    <p class="ms-ptopic" id="ms-ptopic" hidden></p>
+    <div class="mx-ex" id="ms-ex"></div>
+    <ul class="mx-done" id="ms-done"></ul>
+    <div id="ms-stepbox">
+      <div class="mx-cur" id="ms-cur"></div>
+      <form class="mx-form" id="ms-form" autocomplete="off">
+        <label for="ms-in" id="ms-q"></label>
+        <div class="ms-inrow">
+          <input id="ms-in" type="text" inputmode="text" dir="ltr" autocomplete="off" spellcheck="false" aria-describedby="ms-fb">
+          <button type="button" class="ms-mic" id="ms-mic" aria-pressed="false" aria-label="Ответить голосом">🎤</button>
+          <button type="submit" class="btn btn-gold">Проверить</button>
+        </div>
+        <p class="ms-heard" id="ms-heard" hidden></p>
+        <p class="mx-fb" id="ms-fb" aria-live="polite"></p>
+        <div class="mx-hint" id="ms-hint" hidden></div>
+        <div class="ms-row2">
+          <button type="button" class="linkish" id="ms-hintbtn">💡 Подсказка</button>
+          <button type="button" class="linkish" id="ms-show">👀 Показать ответ</button>
+        </div>
+      </form>
+    </div>
+    <div class="ms-next" id="ms-next" hidden>
+      <p id="ms-next-msg"></p>
+      <button type="button" class="btn btn-gold" id="ms-nextbtn">К следующему примеру →</button>
+    </div>
+  </section>
+
+  <!-- ===== סוף שלב ===== -->
+  <section id="ms-end" hidden>
+    <div class="ms-endbox">
+      <div class="ms-bigstars" id="ms-bigstars" aria-hidden="true"><i>★</i><i>★</i><i>★</i></div>
+      <h2 class="ms-h" id="ms-end-h"></h2>
+      <p id="ms-end-msg"></p>
+      <div class="ms-newbadges" id="ms-newbadges"></div>
+      <div class="ms-extra" id="ms-extra"></div>
+      <div class="ms-row2 ms-center">
+        <button type="button" class="btn btn-gold" id="ms-go-next">К следующему уровню →</button>
+        <button type="button" class="btn btn-line" id="ms-again">↺ Ещё раз, ради новых звёзд</button>
+        <button type="button" class="linkish" id="ms-to-map">На карту</button>
+      </div>
+      <div id="ms-support"></div>
+    </div>
+  </section>
+  <div class="ms-fly" id="ms-fly" aria-hidden="true"></div>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Личный маршрут к багруту по математике</h2>
+  <p>Маршрут подходит тем, кто готовится к багруту по математике и хочет понемногу тренироваться каждый день, не раздумывая, что делать сейчас. Выберите маршрут: основы или ваш шеэлон на 3, 4 или 5 единиц. Каждая тема шеэлона – это станция на карте, и на каждой станции шесть уровней, от разминки до уровня багрута.</p>
+  <h3>Как это работает</h3>
+  <p>Вы решаете пример, а маршрут подстраивается под вас. Три верных ответа подряд, и следующий пример сложнее. Почти верный ответ, например с не тем знаком или с несокращённой дробью, даёт полузвезду и объяснение, что исправить. Маршрут запоминает, какие темы даются вам трудно, и предлагает по ним короткую тренировку. Каждый день есть испытание из пяти примеров, одинаковое для всех, кто учит тот же шеэлон. Когда вы достаточно продвинетесь, откроется экзамен на повышение: без подсказок и с таймером, как на настоящем экзамене. Отвечать можно и голосом: нажмите на микрофон и скажите, например, «минус три четверти».</p>
+  <h3>Родителям и учителям</h3>
+  <p>Маршрут работает сам, поэтому подходит ученику, который занимается дома без репетитора. Родители видят на карте, где сейчас ребёнок и в каких темах он становится сильнее. Учителя могут посоветовать классу подходящий шеэлон и попросить всех решить ежедневное испытание, ведь все получают одно и то же. Прогресс хранится на телефоне, и его можно перенести на другое устройство по ссылке.</p>
+  <p>Хотите сначала короткий урок по теме? Он есть в тренажере по математике шаг за шагом, а для вычислений есть калькулятор для багрута. Всё бесплатно, без рекламы и без регистрации.</p>
+  <h3>Сколько времени в день</h3>
+  <p>Четверти часа в день достаточно, чтобы продвигаться на уровень в неделю.</p>
+  <h3>Под ваш шеэлон</h3>
+  <p>Выберите 3, 4 или 5 единиц, и маршрут подстроится.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Вопросы и ответы</h2>
+  <details><summary>Для каких шеэлонов есть маршрут?</summary><p>Есть маршрут по основам и маршруты для шеэлонов багрута 35172, 35371, 35372, 35471, 35472, 35571 и 35572, то есть на 3, 4 и 5 единиц.</p></details>
+  <details><summary>Чем маршрут отличается от тренажера по математике шаг за шагом?</summary><p>В тренажере по математике шаг за шагом изучают одну тему с коротким уроком. Маршрут проходит весь шеэлон, подстраивает сложность, подтягивает слабые темы и даёт ежедневное испытание и экзамен на повышение.</p></details>
+  <details><summary>Можно продолжить на другом устройстве?</summary><p>Да. Кнопкой «Перенести прогресс на другое устройство» создайте ссылку с прогрессом и откройте её на втором устройстве.</p></details>
+  <details><summary>Маршрут платный?</summary><p>Нет. Он бесплатный, без регистрации и без рекламы.</p></details>
+  <details><summary>На телефоне тоже работает?</summary><p>Да. Страница открывается в браузере телефона и компьютера, устанавливать ничего не нужно.</p></details>
+</section>
+<!--/seo-txt-->
