@@ -30,7 +30,7 @@ DEMO_REPO, OTHER_REPO, OG_REPO = "a", "b", "c"
 LIMIT = 800 * 10**6
 BATCH = 200 * 10**6
 CLONES = pathlib.Path.home() / "sites"
-EXT = (".mp4", ".mov", ".webm", ".jpg", ".png")
+EXT = (".mp4", ".mov", ".webm", ".mp3", ".jpg", ".png")
 # מנועים ומודלים כבדים שהכלים טוענים ב-fetch בלבד (22.12.2026), מאגר c. הכתובת המלאה כתובה בקוד הכלי ושם נשמר עותק
 # ב-Cache Storage (ה-service worker לא שומר שרת אחר). לא להוסיף קובץ שנטען כ-Worker, ‏<script> או importScripts.
 FETCHED = ("assets/vendor/isnet/isnet-general-use-q8.onnx", "assets/vendor/depth-anything/depth-anything-v2-small-q8.onnx",

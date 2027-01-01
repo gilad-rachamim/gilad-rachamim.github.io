@@ -16,11 +16,11 @@ SITE = "https://hakelim.com"
 # True = קובץ שקיים כאן גובר (סרטון חדש עובד מיד, ועובר למאגר המדיה בסבב הבא).
 PREFER_LOCAL = True
 
-PREFIXES = ("assets/demo/", "assets/promo/", "assets/sipurim/", "assets/kesher-status/", "kodesh/sipurim/vid/", "assets/og/")
+PREFIXES = ("assets/demo/", "assets/promo/", "assets/sipurim/", "assets/kesher-status/", "kodesh/sipurim/vid/", "kodesh/sipurim/shavua/", "assets/og/")
 KIT = re.compile(r"^assets/demo/([^/]+?)(\.mp4|\.jpg|-post\.png|-status\.png)$")
 # ה-lookbehind: לא לתפוס את "/assets/..." שבתוך כתובת מלאה אחרת (למשל כתובת שכבר מצביעה למאגר המדיה)
 REF = re.compile(r"(?<![\w.\-/])(?:" + re.escape(SITE) + r")?/((?:" + "|".join(map(re.escape, PREFIXES))
-                 + r")[^\"'\s?#<>()\\]+\.(?:mp4|mov|webm|jpg|png))")
+                 + r")[^\"'\s?#<>()\\]+\.(?:mp4|mov|webm|mp3|jpg|png))")
 
 
 def _read(path, default):

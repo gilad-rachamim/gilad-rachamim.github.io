@@ -5,7 +5,7 @@
 | אות | מאגר | מה יש בו |
 |-----|------|----------|
 | a | `gilad-rachamim/hakelim-media` | ערכות ההדגמה של הכלים (`assets/demo/<כלי>.*`) |
-| b | `gilad-rachamim/hakelim-media-b` | `assets/promo`, `assets/sipurim`, `assets/kesher-status`, `kodesh/sipurim/vid` |
+| b | `gilad-rachamim/hakelim-media-b` | `assets/promo`, `assets/sipurim`, `assets/kesher-status`, `kodesh/sipurim/vid`, קובצי השמע `kodesh/sipurim/shavua/*.mp3`, ומדיית `my-status` (מאז 2.1.2027; `status_page.py` מעלה לשם ישירות) |
 
 באותו נתיב יחסי כמו באתר. הכלל (ב-`tools/media.py`): הקובץ קיים כאן = כתובת מקומית; הועבר = כתובת מאגר המדיה.
 
