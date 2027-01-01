@@ -9,7 +9,7 @@
     var a=sec.querySelector('audio[data-clip]'); if(!a) return;
     var clip=a.getAttribute('data-clip');
     var ps=sec.querySelectorAll('p.hd-mt, details.hd-text p'); if(!ps.length) return;
-    fetch('/assets/hakraa-tizmun/'+clip+'.json?v=0101b').then(function(r){ if(!r.ok) throw 0; return r.json(); }).then(build).catch(function(){});
+    fetch('/assets/hakraa-tizmun/'+clip+'.json?v=0101c').then(function(r){ if(!r.ok) throw 0; return r.json(); }).then(build).catch(function(){});
     function build(times){
       var words=[], sents=[], total=0;
       [].forEach.call(ps,function(p){ total+=p.textContent.trim().split(/\s+/).length; });
