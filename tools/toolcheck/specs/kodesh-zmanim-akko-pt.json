@@ -8,7 +8,7 @@
  ],
  "expect": {
   "selector": "#zm-res",
-  "matches": "(?s)^(?=.*Viernes, 3 Adar II 5787)(?=.*Alba \\(alot hashájar\\)\\s+(?:04:41|04:42))(?=.*Salida del sol \\(netz\\)\\s+05:54)(?=.*Fin del horario del Shemá\\s+Maguén Avraham: (?:08:15|08:16)\\s+(?:08:51|08:52))(?=.*Mediodía \\(jatzot\\)\\s+11:49)(?=.*Puesta del sol\\s+(?:17:44|17:45))(?=.*Salida de las estrellas\\s+18:21)(?=.*Shabat Parashá Pekudei)(?=.*(?:17:24|17:25)\\s+Encendido de velas, viernes\\s+\\(20 min antes)(?=.*18:23\\s+Salida de Shabat)"
+  "matches": "(?s)^(?=.*sexta-feira, ג׳ אדר ב׳ תשפ״ז)(?=.*Alvorada \\(alot hashachar\\)\\s+(?:04:41|04:42))(?=.*Nascer do sol \\(netz\\)\\s+05:54)(?=.*Último Shemá\\s+Magen Avraham: (?:08:15|08:16)\\s+(?:08:51|08:52))(?=.*Meio-dia \\(chatzot\\)\\s+11:49)(?=.*Pôr do sol\\s+(?:17:44|17:45))(?=.*Anoitecer\\s+18:21)(?=.*Shabat Parashat Pekudei)(?=.*(?:17:24|17:25)\\s+Acendimento das velas, sexta-feira\\s+\\(20 min antes)(?=.*18:23\\s+Fim do Shabat)"
  },
  "timeout": 30,
  "inherit": false

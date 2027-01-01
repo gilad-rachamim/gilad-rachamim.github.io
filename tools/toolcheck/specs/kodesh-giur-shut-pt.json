@@ -2,12 +2,12 @@
  "page": "/kodesh/giur/shut/pt/",
  "steps": [
   {
-   "click": ".gr-tabs [data-cat=\"משפחה\"]"
+   "click": ".gr-tabs [data-cat=\"Família\"]"
   }
  ],
  "expect": {
   "selector": "#sh-count",
-  "contains": "מוצגות 13 מתוך 85 שאלות"
+  "contains": "Mostrando 13 de 85 perguntas"
  },
  "mock": [
   {

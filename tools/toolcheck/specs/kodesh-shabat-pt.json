@@ -3,13 +3,13 @@
  "inherit": false,
  "steps": [
   {
-   "select": "#sh-place",
-   "value": "buenos-aires"
+   "select": "#sb-place",
+   "value": "haifa"
   }
  ],
  "expect": {
-  "selector": "#sh-cap",
-  "matches": "Buenos Aires"
+  "selector": "#sb-res .sb-st",
+  "matches": "^Haifa · Shabat,"
  },
  "mock": [
   {

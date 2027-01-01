@@ -1,0 +1,26 @@
+{
+ "page": "/kodesh/yahrzeit/es/",
+ "inherit": false,
+ "steps": [
+  {
+   "select": "#yz-d",
+   "value": "10"
+  },
+  {
+   "select": "#yz-m",
+   "value": "9"
+  },
+  {
+   "fill": "#yz-y",
+   "value": "5775"
+  },
+  {
+   "click": "#yz-quick"
+  }
+ ],
+ "expect": {
+  "selector": "#yz-quick-out",
+  "matches": "en Kislev[\\s\\S]*Día "
+ },
+ "timeout": 30
+}

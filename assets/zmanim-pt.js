@@ -125,7 +125,7 @@
     var candle = down(new Date(new H.Zmanim(gl, fri, false).sunset().getTime() - mins * 60000));
     var havdala = up(new H.Zmanim(gl, sat, false).tzeit(8.5));
     var parsha = '';
-    try { var sd = H.getSedra(new H.HDate(sat).getFullYear(), true).lookup(new H.HDate(sat)); parsha = sd.chag ? '' : 'Parashat ' + sd.parsha.map(function (p) { return H.Locale.gettext(p, 'he-x-NoNikud'); }).join('-'); } catch (e) {}
+    try { var sd = H.getSedra(new H.HDate(sat).getFullYear(), true).lookup(new H.HDate(sat)); parsha = sd.chag ? '' : 'Parashat ' + sd.parsha.map(function (p) { return H.Locale.gettext(p, 'en'); }).join('-'); } catch (e) {}
     var hd = new H.HDate(d).renderGematriya(true);
     var where = city ? city[1] : (st.name === 'Minha localização' ? 'Usar minha localização' : 'Por coordenadas') + ' (' + ll[0].toFixed(3) + ', ' + ll[1].toFixed(3) + ')';
     var rows = ZM.map(function (x) {

@@ -1,0 +1,14 @@
+{
+ "page": "/kodesh/hachlama/pt/",
+ "inherit": false,
+ "steps": [
+  {
+   "fill": "#hl-mohel",
+   "value": "Yosef Levi"
+  }
+ ],
+ "expect": {
+  "selector": "#hl-dachuf textarea",
+  "matches": "(?s)\\[meu telefone\\].*Yosef Levi"
+ }
+}

@@ -16,7 +16,7 @@
   }
   var T = G.t({ he: { c: function (t, o) { return 'Você praticou ' + t + ' alimentos e acertou ' + o + ' deles na primeira tentativa. Qualquer ritmo está bem.'; }, q: function (f) { return 'Sobre qual berachá se diz: ' + f + '?'; },
       ok: 'Correto, muito bem! ', no: 'Quase, e tudo bem. ', e: function (f, n) { return 'Sobre ' + f + ' dizemos "' + n + '". O texto completo aparece no cartão acima.'; },
-      w: function (t, o) { return 'Olá, estou aprendendo as berachot sobre os alimentos. Pratiquei ' + t + ' alimentos e acertou ' + o + ' delas e acertei na primeira tentativa. '; } },
+      w: function (t, o) { return 'Olá, estou aprendendo as berachot sobre os alimentos. Pratiquei ' + t + ' alimentos e acertei ' + o + ' deles na primeira tentativa. '; } },
     en: { c: function (t, o) { return 'You practiced ' + t + ' foods, ' + o + ' of them right the first time. Any pace is fine.'; }, q: function (f) { return 'Which blessing do we say over ' + f + '?'; },
       ok: 'Correct, well done! ', no: 'Almost, and that is completely fine. ', e: function (f, n) { return 'Over ' + f + ' we say "' + n + '". The full text is on the card above.'; },
       w: function (t, o) { return 'Hello, I am learning the blessings over food. I practiced ' + t + ' foods, ' + o + ' of them right the first time. '; } },

@@ -1,0 +1,15 @@
+{
+ "page": "/kodesh/atar/pt/",
+ "inherit": false,
+ "steps": [
+  {
+   "fill": "#ra-name",
+   "value": "Rabino Teste Levi"
+  }
+ ],
+ "expect": {
+  "selector": "#ra-prev",
+  "contains": "Rabino Teste Levi"
+ },
+ "timeout": 40
+}

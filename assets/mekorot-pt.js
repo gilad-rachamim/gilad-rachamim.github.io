@@ -127,7 +127,7 @@
   var cache = {};
   // תקלת רשת (לא "לא נמצא") – מנסים שוב עד פעמיים, אחרי הפסקה קצרה
   function get(u, tries) {
-    return fetch(u).then(function (r) { return r.ok ? r.json() : null; }, function (err) {
+    return fetch(u, window.AbortSignal && AbortSignal.timeout ? { signal: AbortSignal.timeout(8000) } : {}).then(function (r) { return r.ok ? r.json() : null; }, function (err) {
       if (tries > 0) return new Promise(function (ok) { setTimeout(ok, 1200); }).then(function () { return get(u, tries - 1); });
       throw err;
     });

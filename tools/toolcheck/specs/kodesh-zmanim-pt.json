@@ -1,0 +1,15 @@
+{
+ "page": "/kodesh/zmanim/pt/",
+ "inherit": false,
+ "steps": [
+  {
+   "fill": "#zm-date",
+   "value": "2027-03-12"
+  }
+ ],
+ "expect": {
+  "selector": "#zm-res",
+  "matches": "(?s)^(?=.*sexta-feira, ג׳ אדר ב׳)(?=.*Meio-dia \\(chatzot\\)\\s+11:4\\d)(?=.*Pôr do sol\\s+17:4\\d)(?=.*Acendimento das velas)(?=.*Fim do Shabat)"
+ },
+ "timeout": 30
+}

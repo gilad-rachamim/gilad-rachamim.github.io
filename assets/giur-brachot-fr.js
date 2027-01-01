@@ -16,7 +16,7 @@
   }
   var T = G.t({ he: { c: function (t, o) { return 'Vous avez pratiqué ' + t + ' aliments, et en avez trouvé ' + o + ' du premier coup. Tout rythme convient.'; }, q: function (f) { return 'Sur quoi dit-on la bénédiction : ' + f + '?'; },
       ok: 'Bravo, c’est correct ! ', no: 'Presque, et c’est très bien ainsi. ', e: function (f, n) { return 'Sur ' + f + ' on dit « ' + n + ' ». Le texte complet figure sur la carte ci-dessus.'; },
-      w: function (t, o) { return 'Bonjour, j’apprends les bénédictions sur les aliments. J’en ai pratiqué ' + t + ' aliments, et en avez trouvé ' + o + ' et '; } },
+      w: function (t, o) { return 'Bonjour, j’apprends les bénédictions sur les aliments. J’ai pratiqué ' + t + ' aliments, dont ' + o + ' réussis du premier coup. '; } },
     en: { c: function (t, o) { return 'You practiced ' + t + ' foods, ' + o + ' of them right the first time. Any pace is fine.'; }, q: function (f) { return 'Which blessing do we say over ' + f + '?'; },
       ok: 'Correct, well done! ', no: 'Almost, and that is completely fine. ', e: function (f, n) { return 'Over ' + f + ' we say "' + n + '". The full text is on the card above.'; },
       w: function (t, o) { return 'Hello, I am learning the blessings over food. I practiced ' + t + ' foods, ' + o + ' of them right the first time. '; } },

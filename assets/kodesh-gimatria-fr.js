@@ -96,7 +96,7 @@
   // שמות הקודש (יי, אלהים וכו') לא מוצגים: מילה כזו לא נכנסת לרשימה, ורצף לא עובר דרכה.
   var TANACH_URL = '/assets/kodesh-tanach.txt?v=1';
   var MAXW = 120, PAGE = 100, CAP = 8000;
-  var BAN_RE = /יי|אלהי|אלוה/, BAN_X = { 'יה': 1, 'אדני': 1, 'שדי': 1, 'אל': 1 };
+  var BAN_RE = /יהוה|אלהי|אלוה/, BAN_X = { 'יה': 1, 'אדני': 1, 'שדי': 1, 'אל': 1 };
   var T = null, tState = 'idle'; // idle / loading / ready / fail
   function loadTanach(done, fail) {
     if (tState !== 'idle') return;
@@ -233,7 +233,7 @@
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function chips(list) {
     return list.map(function (x) {
-      return '<button type="button" data-w="' + esc(x.t) + '">' + esc(x.t).replace(/יי/g, 'יי') + (x.r ? '<small>' + esc(refText(x.r)) + '</small>' : '') + '</button>';
+      return '<button type="button" data-w="' + esc(x.t) + '">' + esc(x.t).replace(/יהוה/g, 'יי') + (x.r ? '<small>' + esc(refText(x.r)) + '</small>' : '') + '</button>';
     }).join('');
   }
   // רשימת ההתאמות: 100 בכל פעם, וכפתור "עוד 100"

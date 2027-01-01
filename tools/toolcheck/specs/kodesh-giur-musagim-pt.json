@@ -3,12 +3,12 @@
  "steps": [
   {
    "fill": "#ms-q",
-   "value": "שבת"
+   "value": "shabat"
   }
  ],
  "expect": {
   "selector": "#ms-c",
-  "matches": "^נמצאו 5 מושגים$"
+  "matches": "^Encontrados 5 termos$"
  },
  "inherit": false
 }

@@ -25,22 +25,32 @@
  "timeout": 20,
  "heavy": [
   {
-   "block": "https://limudim-poter.gilad4049.workers.dev/ping*",
-   "error": {
-    "selector": "main",
-    "matches": "✓\\ Saved\\ on\\ your\\ phone",
-    "matches_en": "✓\\ Saved\\ on\\ your\\ phone"
-   },
-   "within": 60
-  },
-  {
    "block": "https://limudim-poter.gilad4049.workers.dev/read*",
    "error": {
     "selector": "main",
-    "matches": "✓\\ Saved\\ on\\ your\\ phone",
-    "matches_en": "✓\\ Saved\\ on\\ your\\ phone"
+    "matches": "No internet connection\\. You can type",
+    "matches_en": "No internet connection\\. You can type"
    },
    "within": 60
+  }
+ ],
+ "mock": [
+  {
+   "url": "https://limudim-poter.gilad4049.workers.dev/ping*",
+   "json": {
+    "read": true
+   }
+  },
+  {
+   "url": "https://limudim-poter.gilad4049.workers.dev/read*",
+   "json": {
+    "readable": true,
+    "items": [
+     {
+      "line": "2x+3=11"
+     }
+    ]
+   }
   }
  ]
 }

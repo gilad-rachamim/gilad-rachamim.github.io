@@ -76,10 +76,10 @@
       };
       try {
         var sd = H.getSedra(hd.getFullYear(), true).lookup(hd);
-        if (!sd.chag) { w.name = sd.parsha.map(he).join('-'); w.title = 'Shabat parashá ' + w.name; }
+        if (!sd.chag) { w.name = sd.parsha.map(function (x) { return H.Locale.gettext(x, 'en'); }).join('-'); w.title = 'Shabat parashá ' + w.name; }
         else {
           var e = chagOn(sat);
-          if (e) { w.name = ((e.getFlags() & H.flags.CHOL_HAMOED) ? 'Jol Hamoed ' : '') + he(e.basename()); w.title = 'Shabat ' + w.name; }
+          if (e) { w.name = ((e.getFlags() & H.flags.CHOL_HAMOED) ? 'Jol Hamoed ' : '') + H.Locale.gettext(e.basename(), 'en'); w.title = 'Shabat ' + w.name; }
         }
         var ef = chagOn(fri), es = chagOn(add(sat, 1));
         if (ef && (ef.getFlags() & H.flags.CHAG)) w.notes.push('Este viernes es Yom Tov (' + he(ef.basename()) + ').');
