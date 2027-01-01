@@ -1,0 +1,56 @@
+{
+ "page": "/kelim/machshev/milui-tofes-pdf/",
+ "inherit": false,
+ "steps": [
+  {
+   "upload": "#ch-file",
+   "file": "fixtures/hebrew.pdf"
+  },
+  {
+   "click": "#ch-modes button[data-m=check]"
+  },
+  {
+   "click": "#ch-pages .ch-layer"
+  },
+  {
+   "click": "#ch-save"
+  }
+ ],
+ "expect": {
+  "selector": "#ch-dl",
+  "contains": "להוריד את הקובץ החתום"
+ },
+ "timeout": 180,
+ "heavy": [
+  {
+   "block": "*/vendor/pdfjs/*",
+   "error": {
+    "selector": "#ch-msg",
+    "matches": "לא הצלחנו לטעון"
+   },
+   "within": 90
+  },
+  {
+   "block": "*/vendor/pdf-lib/*",
+   "error": {
+    "selector": "#ch-msg",
+    "matches": "לא הצלחנו לטעון"
+   },
+   "within": 90
+  }
+ ],
+ "mock": [
+  {
+   "url": "*kelim-news.gilad4049.workers.dev/*",
+   "json": {
+    "ok": true,
+    "items": []
+   }
+  },
+  {
+   "url": "*i.ytimg.com/*",
+   "body": "",
+   "content_type": "image/jpeg"
+  }
+ ]
+}

@@ -15,16 +15,20 @@
   var root = $('ch-app'); if (!root) return; if (root.dataset.tool) TOOL = root.dataset.tool;
   var sent = {};
   function used(how, x) { if (!window.toolUsed) return; var k = how + (x && x.type || ''); if (sent[k] && Date.now() - sent[k] < 30000) return; sent[k] = Date.now(); window.toolUsed(TOOL, Object.assign({ how: how }, x || {})); }
-  function script(src) {
+  function script(src, global) {
     return new Promise(function (ok, bad) {
-      if (document.querySelector('script[src="' + src + '"]')) { ok(); return; }
-      var s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = function () { bad(new Error('load')); };
+      if (window[global]) { ok(); return; }
+      var s = document.createElement('script'); s.src = src;
+      // a failed tag must be removed, otherwise the next try treats it as loaded
+      function fail() { clearTimeout(t); s.onload = s.onerror = null; s.remove(); bad(new Error('load')); }
+      var t = setTimeout(fail, 45000);
+      s.onload = function () { if (!window[global]) { fail(); return; } clearTimeout(t); ok(); }; s.onerror = fail;
       document.head.appendChild(s);
     });
   }
   var libs = null;
   function loadLibs() {
-    if (!libs) libs = Promise.all([script(V + 'pdfjs/pdf.min.js'), script(V + 'pdf-lib/pdf-lib.min.js')]).then(function () {
+    if (!libs) libs = Promise.all([script(V + 'pdfjs/pdf.min.js', 'pdfjsLib'), script(V + 'pdf-lib/pdf-lib.min.js', 'PDFLib')]).then(function () {
       window.pdfjsLib.GlobalWorkerOptions.workerSrc = V + 'pdfjs/pdf.worker.min.js';
     });
     libs.catch(function () { libs = null; });
@@ -33,6 +37,10 @@
   function ls(k, v) { try { if (v === undefined) return localStorage.getItem(k); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { return null; } }
 
   var S = { bytes: null, name: '', doc: null, pages: [], items: [], mode: 'text', zoom: 1, dirty: false, sample: false, sel: null, color: '#111111', id: 1, busy: false, pending: null, out: null };
+  // mode tools work only after a file is open
+  function modesOn(on) { [].forEach.call(document.querySelectorAll('#ch-modes button'), function (b) { b.disabled = !on; }); }
+  modesOn(false);
+  var seq = 0;   // the last file opened wins: the sample must not replace the user's file
   if (root.dataset.start) { S.mode = root.dataset.start; [].forEach.call(root.querySelectorAll('#ch-modes button'), function (x) { x.setAttribute('aria-pressed', String(x.dataset.m === S.mode)); }); }
   var MODES = { text: tr({ he: 'לחצו על קו ריק או בכל מקום בדף – ומקלידים.', en: 'Click a blank line or anywhere on the page and type.', fr: 'Cliquez sur une ligne vide ou n’importe où sur la page, puis tapez.', ru: 'Нажмите на пустую строку или в любое место страницы и печатайте.' }), sig: tr({ he: 'לחצו במקום שבו צריך לחתום.', en: 'Click where you need to sign.', fr: 'Cliquez à l’endroit où il faut signer.', ru: 'Нажмите там, где нужно подписаться.' }), date: tr({ he: 'לחצו איפה לכתוב את התאריך של היום.', en: 'Click where today’s date should go.', fr: 'Cliquez là où écrire la date du jour.', ru: 'Нажмите там, где нужно вписать сегодняшнюю дату.' }), check: tr({ he: 'לחצו על תיבה או במקום שבו צריך וי.', en: 'Click a checkbox or the spot that needs a tick.', fr: 'Cliquez sur une case ou là où il faut une coche.', ru: 'Нажмите на квадратик или туда, где нужна галочка.' }), white: tr({ he: 'לחצו על מה שרוצים לכסות. שימו לב: המלבן הלבן רק מכסה ולא מוחק – הטקסט שמתחתיו נשאר בקובץ.', en: 'Click on what you want to cover. Note: the white box only covers, it does not delete. The text underneath stays in the file.', fr: 'Cliquez sur ce que vous voulez masquer. Attention : le rectangle blanc masque seulement, il n’efface pas. Le texte en dessous reste dans le fichier.', ru: 'Нажмите на то, что хотите закрыть. Внимание: белый прямоугольник только закрывает, а не удаляет. Текст под ним остаётся в файле.' }) };
   function msg(t, cls) { var m = $('ch-msg'); m.textContent = t || ''; m.className = 'ch-msg ' + (cls || ''); }
@@ -50,7 +58,7 @@
       cv.width = Math.round(im.width * k); cv.height = Math.round(im.height * k);
       var g = cv.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, cv.width, cv.height); g.drawImage(im, 0, 0, cv.width, cv.height);
       URL.revokeObjectURL(url);
-      script(V + 'pdf-lib/pdf-lib.min.js').then(function () {
+      script(V + 'pdf-lib/pdf-lib.min.js', 'PDFLib').then(function () {
         return window.PDFLib.PDFDocument.create().then(function (doc) {
           var bin = atob(cv.toDataURL('image/jpeg', 0.9).split(',')[1]), b = new Uint8Array(bin.length);
           for (var i = 0; i < bin.length; i++) b[i] = bin.charCodeAt(i);
@@ -68,29 +76,36 @@
     im.src = url;
   }
   function loadFile(file, how) {
-    if (file && /^image\//.test(file.type || '')) { fromImage(file, how); return; }
+    if (file && /^image\//.test(file.type || '')) { got = true; fromImage(file, how); return; }
     if (!file) return;
     if (!/pdf$/i.test(file.type || '') && !/\.pdf$/i.test(file.name || '')) { msg(tr({ he: 'זה לא קובץ PDF. בחרו קובץ שהשם שלו נגמר ב-‎.pdf', en: 'This is not a PDF file. Choose a file whose name ends in .pdf', fr: 'Ce n’est pas un fichier PDF. Choisissez un fichier dont le nom se termine par .pdf', ru: 'Это не PDF-файл. Выберите файл, имя которого заканчивается на .pdf' }), 'bad'); return; }
     if (S.dirty && !S.sample && !confirm(tr({ he: 'יש שינויים שלא נשמרו בקובץ הקודם. לפתוח קובץ חדש בכל זאת?', en: 'The previous file has unsaved changes. Open a new file anyway?', fr: 'Le fichier précédent contient des modifications non enregistrées. Ouvrir quand même un nouveau fichier ?', ru: 'В предыдущем файле есть несохранённые изменения. Всё равно открыть новый файл?' }))) return;
+    got = true; modesOn(false);
     file.arrayBuffer().then(function (buf) { open(new Uint8Array(buf), file.name || tr({ he: 'מסמך.pdf', en: 'document.pdf', fr: 'document.pdf', ru: 'документ.pdf' }), false, how); });
   }
   function open(bytes, name, sample, how) {
+    var my = ++seq;
     msg(tr({ he: 'פותחים את הקובץ…', en: 'Opening the file…', fr: 'Ouverture du fichier…', ru: 'Открываем файл…' }));
     return loadLibs().then(function () {
       return window.pdfjsLib.getDocument({ data: bytes.slice(0), isEvalSupported: false }).promise;
     }).then(function (doc) {
+      if (my !== seq) return;
       if (S.doc) try { S.doc.destroy(); } catch (e) {}
       S.doc = doc; S.bytes = bytes; S.name = name; S.sample = sample; S.items = []; S.sel = null; S.dirty = false; S.out = null;
       $('ch-out').hidden = true; $('ch-sample').hidden = !sample; $('ch-fname').textContent = sample ? '' : name;
       root.classList.add('has-doc');
       return renderAll();
     }).then(function () {
+      if (my !== seq) return;
+      modesOn(true);   // only now do the pages listen to clicks
       msg(sample ? '' : tr({ he: 'הקובץ פתוח. ', en: 'The file is open. ', fr: 'Le fichier est ouvert. ', ru: 'Файл открыт. ' }) + MODES[S.mode], sample ? '' : 'ok');
       if (!sample) { used('open', { src: how || 'file' }); }
       if (sample && !ls('chatima-seen' + SFX)) { ls('chatima-seen' + SFX, '1'); try { demo(); } catch (e) {} }
     }).catch(function (e) {
+      if (my !== seq) return;
+      if (S.doc) modesOn(true);
       var pw = e && e.name === 'PasswordException';
-      msg(pw ? tr({ he: 'הקובץ מוגן בסיסמה. פתחו אותו קודם עם הסיסמה ושמרו עותק בלי סיסמה.', en: 'The file is password-protected. Open it with the password first and save a copy without one.', fr: 'Le fichier est protégé par un mot de passe. Ouvrez-le d’abord avec le mot de passe et enregistrez une copie sans mot de passe.', ru: 'Файл защищён паролем. Сначала откройте его с паролем и сохраните копию без пароля.' }) : tr({ he: 'לא הצלחנו לפתוח את הקובץ. אולי הוא פגום, או שזה לא PDF.', en: 'We could not open the file. It may be damaged, or it is not a PDF.', fr: 'Impossible d’ouvrir le fichier. Il est peut-être endommagé, ou ce n’est pas un PDF.', ru: 'Не удалось открыть файл. Возможно, он повреждён или это не PDF.' }), 'bad');
+      msg(e && e.message === 'load' ? tr({ he: 'לא הצלחנו לטעון את רכיבי ה-PDF. בדקו את החיבור ונסו שוב.', en: 'We could not load the PDF components. Check your connection and try again.', fr: 'Impossible de charger les composants PDF. Vérifiez votre connexion et réessayez.', ru: 'Не удалось загрузить компоненты PDF. Проверьте подключение и попробуйте снова.' }) : pw ? tr({ he: 'הקובץ מוגן בסיסמה. פתחו אותו קודם עם הסיסמה ושמרו עותק בלי סיסמה.', en: 'The file is password-protected. Open it with the password first and save a copy without one.', fr: 'Le fichier est protégé par un mot de passe. Ouvrez-le d’abord avec le mot de passe et enregistrez une copie sans mot de passe.', ru: 'Файл защищён паролем. Сначала откройте его с паролем и сохраните копию без пароля.' }) : tr({ he: 'לא הצלחנו לפתוח את הקובץ. אולי הוא פגום, או שזה לא PDF.', en: 'We could not open the file. It may be damaged, or it is not a PDF.', fr: 'Impossible d’ouvrir le fichier. Il est peut-être endommagé, ou ce n’est pas un PDF.', ru: 'Не удалось открыть файл. Возможно, он повреждён или это не PDF.' }), 'bad');
     });
   }
 
