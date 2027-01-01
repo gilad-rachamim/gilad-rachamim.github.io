@@ -1,0 +1,14 @@
+{
+ "page": "/kodesh/chatuna/",
+ "steps": [
+  {
+   "fill": "[data-pk=\"q\"]",
+   "value": "צום חתן"
+  }
+ ],
+ "expect": {
+  "selector": "[data-pk=\"res\"]",
+  "contains": "הרב"
+ },
+ "inherit": false
+}

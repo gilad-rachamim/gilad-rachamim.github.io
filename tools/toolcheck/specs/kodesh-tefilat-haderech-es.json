@@ -1,0 +1,14 @@
+{
+ "page": "/kodesh/tefilat-haderech/es/",
+ "steps": [
+  {
+   "fill": "[data-pk=\"q\"]",
+   "value": "טיסה"
+  }
+ ],
+ "expect": {
+  "selector": "[data-pk=\"res\"]",
+  "contains": "הרב"
+ },
+ "inherit": false
+}

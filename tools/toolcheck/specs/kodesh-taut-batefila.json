@@ -1,0 +1,14 @@
+{
+ "page": "/kodesh/taut-batefila/",
+ "steps": [
+  {
+   "fill": "[data-pk=\"q\"]",
+   "value": "שכחתי יעלה ויבוא"
+  }
+ ],
+ "expect": {
+  "selector": "[data-pk=\"res\"]",
+  "contains": "הרב"
+ },
+ "inherit": false
+}

@@ -1,0 +1,14 @@
+{
+ "page": "/kodesh/kohen-tuma/",
+ "steps": [
+  {
+   "fill": "[data-pk=\"q\"]",
+   "value": "כהן בקבר צדיק"
+  }
+ ],
+ "expect": {
+  "selector": "[data-pk=\"res\"]",
+  "contains": "הרב"
+ },
+ "inherit": false
+}

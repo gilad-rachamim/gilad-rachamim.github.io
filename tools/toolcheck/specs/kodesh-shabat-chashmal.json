@@ -1,0 +1,14 @@
+{
+ "page": "/kodesh/shabat-chashmal/",
+ "steps": [
+  {
+   "fill": "[data-pk=\"q\"]",
+   "value": "מעלית שבת"
+  }
+ ],
+ "expect": {
+  "selector": "[data-pk=\"res\"]",
+  "contains": "הרב"
+ },
+ "inherit": false
+}

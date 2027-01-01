@@ -1,0 +1,14 @@
+{
+ "page": "/kodesh/eruv-tavshilin/",
+ "steps": [
+  {
+   "fill": "[data-pk=\"q\"]",
+   "value": "בישלתי הכל"
+  }
+ ],
+ "expect": {
+  "selector": "[data-pk=\"res\"]",
+  "contains": "הרב"
+ },
+ "inherit": false
+}

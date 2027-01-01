@@ -1,0 +1,14 @@
+{
+ "page": "/kodesh/hatarat-nedarim/",
+ "steps": [
+  {
+   "fill": "[data-pk=\"q\"]",
+   "value": "נדר בכעס"
+  }
+ ],
+ "expect": {
+  "selector": "[data-pk=\"res\"]",
+  "contains": "הרב"
+ },
+ "inherit": false
+}
