@@ -1,0 +1,11 @@
+{
+ "name": "LRL Solutions",
+ "plan": "290",
+ "tools": [
+  "kelim/tamlul"
+ ],
+ "logo": "logo.png",
+ "disclaimer": "התמלול אוטומטי ועלולות להיות בו טעויות. כדאי לעבור על הטקסט לפני שמשתמשים בו.",
+ "color": "#224f84",
+ "color2": "#f29f3e"
+}
