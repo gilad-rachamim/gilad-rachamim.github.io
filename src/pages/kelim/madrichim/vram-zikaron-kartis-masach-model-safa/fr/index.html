@@ -1,0 +1,48 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "watch_vram_zikaron_kartis_masach_model_safa_fr",
+ "title": "Calculer la VRAM d'un modèle d'IA : essayez gratuitement",
+ "description": "Calculez la VRAM d'un modèle d'IA : choisissez le modèle, la précision et la longueur de contexte pour une estimation. Essayez gratuitement.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\">",
+ "og_title": "Regarder : Comment calculer la VRAM d'un modèle d'IA",
+ "priority": "0.5",
+ "crumbs": [
+  [
+   "Guides vidéo",
+   "/kelim/madrichim/fr/"
+  ],
+  [
+   "Calculateur de VRAM",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Quelle carte graphique suffit pour votre modèle d'IA</h1>
+  <p class="sub">La vidéo présente le calculateur de mémoire pour faire tourner et entraîner des modèles de langage.</p>
+</header>
+<!--watch-demo:tichnut_vram-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Ce que vous saisissez</h2>
+  <p>La vidéo présente le calculateur de VRAM. Choisissez un modèle, comme Llama, Qwen ou Mistral, ou tapez le nombre de paramètres en milliards. Indiquez s'il s'agit d'inférence, d'entraînement LoRA ou d'entraînement complet, puis sélectionnez la précision des poids : FP32, FP16, 8 bits ou 4 bits. Ajoutez la longueur du contexte en tokens et le nombre de requêtes simultanées, et le résultat se met à jour instantanément.</p>
+  <h2>Ce qui est compté dans chaque mode</h2>
+  <p>Pour l'inférence, le calcul inclut les poids et le cache KV, où le modèle stocke les clés et valeurs de chaque couche. Avec un long contexte ou plusieurs utilisateurs à la fois, il peut occuper davantage que les poids. La précision FP8 pour ce cache en divise la taille par deux.</p>
+  <p>L'entraînement LoRA ajoute un peu, et l'entraînement complet beaucoup plus, à cause des gradients et de l'état de l'optimiseur. Le calcul suppose une précision mixte avec Adam.</p>
+  <h2>Calcul rapide et exemples</h2>
+  <p>Chaque milliard de paramètres représente environ 2 Go en FP16, 1 Go en 8 bits et un demi-Go en 4 bits. Un modèle de 8 milliards occupe environ 16 Go en FP16 et environ 4,5 en 4 bits, et tient largement sur une carte de 12 Go comme la RTX 3060.</p>
+  <p>Un modèle de 32 milliards en 4 bits nécessite environ 18 Go et convient à une carte de 24 Go. Un modèle de 70 milliards demande environ 40 Go, même en 4 bits, donc deux cartes ou une carte serveur.</p>
+  <h2>Avant d'acheter et après le résultat</h2>
+  <p>Il s'agit d'une estimation, et non d'une mesure. En pratique, le résultat varie selon la bibliothèque, comme vLLM ou llama.cpp, avec Flash Attention et avec les réglages d'entraînement. Prévoyez une marge de 10 à 20 %. Erreur fréquente : ne compter que les poids en oubliant le contexte.</p>
+  <p>Si vous hésitez entre plusieurs cartes, vous pouvez comparer les cartes NVIDIA, vérifier le nombre de tokens par seconde attendu et trouver des réglages d'exécution prêts à l'emploi grâce aux liens de la page. Vous pouvez envoyer le résultat à un ami, ou revenir à l'exemple et recommencer.</p>
+  <p>Si le chiffre dépasse la mémoire dont vous disposez, essayez une précision plus faible, une longueur de contexte plus courte ou moins de requêtes simultanées, puis vérifiez à nouveau. Les chiffres se mettent à jour instantanément, il est donc facile de comparer.</p>
+  <p>Il est aussi utile d'essayer le calculateur avec la longueur de contexte dont vous avez réellement besoin, et non avec le maximum que le modèle supporte.</p>
+  <h2>Questions et réponses</h2>
+  <h3>Puis-je savoir quelle carte NVIDIA suffit ?</h3>
+  <p>Oui, le calculateur affiche aussi une carte adaptée au résultat.</p>
+  <h3>Faut-il s'inscrire ou payer ?</h3>
+  <p>Non. Il n'y a ni abonnement, ni version premium, ni publicité, et l'outil fonctionne dans votre navigateur.</p>
+  <p>Essayez maintenant : <a class="gold" href="/kelim/tichnut/vram/">Calculez la VRAM dont vous avez besoin</a>.</p>
+</section>

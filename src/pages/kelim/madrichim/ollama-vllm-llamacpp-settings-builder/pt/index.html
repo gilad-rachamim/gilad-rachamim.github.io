@@ -1,0 +1,47 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "pt",
+ "crumb_root": "Ferramentas grátis",
+ "tool": "watch_ollama_vllm_llamacpp_settings_builder_pt",
+ "title": "Rodar modelo de IA com Ollama: veja os comandos",
+ "description": "Rodar modelo de IA com Ollama ou vLLM, sem adivinhar as configurações. Escolha um modelo e uma placa e receba os comandos. Assista e experimente.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\">",
+ "og_title": "Assista: Como rodar um modelo de IA com Ollama ou vLLM",
+ "priority": "0.5",
+ "crumbs": [
+  [
+   "Guias em vídeo",
+   "/kelim/madrichim/pt/"
+  ],
+  [
+   "Configurações para rodar um modelo",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Como rodar um modelo de IA com Ollama ou vLLM</h1>
+  <p class="sub">O vídeo mostra como escolher um modelo e uma placa, e a ferramenta determina o que cabe na memória.</p>
+</header>
+<!--watch-demo:tichnut_hagdarot-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Duas escolhas e configurações prontas</h2>
+  <p>A demonstração silenciosa dura 35 segundos. Aos 10,5 segundos aparecem as duas etapas: você escolhe um modelo e uma placa, e recebe um Modelfile e comandos prontos para copiar. Na própria ferramenta, você também pode definir quantas placas existem e quem vai usar o modelo: só você, algumas pessoas com até quatro em paralelo, ou um servidor de equipe com dezesseis em paralelo.</p>
+  <h2>Qual software é o certo para você</h2>
+  <p>Iniciantes devem escolher o Ollama, que exige uma instalação e um comando. Se você precisa de um servidor rápido para vários usuários no Linux, recorra ao vLLM. E se sua placa for pequena demais para o modelo inteiro, o llama.cpp pode ajudar, pois consegue mover algumas camadas para o processador. A ferramenta mostra configurações para os três e explica, em linguagem simples, por que a precisão e o tamanho do contexto foram escolhidos.</p>
+  <h2>Por que a memória decide tudo</h2>
+  <p>O cálculo considera os pesos, um KV cache em FP16 para cada usuário e 1 GB de sobrecarga, além de uma margem de 10 por cento. A precisão de 8 bits ou 4 bits reduz o modelo em troca de uma pequena perda de qualidade, e um contexto longo precisa de mais espaço.</p>
+  <p>Um erro comum é ignorar que parte do modelo transbordou para o processador. Depois de iniciar, digite ollama ps e, se for o caso, escolha uma precisão menor ou um contexto mais curto, senão as respostas ficarão lentas.</p>
+  <h2>Início rápido com Ollama</h2>
+  <p>Depois da instalação, três comandos bastam. ollama pull llama3.1:8b baixa o modelo, ollama run llama3.1:8b abre um chat no terminal, e ollama ps mostra o que está carregado no momento e quanto dele está na placa. Antes de instalar qualquer coisa, vale saber quanta memória sua placa tem, e o site tem uma calculadora de VRAM separada para isso. Lembre-se também de que cada usuário adicional precisa do seu próprio KV cache, então um servidor de equipe exige bem mais memória do que rodar o modelo só para você.</p>
+  <p>Resta apenas copiar as configurações para o software escolhido e verificar o resultado. A ferramenta poupa você de adivinhar qual combinação de precisão e contexto cabe na memória, e mostra a decisão junto com o raciocínio.</p>
+  <h2>Perguntas e respostas</h2>
+  <h3>Como defino um tamanho de contexto fixo no Ollama?</h3>
+  <p>Adicione a linha PARAMETER num_ctx 8192 a um Modelfile e crie seu próprio modelo a partir dele usando ollama create.</p>
+  <h3>E se um comando não funcionar?</h3>
+  <p>Nomes e tags de modelos mudam de tempos em tempos. Confira o nome na página do modelo ou cole o erro no explicador de erros do site.</p>
+  <h3>É grátis?</h3>
+  <p>Sim. Segundo a página, não há pagamento, anúncios, coleta de dados nem cadastro. Você pode enviar as configurações para si mesmo.</p>
+  <p>Experimente agora: <a class="gold" href="/kelim/tichnut/hagdarot/">Gere configurações para o seu modelo</a>.</p>
+</section>

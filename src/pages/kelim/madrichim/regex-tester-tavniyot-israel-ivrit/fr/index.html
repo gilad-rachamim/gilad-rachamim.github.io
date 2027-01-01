@@ -1,0 +1,52 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "watch_regex_tester_tavniyot_israel_ivrit_fr",
+ "title": "Tester une regex en ligne, essayez le modèle",
+ "description": "Pour tester une regex en ligne, écrivez un motif ou choisissez un modèle, puis voyez les correspondances. Regardez la démo et essayez gratuitement.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\">",
+ "og_title": "Regarder : tester une regex et trouver des numéros de téléphone et de l'hébreu",
+ "priority": "0.5",
+ "crumbs": [
+  [
+   "Guides vidéo",
+   "/kelim/madrichim/fr/"
+  ],
+  [
+   "Testeur de regex",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Tester une regex en ligne et voir ce qu'elle trouve</h1>
+  <p class="sub">La vidéo montre un motif et ses correspondances surlignées en couleur dans le texte.</p>
+</header>
+<!--watch-demo:tichnut_regex-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Ce que vous voyez dans la démo</h2>
+  <p>La vidéo montre le testeur de regex en hébreu : vous écrivez un motif et voyez immédiatement ce qu'il trouve, avec une couleur pour chaque correspondance. Des modèles prêts à l'emploi existent pour Israël : téléphone mobile, e-mail, date et mots hébreux. Choisissez-en un, voyez comment il est construit et modifiez-le au besoin.</p>
+  <h2>Groupes, indicateurs et remplacement</h2>
+  <p>Pour chaque correspondance, les groupes entre parenthèses sont affichés. L'indicateur g trouve toutes les correspondances, i ignore la casse, m s'applique à chaque ligne, s permet au point de correspondre à un saut de ligne, et u gère l'Unicode.</p>
+  <p>Cochez « Remplacer aussi », saisissez le texte de remplacement avec $1 et $2 pour les groupes, et voyez le résultat. À la fin, vous pouvez tout copier sous forme de code JavaScript, prêt à être collé.</p>
+  <h2>Le piège de l'hébreu</h2>
+  <p>L'abréviation pour une lettre ou un chiffre anglais ne correspond pas à un mot hébreu, et la délimitation des mots fonctionne aussi moins bien. Pour les lettres hébraïques, utilisez une plage allant de alef à tav entre crochets. C'est une erreur courante lorsqu'on copie un motif écrit pour l'anglais.</p>
+  <p>À retenir également : un plus signifie une ou plusieurs fois, un astérisque zéro fois ou plus, et un point d'interrogation rend une partie facultative.</p>
+  <h2>Différences entre langages et exemples à tester</h2>
+  <p>Le test s'exécute sur le moteur JavaScript. La plupart des motifs sont identiques en Python et en C++, avec de petites différences, par exemple pour les groupes nommés. Tout s'exécute dans votre navigateur, vous pouvez donc même tester un texte contenant des informations personnelles.</p>
+  <p>Pour un téléphone mobile israélien, commencez par le préfixe 05 suivi d'un chiffre, d'un tiret facultatif et de sept autres chiffres ; pour un code postal, vérifiez la présence de sept chiffres d'affilée. Les modèles prêts à l'emploi vous évitent d'écrire depuis zéro, et vous pouvez les adapter, par exemple pour accepter un espace.</p>
+  <p>Il est utile de coller dans la zone à la fois des exemples qui doivent correspondre et d'autres qui ne doivent pas correspondre, puis de vérifier que le modèle ne retient que ce que vous voulez. Le bouton de retour à l'exemple vous permet de repartir de zéro après vos essais. C'est pratique pour tester des formulaires, rechercher dans un document ou remplacer du texte en masse.</p>
+  <p>Une fois le modèle fonctionnel dans le test, copiez-le dans votre code et testez-le à nouveau dans l'environnement où il sera utilisé.</p>
+  <h2>Questions et réponses</h2>
+  <h3>Au fait, qu'est-ce que Regex ?</h3>
+  <p>Un modèle qui décrit le texte que vous cherchez, utilisé pour la recherche, la validation de formulaires et le remplacement.</p>
+  <h3>Y a-t-il d'autres outils pour les programmeurs ?</h3>
+  <p>Oui, un formateur JSON et un convertisseur Base64 sont accessibles depuis la page.</p>
+  <h3>Faut-il s'inscrire ?</h3>
+  <p>Non. C'est gratuit, sans inscription ni publicité.</p>
+  <h3>Pourquoi le modèle ne trouve-t-il rien ?</h3>
+  <p>Vérifiez que les indicateurs sont bons, qu'il n'y a pas d'espace en trop, et que les lettres hébraïques sont couvertes par leur propre plage et non par le raccourci prévu pour l'anglais.</p>
+  <p>Essayez maintenant : <a class="gold" href="/kelim/tichnut/regex/">Testez votre expression</a>.</p>
+</section>

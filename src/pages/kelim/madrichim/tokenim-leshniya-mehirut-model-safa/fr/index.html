@@ -1,0 +1,47 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "watch_tokenim_leshniya_mehirut_model_safa_fr",
+ "title": "Tokens par seconde d'une carte graphique : essayez",
+ "description": "Tokens par seconde d'une carte graphique : choisissez un modèle, une précision et une carte pour voir la vitesse. Regardez et essayez gratuitement.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\">",
+ "og_title": "Regarder : comment estimer les tokens par seconde d'une carte graphique",
+ "priority": "0.5",
+ "crumbs": [
+  [
+   "Guides vidéo",
+   "/kelim/madrichim/fr/"
+  ],
+  [
+   "Tokens par seconde",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Calculateur de vitesse LLM pour cartes NVIDIA</h1>
+  <p class="sub">La vidéo montre le choix d'un modèle et d'une carte, ainsi que les temps de réponse estimés</p>
+</header>
+<!--watch-demo:tichnut_mehirut-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Ce qui entre et ce qui sort</h2>
+  <p>Choisissez un modèle, une précision (FP16, 8 bits ou 4 bits), une carte NVIDIA et le nombre de cartes, puis ajoutez la longueur de la question, celle de la réponse et le nombre d'utilisateurs simultanés. La vidéo de 28 secondes montre le résultat : tokens par seconde, temps avant le premier mot et temps pour la réponse complète. En bas se trouve une comparaison du même modèle sur d'autres cartes.</p>
+  <h2>Deux étapes, deux goulots d'étranglement</h2>
+  <p>D'abord, le modèle lit la question et le contexte, ce qui dépend surtout de la puissance de calcul. Ensuite il écrit token après token, ce qui dépend surtout de la bande passante mémoire. Quand plusieurs personnes posent une question en même temps, le débit total augmente, mais chacune reçoit ses réponses un peu plus lentement et a besoin de sa propre mémoire.</p>
+  <h2>Un exemple concret</h2>
+  <p>Un modèle de 8 milliards de paramètres en 4 bits occupe environ 4,5 Go. Sur une RTX 4090, dont la bande passante est d'environ 1 000 Go par seconde, la limite théorique est d'environ 220 tokens par seconde, et en pratique environ 150 pour un seul utilisateur. Ce n'est qu'une estimation, et le résultat dépend aussi du logiciel utilisé.</p>
+  <h2>Avant d'acheter ou de louer une carte</h2>
+  <p>Le calculateur est particulièrement utile pour choisir entre plusieurs cartes. Saisissez le modèle et la longueur de contexte dont vous avez réellement besoin, puis regardez le tableau comparatif en bas de page. Vous verrez ainsi si une carte moins chère suffit pour votre usage, ou si vous avez besoin de plusieurs cartes.</p>
+  <p>Faites attention à la précision : le même modèle en FP16 occupe environ 16 Go au lieu de 4,5 en 4 bits, il écrira donc environ trois fois et demie plus lentement. Le calcul suppose que 70 % de la bande passante est utilisée. Avec un logiciel qui utilise le décodage spéculatif, le résultat peut être plus rapide. Pour vérifier si le modèle tient en mémoire, la page renvoie vers un calculateur de VRAM.</p>
+  <p>Les résultats sont une estimation destinée à la planification ; il est donc conseillé de les vérifier par une mesure une fois le modèle réellement installé. Si le chiffre est proche de votre seuil de confort, essayez une précision plus faible ou une autre carte, et comparez.</p>
+  <h2>Questions et réponses</h2>
+  <h3>Quelle vitesse est confortable ?</h3>
+  <p>Selon la page, plus de 20 tokens par seconde correspondent à une lecture normale.</p>
+  <h3>Combien vaut un token en hébreu ?</h3>
+  <p>Environ un demi-mot. En anglais, environ trois quarts de mot.</p>
+  <h3>Comment recommencer ?</h3>
+  <p>Cliquez sur « Retour à l'exemple » et les champs reviennent à leurs valeurs de départ. Vous pouvez aussi envoyer le résultat.</p>
+  <p>Essayez maintenant : <a class="gold" href="/kelim/tichnut/mehirut/">Calculer la vitesse du modèle</a>.</p>
+</section>

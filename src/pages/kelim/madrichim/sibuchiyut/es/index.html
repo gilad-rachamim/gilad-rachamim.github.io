@@ -1,0 +1,50 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "es",
+ "crumb_root": "Herramientas gratis",
+ "tool": "watch_sibuchiyut_es",
+ "title": "Tiempo de ejecución según la complejidad: pruébelo",
+ "description": "Tiempo de ejecución según la complejidad: elija n y un límite de tiempo, lea la tabla y detecte la O grande en su código. Pruébelo gratis.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\">",
+ "og_title": "Vea: ¿Cuántos segundos tardará su código? Según la complejidad",
+ "priority": "0.5",
+ "crumbs": [
+  [
+   "Guías en video",
+   "/kelim/madrichim/es/"
+  ],
+  [
+   "Guía de complejidad temporal",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Cómo estimar el tiempo de ejecución de su código</h1>
+  <p class="sub">De un concepto abstracto a un tiempo que puede imaginar</p>
+</header>
+<!--watch:hlPld3cDqbg-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Tres valores que usted ingresa</h2>
+  <p>El ejemplo con que se abre el video muestra la diferencia: con un millón de elementos, un algoritmo cuadrático tardaría unas tres horas, mientras que un ordenamiento eficiente terminaría en menos de un segundo.</p>
+  <p>Para revisar su propio caso, indique el tamaño de la entrada, marcado con la letra n, el tiempo máximo disponible en segundos y la cantidad de operaciones que la computadora realiza por segundo. Puede elegir este último valor según el lenguaje de programación.</p>
+  <h2>Cómo leer la tabla</h2>
+  <p>Cada fila representa un orden de crecimiento distinto y muestra la cantidad de operaciones, el tiempo de ejecución y la entrada más grande que aún cabe en el presupuesto. O(1) es, por ejemplo, acceder a un arreglo por índice, y la búsqueda binaria es logarítmica. Recorrer una vez un millón de valores toma unos diez milisegundos.</p>
+  <p>Una fila en rojo superó el límite. Dos ciclos anidados, con un presupuesto de un segundo, solo manejan hasta unos 10.000 elementos. En el ejemplo, la complejidad exponencial ya alcanza números mayores que la edad del universo.</p>
+  <h2>Cómo detectarla en su propio código</h2>
+  <p>Un ciclo simple sobre todos los elementos es O(n), y un ciclo dentro de otro ciclo es O(n²). Si cada paso reduce el rango a la mitad, es un logaritmo, y unos veinte pasos bastan para un millón. Una función que se llama a sí misma dos veces en cada nivel crece como 2 elevado a n.</p>
+  <p>La trampa que conviene conocer: un solo ciclo con una verificación dentro para saber si un valor está en una lista. La verificación en sí recorre la lista, así que el resultado es cuadrático. Convertir la lista en un conjunto reduce la verificación a tiempo constante en promedio.</p>
+  <p>Más abajo en la página hay tablas de estructuras de datos y algoritmos de ordenamiento, y un botón para imprimir un resumen antes de un examen o entrevista. Tome los números como una estimación aproximada, ya que no se midieron en su equipo.</p>
+  <p>Las tablas más abajo en la página también vale la pena revisarlas. La tabla de estructuras de datos compara el costo de cuatro operaciones (acceso, búsqueda, inserción y eliminación), así puede ver que una estructura que destaca en una no es necesariamente buena en las demás. Un arreglo da acceso rápido pero búsqueda más lenta, una tabla hash busca rápido en promedio y un árbol balanceado mantiene todas las operaciones logarítmicas. Una tabla aparte está dedicada a los algoritmos de ordenamiento. Para un estudiante que prepara un examen, es un lugar para repasar el material, y para un programador cuyo código se traba con entradas grandes, es una forma de entender si el problema es el algoritmo en sí. En ese caso, primero revise qué operación se repite dentro del ciclo, y solo después piense en una computadora más potente.</p>
+  <h2>Preguntas y respuestas</h2>
+  <h3>¿Los tiempos de la tabla son exactos para mi computadora?</h3>
+  <p>No. Dan un orden de magnitud según la cantidad de operaciones por segundo que usted eligió, y no son el resultado de una prueba en su computadora.</p>
+  <h3>¿Qué significa una fila roja?</h3>
+  <p>Que, con el tamaño de entrada que usted ingresó, esta complejidad supera el límite de tiempo que fijó.</p>
+  <h3>¿Por qué es un problema verificar una lista dentro de un ciclo?</h3>
+  <p>Porque cada verificación recorre la lista completa. Junto con el ciclo externo, eso es O(n²), y un conjunto lo resuelve en promedio.</p>
+  <h3>¿Cuánto tarda en verse?</h3>
+  <p>Dos minutos y 47 segundos, incluida la identificación de la complejidad a partir del código.</p>
+  <p>Sus números, la respuesta aquí: <a class="gold" href="/kelim/tichnut/sibuchiyut/">Calculadora de complejidad temporal</a>.</p>
+</section>

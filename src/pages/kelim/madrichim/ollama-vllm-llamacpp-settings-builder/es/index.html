@@ -1,0 +1,47 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "es",
+ "crumb_root": "Herramientas gratis",
+ "tool": "watch_ollama_vllm_llamacpp_settings_builder_es",
+ "title": "Ejecutar un modelo de IA con Ollama o vLLM: pruébelo",
+ "description": "Ejecutar un modelo de IA con Ollama o vLLM: elija modelo y tarjeta, y obtenga los comandos para Ollama, vLLM y llama.cpp. Mire el video y pruébelo.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\">",
+ "og_title": "Mire: cómo ejecutar un modelo de IA con Ollama o vLLM",
+ "priority": "0.5",
+ "crumbs": [
+  [
+   "Guías en video",
+   "/kelim/madrichim/es/"
+  ],
+  [
+   "Configuración para ejecutar un modelo",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Cómo ejecutar un modelo de IA con Ollama o vLLM</h1>
+  <p class="sub">El video muestra cómo elegir un modelo y una tarjeta, y la herramienta determina qué cabe en la memoria.</p>
+</header>
+<!--watch-demo:tichnut_hagdarot-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Dos elecciones y configuraciones listas</h2>
+  <p>La demostración silenciosa dura 35 segundos. A los 10.5 segundos aparecen los dos pasos: elija un modelo y una tarjeta, y obtenga un Modelfile y comandos listos para copiar. En la herramienta también puede indicar cuántas tarjetas hay y quién usará el modelo: solo usted, unas pocas personas con hasta cuatro en paralelo, o un servidor de equipo con dieciséis en paralelo.</p>
+  <h2>Qué software le conviene</h2>
+  <p>Los principiantes deben elegir Ollama, que requiere una instalación y un comando. Si necesita un servidor rápido para varios usuarios en Linux, recurra a vLLM. Y si su tarjeta es demasiado pequeña para todo el modelo, llama.cpp puede ayudar, ya que puede mover algunas capas al procesador. La herramienta muestra configuraciones para los tres y explica con palabras simples por qué se eligieron la precisión y la longitud de contexto.</p>
+  <h2>Por qué la memoria lo decide todo</h2>
+  <p>El cálculo incluye los pesos, una caché KV en FP16 para cada usuario y 1 GB de sobrecarga, más un margen del 10 por ciento. La precisión de 8 bits o 4 bits reduce el modelo a cambio de una pequeña caída de calidad, y un contexto largo necesita más espacio.</p>
+  <p>Un error común es ignorar que parte del modelo se haya desbordado hacia el procesador. Después de iniciar, escriba ollama ps y, si es el caso, elija una precisión menor o un contexto más corto; de lo contrario, las respuestas serán lentas.</p>
+  <h2>Inicio rápido con Ollama</h2>
+  <p>Después de la instalación bastan tres comandos. ollama pull llama3.1:8b descarga el modelo, ollama run llama3.1:8b abre un chat en la terminal, y ollama ps muestra qué está cargado en este momento y cuánto se encuentra en la tarjeta. Antes de instalar nada, conviene saber cuánta memoria tiene su tarjeta, y el sitio tiene una calculadora de VRAM aparte para eso. Recuerde también que cada usuario adicional necesita su propia caché KV, así que un servidor de equipo requiere mucha más memoria que ejecutarlo solo para usted.</p>
+  <p>Solo falta copiar las configuraciones en el software que eligió y verificar el resultado. La herramienta le evita adivinar qué combinación de precisión y contexto cabrá en la memoria, y muestra la decisión junto con su razonamiento.</p>
+  <h2>Preguntas y respuestas</h2>
+  <h3>¿Cómo se fija una longitud de contexto en Ollama?</h3>
+  <p>Agregue la línea PARAMETER num_ctx 8192 a un Modelfile y cree su propio modelo a partir de él con ollama create.</p>
+  <h3>¿Qué hacer si un comando no funciona?</h3>
+  <p>Los nombres y etiquetas de modelos cambian de vez en cuando. Revise el nombre en la página del modelo o pegue el error en el explicador de errores del sitio.</p>
+  <h3>¿Es gratis?</h3>
+  <p>Sí. Según la página, no hay pago, anuncios, recopilación de datos ni registro. Puede enviarse la configuración a usted mismo.</p>
+  <p>Pruébelo ahora: <a class="gold" href="/kelim/tichnut/hagdarot/">Configure su propio modelo</a>.</p>
+</section>

@@ -1,0 +1,47 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "watch_ollama_vllm_llamacpp_settings_builder_fr",
+ "title": "Faire tourner un modèle IA en local, essayez-le",
+ "description": "Faire tourner un modèle IA en local : choisissez un modèle et une carte pour obtenir les commandes Ollama, vLLM et llama.cpp. Regardez la vidéo.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\">",
+ "og_title": "Vidéo : Comment faire tourner un modèle d'IA avec Ollama ou vLLM",
+ "priority": "0.5",
+ "crumbs": [
+  [
+   "Guides vidéo",
+   "/kelim/madrichim/fr/"
+  ],
+  [
+   "Réglages pour lancer un modèle",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Obtenez des réglages prêts pour votre modèle d'IA local</h1>
+  <p class="sub">La vidéo montre comment choisir un modèle et une carte, et l'outil détermine ce qui tient en mémoire.</p>
+</header>
+<!--watch-demo:tichnut_hagdarot-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Deux choix et des réglages prêts à l'emploi</h2>
+  <p>La démo muette dure 35 secondes. À 10,5 secondes apparaissent les deux étapes : vous choisissez un modèle et une carte, et obtenez un Modelfile et des commandes prêts à copier. Dans l'outil lui-même, vous pouvez aussi indiquer le nombre de cartes et qui utilisera le modèle : vous seul, quelques personnes avec jusqu'à quatre en parallèle, ou un serveur d'équipe avec seize en parallèle.</p>
+  <h2>Quel logiciel choisir</h2>
+  <p>Les débutants doivent choisir Ollama, qui demande une installation et une seule commande. Si vous avez besoin d'un serveur rapide pour plusieurs utilisateurs sous Linux, tournez-vous vers vLLM. Et si votre carte est trop petite pour tout le modèle, llama.cpp peut aider, car il peut déplacer une partie des couches vers le processeur. L'outil affiche les réglages pour les trois et explique en termes simples pourquoi la précision et la longueur de contexte ont été retenues.</p>
+  <h2>Pourquoi la mémoire décide de tout</h2>
+  <p>Le calcul tient compte des poids, d'un cache KV en FP16 pour chaque utilisateur et de 1 Go de frais généraux, plus une marge de 10 %. La précision en 8 bits ou en 4 bits réduit la taille du modèle en échange d'une légère baisse de qualité, et un long contexte demande davantage de place.</p>
+  <p>Une erreur courante consiste à ignorer qu'une partie du modèle a débordé sur le processeur. Après le lancement, tapez ollama ps ; si c'est le cas, choisissez une précision plus faible ou un contexte plus court, sinon les réponses seront lentes.</p>
+  <h2>Démarrage rapide avec Ollama</h2>
+  <p>Après l'installation, trois commandes suffisent. ollama pull llama3.1:8b télécharge le modèle, ollama run llama3.1:8b ouvre un chat dans le terminal, et ollama ps indique ce qui est chargé et la part qui se trouve sur la carte. Avant d'installer quoi que ce soit, il est utile de connaître la mémoire de votre carte, et le site propose pour cela un calculateur de VRAM distinct. Rappelez-vous aussi que chaque utilisateur supplémentaire a besoin de son propre cache KV, si bien qu'un serveur d'équipe demande bien plus de mémoire qu'une utilisation en solo.</p>
+  <p>Il ne reste qu'à copier les réglages dans le logiciel choisi et à vérifier le résultat. L'outil vous évite de deviner quelle combinaison de précision et de contexte tiendra en mémoire, et montre la décision avec son raisonnement.</p>
+  <h2>Questions et réponses</h2>
+  <h3>Comment fixer une longueur de contexte dans Ollama ?</h3>
+  <p>Ajoutez la ligne PARAMETER num_ctx 8192 à un Modelfile, puis créez votre propre modèle à partir de celui-ci avec ollama create.</p>
+  <h3>Que faire si une commande ne fonctionne pas ?</h3>
+  <p>Les noms de modèles et les tags changent de temps en temps. Vérifiez le nom sur la page du modèle, ou collez l'erreur dans l'explicateur d'erreurs du site.</p>
+  <h3>C'est gratuit ?</h3>
+  <p>Oui. Selon la page, il n'y a ni paiement, ni publicité, ni collecte de données, ni inscription. Vous pouvez vous envoyer les réglages.</p>
+  <p>Essayez maintenant : <a class="gold" href="/kelim/tichnut/hagdarot/">Générez les réglages de votre modèle</a>.</p>
+</section>

@@ -1,0 +1,47 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "watch_nvidia_smi_docker_pytorch_command_builder_en",
+ "title": "nvidia-smi Command for GPU Memory: Get It Now",
+ "description": "nvidia-smi command for GPU memory: pick a task, such as Docker or PyTorch, and get the right command explained in Hebrew. Please watch and try it.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\">",
+ "og_title": "Watch: Who's Using Your GPU Memory? Check with nvidia-smi",
+ "priority": "0.5",
+ "crumbs": [
+  [
+   "Video guides",
+   "/kelim/madrichim/en/"
+  ],
+  [
+   "GPU command generator",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>nvidia-smi Command for GPU Memory, Explained</h1>
+  <p class="sub">The video shows the command generator for NVIDIA cards: pick a task and get an explained command (in Hebrew).</p>
+</header>
+<!--watch-demo:tichnut_pkudot-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">What appears on screen</h2>
+  <p>The video is 28 seconds long and is entirely a silent demo with captions. After the opening title, at 4 seconds, you see the tool itself: choose what you want to do with your NVIDIA card, with no need to memorize any command in advance. From 10.5 seconds it shows what the tool includes, such as choosing your system, basic commands and what to do when something fails.</p>
+  <h2>How to work with the tool</h2>
+  <p>First decide on the system: Linux, WSL, Mac or Windows in PowerShell, so the syntax comes out right. Then pick a task, or type a word such as memory or docker in the search. Fill in the few required details, read the explanation next to each part and tap to copy.</p>
+  <p>For example, nvidia-smi shows the card, the memory in use and the processes running on it. In PyTorch, the torch.cuda.is_available check reveals whether the library detects the card, and nvcc --version shows which CUDA version is installed for compilation.</p>
+  <h2>The mistake to avoid</h2>
+  <p>Commands that change something on the computer, such as limiting power or killing a process, are marked with a warning sign. Don't paste them into the terminal without reading them first. And if a command fails, it's usually a mismatch between the driver, the CUDA version and the PyTorch version. In that case, paste the error into the site's error explainer and get an explanation in Hebrew of what to check.</p>
+  <h2>Three commands worth knowing</h2>
+  <p>To get only the important data, you can use nvidia-smi with query-gpu and format=csv, which outputs one line per card with its name, memory and utilization. Adding -l 2 refreshes the display every two seconds. And when there are several cards, the variable CUDA_VISIBLE_DEVICES=1 runs the script only on the second one, because counting starts at zero. In PowerShell, set the variable on a separate line before running.</p>
+  <p>The advantage over copying from a forum is that you understand what each flag does and why it's there, so next time you can adapt the command yourself. It's useful for students, developers and anyone who was given access to a GPU server and doesn't remember the syntax.</p>
+  <h2>Questions and answers</h2>
+  <h3>Are the commands safe to copy?</h3>
+  <p>According to the tool's page, they were checked against the NVIDIA, Docker and PyTorch documentation, but versions change. Read anything marked with a warning before running it.</p>
+  <h3>Do I need to sign up or pay?</h3>
+  <p>No. The tool is free, with no sign-up and no ads, and runs in the browser, for both a home computer and a cloud server.</p>
+  <h3>How do I check that Docker sees the card?</h3>
+  <p>Run an nvidia/cuda container with the gpus all flag and the nvidia-smi command. If a table appears, everything is connected properly.</p>
+  <p>Try it now: <a class="gold" href="/kelim/tichnut/pkudot/">Get the exact command for your card</a>.</p>
+</section>

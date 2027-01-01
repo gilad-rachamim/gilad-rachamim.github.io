@@ -1,0 +1,52 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "watch_tirgul_sql_bedfdefan_12_targilim_fr",
+ "title": "Entraînement SQL gratuit en ligne : essayez",
+ "description": "Entraînement SQL gratuit en ligne : 12 exercices de SELECT à JOIN, vérification automatique, indices et solutions, sans installation. Regardez et essayez.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\">",
+ "og_title": "Regarder : entraînement SQL gratuit en ligne, de SELECT à JOIN",
+ "priority": "0.5",
+ "crumbs": [
+  [
+   "Guides vidéo",
+   "/kelim/madrichim/fr/"
+  ],
+  [
+   "Entraînement SQL",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Comment s'entraîner au SQL dans le navigateur</h1>
+  <p class="sub">La vidéo montre une vraie base de données fonctionnant dans le navigateur, avec requêtes et exercices.</p>
+</header>
+<!--watch-demo:tichnut_sql-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Une base de données sans rien à installer</h2>
+  <p>Vers la 4e seconde de la vidéo, vous voyez l'écran : une vraie base de données, SQLite, fonctionnant dans votre navigateur. Elle comporte trois tables : students pour les élèves, courses pour les cours et grades pour les notes.</p>
+  <p>Écrivez une requête, lancez-la et voyez le résultat immédiatement. Vous pouvez aussi appuyer sur Ctrl+Entrée pour vérifier, ou simplement lancer une requête de votre choix et voir ce qui en ressort.</p>
+  <p>Vers la 10e seconde, la vidéo détaille ce qui est inclus : une base de données à trois tables, une vérification automatique avec indice et solution, la possibilité d'expérimenter sans rien casser, et l'ordre dans lequel une requête s'exécute réellement. Toutes les explications sont en hébreu, et aucune inscription n'est nécessaire.</p>
+  <h2>Comment résoudre un exercice</h2>
+  <p>1. Choisissez l'un des 12 exercices, du plus simple au plus difficile.</p>
+  <p>2. Écrivez la requête et cliquez sur vérifier. La vérification compare le résultat, pas la méthode : toute requête correcte est acceptée.</p>
+  <p>3. Bloqué ? Ouvrez un indice, et si besoin aussi la solution. Commencez par SELECT et WHERE, passez à GROUP BY et HAVING, et terminez par JOIN, sous-requêtes et questions d'entretien d'embauche.</p>
+  <p>Conseil pour les apprenants : écrivez d'abord le FROM et les conditions, et seulement ensuite choisissez les colonnes à afficher. Cela permet de mieux comprendre ce que représente chaque ligne du résultat, surtout lorsqu'on combine des tables avec JOIN.</p>
+  <h2>L'ordre qui déroute le plus les débutants</h2>
+  <p>On écrit SELECT en premier, mais la base de données exécute d'abord FROM et JOIN, puis WHERE, GROUP BY, HAVING, et seulement ensuite SELECT et ORDER BY. C'est pourquoi on ne peut pas filtrer un résultat de COUNT dans WHERE : c'est à cela que sert HAVING.</p>
+  <p>Vous pouvez aussi essayer sans risque INSERT, UPDATE et CREATE : le bouton de réinitialisation de la base remet tout à zéro.</p>
+  <p>Si vous vous préparez à un entretien, vous trouverez ici des questions fréquentes, par exemple l'élève ayant la moyenne la plus élevée dans chaque cours, ou les cours sans aucun inscrit. La première se résout avec GROUP BY, la seconde avec LEFT JOIN et IS NULL.</p>
+  <h2>Questions et réponses</h2>
+  <h3>À qui s'adresse cet entraînement ?</h3>
+  <p>Aux étudiants d'un cours de bases de données, aux personnes préparant un premier entretien d'embauche, aux analystes débutants, et à toute personne souhaitant extraire des données.</p>
+  <h3>Ce que j'apprends ici fonctionne-t-il aussi avec d'autres bases de données ?</h3>
+  <p>La plupart de ce que vous écrivez ici fonctionne aussi avec MySQL et PostgreSQL.</p>
+  <h3>Quelles questions d'entretien figurent dans les exercices ?</h3>
+  <p>Par exemple, les cours sans aucun inscrit, la deuxième meilleure note, et les élèves inscrits à plus de trois cours.</p>
+  <h3>Faut-il installer quelque chose pour s'entraîner ?</h3>
+  <p>Non. Tout fonctionne dans le navigateur, sans installation, sans inscription et sans publicité.</p>
+  <p>Essayez maintenant : <a class="gold" href="/kelim/tichnut/sql/">Écrivez votre première requête</a>.</p>
+</section>

@@ -1,0 +1,48 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "watch_nvidia_graphics_card_comparison_vram_fr",
+ "title": "Comparer les cartes NVIDIA par VRAM, essayez-le",
+ "description": "Comparer les cartes NVIDIA : filtrez par VRAM et Compute Capability, puis comparez jusqu'à trois cartes côte à côte. Regardez la vidéo.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\">",
+ "og_title": "Vidéo : comparer les cartes NVIDIA par VRAM et bande passante",
+ "priority": "0.5",
+ "crumbs": [
+  [
+   "Guides vidéo",
+   "/kelim/madrichim/fr/"
+  ],
+  [
+   "Comparaison de cartes",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Choisir une carte graphique pour l'IA, côte à côte</h1>
+  <p class="sub">La vidéo montre un tableau de cartes, de la carte grand public au serveur dans le cloud.</p>
+</header>
+<!--watch-demo:tichnut_gpu-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Ce que vous pouvez comparer</h2>
+  <p>Dans la vidéo de 28 secondes, à partir de la 10,5e seconde, vous verrez vérifier les caractéristiques : taille de la mémoire, bande passante, consommation, architecture et Compute Capability. La page compte 30 cartes : GeForce pour la maison, stations de travail, serveurs comme l'A100, H100, H200 et B200, ainsi que Jetson.</p>
+  <h2>Comment réduire la liste</h2>
+  <p>Choisissez d'abord le type de carte, puis la VRAM minimale, par exemple 16 ou 24 Go, et l'exigence de Compute Capability. Vous pouvez trier par mémoire la plus grande, par vitesse de mémoire, par mémoire par watt ou par génération la plus récente. Enfin, ajoutez jusqu'à trois modèles à vos favoris et comparez-les côte à côte.</p>
+  <p>Avant de vous rendre en magasin ou de demander un devis, vous pouvez imprimer le tableau ou envoyer la comparaison.</p>
+  <h2>À quoi faire attention en premier</h2>
+  <p>Pour travailler avec des modèles, la VRAM détermine ce qui peut se charger, et la bande passante influe sur la vitesse de réponse. À partir de la version 8.0 le BF16 est pris en charge, et à partir de la version 8.9 aussi le FP8, des formats qui économisent la mémoire et accélèrent les calculs.</p>
+  <p>Remarque : les données proviennent des spécifications officielles de NVIDIA et concernent la version courante. Certains modèles sont livrés avec une quantité de mémoire différente : avant l'achat, vérifiez le modèle exact et pas seulement le nom de la famille.</p>
+  <h2>Exemple de calcul de vitesse</h2>
+  <p>La page affiche une estimation approximative pour un seul utilisateur : la bande passante divisée par la taille du modèle en mémoire. Une RTX 4090 à environ 1 000 Go par seconde, faisant tourner un modèle de 8 milliards de paramètres en 4 bits d'environ 5 Go, atteint un plafond d'environ 200 tokens par seconde. En pratique le résultat est plus bas, mais le rapport entre les cartes reste valable. C'est aussi pourquoi le H100, avec plus de trois fois la bande passante, est beaucoup plus rapide même lorsque les deux ont assez de mémoire.</p>
+  <p>La comparaison est utile à un étudiant qui hésite à acheter, à quelqu'un qui monte une station de travail, et à une équipe qui choisit ce qu'elle loue dans le cloud. Vous pouvez revenir à l'exemple initial à tout moment et essayer un autre filtre.</p>
+  <h2>Questions et réponses</h2>
+  <h3>GeForce ou une carte serveur ?</h3>
+  <p>GeForce est moins chère et convient à un usage domestique et aux jeux. Les cartes de station de travail ont généralement plus de mémoire, et les cartes serveur comme la H100 se louent en général dans le cloud à l'heure.</p>
+  <h3>Pourquoi la bande passante compte-t-elle ?</h3>
+  <p>Pour écrire chaque token, le modèle lit tous les poids depuis la mémoire. Une mémoire plus rapide permet donc un plafond plus élevé de tokens par seconde.</p>
+  <h3>Faut-il installer quelque chose ?</h3>
+  <p>Non. L'outil fonctionne dans le navigateur, gratuitement et sans inscription, et il dispose aussi d'une recherche par nom de modèle.</p>
+  <p>Essayez maintenant : <a class="gold" href="/kelim/tichnut/gpu/">Comparer les cartes NVIDIA maintenant</a>.</p>
+</section>

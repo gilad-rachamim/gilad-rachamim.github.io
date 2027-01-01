@@ -1,0 +1,52 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "watch_maslul_limud_gpu_cuda_meafo_matchilim_en",
+ "title": "Learn GPU and CUDA Step by Step, Free: Start Now",
+ "description": "Learn GPU and CUDA in Hebrew: check your card, install PyTorch and run your first language model. Free, no ads. Watch and try the path.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\">",
+ "og_title": "Watch: Start learning GPU and CUDA in Hebrew",
+ "priority": "0.5",
+ "crumbs": [
+  [
+   "Video guides",
+   "/kelim/madrichim/en/"
+  ],
+  [
+   "GPU and CUDA learning path",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>How to start learning GPU and CUDA step by step</h1>
+  <p class="sub">The video shows two short learning paths in Hebrew and their first steps.</p>
+</header>
+<!--watch-demo:tichnut_maslul-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Two paths, depending on who's learning</h2>
+  <p>The video is short, 28 seconds. Around second 4 you see the page with two paths: one for people who want to run AI on an NVIDIA card, and one for computer engineering students learning parallel programming and architecture.</p>
+  <p>Each step has one concept, a small exercise and a tool that helps. No previous GPU knowledge is needed, but you do need a computer with an NVIDIA card or a cloud account, and basic Python.</p>
+  <p>The video also shows a summary of what's included, from about second 10: getting to know your card, installing a PyTorch that sees it, running a first language model and understanding why it's fast or slow. You can mark a step as done and move on to the next.</p>
+  <h2>The order of steps in the AI path</h2>
+  <p>1. Get to know your card: which card, how much memory and which driver. The nvidia-smi command shows the details.</p>
+  <p>2. Install a PyTorch that sees the card.</p>
+  <p>3. Run a first language model with Ollama: one command, and the model runs on your own computer, with no internet and at no cost.</p>
+  <p>4. Understand why it's fast or slow: to write each word, the card reads the entire model from memory, so memory speed matters more than compute power. Later on there's also a small training run using LoRA.</p>
+  <p>Each step links to a tool that fits it: a command generator and card comparison, the right install command, a VRAM calculator and run settings. In the small LoRA training step, you take an existing model and teach it a style, topic or format, without training from scratch.</p>
+  <h2>The mistake to know about in advance</h2>
+  <p>The most common mistake is installing PyTorch without CUDA. Everything works, but slowly, on the CPU, without you noticing. So after installing, check that the answer is True and that the card's name appears.</p>
+  <p>In the engineering path you learn about grid, block and thread, and about a warp of 32 threads that execute the same instruction together. In the vector addition exercise, it's important not to forget the check that i is less than n.</p>
+  <h2>Questions and answers</h2>
+  <h3>Who is the engineering path for?</h3>
+  <p>For courses such as parallel programming, computer architecture and computing systems. You need basic C, an NVIDIA card and the CUDA Toolkit, or Google Colab with a GPU.</p>
+  <h3>What is VRAM and why does it matter?</h3>
+  <p>It's the memory on the card itself, and it determines which model will fit on it at all. The first step explains how to check how much you have.</p>
+  <h3>What is quantization?</h3>
+  <p>Storing each number in the model with fewer bits, 8 or 4 instead of 16. The model becomes 2 to 4 times smaller and fits on a smaller card.</p>
+  <h3>Why does memory speed matter?</h3>
+  <p>Because to write each word, the card reads the entire model from memory, so bandwidth has a big effect on the speed.</p>
+  <p>Try it now: <a class="gold" href="/kelim/tichnut/maslul/">Choose a path and start learning</a>.</p>
+</section>

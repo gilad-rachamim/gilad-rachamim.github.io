@@ -1,0 +1,52 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "pt",
+ "crumb_root": "Ferramentas grátis",
+ "tool": "watch_maslul_limud_gpu_cuda_meafo_matchilim_pt",
+ "title": "Como aprender GPU e CUDA: comece agora",
+ "description": "Um caminho para aprender GPU e CUDA: verifique sua placa, instale o PyTorch e rode seu primeiro modelo de linguagem. Grátis e sem anúncios.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\">",
+ "og_title": "Assista: Comece a aprender GPU e CUDA em hebraico",
+ "priority": "0.5",
+ "crumbs": [
+  [
+   "Guias em vídeo",
+   "/kelim/madrichim/pt/"
+  ],
+  [
+   "Caminho de aprendizado de GPU e CUDA",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Como começar a aprender GPU e CUDA passo a passo</h1>
+  <p class="sub">O vídeo mostra dois caminhos curtos de aprendizado em hebraico e seus primeiros passos.</p>
+</header>
+<!--watch-demo:tichnut_maslul-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Dois caminhos, dependendo de quem está aprendendo</h2>
+  <p>O vídeo é curto, 28 segundos. Por volta do segundo 4 aparece a página com dois caminhos: um para quem quer rodar IA em uma placa NVIDIA, e outro para estudantes de engenharia de computação que estudam programação paralela e arquitetura.</p>
+  <p>Cada passo tem um conceito, um pequeno exercício e uma ferramenta que ajuda. Não é preciso conhecimento prévio de GPU, mas você precisa de um computador com placa NVIDIA ou de uma conta na nuvem, e de Python básico.</p>
+  <p>O vídeo também mostra um resumo do que está incluído, a partir de cerca do segundo 10: conhecer sua placa, instalar um PyTorch que a reconheça, rodar um primeiro modelo de linguagem e entender por que ele é rápido ou lento. Você pode marcar um passo como concluído e seguir para o próximo.</p>
+  <h2>A ordem dos passos no caminho de IA</h2>
+  <p>1. Conheça sua placa: qual placa, quanta memória e qual driver. O comando nvidia-smi mostra os detalhes.</p>
+  <p>2. Instale um PyTorch que reconheça a placa.</p>
+  <p>3. Rode um primeiro modelo de linguagem com o Ollama: um comando, e o modelo roda no seu próprio computador, sem internet e sem custo.</p>
+  <p>4. Entenda por que ele é rápido ou lento: para escrever cada palavra, a placa lê o modelo inteiro da memória, então a velocidade da memória importa mais do que a potência de cálculo. Mais adiante há também um pequeno treinamento usando LoRA.</p>
+  <p>Cada passo tem um link para uma ferramenta que combina com ele: um gerador de comandos e comparação de placas, o comando de instalação certo, uma calculadora de VRAM e configurações de execução. No pequeno passo de treinamento com LoRA, você pega um modelo existente e ensina a ele um estilo, tema ou formato, sem treinar do zero.</p>
+  <h2>O erro que você precisa conhecer antecipadamente</h2>
+  <p>O erro mais comum é instalar o PyTorch sem CUDA. Tudo funciona, mas devagar, na CPU, sem você perceber. Então, depois de instalar, confira se a resposta é True e se o nome da placa aparece.</p>
+  <p>No caminho de engenharia você aprende sobre grid, block e thread, e sobre um warp de 32 threads que executam a mesma instrução juntas. No exercício de soma de vetores, é importante não esquecer a verificação de que i é menor que n.</p>
+  <h2>Perguntas e respostas</h2>
+  <h3>Para quem é o caminho de engenharia?</h3>
+  <p>Para cursos como programação paralela, arquitetura de computadores e sistemas de computação. Você precisa de C básico, uma placa NVIDIA e o CUDA Toolkit, ou o Google Colab com GPU.</p>
+  <h3>O que é VRAM e por que ela importa?</h3>
+  <p>É a memória da própria placa, e ela determina se um modelo cabe nela. O primeiro passo explica como verificar quanto você tem.</p>
+  <h3>O que é quantização?</h3>
+  <p>Armazenar cada número do modelo com menos bits, 8 ou 4 em vez de 16. O modelo fica de 2 a 4 vezes menor e cabe em uma placa menor.</p>
+  <h3>Por que a velocidade da memória importa?</h3>
+  <p>Porque, para escrever cada palavra, a placa lê o modelo inteiro da memória, então a largura de banda tem grande efeito na velocidade.</p>
+  <p>Experimente agora: <a class="gold" href="/kelim/tichnut/maslul/">Escolha um caminho e comece a aprender</a>.</p>
+</section>
