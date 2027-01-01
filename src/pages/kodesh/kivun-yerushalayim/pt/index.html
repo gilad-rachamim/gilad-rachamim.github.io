@@ -1,0 +1,198 @@
+<!--meta {
+ "site": "kodesh",
+ "nav": "rabanim",
+ "lang": "pt",
+ "crumb_root": "Ferramentas judaicas",
+ "tool": "kivun-yerushalayim_pt",
+ "title": "Direção da oração para Jerusalém: veja agora",
+ "description": "Bússola de oração online: descubra a direção da oração para Jerusalém a partir de onde você está e veja no mapa. Experimente grátis, sem cadastro.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><style>#kv-wrap{position:relative;width:min(88vw,380px);aspect-ratio:1;margin:1rem auto .4rem;touch-action:none}#kv-dial{width:100%;height:100%}#kv-ptr{position:absolute;top:-6px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:11px solid transparent;border-right:11px solid transparent;border-top:22px solid #E8C766}#kv-deg{font-size:2rem;font-weight:800;text-align:center;margin:.4rem 0 0}#kv-msg{text-align:center;font-size:1.15rem;font-weight:700;min-height:1.6rem;margin:.2rem 0 .8rem}#kv-msg.ok{color:#6EE7A0}#kv-where{text-align:center;opacity:.85}.kv-row{display:grid;grid-template-columns:1fr;gap:.7rem;max-width:420px;margin:0 auto}.kv-row select{width:100%}#kv-map{height:320px;max-width:420px;margin:.7rem auto 0;border-radius:12px;direction:ltr}#kv-map[hidden]{display:none}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Qual é a direção de Jerusalém a partir de Tel Aviv?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"De Tel Aviv, você reza voltado para leste-sudeste, por volta de 100 graus a partir do norte. A bússola acima calcula o ângulo exato com base na sua localização.\"}}, {\"@type\": \"Question\", \"name\": \"Como saber para que lado rezar fora de Israel?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Escolha uma cidade da lista na ferramenta ou permita o acesso à localização, e a seta dourada mostra a menor direção em linha reta até Jerusalém. Nos Estados Unidos, por exemplo, a direção é nordeste, e na Europa, sudeste.\"}}, {\"@type\": \"Question\", \"name\": \"A bússola funciona sem internet?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. Depois que a página carregar, o cálculo é feito no seu navegador e não depende da rede. O sensor da bússola e a localização funcionam localmente no seu celular.\"}}, {\"@type\": \"Question\", \"name\": \"Por que a minha bússola não se move?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Em alguns aparelhos, é preciso permitir o acesso aos sensores de movimento. Se não houver sensor de bússola, você pode arrastar o mostrador com o dedo e girá-lo para a direção em que está voltado.\"}}, {\"@type\": \"Question\", \"name\": \"Para qual ponto de Jerusalém ela aponta?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Para o Monte do Templo, o local do Templo. Segundo a halachá, reza-se voltado para Jerusalém, e quem está em Jerusalém se volta para o Monte do Templo.\"}}, {\"@type\": \"Question\", \"name\": \"A ferramenta dá decisões de halachá?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Não. É um auxílio que calcula uma direção geográfica em linha reta. Para uma questão de halachá, por exemplo em um ônibus, em um trem ou em um cômodo fechado, pergunte a um rabino.\"}}, {\"@type\": \"Question\", \"name\": \"Existe aplicativo para celular?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. Você pode participar dos testes do aplicativo de graça pelo Google Play, e ele funciona sem cadastro e sem anúncios.\"}}, {\"@type\": \"Question\", \"name\": \"A ferramenta é grátis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. Tudo é grátis, sem cadastro e sem anúncios. É um projeto de chéssed (bondade) sem fins lucrativos.\"}}]}</script>",
+ "og_title": "Bússola de Oração: Direção da Oração para Jerusalém",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Direção para Jerusalém – Bússola",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Bússola de Oração: Direção da Oração para Jerusalém</h1>
+  <p class="chesed-line" style="background:#0a5cff;color:#fff;font-weight:700;border-radius:12px;padding:10px 14px;margin:10px 0;text-align:center">Um projeto de chéssed: grátis, sem limites, sem cadastro e sem anúncios · <a href="/kelim/" style="color:#fff;text-decoration:underline">Mais centenas de ferramentas de presente</a></p>
+  <p class="sub">Escolha uma cidade ou permita o acesso à localização e veja uma seta dourada indicando para onde se voltar na oração. Sem cadastro, sem anúncios e sem pagamento.</p>
+</header>
+<div class="tool">
+  <div id="kv-where">Escolha um local para começar</div>
+  <div id="kv-wrap"><div id="kv-ptr"></div>
+  <svg id="kv-dial" viewBox="-100 -100 200 200" role="img" aria-label="Uma bússola mostrando a direção para Jerusalém">
+   <g id="kv-rot">
+    <circle r="96" fill="#183560" stroke="#E8C766" stroke-width="2"/>
+    <g id="kv-ticks"></g>
+    <text x="0" y="-70" text-anchor="middle" fill="#FF9C8F" font-size="13" font-weight="800"><span lang="he" dir="rtl">צ</span></text>
+    <text x="0" y="82" text-anchor="middle" fill="#F2F5FB" font-size="13"><span lang="he" dir="rtl">ד</span></text>
+    <text x="76" y="5" text-anchor="middle" fill="#F2F5FB" font-size="13"><span lang="he" dir="rtl">מ</span></text>
+    <text x="-76" y="5" text-anchor="middle" fill="#F2F5FB" font-size="13">graus</text>
+    <g id="kv-tgt"><path d="M0 -92 L9 -58 L0 -66 L-9 -58 Z" fill="#E8C766"/><circle cy="-48" r="3" fill="#E8C766"/></g>
+   </g>
+   <circle r="4" fill="#E8C766"/>
+  </svg></div>
+  <div id="kv-deg">--</div>
+  <div id="kv-msg">Procurando um sensor…</div>
+  <div class="kv-row">
+    <select id="kv-city" aria-label="Escolha uma cidade"></select>
+    <button type="button" class="btn" id="kv-gps">Encontrar minha localização</button>
+    <div id="kv-gmsg" class="sub"></div>
+    <button type="button" class="btn" id="kv-sensor">Ativar o sensor da bússola</button>
+    <div id="kv-smsg" class="sub"></div>
+    <button type="button" class="btn" id="kv-mapbtn" aria-controls="kv-map">Mostrar no mapa</button>
+    <div id="kv-mmsg" class="sub" role="status"></div>
+  </div>
+  <div id="kv-map" hidden></div>
+  <p class="sub">Esta ferramenta mostra a direção aproximada para Jerusalém (o Monte do Templo) em linha reta. Não é uma decisão halájica. A precisão é melhor longe de metais e ímãs. Um projeto de chéssed (bondade), sem fins lucrativos.</p>
+  <p class="sub">Quer no seu celular? <a class="gold" href="https://play.google.com/apps/testing/com.hakelim.kivun" target="_blank" rel="noopener">Participe dos testes gratuitos do aplicativo Direção para Jerusalém</a>.</p>
+</div>
+<!--app-dl:start-->
+<link rel="stylesheet" href="/assets/apps.css">
+<section class="k-sec ap-promo no-app no-print" id="app-dl" aria-labelledby="app-dl-h">
+  <h2 id="app-dl-h">Direção para Jerusalém: aplicativo para Android, grátis para baixar</h2>
+  <div class="ap-card ap-one" style="--ap:#92400e">
+    <img src="/assets/apps/icon-kivun-96.webp" srcset="/assets/apps/icon-kivun-96.webp 1x, /assets/apps/icon-kivun-192.webp 2x" width="72" height="72" loading="lazy" decoding="async" alt="Ícone do aplicativo Direção a Jerusalém">
+    <p>Uma bússola que mostra onde fica Jerusalém a partir da sua localização</p>
+    <a class="ap-dl" href="https://play.google.com/store/apps/details?id=com.hakelim.kivun&amp;referrer=utm_source%3Dhakelim%26utm_medium%3Dtool_page%26utm_campaign%3Dkivun_app" target="_blank" rel="noopener" data-app-dl="kivun" data-mv="app_kivun_tool" aria-label="Baixe pelo Google Play: Direção para Jerusalém"><span aria-hidden="true">▶</span> Baixar pelo Google Play</a>
+    <div class="ap-links"><a class="ap-more" href="/kelim/apps/#app-kivun">Sobre o aplicativo</a></div>
+  </div>
+  <nav class="ap-pn" aria-label="Mais aplicativos"><a href="/kelim/apps/#app-shaot" data-mv="apps_prev">← Controle de turnos e horas</a><a href="/kelim/apps/" data-mv="apps_all">Todos os aplicativos</a><a href="/kelim/apps/#app-kniyot" data-mv="apps_next">Lista de compras do supermercado →</a></nav>
+</section>
+<script>if(window.hkApp||window.HakelimApp||document.documentElement.classList.contains('in-app'))document.getElementById('app-dl').remove()</script>
+<!--app-dl:end-->
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Direção para Jerusalém: para onde se voltar na oração</h2>
+  <p>Os judeus rezam voltados para Jerusalém e, dentro dela, para o Monte do Templo, local do Santo Templo. Quem está na Terra de Israel se volta para Jerusalém, quem está em Jerusalém se volta para o Monte do Templo, e quem está fora de Israel se volta para a Terra de Israel. O problema prático é simples: em uma casa nova, um hotel, no exterior ou em uma base militar, nem sempre você sabe exatamente para que lado se virar. A bússola no topo da página responde a essa pergunta em poucos segundos.</p>
+  <h3>Como usar a bússola</h3>
+  <p>Escolha uma cidade da lista ou toque em "Encontrar minha localização". A ferramenta calcula o ângulo entre a sua localização e Jerusalém e o mostra em graus a partir do norte. Em um celular com sensor de bússola, o mostrador gira com você e a seta dourada aponta para Jerusalém. Quando você estiver a menos de cinco graus, aparece a mensagem "Voltado para Jerusalém" e o celular vibra levemente.</p>
+  <h3>O que fazer sem sensor</h3>
+  <p>Um computador de mesa não tem sensor de bússola. Nesse caso, arraste o mostrador com o dedo ou com o mouse e gire-o até coincidir com o norte que você conhece, por exemplo pela janela, por uma rua ou por outra bússola. A seta continua mostrando o ângulo correto em relação ao norte.</p>
+  <h2>Direção para Jerusalém por cidade</h2>
+  <p>O ângulo muda conforme a localização. Seguem alguns exemplos para dar uma ideia geral; a ferramenta calcula cada um com precisão:</p>
+  <h3>Dentro de Israel</h3>
+  <p>De Tel Aviv, Ashdod e Netanya a direção é leste, levemente inclinada para o sul. De Haifa, Tiberíades e Safed é sudeste a sul. De Be'er Sheva é nordeste, e de Eilat é norte, inclinada para noroeste. De Beit Shemesh é leste-nordeste, e de Ariel é sul-sudeste.</p>
+  <h3>Na América do Norte</h3>
+  <p>De Nova York, Toronto e Los Angeles você reza voltado para nordeste, porque o caminho mais curto pela superfície da Terra passa sobre e ao norte do Oceano Atlântico. Isso surpreende quem espera se voltar exatamente para leste.</p>
+  <h3>Na Europa</h3>
+  <p>De Londres, Paris, Amsterdã e Zurique a direção é sudeste. De Moscou é sul, levemente inclinada para sudoeste.</p>
+  <h3>No Hemisfério Sul e na África</h3>
+  <p>De Buenos Aires e Joanesburgo a direção é nordeste ou leste-nordeste, e de Sydney e Melbourne é oeste-noroeste, atravessando a Ásia. De Casablanca é leste.</p>
+  <h2>Por que o ângulo nem sempre parece lógico</h2>
+  <p>A Terra é redonda, por isso o caminho mais curto entre dois pontos é um arco, e não uma linha reta em um mapa plano. Em um mapa comum, Nova York parece ficar "a oeste" de Jerusalém, mas a direção correta é nordeste. A ferramenta usa o cálculo do grande círculo, o mesmo método que pilotos e navegantes usam para traçar rotas.</p>
+  <h3>Qual é a diferença entre norte magnético e norte verdadeiro</h3>
+  <p>A bússola de um celular lê o campo magnético da Terra e quase sempre o corrige para o norte verdadeiro. Ainda assim, campos magnéticos locais de ímãs, carcaças de ferro e veículos podem distorcer a leitura. O ideal é afastar-se deles e calibrar o aparelho fazendo um movimento em forma de ∞ no ar.</p>
+  <h2>Quando isso importa</h2>
+  <p>Em toda oração em que nos voltamos para Jerusalém: <a class="gold" href="/kodesh/boker/">Oração de Shacharit</a>, <a class="gold" href="/kodesh/mincha/">Minchá</a> e <a class="gold" href="/kodesh/arvit/">Arvit</a>, e especialmente durante a Amidá. Ao viajar, fazer trilha, ficar internado ou em serviço de reserva, nem sempre há uma sinagoga com Aron Kodesh para indicar a direção.</p>
+  <h3>Em um hotel, em uma casa nova ou na base</h3>
+  <p>Se você é hóspede na casa de alguém, está em um hotel ou serve em uma base, pode verificar a direção uma vez e marcá-la no quarto. A ferramenta guarda a última cidade escolhida, então na próxima vez ela abre direto.</p>
+  <h3>Mais ferramentas de oração no site</h3>
+  <p>O site também tem <a class="gold" href="/kodesh/dapei-tefila/">páginas de oração para imprimir</a>, <a class="gold" href="/kodesh/tehillim/">Salmos por link</a>, <a class="gold" href="/kodesh/luach-ivri/">Calendário hebraico</a>, <a class="gold" href="/kodesh/taarichim/">calculadora de datas</a> e <a class="gold" href="/kodesh/beit-knesset/">ferramentas para sinagogas</a>.</p>
+  <h2>Bússola de oração em um mapa</h2>
+  <p>Ao clicar em "Mostrar no mapa", abre-se um mapa com uma linha que vai da sua localização até o Monte do Templo. Isso ajuda quando o celular não tem sensor ou o sensor está instável: encontre a rua em que você está, veja para que lado a linha aponta em relação a ela e vire para esse lado. Um prédio de esquina, uma avenida principal ou a beira-mar dão uma referência mais clara do que um número de graus. O mapa só carrega depois que você clica, para que a página continue leve e rápida, e ele vem do OpenStreetMap.</p>
+  <h3>Como encontrar a direção da oração sem bússola ou celular</h3>
+  <p>Alguns sinais podem ajudar mesmo sem aparelho. Em uma sinagoga, o Aron Kodesh costuma ficar no lado para o qual as pessoas se voltam ao rezar. Em Israel, o sol nasce no leste e se põe no oeste, e ao meio-dia ele está no sul, então você pode estimar os pontos cardeais. Se você sabe onde fica o Mar Mediterrâneo em relação a você, sabe que ali é o oeste. Esses sinais dão apenas uma direção geral, então vale verificar uma vez com a bússola e memorizar a direção.</p>
+  <h3>Como ler os graus</h3>
+  <p>O número abaixo do mostrador é medido no sentido horário a partir do norte. Zero é norte, noventa é leste, cento e oitenta é sul, e duzentos e setenta é oeste. Se aparecer cem, fique voltado para o leste e vire um pouco para o sul. Se aparecer quarenta e cinco, fique exatamente entre o norte e o leste.</p>
+  <h2>O que verificar quando a direção parece errada</h2>
+  <p>Primeiro, confira se a cidade certa está selecionada ou se o acesso à localização foi permitido. Depois, afaste-se de computadores, geladeiras, alto-falantes e estruturas de ferro, e segure o celular na horizontal, paralelo ao chão. Uma capinha com ímã pode desviar a leitura em dezenas de graus, então tire-a por um momento. Se o mostrador ainda oscilar, use o mapa.</p>
+  <h2>Sem cadastro, sem anúncios, grátis</h2>
+  <p>A maioria das bússolas de oração exige cadastro, mostra anúncios ou funciona só em um aplicativo. Aqui tudo está aberto: entre, escolha uma cidade e receba a direção. Sua localização não é enviada para nós, e o cálculo é feito no seu navegador. A ferramenta faz parte do Klei Kodesh, ferramentas gratuitas para a comunidade, um projeto de chéssed (bondade) sem fins lucrativos.</p>
+  <h3>Aplicativo para celular</h3>
+  <p>Se você quiser uma bússola que sempre funcione pela tela inicial do celular, sem abrir o navegador, pode participar dos testes do aplicativo de graça pelo <a class="gold" href="https://play.google.com/apps/testing/com.hakelim.kivun" target="_blank" rel="noopener">Google Play</a>. O aplicativo também funciona sem conexão com a internet.</p>
+  <h3>Observação de halachá</h3>
+  <p>A ferramenta calcula apenas uma direção geográfica. Questões de halachá, como rezar em um veículo, em um cômodo fechado ou quando a direção não pode ser determinada, devem ser levadas a um rabino.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Perguntas e respostas</h2>
+  <details><summary>Qual é a direção de Jerusalém a partir de Tel Aviv?</summary><p>De Tel Aviv, você reza voltado para leste-sudeste, por volta de 100 graus a partir do norte. A bússola acima calcula o ângulo exato com base na sua localização.</p></details>
+  <details><summary>Como saber para que lado rezar fora de Israel?</summary><p>Escolha uma cidade da lista na ferramenta ou permita o acesso à localização, e a seta dourada mostra a menor direção em linha reta até Jerusalém. Nos Estados Unidos, por exemplo, a direção é nordeste, e na Europa, sudeste.</p></details>
+  <details><summary>A bússola funciona sem internet?</summary><p>Sim. Depois que a página carregar, o cálculo é feito no seu navegador e não depende da rede. O sensor da bússola e a localização funcionam localmente no seu celular.</p></details>
+  <details><summary>Por que a minha bússola não se move?</summary><p>Em alguns aparelhos, é preciso permitir o acesso aos sensores de movimento. Se não houver sensor de bússola, você pode arrastar o mostrador com o dedo e girá-lo para a direção em que está voltado.</p></details>
+  <details><summary>Para qual ponto de Jerusalém ela aponta?</summary><p>Para o Monte do Templo, o local do Templo. Segundo a halachá, reza-se voltado para Jerusalém, e quem está em Jerusalém se volta para o Monte do Templo.</p></details>
+  <details><summary>A ferramenta dá decisões de halachá?</summary><p>Não. É um auxílio que calcula uma direção geográfica em linha reta. Para uma questão de halachá, por exemplo em um ônibus, em um trem ou em um cômodo fechado, pergunte a um rabino.</p></details>
+  <details><summary>Existe aplicativo para celular?</summary><p>Sim. Você pode participar dos testes do aplicativo de graça pelo Google Play, e ele funciona sem cadastro e sem anúncios.</p></details>
+  <details><summary>A ferramenta é grátis?</summary><p>Sim. Tudo é grátis, sem cadastro e sem anúncios. É um projeto de chéssed (bondade) sem fins lucrativos.</p></details>
+</section>
+<!--/seo-txt-->
+<script>
+(function(){
+var JER=[31.7780,35.2354];
+var CITIES=[
+["Jerusalém – Centro",31.7683,35.2137],["Bet Shemesh",31.7305,34.9886],["Tel Aviv",32.0853,34.7818],["Haifa",32.7940,34.9896],["Be'er Sheva",31.2530,34.7915],["Eilat",29.5577,34.9519],["Tiberíades",32.7959,35.5311],["Safed",32.9646,35.4960],["Ashdod",31.8044,34.6553],["Netanya",32.3215,34.8532],["Petah Tikva",32.0840,34.8878],["Bnei Brak",32.0840,34.8338],["Modi'in Illit",31.9333,35.0436],["Ariel",32.1060,35.1690],["Kiryat Shmona",33.2075,35.5696],
+["Nova York",40.7128,-74.0060],["Los Angeles",34.0522,-118.2437],["Miami",25.7617,-80.1918],["Toronto",43.6532,-79.3832],["Londres",51.5072,-0.1276],["Paris",48.8566,2.3522],["Moscou",55.7558,37.6173],["Berlim",52.5200,13.4050],["Buenos Aires",-34.6037,-58.3816],["Sydney",-33.8688,151.2093],["Joanesburgo",-26.2041,28.0473],["Melbourne",-37.8136,144.9631],["Casablanca",33.5731,-7.5898],["Amsterdã",52.3676,4.9041],["Zurique",47.3769,8.5417]];
+var S={city:0,lat:null,lon:null};
+try{var t=JSON.parse(localStorage.getItem("kivun-web-v1"));if(t)S=t}catch(e){}
+function save(){try{localStorage.setItem("kivun-web-v1",JSON.stringify(S))}catch(e){}}
+function $(s){return document.querySelector(s)}
+var rad=Math.PI/180;
+function bearing(la,lo){var p1=la*rad,p2=JER[0]*rad,dl=(JER[1]-lo)*rad;var y=Math.sin(dl)*Math.cos(p2),x=Math.cos(p1)*Math.sin(p2)-Math.sin(p1)*Math.cos(p2)*Math.cos(dl);return(Math.atan2(y,x)/rad+360)%360}
+function dist(la,lo){var p1=la*rad,p2=JER[0]*rad,dp=p2-p1,dl=(JER[1]-lo)*rad;var a=Math.sin(dp/2)*Math.sin(dp/2)+Math.cos(p1)*Math.cos(p2)*Math.sin(dl/2)*Math.sin(dl/2);return 6371*2*Math.atan2(Math.sqrt(a),Math.sqrt(1-a))}
+var tk="";for(var i=0;i<72;i++){var a=i*5,l=a%90===0?12:a%30===0?8:4;tk+='<line x1="0" y1="-92" x2="0" y2="'+(-92+l)+'" stroke="#A9BBDA" stroke-width="'+(a%30===0?1.6:.8)+'" transform="rotate('+a+')"/>'}
+$("#kv-ticks").innerHTML=tk;
+var sel=$("#kv-city");
+sel.innerHTML='<option value="gps" hidden>Localização detectada</option>'+CITIES.map(function(c,i){return'<option value="'+i+'">'+c[0]+'</option>'}).join("");
+function pos(){if(S.city==="gps"&&S.lat!=null)return[S.lat,S.lon,"Minha localização"];var c=CITIES[typeof S.city==="number"?S.city:0];return[c[1],c[2],c[0]]}
+var brg=0,head=0,hasSensor=false,aligned=false,lastHead=null;
+function refresh(){var p=pos();brg=bearing(p[0],p[1]);var d=dist(p[0],p[1]);sel.value=String(S.city);
+$("#kv-where").textContent=p[2]+" · "+(d<1?"Menos de 1 km":Math.round(d).toLocaleString("he-IL")+" km de Jerusalém");
+$("#kv-tgt").setAttribute("transform","rotate("+brg.toFixed(1)+")");draw();if(map)drawMap()}
+function draw(){$("#kv-rot").setAttribute("transform","rotate("+(-head).toFixed(1)+")");
+var diff=((brg-head+540)%360)-180,ad=Math.abs(diff);
+$("#kv-deg").textContent=Math.round(brg)+"° a partir do norte";
+var m=$("#kv-msg");
+if(!hasSensor&&lastHead===null){m.textContent="Gire o mostrador com o dedo ou ative o sensor da bússola";m.className="";return}
+if(ad<=5){m.textContent="✓ Voltado para Jerusalém";m.className="ok";if(!aligned){aligned=true;if(navigator.vibrate)navigator.vibrate(60)}}
+else{aligned=false;m.className="";m.textContent=(diff>0?"Vire à direita ":"Vire à esquerda ")+Math.round(ad)+"°"}}
+function onOri(e){var az=null;
+if(typeof e.webkitCompassHeading==="number")az=e.webkitCompassHeading;
+else if(e.absolute&&typeof e.alpha==="number")az=(360-e.alpha)%360;
+if(az===null)return;hasSensor=true;lastHead=az;
+var d=((az-head+540)%360)-180;head=(head+d*0.35+360)%360;draw()}
+function startSensor(){
+var D=window.DeviceOrientationEvent;
+if(D&&typeof D.requestPermission==="function"){D.requestPermission().then(function(r){if(r==="granted")window.addEventListener("deviceorientation",onOri,true);else $("#kv-smsg").textContent="Sem permissão para o sensor – arraste o mostrador com o dedo."}).catch(function(){$("#kv-smsg").textContent="Sensor indisponível – arraste o mostrador com o dedo."})}
+else if(D){window.addEventListener("deviceorientationabsolute",onOri,true);window.addEventListener("deviceorientation",onOri,true);
+setTimeout(function(){if(!hasSensor)$("#kv-smsg").textContent="Nenhum sensor de bússola detectado – arraste o mostrador com o dedo."},2500)}
+else $("#kv-smsg").textContent="Sem sensor de bússola – arraste o mostrador com o dedo."}
+sel.onchange=function(){if(sel.value==="gps")return;S.city=+sel.value;save();refresh()};
+$("#kv-gps").onclick=function(){var g=$("#kv-gmsg");g.textContent="Buscando…";
+if(!navigator.geolocation){g.textContent="Não disponível aqui – escolha uma cidade da lista.";return}
+navigator.geolocation.getCurrentPosition(function(p){S.city="gps";S.lat=p.coords.latitude;S.lon=p.coords.longitude;save();g.textContent="Localização encontrada ✓";refresh()},function(er){g.textContent=er.code===1?"Sem permissão de localização – escolha uma cidade da lista.":"Localização não encontrada – escolha uma cidade da lista."},{enableHighAccuracy:false,timeout:10000,maximumAge:600000})};
+$("#kv-sensor").onclick=startSensor;
+var drag=null,dw=$("#kv-wrap");
+function ang(e){var r=dw.getBoundingClientRect();return Math.atan2(e.clientX-(r.left+r.width/2),-(e.clientY-(r.top+r.height/2)))/rad}
+dw.onpointerdown=function(e){if(hasSensor)return;drag={a:ang(e),h:head};dw.setPointerCapture(e.pointerId)};
+dw.onpointermove=function(e){if(!drag)return;head=(drag.h-(ang(e)-drag.a)+720)%360;lastHead=head;draw()};
+dw.onpointerup=function(){drag=null};
+var map=null,line=null,marks=null;
+function drawMap(){if(!map)return;var p=pos(),a=[p[0],p[1]],L=window.L;
+if(line){map.removeLayer(line);map.removeLayer(marks)}
+var pts=[],la1=a[0]*rad,lo1=a[1]*rad,la2=JER[0]*rad,lo2=JER[1]*rad,d=dist(a[0],a[1])/6371;
+for(var i=0;i<=64;i++){var f=i/64,A=d?Math.sin((1-f)*d)/Math.sin(d):1-f,B=d?Math.sin(f*d)/Math.sin(d):f;
+var x=A*Math.cos(la1)*Math.cos(lo1)+B*Math.cos(la2)*Math.cos(lo2),y=A*Math.cos(la1)*Math.sin(lo1)+B*Math.cos(la2)*Math.sin(lo2),z=A*Math.sin(la1)+B*Math.sin(la2);
+var lon=Math.atan2(y,x)/rad;if(pts.length){var prev=pts[pts.length-1][1];while(lon-prev>180)lon-=360;while(lon-prev<-180)lon+=360}
+pts.push([Math.atan2(z,Math.sqrt(x*x+y*y))/rad,lon])}
+var end=pts[pts.length-1];
+line=L.polyline(pts,{color:"#d97706",weight:4}).addTo(map);
+marks=L.layerGroup([L.circleMarker(pts[0],{radius:7,color:"#0a5cff",fillOpacity:1}).bindTooltip("Você está aqui"),L.circleMarker(end,{radius:7,color:"#b91c1c",fillOpacity:1}).bindTooltip("Monte do Templo")]).addTo(map);
+map.fitBounds(line.getBounds(),{padding:[30,30],maxZoom:15,animate:false})}
+function showMap(){var box=$("#kv-map"),m=$("#kv-mmsg");box.hidden=false;map=window.L.map(box,{scrollWheelZoom:false});
+window.L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"&copy; OpenStreetMap"}).addTo(map);m.textContent="";drawMap()}
+$("#kv-mapbtn").onclick=function(){var b=this,m=$("#kv-mmsg");if(map){drawMap();return}
+b.disabled=true;m.textContent="Carregando mapa…";
+var c=document.createElement("link");c.rel="stylesheet";c.href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css";
+var j=document.createElement("script");j.src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js";
+function fail(){b.disabled=false;m.textContent="O mapa não carregou. Verifique sua conexão e tente novamente.";j.remove();c.remove()}
+c.onload=function(){document.body.appendChild(j)};c.onerror=fail;j.onload=function(){b.disabled=false;showMap()};j.onerror=fail;
+document.head.appendChild(c)};
+refresh();
+var D2=window.DeviceOrientationEvent;
+if(D2&&typeof D2.requestPermission!=="function"){startSensor()}
+})();
+</script>

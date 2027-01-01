@@ -1,0 +1,121 @@
+<!--meta {
+ "site": "kodesh",
+ "nav": "rabanim",
+ "lang": "fr",
+ "crumb_root": "Outils juifs",
+ "tool": "tefillin_ir_fr",
+ "title": "Horaires des téfilines Ashkelon : Misheyakir et coucher | Essayez",
+ "description": "Horaires des téfilines à Ashkelon : misheyakir et coucher du soleil du jour, tableau annuel, compte à rebours et rappel par calendrier selon le coucher à Ashkelon. Essayez gratuitement, sans inscription.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/kodesh-shabat.css\"><link rel=\"stylesheet\" href=\"/assets/boker.css\"><link rel=\"stylesheet\" href=\"/assets/kodesh-tefillin.css\"><style>.tf-tbl-wrap{overflow-x:auto}.tf-tbl{width:100%;border-collapse:collapse;font-size:.88rem;text-align:center}.tf-tbl th,.tf-tbl td{padding:.35rem .2rem;border-bottom:1px solid rgba(212,176,98,.25)}.tf-tbl th{color:var(--gold)}.tf-tbl caption{caption-side:bottom;padding-top:.5rem;font-size:.85rem}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"À partir de quelle heure peut-on mettre les téfilines à Ashkelon aujourd'hui ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Le 26 novembre 2026, à Ashkelon, on peut les mettre à partir du misheyakir, à 05h25, et selon certains décisionnaires contemporains à partir de 05h22. Pour les autres jours à Ashkelon, un calendrier figure sur cette page.\"}}, {\"@type\": \"Question\", \"name\": \"Jusqu'à quelle heure peut-on mettre les téfilines à Ashkelon ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Jusqu'au coucher du soleil à Ashkelon : le 26 novembre 2026, à 16h38, et sur l'année entre 16h37 et 19h51.\"}}, {\"@type\": \"Question\", \"name\": \"Quand a lieu misheyakir à Ashkelon au plus tôt et au plus tard ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Au plus tôt à Ashkelon, le 13 juin 2027, à 04h36. Au plus tard, le 30 octobre 2027, à 06h04.\"}}, {\"@type\": \"Question\", \"name\": \"Combien de temps a-t-on pour mettre les téfilines à Ashkelon un jour court d'hiver ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Le jour le plus court de l'année, il y a 11 heures entre le misheyakir et le coucher du soleil à Ashkelon (21 décembre 2026, de 05h42 à 16h42), et le jour le plus long 15 heures et 13 minutes (21 juin 2027, de 04h37 à 19h50).\"}}, {\"@type\": \"Question\", \"name\": \"En quoi les horaires des téfilines à Ashkelon diffèrent-ils de ceux de Jérusalem ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Fin juin, le misheyakir à Ashkelon est 3 minutes après Jérusalem, et le coucher du soleil à Ashkelon est 2 minutes après Jérusalem. Fin décembre, le misheyakir à Ashkelon est 2 minutes après Jérusalem, et le coucher du soleil à Ashkelon est 3 minutes après Jérusalem.\"}}, {\"@type\": \"Question\", \"name\": \"Comment obtenir un rappel pour les téfilines basé sur Ashkelon ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Dans l'outil, appuyez sur « Calendrier de six mois pour Ashkelon » et ouvrez le fichier sur votre téléphone. Chaque rappel est calculé à partir du coucher du soleil de ce jour à Ashkelon, gratuitement et sans inscription.\"}}]}</script>",
+ "foot": "<script src=\"/assets/vendor/hebcal-bundle/hebcal-core-6.14.7.min.js\" data-hebcal defer></script><script src=\"/assets/kodesh-tefillin-fr.js\" defer></script>",
+ "og_title": "Horaires des téfilines à Ashkelon",
+ "priority": "0.6",
+ "crumbs": [
+  [
+   "Mettre les téfilines, pas à pas",
+   "/kodesh/tefillin/fr/"
+  ],
+  [
+   "Achkelon",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Horaires des téfilines à Ashkelon : à partir de quand et jusqu'à quand</h1>
+  <p class="sub">Misheyakir et coucher du soleil du jour à Ashkelon, temps restant, rappel et tableau annuel. Gratuit, sans inscription et sans publicité.</p>
+</header>
+<div class="tool tf-card" id="tf" data-place="31.67,34.57" data-name="Achkelon">
+  <div class="tf-status" id="tf-status" aria-live="polite"><b>Vérification du coucher du soleil à Ashkelon…</b></div>
+  <div class="tf-times" id="tf-times"></div>
+  <button type="button" class="tf-done" id="tf-done">J'ai mis les téfilines ✓</button>
+  <button type="button" class="tf-ptur" id="tf-ptur">J'étais dispensé aujourd'hui</button>
+  <p class="tf-toast" id="tf-toast" aria-live="polite" hidden></p>
+  <div class="tf-week" id="tf-week" aria-label="La semaine passée. Touchez un jour passé : j'ai mis les téfilines / j'étais dispensé"></div>
+  <p class="tf-streak" id="tf-streak"></p>
+  <div class="tf-game" id="tf-game">
+    <div class="tf-lvl"><span class="tf-pts" id="tf-pts">0</span><span>Pointillé</span><b id="tf-lvl">Première étape</b></div>
+    <div class="tf-bar" aria-hidden="true"><i id="tf-bar"></i></div>
+    <p class="tf-next" id="tf-next"></p>
+    <p class="tf-cheer" id="tf-cheer"></p>
+  </div>
+  <div class="tf-place">
+    <label for="tf-city">Le lieu :</label>
+    <select id="tf-city"></select>
+    <button type="button" class="btn btn-sm btn-line" id="tf-gps">📍 Ma position</button>
+  </div>
+  <p class="tf-msg" id="tf-gps-msg"></p>
+  <div class="tf-row"><label for="tf-before">Rappel avant le coucher du soleil à Ashkelon</label>
+    <select id="tf-before"><option value="15">15 minutes</option><option value="30">30 minutes</option><option value="45">45 minutes</option><option value="60">Heure</option><option value="90">Une heure et demie</option></select></div>
+  <div class="tf-btns">
+    <button type="button" class="btn btn-gold" id="tf-ics">📅 Calendrier sur six mois pour Ashkelon</button>
+    <button type="button" class="btn btn-line" id="tf-notif">🔔 Activer les notifications du téléphone</button>
+  </div>
+  <p class="tf-msg" id="tf-ics-msg"></p>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Horaires des téfilines à Ashkelon pour aujourd'hui, 26 novembre 2026</h2>
+  <p>À Ashkelon aujourd'hui, on peut mettre les téfilines à partir de <bdi>05:25</bdi> (misheyakir) jusqu'à <bdi>16:38</bdi> (coucher du soleil), et le lever du soleil (netz) à Ashkelon est à <bdi>06:19</bdi>. Selon certains décisionnaires contemporains (66 minutes proportionnelles avant le lever du soleil), l'heure à Ashkelon commence à <bdi>05:22</bdi>, et quiconque souhaite s'appuyer sur cet avis doit interroger son rav.</p>
+  <h3>Calendrier annuel des horaires des téfilines à Ashkelon</h3>
+  <div class="tf-tbl-wrap" tabindex="0" role="region" aria-label="Tableau des horaires des téfilines à Ashkelon"><table class="tf-tbl">
+  <caption>Horaires des téfilines à Ashkelon, de décembre 2026 à novembre 2027, heure d'Israël (heure d'été incluse).</caption>
+  <thead><tr><th scope="col">Date</th><th scope="col">Tôt*</th><th scope="col">Misheyakir</th><th scope="col">Lever du soleil</th><th scope="col">Coucher du soleil</th><th scope="col">Étoiles</th></tr></thead>
+  <tbody>
+<tr><th scope="row">1er décembre</th><td>05:27</td><td>05:29</td><td>06:23</td><td>16:37</td><td>17:16</td></tr>
+<tr><th scope="row">15 décembre</th><td>05:38</td><td>05:39</td><td>06:33</td><td>16:39</td><td>17:19</td></tr>
+<tr><th scope="row">1er janvier</th><td>05:45</td><td>05:46</td><td>06:41</td><td>16:48</td><td>17:28</td></tr>
+<tr><th scope="row">15 janvier</th><td>05:45</td><td>05:48</td><td>06:41</td><td>17:00</td><td>17:39</td></tr>
+<tr><th scope="row">1er février</th><td>05:36</td><td>05:42</td><td>06:35</td><td>17:15</td><td>17:53</td></tr>
+<tr><th scope="row">15 février</th><td>05:23</td><td>05:32</td><td>06:23</td><td>17:28</td><td>18:05</td></tr>
+<tr><th scope="row">1er mars</th><td>05:06</td><td>05:18</td><td>06:09</td><td>17:39</td><td>18:15</td></tr>
+<tr><th scope="row">15 mars</th><td>04:46</td><td>05:02</td><td>05:52</td><td>17:49</td><td>18:25</td></tr>
+<tr><th scope="row">1er avril</th><td>05:22</td><td>05:40</td><td>06:30</td><td>19:00</td><td>19:37</td></tr>
+<tr><th scope="row">15 avril</th><td>05:02</td><td>05:21</td><td>06:13</td><td>19:10</td><td>19:47</td></tr>
+<tr><th scope="row">1er mai</th><td>04:43</td><td>05:02</td><td>05:56</td><td>19:21</td><td>20:00</td></tr>
+<tr><th scope="row">15 mai</th><td>04:29</td><td>04:49</td><td>05:45</td><td>19:31</td><td>20:11</td></tr>
+<tr><th scope="row">1er juin</th><td>04:19</td><td>04:38</td><td>05:37</td><td>19:41</td><td>20:23</td></tr>
+<tr><th scope="row">15 juin</th><td>04:17</td><td>04:36</td><td>05:36</td><td>19:48</td><td>20:30</td></tr>
+<tr><th scope="row">1er juillet</th><td>04:21</td><td>04:40</td><td>05:39</td><td>19:51</td><td>20:33</td></tr>
+<tr><th scope="row">15 juillet</th><td>04:29</td><td>04:48</td><td>05:46</td><td>19:48</td><td>20:29</td></tr>
+<tr><th scope="row">1er août</th><td>04:42</td><td>05:01</td><td>05:57</td><td>19:38</td><td>20:17</td></tr>
+<tr><th scope="row">15 août</th><td>04:53</td><td>05:12</td><td>06:06</td><td>19:25</td><td>20:03</td></tr>
+<tr><th scope="row">1er septembre</th><td>05:06</td><td>05:25</td><td>06:17</td><td>19:06</td><td>19:43</td></tr>
+<tr><th scope="row">15 septembre</th><td>05:17</td><td>05:34</td><td>06:25</td><td>18:48</td><td>19:24</td></tr>
+<tr><th scope="row">1er octobre</th><td>05:29</td><td>05:45</td><td>06:35</td><td>18:27</td><td>19:03</td></tr>
+<tr><th scope="row">15 octobre</th><td>05:41</td><td>05:54</td><td>06:44</td><td>18:10</td><td>18:46</td></tr>
+<tr><th scope="row">1er novembre</th><td>04:57</td><td>05:05</td><td>05:57</td><td>16:52</td><td>17:29</td></tr>
+<tr><th scope="row">15 novembre</th><td>05:11</td><td>05:16</td><td>06:09</td><td>16:42</td><td>17:20</td></tr>
+  </tbody></table></div>
+  <p class="note">* Tôt : selon certains décisionnaires contemporains. Le calendrier d'Ashkelon est calculé au niveau de la mer.</p>
+  <h3>Comment l'heure à Ashkelon évolue au cours de l'année</h3>
+  <p>Misheyakir à Ashkelon varie entre <bdi>04:36</bdi> (13 juin 2027) et <bdi>06:04</bdi> (30 octobre 2027). Le coucher du soleil le plus tôt à Ashkelon est à <bdi>16:37</bdi> (3 décembre 2026), et le plus tard à <bdi>19:51</bdi> (30 juin 2027). Le jour le plus court, Ashkelon compte 11 heures (21 décembre 2026, de 05h42 à 16h42), et le jour le plus long 15 heures et 13 minutes (21 juin 2027, de 04h37 à 19h50).</p>
+  <p>Le lever du soleil (netz) à Ashkelon évolue aussi : le plus tôt est à <bdi>05:35</bdi> (10 juin 2027) et le plus tard à <bdi>06:55</bdi> (29 octobre 2027). Ceux qui prient vatikin (au lever du soleil) à Ashkelon mettent les téfilines avant le lever du soleil, à partir du misheyakir, et peuvent trouver les deux heures pour chaque saison dans le calendrier d'Ashkelon.</p>
+  <p>La tombée de la nuit (tzeit hakochavim) à Ashkelon aujourd'hui, 26 novembre 2026, est à <bdi>17:17</bdi>. Les horaires d'Ashkelon sont mis à jour chaque jour dans l'outil en haut de la page, où vous pouvez aussi choisir un autre lieu ou votre propre position.</p>
+  <h3>Ashkelon : lieu et coucher du soleil</h3>
+  <p>Ashkelon se situe au bord de la mer, dans la plaine côtière sud. C'est l'une des villes les plus à l'ouest de cette page, donc le soleil s'y couche un peu plus tard que dans les villes de la Chéfela (basses terres) situées à l'est.</p>
+  <h3>Ashkelon vs Jérusalem</h3>
+  <p>En été, le 21 juin 2027, le misheyakir à Ashkelon est 3 minutes après Jérusalem, et le coucher du soleil à Ashkelon est 2 minutes après Jérusalem. En hiver, le 21 décembre 2026, le misheyakir à Ashkelon est 2 minutes après Jérusalem, et le coucher du soleil à Ashkelon est 3 minutes après Jérusalem.</p>
+  <h3>Villes proches d'Ashkelon</h3>
+  <ul>
+    <li><a href="/kodesh/tefillin/ashdod/">Horaires des téfilines à Ashdod</a>: environ 16 km d'Ashkelon, misheyakir <bdi>05:25</bdi> et coucher du soleil <bdi>16:37</bdi></li>
+    <li><a href="/kodesh/tefillin/kiryat-gat/">Horaires des téfilines à Kiryat Gat</a>: environ 20 km d'Ashkelon, misheyakir <bdi>05:24</bdi> et coucher du soleil <bdi>16:37</bdi></li>
+    <li><a href="/kodesh/tefillin/rehovot/">Horaires des téfilines à Rehovot</a>: environ 33 km d'Ashkelon, misheyakir <bdi>05:24</bdi> et coucher du soleil <bdi>16:37</bdi></li>
+    <li><a href="/kodesh/tefillin/rishon-lezion/">Horaires des téfilines à Rishon LeZion</a>: environ 39 km d'Ashkelon, misheyakir <bdi>05:25</bdi> et coucher du soleil <bdi>16:37</bdi></li>
+  </ul>
+  <p><a href="/kodesh/tefillin/">L'ordre complet pour mettre les téfilines</a> · <a href="/kodesh/zmanim/ashkelon/">Zmanim à Ashkelon</a> · <a href="/kodesh/shabat/ashkelon/">Heure de début de Chabbat à Ashkelon</a></p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions et réponses</h2>
+  <details><summary>À partir de quelle heure peut-on mettre les téfilines à Ashkelon aujourd'hui ?</summary><p>Le 26 novembre 2026, à Ashkelon, on peut les mettre à partir du misheyakir, à 05h25, et selon certains décisionnaires contemporains à partir de 05h22. Pour les autres jours à Ashkelon, un calendrier figure sur cette page.</p></details>
+  <details><summary>Jusqu'à quelle heure peut-on mettre les téfilines à Ashkelon ?</summary><p>Jusqu'au coucher du soleil à Ashkelon : le 26 novembre 2026, à 16h38, et sur l'année entre 16h37 et 19h51.</p></details>
+  <details><summary>Quand a lieu misheyakir à Ashkelon au plus tôt et au plus tard ?</summary><p>Au plus tôt à Ashkelon, le 13 juin 2027, à 04h36. Au plus tard, le 30 octobre 2027, à 06h04.</p></details>
+  <details><summary>Combien de temps a-t-on pour mettre les téfilines à Ashkelon un jour court d'hiver ?</summary><p>Le jour le plus court de l'année, il y a 11 heures entre le misheyakir et le coucher du soleil à Ashkelon (21 décembre 2026, de 05h42 à 16h42), et le jour le plus long 15 heures et 13 minutes (21 juin 2027, de 04h37 à 19h50).</p></details>
+  <details><summary>En quoi les horaires des téfilines à Ashkelon diffèrent-ils de ceux de Jérusalem ?</summary><p>Fin juin, le misheyakir à Ashkelon est 3 minutes après Jérusalem, et le coucher du soleil à Ashkelon est 2 minutes après Jérusalem. Fin décembre, le misheyakir à Ashkelon est 2 minutes après Jérusalem, et le coucher du soleil à Ashkelon est 3 minutes après Jérusalem.</p></details>
+  <details><summary>Comment obtenir un rappel pour les téfilines basé sur Ashkelon ?</summary><p>Dans l'outil, appuyez sur « Calendrier de six mois pour Ashkelon » et ouvrez le fichier sur votre téléphone. Chaque rappel est calculé à partir du coucher du soleil de ce jour à Ashkelon, gratuitement et sans inscription.</p></details>
+</section>
+<!--/seo-txt-->
+<section class="k-sec" aria-labelledby="tf-other-h">
+  <h2 id="tf-other-h">Horaires des téfilines dans d'autres villes</h2>
+  <nav class="sb-chips" aria-label="Horaires des téfilines dans d'autres villes"><a href="/kodesh/tefillin/yerushalaim/">Jérusalem</a><a href="/kodesh/tefillin/tel-aviv/">Tel Aviv</a><a href="/kodesh/tefillin/haifa/">Haïfa</a><a href="/kodesh/tefillin/beer-sheva/">Beer-Chéva</a><a href="/kodesh/tefillin/petah-tikva/">Petah Tikva</a><a href="/kodesh/tefillin/rishon-lezion/">Rishon LeZion</a><a href="/kodesh/tefillin/netanya/">Netanya</a><a href="/kodesh/tefillin/ashdod/">Ashdod</a><a href="/kodesh/tefillin/bnei-brak/">Bné Brak</a><a href="/kodesh/tefillin/holon/">Holon</a><a href="/kodesh/tefillin/ramat-gan/">Ramat Gan</a><a href="/kodesh/tefillin/bat-yam/">Bat Yam</a><a href="/kodesh/tefillin/rehovot/">Rehovot</a><a href="/kodesh/tefillin/ashkelon/" aria-current="page">Achkelon</a><a href="/kodesh/tefillin/beit-shemesh/">Beit Chemech</a><a href="/kodesh/tefillin/modiin/">Modiin</a><a href="/kodesh/tefillin/herzliya/">Herzliya</a><a href="/kodesh/tefillin/kfar-saba/">Kfar Saba</a><a href="/kodesh/tefillin/raanana/">Ra'anana</a><a href="/kodesh/tefillin/hadera/">Hadera</a><a href="/kodesh/tefillin/lod/">Lod</a><a href="/kodesh/tefillin/ramla/">Ramla</a><a href="/kodesh/tefillin/kiryat-gat/">Kiryat Gat</a><a href="/kodesh/tefillin/dimona/">Dimona</a><a href="/kodesh/tefillin/eilat/">Eilat</a><a href="/kodesh/tefillin/hevron/">Hébron et Kiryat Arba</a><a href="/kodesh/tefillin/tveria/">Tibériade</a><a href="/kodesh/tefillin/tzfat/">Safed</a><a href="/kodesh/tefillin/afula/">Afoula</a><a href="/kodesh/tefillin/akko/">Acre</a><a href="/kodesh/tefillin/nahariya/">Nahariya</a><a href="/kodesh/tefillin/karmiel/">Karmiel</a><a href="/kodesh/tefillin/kiryat-shmona/">Kiryat Shmona</a></nav>
+</section>

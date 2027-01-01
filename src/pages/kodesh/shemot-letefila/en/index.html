@@ -1,0 +1,151 @@
+<!--meta {
+ "site": "kodesh",
+ "nav": "rabanim",
+ "lang": "en",
+ "crumb_root": "Jewish tools",
+ "tool": "shemot_letefila_en",
+ "title": "Names for Prayer: Share a List, Add Yours",
+ "description": "Names for prayer in one shared link: add a name for healing, childbirth or a match, and the gabbai copies them for the Mi Sheberach. Add yours now.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/shemot-letefila.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"How do I add a name for prayer?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Open the list's link, write a first name and the mother's name, choose what it is for, and tap to add.\"}}, {\"@type\": \"Question\", \"name\": \"How long does a name stay on the list?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"30 days, and you can renew it with a tap. A name for elevation of the soul stays permanently. The list manager can mark a name as permanent.\"}}, {\"@type\": \"Question\", \"name\": \"Who sees the list?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"A community list is seen only by those who received the link, and it doesn't appear on Google. The general board is open to everyone.\"}}, {\"@type\": \"Question\", \"name\": \"Which name do we say for a complete recovery?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"It is customary to say the sick person's name and their mother's name. The same applies for elevation of the soul. If you don't know the mother's name, write Chava.\"}}, {\"@type\": \"Question\", \"name\": \"What do I write if I don't know the mother's name?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Write Chava in the mother's name field, and the name will appear as ben Chava or bat Chava.\"}}, {\"@type\": \"Question\", \"name\": \"How do I renew an expired name?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"The names that have passed 30 days appear at the bottom of the list; tap \\\"Renew for 30 days.\\\"\"}}, {\"@type\": \"Question\", \"name\": \"How do I remove a name?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Whoever added the name can remove it from their phone. The list manager can remove any name.\"}}, {\"@type\": \"Question\", \"name\": \"Do I have to be seriously ill to be prayed for?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. You don't have to be seriously ill to be prayed for. Every pain deserves a prayer, and it costs nothing.\"}}, {\"@type\": \"Question\", \"name\": \"Do we need to ask whether to keep praying for a name?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No need to ask: a name comes off after 30 days if it isn't renewed (a name for elevation of the soul stays permanently).\"}}, {\"@type\": \"Question\", \"name\": \"Can combat trauma survivors and people coping with mental health challenges have a permanent name?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Combat trauma survivors, people coping with mental health challenges and anyone facing a long recovery can have a permanent name. On the general board, write to me using the form at the bottom of the page and I'll mark it; on a community list, the list manager marks it.\"}}, {\"@type\": \"Question\", \"name\": \"How do I take a Psalm?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Tap \\\"Take a Psalm,\\\" read the chapter on the page and mark \\\"I read it.\\\" You can take another chapter right away, and you can return a chapter you won't get to.\"}}, {\"@type\": \"Question\", \"name\": \"What is a permanent name?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"A name that needs prayers over a long period. The list manager marks it, and it doesn't come off after 30 days.\"}}, {\"@type\": \"Question\", \"name\": \"Can I print the names?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Copy the names with a tap and paste them into any document, or print the page from your browser.\"}}, {\"@type\": \"Question\", \"name\": \"Can I open several lists?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. You can have a list for the synagogue, a list for the family and a list for the class.\"}}, {\"@type\": \"Question\", \"name\": \"Does it cost money?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. It's a chesed (kindness) project: free, unlimited, no sign-up and no ads.\"}}]}</script>",
+ "foot": "<script src=\"/assets/tehillim-text-en.js\" defer></script><script src=\"/assets/shemot-letefila-en.js\" defer></script>",
+ "og_title": "Names for Prayer – A Community List in One Link",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Names for Prayer",
+   null
+  ]
+ ],
+ "og_image": "og-tehillim.jpg"
+} -->
+<header class="k-hero">
+  <h1>Names for Prayer: A Shared Community List</h1>
+  <p class="sub">Open a list, send a link, and everyone adds a name for healing, childbirth, a match or an elevated soul, and takes a Psalm for everyone's merit.</p>
+</header>
+
+<div class="tool" id="sh-view" hidden>
+  <p class="sh-crown" aria-hidden="true">✦ ❖ ✦</p>
+  <h2 id="sh-h">Loading the list…</h2>
+  <p class="sh-verse" id="sh-verse" hidden><span lang="he" dir="rtl">שֹׁמֵעַ תְּפִלָּה, עָדֶיךָ כָּל בָּשָׂר יָבֹאוּ</span><small>Psalms 65:3</small></p>
+  <div class="sh-count" id="sh-count" hidden>
+    <p class="sh-count-main"><b id="sh-count-n">0</b> names are on this list</p>
+    <p class="sh-chips" id="sh-count-cats"></p>
+    <p class="sh-count-all" id="sh-count-all" hidden></p>
+  </div>
+  <nav class="sh-jump" aria-label="Shortcuts"><a class="btn btn-gold" href="#sh-add">Add a name</a><a class="btn btn-gold" href="#sh-th">Take a Psalm</a></nav>
+  <form class="k-form" id="sh-add" novalidate>
+    <div class="field"><label for="sh-c">What is it for</label><select id="sh-c"><option value="refua">Complete recovery</option><option value="yoledet">Woman giving birth</option><option value="zivug">Finding a match</option><option value="hatzlacha">Success</option><option value="niftar">Elevation of the soul</option></select></div>
+    <div class="field"><label for="sh-n">First name</label><input id="sh-n" type="text" maxlength="30" autocomplete="off"></div>
+    <div class="sh-row">
+      <div class="field"><label for="sh-bb">Son / Daughter</label><select id="sh-bb"><option>Son</option><option>Daughter</option></select></div>
+      <div class="field"><label for="sh-par">Mother's name (don't know it? write Chava)</label><input id="sh-par" required type="text" maxlength="30" autocomplete="off"></div>
+    </div>
+    <div id="sh-yb" hidden>
+      <div class="field"><label for="sh-bd">Date of birth</label><input id="sh-bd" type="date"></div>
+      <label class="check"><input type="checkbox" id="sh-eve"> <span>The birth was after sunset</span></label>
+      <div class="sh-row">
+        <div class="field"><label for="sh-bg">The newborn</label><select id="sh-bg"><option value="בן">Son</option><option value="בת">Daughter</option><option value="תאומים">Twins</option><option value="">Don't add</option></select></div>
+        <div class="field"><label for="sh-bn">Newborn's name (if there is one already)</label><input id="sh-bn" type="text" maxlength="30" autocomplete="off"></div>
+      </div>
+      <p>The mother and newborn stay on the list for 30 days from the birth. Has the baby been named? Add the same mother again, with the name.</p>
+    </div>
+    <label class="check" id="sh-consent-w" hidden><input type="checkbox" id="sh-consent"> <span>I received permission from the person or the family</span></label>
+    <button class="btn btn-gold btn-block" type="submit" id="sh-add-go">Add to list</button>
+    <p class="sh-err" id="sh-add-err" role="alert" hidden></p>
+  </form>
+  <div class="sh-note">
+    <p><b>You don't have to be seriously ill to be prayed for.</b> Every pain deserves a prayer, and it costs nothing.</p>
+    <p><b>No need to ask whether to keep praying:</b> A name comes off after 30 days if it isn't renewed (a name for elevation of the soul stays permanently).</p>
+    <p>Combat trauma survivors, people coping with mental health challenges and anyone facing a long recovery can have a permanent name. On the general board, write to me using the form at the bottom of the page and I'll mark it; on a community list, the list manager marks it.</p>
+  </div>
+  <section class="sh-th" id="sh-th" aria-labelledby="sh-th-h">
+    <h3 id="sh-th-h">Psalms without end</h3>
+    <p class="sh-part">Part of Gilad Rachamim's tools project · Free, unlimited, no sign-up, no ads</p>
+    <p>For the healing and the elevation of the souls of all the names on the list. Each person takes a chapter, reads it here and marks it. When a book is finished, a new one begins.</p>
+    <div class="sh-stats"><span><b id="sh-th-books">0</b>books completed on this list</span><span><b id="sh-th-read">0</b>chapters read</span></div>
+    <div class="sh-prog" id="sh-th-bar" role="img" aria-label="Progress of the current book"><i class="d"></i><i class="t"></i></div>
+    <p class="sh-prog-t" id="sh-th-prog"></p>
+    <button class="btn btn-gold btn-block sh-big-btn" type="button" id="sh-th-take">Take a Psalm</button>
+    <p class="sh-err" id="sh-th-err" role="alert" hidden></p>
+    <div id="sh-th-mine"></div>
+    <div id="sh-th-reader" hidden></div>
+  </section>
+  <div class="sh-bar">
+    <label for="sh-filter">Show</label>
+    <select id="sh-filter"><option value="all">All</option><option value="refua">Refuah</option><option value="yoledet">Women giving birth</option><option value="zivug">Finding a match</option><option value="hatzlacha">Success</option><option value="niftar">Elevation of the soul</option></select>
+    <button class="btn btn-line btn-sm" type="button" id="sh-copy">Copy names for Mi Sheberach</button>
+    <button class="btn btn-line btn-sm" type="button" id="sh-big">Large-print prayer view</button>
+  </div>
+  <p class="sh-err" id="sh-list-err" role="alert" hidden></p>
+  <div id="sh-names" aria-live="polite"></div>
+  <div id="sh-old" hidden><h3>Expired names – renew them?</h3><ul class="sh-ul" id="sh-old-ul"></ul></div>
+  <div class="share-row">
+    <a class="btn btn-gold btn-sm" id="sh-wa" href="https://wa.me/" target="_blank" rel="noopener">Send the list on WhatsApp</a>
+    <button class="btn btn-line btn-sm" type="button" id="sh-link">Copy link</button>
+    <a class="btn btn-gold btn-sm" id="sh-siyum" href="/kodesh/tehillim/" hidden>To the list's previous Psalms completion</a>
+  </div>
+  <div class="res" id="sh-admin" hidden>
+    <h2>Manage the list</h2>
+    <p>This phone manages the list. Keep the management link to yourself and don't send it to the group.</p>
+    <div class="share-row"><button class="btn btn-line btn-sm" type="button" id="sh-adm-link">Copy management link</button><button class="btn btn-line btn-sm" type="button" id="sh-del">Delete the list</button></div>
+  </div>
+  <p class="disclaimer" id="sh-newlink"><a class="gold" href="#sh-new" data-newlist>Open a list for your community</a></p>
+</div>
+<div class="tool" id="sh-new">
+  <h2 class="sh-h2">Or open a list for your community</h2>
+  <form class="k-form" id="sh-form" novalidate>
+    <div class="field"><label for="sh-title">List name</label><input id="sh-title" type="text" maxlength="40" placeholder="Ahavat Torah Synagogue" autocomplete="off"></div>
+    <button class="btn btn-gold btn-block" type="submit" id="sh-create">Open a list and get a link</button>
+    <p class="sh-err" id="sh-err" role="alert" hidden></p>
+  </form>
+  <div class="res" id="sh-mine" hidden><h2>Lists I opened on this phone</h2><ul class="sh-ul" id="sh-mine-list"></ul></div>
+  <div class="sh-demo"><b>This is what it looks like:</b><p>Complete recovery (2)<br>Yaakov ben Sarah<br>Rachel bat Leah · permanent<br>Women giving birth (1)<br>Tamar bat Miriam</p></div>
+  <p class="disclaimer">What is saved: the list name and the names you added, with no medical details. Anyone with the link can see the list. A name comes off after 30 days if it isn't renewed (a name for elevation of the soul stays permanently), and you can remove it at any time. Add another person's name only with their consent or the family's.</p>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Names for Prayer – one list that stays up to date</h2>
+  <p>Every community has names that need prayers: a sick person waiting for a complete recovery, a woman about to give birth, a young man or woman waiting to find a match, and the anniversary of a loved one's passing. Usually the names are scattered across slips of paper and messages. Here you open one list, send the link to the synagogue group, and everyone adds names themselves.</p>
+  <h2>A prayer list of the sick for gabbaim</h2>
+  <p>Before the Mi Sheberach, the gabbai opens the link, chooses "Healing," and taps to copy the names. They can also be shown in large print. The full text of the prayer is on the page <a class="gold" href="/kodesh/misheberach/">Mi Sheberach</a>.</p>
+  <h2>Names for healing, women giving birth and finding a match</h2>
+  <p>Each name goes into its own category. A name comes off the list after 30 days (a name for elevation of the soul stays permanently), so the list stays current, and one tap renews it. Someone who needs prayers over a long period is marked "permanent" by the list manager and doesn't come off.</p>
+  <h3>Psalms for the merit of the whole list, without end</h3>
+  <p>Every list has a Psalms reading cycle that never stops. Tap "Take a chapter," read it on the page and mark "I read it." When all the chapters are taken, a new book opens, and a chapter not marked within 48 hours becomes available again. A book is counted only after all its chapters have been read. If you want chapters by the letters of one person's name, you'll find them on the page <a class="gold" href="/kodesh/tehillim/shem/">Psalms by name</a>.</p>
+  <h3>Protecting the dignity of the sick</h3>
+  <p>Write only a first name and the mother's name, with no family name and no details of the illness. The list doesn't appear in Google search, and only those who received the link can see it. Anyone can remove a name they added, and the list manager can remove any name.</p>
+  <h2>Who is customarily prayed for</h2>
+  <p>A good community list doesn't stop at the sick. It is also customary to mention in prayer a woman in her ninth month waiting for an easy birth, a couple hoping for a child, single men and women waiting for a suitable match, someone looking for a livelihood, a student before an exam, a soldier in service and a family going through a hard time. There is a place here for everyone: healing, childbirth, finding a match, success and elevation of the soul. The gabbai filters for what he needs at that moment.</p>
+  <h2>How to write a name for prayer</h2>
+  <p>It is customary to pray for a sick person using their name and their mother's name, for example "Yaakov ben Sarah." If you don't know the mother's name, write ben Chava (son of Chava) or bat Chava (daughter of Chava). The same applies for elevation of the soul. If a person is called by two names, write both. If a name was added to a sick person, for example "Chaim," write it together with their name. If in any doubt about your community's custom, ask the rabbi.</p>
+  <h2>When the gabbai needs the names</h2>
+  <p>The Mi Sheberach for the sick is usually said after the Torah reading, on Shabbat and on Mondays and Thursdays. Names are also needed before a special prayer, before the third Shabbat meal or at a community Psalms evening. Instead of collecting slips of paper at the last minute, open the list before Shabbat begins, copy or print it, and everything is ready. Phones aren't used on Shabbat itself, so print in advance.</p>
+  <h2>Personal prayer with the list</h2>
+  <p>Even if you aren't a gabbai, you can open the link and go over the names before praying, or print them and put them inside your siddur. The prayer view shows the names in large print, with no buttons and no distractions. If you have no one to pray for right now, you'll find people here who are waiting for your prayer.</p>
+  <h2>What you can do together beyond prayer</h2>
+  <p>Many communities add a small deed to their prayers: a Psalm, charity, visiting the sick or Torah study. On the page <a class="gold" href="/kodesh/tehillim/">Psalms Completion</a> you can take on a good deed with the same link, and on the page <a class="gold" href="/limudim/chaluka/">Study Sharing</a> you can divide up Mishnayot or study chapters. For a memorial and the shloshim there is <a class="gold" href="/kodesh/azkara/">Memorial notice</a>.</p>
+  <h3>The general board</h3>
+  <p>If you don't have a community with its own list, add the name to the <a class="gold" href="/kodesh/shemot-letefila/?l=klali000">general board</a>, and everyone who visits can pray. Add names only with permission, and you can report a name that doesn't belong.</p>
+  <h3>How to get started</h3>
+  <p>Type the list name, tap to open it, and keep the management link. Then send the regular link to the group. There is no sign-up and no payment. This is a chesed (kindness) project.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>How do I add a name for prayer?</summary><p>Open the list's link, write a first name and the mother's name, choose what it is for, and tap to add.</p></details>
+  <details><summary>How long does a name stay on the list?</summary><p>30 days, and you can renew it with a tap. A name for elevation of the soul stays permanently. The list manager can mark a name as permanent.</p></details>
+  <details><summary>Who sees the list?</summary><p>A community list is seen only by those who received the link, and it doesn't appear on Google. The general board is open to everyone.</p></details>
+  <details><summary>Which name do we say for a complete recovery?</summary><p>It is customary to say the sick person's name and their mother's name. The same applies for elevation of the soul. If you don't know the mother's name, write Chava.</p></details>
+  <details><summary>What do I write if I don't know the mother's name?</summary><p>Write Chava in the mother's name field, and the name will appear as ben Chava or bat Chava.</p></details>
+  <details><summary>How do I renew an expired name?</summary><p>The names that have passed 30 days appear at the bottom of the list; tap "Renew for 30 days."</p></details>
+  <details><summary>How do I remove a name?</summary><p>Whoever added the name can remove it from their phone. The list manager can remove any name.</p></details>
+  <details><summary>Do I have to be seriously ill to be prayed for?</summary><p>No. You don't have to be seriously ill to be prayed for. Every pain deserves a prayer, and it costs nothing.</p></details>
+  <details><summary>Do we need to ask whether to keep praying for a name?</summary><p>No need to ask: a name comes off after 30 days if it isn't renewed (a name for elevation of the soul stays permanently).</p></details>
+  <details><summary>Can combat trauma survivors and people coping with mental health challenges have a permanent name?</summary><p>Yes. Combat trauma survivors, people coping with mental health challenges and anyone facing a long recovery can have a permanent name. On the general board, write to me using the form at the bottom of the page and I'll mark it; on a community list, the list manager marks it.</p></details>
+  <details><summary>How do I take a Psalm?</summary><p>Tap "Take a Psalm," read the chapter on the page and mark "I read it." You can take another chapter right away, and you can return a chapter you won't get to.</p></details>
+  <details><summary>What is a permanent name?</summary><p>A name that needs prayers over a long period. The list manager marks it, and it doesn't come off after 30 days.</p></details>
+  <details><summary>Can I print the names?</summary><p>Yes. Copy the names with a tap and paste them into any document, or print the page from your browser.</p></details>
+  <details><summary>Can I open several lists?</summary><p>Yes. You can have a list for the synagogue, a list for the family and a list for the class.</p></details>
+  <details><summary>Does it cost money?</summary><p>No. It's a chesed (kindness) project: free, unlimited, no sign-up and no ads.</p></details>
+</section>
+<!--/seo-txt-->

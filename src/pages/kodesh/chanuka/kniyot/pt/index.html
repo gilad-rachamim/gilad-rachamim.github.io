@@ -1,0 +1,99 @@
+<!--meta {
+ "site": "kodesh",
+ "nav": "rabanim",
+ "lang": "pt",
+ "crumb_root": "Ferramentas judaicas",
+ "tool": "chanuka_kniyot_pt",
+ "title": "Calculadora de compras de Chanucá: calcule agora",
+ "description": "Calculadora de compras de Chanucá: veja quanto azeite, pavios ou velas são necessários para a chanukiá. Escolha quantas chanukiot há em casa. Grátis.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/chanuka-games.css\"><style>.kn-f{display:grid;gap:.9rem}.kn-num{display:flex;align-items:center;gap:.5rem}.kn-num input{width:5rem;text-align:center;font-size:1.4rem;font-weight:700}.kn-num button{width:3rem;height:3rem;border-radius:50%;border:1px solid var(--gold-soft);background:none;color:var(--gold);font-size:1.5rem;cursor:pointer}.kn-lab{font-weight:700;color:var(--cream);margin:0 0 .35rem}.kn-ch{display:flex;flex-wrap:wrap;gap:.45rem}.kn-ch label{position:relative}.kn-ch input{position:absolute;opacity:0;inset:0}.kn-ch span{display:inline-block;padding:.5rem 1rem;border:1px solid var(--line);border-radius:99px;color:var(--body);cursor:pointer}.kn-ch input:checked+span{border-color:var(--gold);color:var(--gold);background:rgba(212,176,98,.1);font-weight:700}.kn-ch input:focus-visible+span{outline:2px solid var(--gold)}.kn-row{display:grid;gap:.3rem;color:var(--body)}.kn-row input,.kn-row select{max-width:14rem}.kn-tbl{width:100%;border-collapse:collapse;margin-top:.4rem;font-size:1.05rem}.kn-tbl td{padding:.65rem .3rem;border-bottom:1px solid var(--line);color:var(--body);vertical-align:top}.kn-tbl td b{color:var(--cream)}.kn-tbl small{display:block;color:var(--muted);font-size:.86rem;margin-top:.15rem;line-height:1.5}.kn-tbl td.t{text-align:left;font-family:var(--serif);font-size:1.25rem;color:var(--gold);white-space:nowrap}.kn-sum{color:var(--cream);font-weight:700}.kn-st{color:var(--muted);font-size:.9rem;line-height:1.6}@media print{.topbar,.site-foot,.crumbs,.no-print,.k-hero .sub{display:none!important}body{background:#fff!important}.kn-tbl td,.kn-tbl td b,.kn-tbl td.t,.kn-sum,h1,h2{color:#000!important}}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Quantas velas você precisa para o Chanucá?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"44 velas por chanukiá para as oito noites, incluindo o shamash. Com várias chanukiot, multiplique. A calculadora faz a conta para você.\"}}, {\"@type\": \"Question\", \"name\": \"Quanto azeite você precisa para o Chanucá?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Depende do tamanho dos copos e do número de chanukiot. Digite quantos ml cada copo comporta e veja quantas garrafas você precisa.\"}}, {\"@type\": \"Question\", \"name\": \"Quanto tempo a luz precisa queimar?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Pelo menos meia hora. Por isso você verifica se o copo comporta azeite suficiente.\"}}, {\"@type\": \"Question\", \"name\": \"Posso enviar a lista?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim, pelo WhatsApp ou imprimindo.\"}}, {\"@type\": \"Question\", \"name\": \"Quantas velas você compra para o feriado inteiro?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"44 velas por chanukiá, incluindo o shamash. Com várias chanukiot em casa, multiplique, e a calculadora faz a conta para você.\"}}, {\"@type\": \"Question\", \"name\": \"Esta página é grátis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. Tudo aqui é grátis, sem cadastro e sem anúncios.\"}}]}</script>",
+ "foot": "<script src=\"/assets/chanuka-kniyot-pt.js\" defer></script>",
+ "og_title": "Calculadora de compras de Chanucá",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Chanucá em família",
+   "/kodesh/chanuka/pt/"
+  ],
+  [
+   "Calculadora de compras",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <span class="bsd">BS"D</span>
+  <h1>Calculadora de compras de Chanucá</h1>
+  <p class="sub">Quanto óleo, quantos pavios ou velas você precisa para as oito noites? Faça suas escolhas e receba uma lista pronta.</p>
+</header>
+
+<section class="k-sec no-print" aria-label="Sua casa">
+  <div class="kn-f">
+    <div>
+      <p class="kn-lab" id="kn-n-l">Quantas chanukiot são acesas na sua casa?</p>
+      <div class="kn-num"><button type="button" data-step="-1" aria-label="Menos">−</button><input type="number" id="kn-n" min="1" max="30" inputmode="numeric" aria-labelledby="kn-n-l"><button type="button" data-step="1" aria-label="Mais">+</button></div>
+    </div>
+    <div>
+      <p class="kn-lab">Com o que você acende?</p>
+      <div class="kn-ch">
+        <label><input type="radio" name="kn-kind" value="oil"><span>Azeite e pavios</span></label>
+        <label><input type="radio" name="kn-kind" value="candles"><span>Velas</span></label>
+      </div>
+    </div>
+    <label class="kn-row">O shamash
+      <select id="kn-shamash"><option value="candle">Vela</option><option value="oil">Copo de azeite</option></select>
+    </label>
+    <label class="kn-row" id="kn-ml-row">Quantidade de azeite em cada copo (ml)
+      <input type="number" id="kn-ml" min="5" max="200" step="5" inputmode="numeric">
+      <span class="kn-st">A luz precisa queimar por pelo menos meia hora. Verifique quanto o seu copo comporta.</span>
+    </label>
+  </div>
+</section>
+
+<section class="k-sec" aria-labelledby="kn-res-h">
+  <h2 id="kn-res-h">Lista de compras</h2>
+  <p class="kn-sum" id="kn-sum"></p>
+  <table class="kn-tbl"><tbody id="kn-rows"></tbody></table>
+  <p class="kn-st">O cálculo é aproximado. É bom comprar um pouco a mais para não faltar no meio do feriado.</p>
+  <div class="actions no-print">
+    <a class="btn btn-gold" href="#" id="kn-wa" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar a lista</a>
+    <button class="btn btn-line" type="button" id="kn-print">Imprimir</button>
+  </div>
+</section>
+
+<section class="k-sec no-print" aria-labelledby="kn-more-h">
+  <h2 id="kn-more-h">Mais para Chanucá</h2>
+  <div class="actions"><a class="btn btn-line" href="/kodesh/chanuka/nerot/">Calendário das oito velas</a><a class="btn btn-line" href="/kodesh/chanuka/matkonim/">Receitas de sufganiyot e levyot</a><a class="btn btn-line" href="/kodesh/chanuka/">Para o pacote de Chanucá da família</a></div>
+</section>
+<!--cp-links-->
+<section class="k-sec no-print" aria-label="Mais para Chanucá">
+  <h2>Mais para Chanucá</h2>
+  <div class="actions"><a class="btn btn-line" href="/kodesh/chanuka/mischakim/">Jogos de Chanucá</a><a class="btn btn-line" href="/kodesh/chanuka/yetzira/">Artesanato de Chanucá</a><a class="btn btn-line" href="/kodesh/chanuka/shirim/">Canções de Chanucá para crianças</a><a class="btn btn-line" href="/kodesh/chanuka/megila/">A Megilat Antíochus</a><a class="btn btn-line" href="/kodesh/chanuka/mekabim/">O Livro dos Macabeus em resumo</a></div>
+</section>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Quanto azeite e quantas velas você precisa para o Chanucá</h2>
+  <p>Durante as oito noites de Chanucá, cada chanukiá leva 44 velas, incluindo o shamash. Com várias chanukiot em casa e copos de azeite, a conta fica complicada. Escolha quantas chanukiot acende e com o que acende, e receba uma lista de compras pronta.</p>
+  <h3>Azeite ou velas</h3>
+  <p>Para o azeite: quanto óleo você precisa conforme o tamanho dos copos, e quantos pavios. Para as velas: quantos pacotes. Você pode escolher se o shamash é uma vela ou um copo de azeite. A luz precisa queimar por pelo menos meia hora, então verifique quanto o seu copo comporta.</p>
+  <p>O cálculo é aproximado, e é bom comprar um pouco a mais. Envie a lista pelo WhatsApp ou imprima. Mais: <a class="gold" href="/kodesh/chanuka/nerot/">Horários de acendimento das velas</a> e <a class="gold" href="/kodesh/chanuka/matkonim/">Receitas de sufganiyot e levyot</a>.</p>
+  <p><p>E para as crianças enquanto você se prepara: <a class="gold" href="/kodesh/chanuka/tzviya/">Desenhos de Chanucá para colorir e imprimir</a>.</p></p>
+  <h3>Quantas velas para as oito noites</h3>
+  <p>No Chanucá acendemos uma vela a mais a cada noite, de uma a oito, mais o shamash. São 44 velas no total para cada chanukiá. Em uma família em que várias pessoas acendem, multiplique pelo número de chanukiot. A calculadora faz a conta e soma quanto azeite você precisa conforme o tamanho dos copos.</p>
+  <h3>Quanto azeite por copo</h3>
+  <p>As luzes precisam queimar por pelo menos meia hora. Verifique quantos ml o seu copo comporta e digite o número. Se você acende com azeite, também precisa de pavios, e se acende com velas, verá quantos pacotes comprar. O shamash pode ser uma vela ou um copo de azeite. Você pode imprimir a lista e levar à loja.</p>
+  <h3>Grátis, em benefício do público</h3>
+  <p>Não há pagamento, assinatura nem anúncios, e não é preciso se cadastrar. A página foi feita para que qualquer pessoa a use facilmente, pelo celular ou computador. Se ela lhe ajudou, compartilhe com sua comunidade ou família.</p>
+  <h3>Conta rápida</h3>
+  <p>44 velas para o feriado inteiro, incluindo as velas do shamash.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Perguntas e respostas</h2>
+  <details><summary>Quantas velas você precisa para o Chanucá?</summary><p>44 velas por chanukiá para as oito noites, incluindo o shamash. Com várias chanukiot, multiplique. A calculadora faz a conta para você.</p></details>
+  <details><summary>Quanto azeite você precisa para o Chanucá?</summary><p>Depende do tamanho dos copos e do número de chanukiot. Digite quantos ml cada copo comporta e veja quantas garrafas você precisa.</p></details>
+  <details><summary>Quanto tempo a luz precisa queimar?</summary><p>Pelo menos meia hora. Por isso você verifica se o copo comporta azeite suficiente.</p></details>
+  <details><summary>Posso enviar a lista?</summary><p>Sim, pelo WhatsApp ou imprimindo.</p></details>
+  <details><summary>Quantas velas você compra para o feriado inteiro?</summary><p>44 velas por chanukiá, incluindo o shamash. Com várias chanukiot em casa, multiplique, e a calculadora faz a conta para você.</p></details>
+  <details><summary>Esta página é grátis?</summary><p>Sim. Tudo aqui é grátis, sem cadastro e sem anúncios.</p></details>
+</section>
+<!--/seo-txt-->

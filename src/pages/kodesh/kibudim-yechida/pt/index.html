@@ -1,0 +1,83 @@
+<!--meta {
+ "site": "kodesh",
+ "nav": "rabanim",
+ "lang": "pt",
+ "crumb_root": "Ferramentas judaicas",
+ "tool": "kibudim_yechida_pt",
+ "title": "Evento da unidade: siyum e memorial. Organize agora",
+ "description": "Evento da unidade para rabinos: siyum, memorial ou dedicação. Receba a ordem dos eventos e uma lista de honrarias de modelo. Acrescente nomes.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/daf-print.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Qual é a ordem de um siyum?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Escolha \\\"Siyum\\\" e obtenha uma ordem de modelo. Ajuste-a ao seu costume.\"}}, {\"@type\": \"Question\", \"name\": \"Posso editar as honrarias?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. Uma linha por honraria, com um nome.\"}}, {\"@type\": \"Question\", \"name\": \"Posso usar para outro evento?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim, há a opção \\\"Outro evento\\\", com uma ordem em branco.\"}}, {\"@type\": \"Question\", \"name\": \"Fica salvo?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim, no seu celular.\"}}, {\"@type\": \"Question\", \"name\": \"Posso enviar a lista de honrarias pelo WhatsApp?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. \\\"Copiar como texto\\\" copia a ordem e as honrarias, prontas para colar no grupo.\"}}, {\"@type\": \"Question\", \"name\": \"Esta página é grátis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. Tudo aqui é grátis, sem cadastro e sem anúncios.\"}}]}</script>",
+ "foot": "<script src=\"/assets/kibudim-yechida-pt.js\" defer></script><script src=\"/assets/daf-print-pt.js\" defer></script>",
+ "og_title": "Honrarias e ordem de um evento da unidade – imprima ou envie pelo WhatsApp",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Honrarias para um evento da unidade",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero no-print">
+  <h1>Honrarias e ordem de eventos de um evento da unidade</h1>
+  <p class="sub">Escolha o tipo de evento e obtenha uma ordem e honrarias de modelo. Preencha os nomes, altere o que precisar e imprima uma folha organizada para o mestre de cerimônias, ou envie ao grupo.</p>
+</header>
+<div class="tool no-print">
+  <form class="k-form" data-key="kodesh-kibudim-yechida" novalidate>
+    <div class="dp-row">
+      <div class="field"><label for="ky-type">Tipo de evento</label><select id="ky-type" name="type"><option value="siyum">Siyum (conclusão de um tratado)</option><option value="azkara">Azkarah</option><option value="sefer">Dedicação de um rolo da Torá</option><option value="mezuza">Dedicação de sinagoga e mezuzot</option><option value="other">Outro evento</option></select></div>
+      <div class="field"><label for="ky-title">Título</label><input id="ky-title" name="title" data-out="title" type="text" maxlength="70"></div>
+    </div>
+    <div class="field"><label for="ky-when">Quando e onde</label><input id="ky-when" name="when" data-out="when" type="text" maxlength="90" placeholder="Terça-feira, 12 de Kislev, 19h30 · Sinagoga do batalhão"></div>
+    <div class="field"><label for="ky-for">Em honra de / Em memória de <span class="opt">(opcional)</span></label><input id="ky-for" name="for" data-out="for" type="text" maxlength="90" placeholder="Em memória do sargento ..., que seu sangue seja vingado"></div>
+    <div class="field"><label for="ky-order">Ordem de eventos, uma linha por parte</label><textarea id="ky-order" name="order" data-out="order" data-lines="list" rows="6"></textarea></div>
+    <div class="field"><label for="ky-kib">Honrarias, uma linha por honraria <span class="opt">(honraria – nome)</span></label><textarea id="ky-kib" name="kib" data-out="kib" data-lines="pairs" rows="6"></textarea>
+      <button class="btn btn-line btn-sm" type="button" id="kb-reset" style="margin-top:.5rem">Restaurar o modelo deste evento</button></div>
+    <div class="dp-row">
+      <div class="field"><label for="ky-sig">Assinatura</label><input id="ky-sig" name="sig" data-out="sig" type="text" maxlength="50" placeholder="Rabino do batalhão"></div>
+      <div class="field"><label for="ky-theme">Design</label><select id="ky-theme" name="theme"><option value="klaf">Pergaminho e dourado</option><option value="kachol">Azul</option><option value="zayit">Verde-oliva</option><option value="lavan">Branco (economiza tinta)</option></select></div>
+    </div>
+  </form>
+  <div class="share-row">
+    <button class="btn btn-gold btn-sm" type="button" id="dp-print">Imprimir / salvar PDF</button>
+    <button class="btn btn-line btn-sm" type="button" id="dp-wa"><svg class="ic"><use href="#wa"/></svg> Enviar pelo WhatsApp</button>
+    <button class="btn btn-line btn-sm" type="button" id="dp-copy">Copiar como texto</button>
+  </div>
+</div>
+<div id="dp-sheet" class="dp-sheet" dir="rtl">
+  <div class="dp-head"><span class="bsd">BS"D</span><h2 data-in="title"></h2><p class="dp-sub" data-in="when"></p><p class="dp-kicker" data-opt><span data-in="for"></span></p></div>
+  <div class="dp-sec"><h3>Ordem de eventos</h3><div data-in="order"></div></div>
+  <div class="dp-sec"><h3>Honrarias</h3><div data-in="kib"></div></div>
+  <p class="dp-sig" data-in="sig"></p>
+</div>
+<div class="tool no-print">
+  <p class="disclaimer">A ordem e as honrarias são uma sugestão. Cada unidade tem seu próprio costume. Tudo fica salvo no seu celular.</p>
+  <p class="disclaimer">Parte de <a class="gold" href="/kodesh/">Klei Kodesh</a>. Os textos para um siyum e um serviço memorial estão nas <a class="gold" href="/kodesh/dapei-tefila/">páginas de orações para eventos</a>.</p>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Ordem de eventos e honrarias para o rabino da unidade</h2>
+  <p>Escolha o tipo de evento: um siyum, serviço memorial, dedicação de rolo da Torá ou dedicação de sinagoga com mezuzot. Obtenha uma ordem de eventos de modelo e uma lista de honrarias, preencha os nomes e altere o que precisar.</p>
+  <h3>Uma folha para o mestre de cerimônias</h3>
+  <p>Imprima uma folha organizada para quem conduz o evento, ou envie a um grupo do WhatsApp. Quatro modelos, incluindo uma versão branca que economiza tinta.</p>
+  <p>A ordem e as honrarias são uma sugestão, e cada unidade tem seu próprio costume. Os textos para um siyum e um serviço memorial estão nas <a class="gold" href="/kodesh/dapei-tefila/">páginas de orações para eventos</a>.</p>
+  <h3>Como montar a ordem de eventos</h3>
+  <p>Escolha um tipo de evento e obtenha uma ordem de modelo, uma linha por parte. Edite, apague ou acrescente linhas. Na lista de honrarias, escreva uma honraria e um nome em cada linha, por exemplo "Hadran – Yossi". "Restaurar o modelo" traz de volta a ordem original caso algo se misture.</p>
+  <h3>Antes do evento</h3>
+  <p>Imprima uma folha para o mestre de cerimônias e envie o texto ao grupo, para que todos que receberam uma honraria saibam com antecedência. Certifique-se de que cada homenageado sabe o que dizer e quando, e prepare uma cópia dos textos, como o Hadran ou o Kadish.</p>
+  <h3>Ordem de um serviço memorial da unidade</h3>
+  <p>Para um serviço memorial, escreva o nome do falecido no campo "Em memória de", e ele aparece no título. A ordem de modelo inclui as partes costumeiras, e cada unidade tem seu próprio costume.</p>
+  <h3>Grátis, em benefício do público</h3>
+  <p>Não há pagamento, assinatura nem anúncios, e não é preciso se cadastrar. A página foi feita para que qualquer pessoa a use facilmente, pelo celular ou computador. Se ela lhe ajudou, compartilhe com sua comunidade ou família.</p>
+  <h3>Uma ordem preparada com antecedência evita momentos constrangedores</h3>
+  <p>Em um evento da unidade – um siyum, uma dedicação de rolo da Torá ou um serviço memorial –, todos querem honrar as pessoas certas, e não há tempo para hesitar no palco. Uma folha organizada, com nomes, funções e horários, dá segurança ao mestre de cerimônias e evita que alguém importante seja esquecido. E certificados de agradecimento para quem contribuiu: <a class="gold" href="/kodesh/teuda/">Certificado de agradecimento para imprimir</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Perguntas e respostas</h2>
+  <details><summary>Qual é a ordem de um siyum?</summary><p>Escolha "Siyum" e obtenha uma ordem de modelo. Ajuste-a ao seu costume.</p></details>
+  <details><summary>Posso editar as honrarias?</summary><p>Sim. Uma linha por honraria, com um nome.</p></details>
+  <details><summary>Posso usar para outro evento?</summary><p>Sim, há a opção "Outro evento", com uma ordem em branco.</p></details>
+  <details><summary>Fica salvo?</summary><p>Sim, no seu celular.</p></details>
+  <details><summary>Posso enviar a lista de honrarias pelo WhatsApp?</summary><p>Sim. "Copiar como texto" copia a ordem e as honrarias, prontas para colar no grupo.</p></details>
+  <details><summary>Esta página é grátis?</summary><p>Sim. Tudo aqui é grátis, sem cadastro e sem anúncios.</p></details>
+</section>
+<!--/seo-txt-->

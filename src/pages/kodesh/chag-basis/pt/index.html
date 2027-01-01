@@ -1,0 +1,96 @@
+<!--meta {
+ "site": "kodesh",
+ "nav": "rabanim",
+ "lang": "pt",
+ "crumb_root": "Ferramentas judaicas",
+ "tool": "chag_basis_pt",
+ "title": "Folha informativa de feriado para base: imprima agora",
+ "description": "Folha informativa de feriado para base: o rabino preenche os horários e recebe uma folha para pendurar e texto para o WhatsApp. Veja agora.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/daf-print.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Como faço uma folha de feriado para soldados?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Preencha o cronograma e o que espera por eles, depois imprima ou envie ao grupo.\"}}, {\"@type\": \"Question\", \"name\": \"Funciona para todos os feriados?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. Escolha o feriado na lista.\"}}, {\"@type\": \"Question\", \"name\": \"Posso enviar pelo WhatsApp?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim, há um botão para enviar e um para copiar como texto.\"}}, {\"@type\": \"Question\", \"name\": \"Preciso me cadastrar?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Não. É grátis.\"}}, {\"@type\": \"Question\", \"name\": \"A folha pode ser enviada pelo WhatsApp?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. \\\"Copiar como texto\\\" copia todas as informações como um texto bem organizado, e você também pode salvar um PDF e enviá-lo.\"}}, {\"@type\": \"Question\", \"name\": \"Esta página é grátis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. Tudo aqui é grátis, sem cadastro e sem anúncios.\"}}]}</script>",
+ "foot": "<script src=\"/assets/daf-print-pt.js\" defer></script>",
+ "og_title": "Folha informativa de feriado para a base – para imprimir e WhatsApp",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Folha informativa de feriado para a base",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero no-print">
+  <h1>Folha informativa de feriado para base</h1>
+  <p class="sub">Preencha os horários de orações, refeições e atividades, e obtenha uma folha com design para pendurar na base, além de texto pronto para enviar ao grupo.</p>
+</header>
+<div class="tool no-print">
+  <form class="k-form" data-key="kodesh-chag-basis" novalidate>
+    <div class="dp-row">
+      <div class="field"><label for="cb-chag">Feriado</label><input id="cb-chag" name="chag" data-out="chag" type="text" maxlength="30" list="cb-chagim" placeholder="Sucot"></div>
+      <div class="field"><label for="cb-unit">Unidade ou base</label><input id="cb-unit" name="unit" data-out="unit" type="text" maxlength="50" placeholder="Base Nachshonim"></div>
+    </div>
+    <datalist id="cb-chagim"><option value="ראש השנה"><option value="יום כיפור"><option value="סוכות"><option value="שמחת תורה"><option value="חנוכה"><option value="פורים"><option value="פסח"><option value="שבועות"><option value="ט׳ באב"><option value="יום העצמאות"></datalist>
+    <div class="field"><label for="cb-place">Onde? <span class="opt">(sinagoga, sucá, refeitório)</span></label><input id="cb-place" name="place" data-out="place" type="text" maxlength="80" placeholder="A sinagoga da base e a sucá ao lado do refeitório"></div>
+    <div class="field"><label for="cb-times">Cronograma, uma linha por item <span class="opt">(horário – o quê)</span></label><textarea id="cb-times" name="times" data-out="times" data-lines="times" rows="6" placeholder="17:15 – Acendimento das velas
+17:30 – Minchá e Arvit na sinagoga
+18:30 – Refeição festiva na sucá
+08:30 – Shacharit
+12:00 – Segunda refeição
+18:20 – Arvit e Havdalá"></textarea></div>
+    <div class="field"><label for="cb-what">O que espera por você <span class="opt">(opcional, uma linha por item)</span></label><textarea id="cb-what" name="what" data-out="what" data-lines="list" rows="3" placeholder="As Quatro Espécies – você pode recitar a berachá com o rabino a manhã toda
+Breve aula e canto após a refeição"></textarea></div>
+    <div class="field"><label for="cb-msg">Uma palavra do rabino <span class="opt">(opcional)</span></label><textarea id="cb-msg" name="msg" data-out="msg" rows="2" placeholder="Mesmo longe de casa, fazemos aqui um verdadeiro feriado. &quot;Alegre-se na sua festa&quot; – todos estão convidados."></textarea></div>
+    <div class="dp-row">
+      <div class="field"><label for="cb-sig">Assinatura</label><input id="cb-sig" name="sig" data-out="sig" type="text" maxlength="50" placeholder="Rabino da base · Telefone 050-0000000"></div>
+      <div class="field"><label for="cb-theme">Design</label><select id="cb-theme" name="theme"><option value="klaf">Pergaminho e dourado</option><option value="kachol">Azul</option><option value="zayit">Verde-oliva</option><option value="lavan">Branco (economiza tinta)</option></select></div>
+    </div>
+  </form>
+  <div class="share-row">
+    <button class="btn btn-gold btn-sm" type="button" id="dp-print">Imprimir / salvar PDF</button>
+    <button class="btn btn-line btn-sm" type="button" id="dp-wa"><svg class="ic"><use href="#wa"/></svg> Enviar pelo WhatsApp</button>
+    <button class="btn btn-line btn-sm" type="button" id="dp-copy">Copiar como texto</button>
+  </div>
+</div>
+<div id="dp-sheet" class="dp-sheet" dir="rtl">
+  <div class="dp-head"><span class="bsd">BS"D</span><p class="dp-kicker">Chag sameach!</p><h2 data-in="chag"></h2><p class="dp-sub" data-in="unit"></p></div>
+  <div class="dp-sec" data-opt><h3>Onde</h3><p data-in="place"></p></div>
+  <div class="dp-sec"><h3>Cronograma</h3><div data-in="times"></div></div>
+  <div class="dp-sec" data-opt><h3>O que espera por você</h3><div data-in="what"></div></div>
+  <div class="dp-sec dp-box" data-opt><p data-in="msg"></p></div>
+  <p class="dp-sig" data-in="sig"></p>
+</div>
+<div class="tool no-print">
+  <p class="disclaimer">O que você escreve é salvo no celular, e no próximo feriado basta atualizar os horários. Para os horários de acendimento das velas por localidade, veja <a class="gold" href="/kodesh/zmanim/">Horários para a base</a>.</p>
+  <p class="disclaimer">Parte de <a class="gold" href="/kodesh/">Klei Kodesh</a>. Quer algo diferente na folha? <a class="gold" href="/kelim/bakasha/">Me diga</a>.</p>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Uma folha informativa de feriado para a unidade, para pendurar e enviar ao grupo</h2>
+  <p>O rabino da unidade preenche o feriado, o local e um cronograma de orações, refeições e atividades, e acrescenta uma palavra do rabino. Você obtém uma folha com design para pendurar na base e texto pronto para enviar ao grupo do WhatsApp.</p>
+  <h3>No próximo feriado, basta atualizar</h3>
+  <p>O que você escreve é salvo no celular, e no próximo feriado basta atualizar os horários. Quatro designs, para impressão ou PDF.</p>
+  <p>Horários de acendimento das velas por localidade: <a class="gold" href="/kodesh/zmanim/">Horários para a base</a>. Para um cronograma semanal: <a class="gold" href="/kodesh/luach/">O cronograma semanal</a>.</p>
+  <h3>O que escrever</h3>
+  <p>Escolha o feriado e escreva o nome da unidade, onde as pessoas oram ou comem, e um cronograma em linhas de "horário – o quê": orações, uma refeição, acendimento das velas, uma atividade. Você pode acrescentar o que espera pelos soldados, e uma breve palavra do rabino.</p>
+  <h3>Uma folha para o refeitório e texto para o grupo</h3>
+  <p>A folha sai com design para impressão, para pendurar no refeitório ou na sinagoga, ou para salvar em PDF. "Copiar como texto" oferece uma versão para o grupo do WhatsApp da unidade. Quatro designs: pergaminho e dourado, azul, verde-oliva e um branco que economiza tinta.</p>
+  <h3>Para o próximo feriado</h3>
+  <p>Tudo o que você escreveu fica salvo no celular. No próximo feriado, escolha o novo feriado e atualize apenas os horários, sem escrever tudo de novo.</p>
+  <h3>Para quem é</h3>
+  <p>Para rabinos militares, suboficiais de assuntos religiosos e comandantes, e também para coordenadores de escolas pré-militares e yeshivot que organizam um feriado para um grupo longe de casa.</p>
+  <h3>Exemplo de cronograma</h3>
+  <p>Na véspera do feriado: 16:00 – Acendimento das velas, 16:15 – Arvit na sinagoga, 17:00 – Refeição festiva no refeitório, 19:00 – Palestra com o rabino. Cada linha tem um horário e o que acontece, e a folha os organiza em uma tabela clara.</p>
+  <h3>Por que é grátis</h3>
+  <p>As ferramentas Kelei Kodesh são feitas como um ato de chéssed, para rabinos, gabaim, sinagogas e toda a família: sem pagamento, sem anúncios e sem cadastro. Se quiser ajudar, envie a página para alguém que ela possa ajudar.</p>
+  <h3>Envie antes do feriado</h3>
+  <p>De preferência com dois dias de antecedência.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Perguntas e respostas</h2>
+  <details><summary>Como faço uma folha de feriado para soldados?</summary><p>Preencha o cronograma e o que espera por eles, depois imprima ou envie ao grupo.</p></details>
+  <details><summary>Funciona para todos os feriados?</summary><p>Sim. Escolha o feriado na lista.</p></details>
+  <details><summary>Posso enviar pelo WhatsApp?</summary><p>Sim, há um botão para enviar e um para copiar como texto.</p></details>
+  <details><summary>Preciso me cadastrar?</summary><p>Não. É grátis.</p></details>
+  <details><summary>A folha pode ser enviada pelo WhatsApp?</summary><p>Sim. "Copiar como texto" copia todas as informações como um texto bem organizado, e você também pode salvar um PDF e enviá-lo.</p></details>
+  <details><summary>Esta página é grátis?</summary><p>Sim. Tudo aqui é grátis, sem cadastro e sem anúncios.</p></details>
+</section>
+<!--/seo-txt-->
+<p style="max-width:40rem;margin:1.2rem auto;padding:0 1rem;text-align:center">Aniversários e yahrzeits pela data hebraica: <a href="/kodesh/luach-ivri/">Um calendário familiar para imprimir</a>.</p>

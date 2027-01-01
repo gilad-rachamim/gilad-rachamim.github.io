@@ -1,0 +1,62 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "kelim_tochen_hakraa_hazmana_api_fr",
+ "title": "API de narration en hébreu : lisez les instructions",
+ "description": "API de narration en hébreu : envoyez un texte, suivez le statut, téléchargez le MP3 et les sous-titres SRT, une clé par client. Lisez les instructions.",
+ "og_title": "API de narration en hébreu – Instructions pour agents | Gilad Rachamim",
+ "priority": "0.6",
+ "crumbs": [
+  [
+   "Création de contenu",
+   "/kelim/tochen/fr/"
+  ],
+  [
+   "Narration professionnelle",
+   "/kelim/tochen/hakraa/hazmana/fr/"
+  ],
+  [
+   "API de narration en hébreu – Instructions pour agents | Gilad Rachamim",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>API de narration en hébreu</h1>
+  <p>Pour logiciels et agents IA (Claude et autres) : envoyez un texte et obtenez un fichier MP3 et un fichier de sous-titres SRT pour vidéo.</p>
+</header>
+<section class="k-sec seo-txt">
+  <h2>Avant de commencer</h2>
+  <p>Sur la page <a href="/kelim/tochen/hakraa/hazmana/">Narration professionnelle sur commande</a> envoyez une commande, affichez son statut avec votre code personnel et créez une clé API. Chaque clé a une limite de pages, et vous pouvez la révoquer. Ne donnez pas à l'agent votre code personnel, uniquement la clé.</p>
+  <h2>Adresse et autorisation</h2>
+  <pre dir="ltr">https://kelim-hakraa-order.gilad4049.workers.dev
+Authorization: Bearer hk_...</pre>
+  <h2>Envoi du texte</h2>
+  <pre dir="ltr">POST /api/orders
+{"text": "Texte à narrer", "title": "Nom", "use": "content"}
+
+-&gt; {"no": 12, "status": "new", "kind": "balance", "pages": 2, "price": 0}</pre>
+  <p>Une page = jusqu'à 250 mots. Si le forfait contient assez de pages, la commande est déduite de celui-ci. Sinon, il s'agit d'une commande à la page, payée par Bit. Jusqu'à 20 envois par jour et par clé.</p>
+  <h2>Vérifier le statut et télécharger</h2>
+  <pre dir="ltr">GET /api/orders/12
+
+-> {"no": 12, "status": "done", "pages": 2, "price": 0, "paid": false,
+    "url": "https://... .mp3", "srt": "https://... .srt",
+    "video": "", "embed": "https://kelim-hakraa-order.gilad4049.workers.dev/p/..."}</pre>
+  <h2>Lecture sur un site web</h2>
+  <p><code>embed</code> est un lecteur prêt à l'emploi avec le texte. Intégrez-le avec<code>iframe</code>:</p>
+  <pre dir="ltr">&lt;iframe src="EMBED" title="Narration" style="width:100%;height:320px;border:0"&gt;&lt;/iframe&gt;</pre>
+  <p>Les valeurs de <code>status</code>: ‏<code>new</code> en attente d'approbation, <code>approved</code> en production, <code>done</code> prêt, <code>rejected</code> non approuvé (la raison figure dans<code>reason</code>). La production n'est pas immédiate, une vérification toutes les heures suffit.</p>
+  <h2>Instructions pour l'agent</h2>
+  <ul>
+    <li>Demandez l'accord de la personne avant l'envoi : la commande peut coûter de l'argent.</li>
+    <li>N'envoyez jamais deux fois le même texte. Conservez le numéro de commande.</li>
+    <li>Pour un mot à prononciation particulière : ajoutez les niqoud (points-voyelles), ou écrivez-le phonétiquement.</li>
+    <li>Dans une vidéo qui utilise l'enregistrement, indiquez « Narration générée par ordinateur avec la voix de Gilad Rachamim ».</li>
+    <li>Les autres conditions : <a href="/kelim/tochen/hakraa/hazmana/#ho-terms">Conditions d'utilisation</a>.</li>
+  </ul>
+  <h2>À quoi cela sert</h2>
+  <p>Un petit site d'actualité, un blog ou une plateforme d'apprentissage peut faire lire automatiquement à voix haute chaque nouvel article et afficher le lecteur en haut de la page. Ainsi, les lecteurs qui préfèrent écouter, ou qui ont du mal à lire, reçoivent le même contenu en audio. Vous pouvez aussi transformer une série de cours ou une lettre d'information hebdomadaire en fichiers audio, sans recopier manuellement chaque texte dans la page de commande. Faites attention au plafond de pages de la clé, afin qu'un bug logiciel ne soumette pas des textes sans fin.</p>
+</section>

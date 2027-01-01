@@ -1,0 +1,121 @@
+<!--meta {
+ "site": "kodesh",
+ "nav": "rabanim",
+ "lang": "es",
+ "crumb_root": "Herramientas judías",
+ "tool": "tefillin_ir_es",
+ "title": "Horarios de tefilín en Tel Aviv: consúltelos hoy",
+ "description": "Horarios de tefilín en Tel Aviv: misheyakir y puesta de sol de hoy, tabla anual, cuenta regresiva y recordatorio. Gratis, sin registro. Consúltelos ahora.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/kodesh-shabat.css\"><link rel=\"stylesheet\" href=\"/assets/boker.css\"><link rel=\"stylesheet\" href=\"/assets/kodesh-tefillin.css\"><style>.tf-tbl-wrap{overflow-x:auto}.tf-tbl{width:100%;border-collapse:collapse;font-size:.88rem;text-align:center}.tf-tbl th,.tf-tbl td{padding:.35rem .2rem;border-bottom:1px solid rgba(212,176,98,.25)}.tf-tbl th{color:var(--gold)}.tf-tbl caption{caption-side:bottom;padding-top:.5rem;font-size:.85rem}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿Desde qué hora se puede ponerse el tefilín en Tel Aviv hoy?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"El 26 de noviembre de 2026, en Tel Aviv se puede hacer desde el misheyakir a las 05:25, y según algunas autoridades halájicas contemporáneas desde las 05:22. Para otros días en Tel Aviv, consulte la tabla de esta página.\"}}, {\"@type\": \"Question\", \"name\": \"¿Hasta cuándo se puede ponerse el tefilín en Tel Aviv?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Hasta la puesta de sol en Tel Aviv: el 26 de noviembre de 2026, a las 16:36, y a lo largo del año entre las 16:35 y las 19:51.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cuándo es el misheyakir más temprano y más tarde en Tel Aviv?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"El más temprano en Tel Aviv es el 14 de junio de 2027, a las 04:34. El más tarde es el 30 de octubre de 2027, a las 06:03.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cuánto tiempo hay para ponerse el tefilín en Tel Aviv en un día corto de invierno?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Entre el misheyakir y la puesta de sol en Tel Aviv hay 10 horas y 58 minutos en el día más corto del año (21 de diciembre de 2026, de 05:42 a 16:40), y 15 horas y 15 minutos en el día más largo (21 de junio de 2027, de 04:35 a 19:50).\"}}, {\"@type\": \"Question\", \"name\": \"¿En qué se diferencian los horarios del tefilín en Tel Aviv de Jerusalén?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"A finales de junio, el misheyakir en Tel Aviv es un minuto después que en Jerusalén, y la puesta de sol en Tel Aviv es 3 minutos después que en Jerusalén. A finales de diciembre, el misheyakir en Tel Aviv es dos minutos después que en Jerusalén, y la puesta de sol en Tel Aviv es un minuto después que en Jerusalén.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cómo obtengo un recordatorio del tefilín según los horarios de Tel Aviv?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"En la herramienta, toque \\\"Calendario de seis meses para Tel Aviv\\\" y abra el archivo en su celular. Cada recordatorio se calcula a partir de la puesta de sol de ese día en Tel Aviv, gratis y sin registro.\"}}]}</script>",
+ "foot": "<script src=\"/assets/vendor/hebcal-bundle/hebcal-core-6.14.7.min.js\" data-hebcal defer></script><script src=\"/assets/kodesh-tefillin-es.js\" defer></script>",
+ "og_title": "Horarios de tefilín Tel Aviv",
+ "priority": "0.6",
+ "crumbs": [
+  [
+   "Cómo ponerse los tefilín",
+   "/kodesh/tefillin/es/"
+  ],
+  [
+   "Tel Aviv",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Horarios de tefilín en Tel Aviv: desde qué hora hasta qué hora</h1>
+  <p class="sub">Misheyakir y puesta de sol de hoy en Tel Aviv, tiempo restante, un recordatorio y una tabla de todo el año. Gratis, sin registro y sin anuncios.</p>
+</header>
+<div class="tool tf-card" id="tf" data-place="32.08,34.78" data-name="Tel Aviv">
+  <div class="tf-status" id="tf-status" aria-live="polite"><b>Consultando la puesta de sol en Tel Aviv…</b></div>
+  <div class="tf-times" id="tf-times"></div>
+  <button type="button" class="tf-done" id="tf-done">Me puse los tefilín ✓</button>
+  <button type="button" class="tf-ptur" id="tf-ptur">Hoy estuve exento</button>
+  <p class="tf-toast" id="tf-toast" aria-live="polite" hidden></p>
+  <div class="tf-week" id="tf-week" aria-label="La semana pasada. Toque un día anterior: me puse los tefilín / estuve exento"></div>
+  <p class="tf-streak" id="tf-streak"></p>
+  <div class="tf-game" id="tf-game">
+    <div class="tf-lvl"><span class="tf-pts" id="tf-pts">0</span><span>Puntos</span><b id="tf-lvl">Primer paso</b></div>
+    <div class="tf-bar" aria-hidden="true"><i id="tf-bar"></i></div>
+    <p class="tf-next" id="tf-next"></p>
+    <p class="tf-cheer" id="tf-cheer"></p>
+  </div>
+  <div class="tf-place">
+    <label for="tf-city">El lugar:</label>
+    <select id="tf-city"></select>
+    <button type="button" class="btn btn-sm btn-line" id="tf-gps">📍 Mi ubicación</button>
+  </div>
+  <p class="tf-msg" id="tf-gps-msg"></p>
+  <div class="tf-row"><label for="tf-before">Recordatorio antes de la puesta de sol en Tel Aviv</label>
+    <select id="tf-before"><option value="15">15 minutos</option><option value="30">30 minutos</option><option value="45">45 minutos</option><option value="60">Hora</option><option value="90">Una hora y media</option></select></div>
+  <div class="tf-btns">
+    <button type="button" class="btn btn-gold" id="tf-ics">📅 Calendario de seis meses para Tel Aviv</button>
+    <button type="button" class="btn btn-line" id="tf-notif">🔔 Activar notificaciones en el teléfono</button>
+  </div>
+  <p class="tf-msg" id="tf-ics-msg"></p>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Horarios de tefilín en Tel Aviv para hoy, 26 de noviembre de 2026</h2>
+  <p>En Tel Aviv hoy se puede ponerse el tefilín desde <bdi>05:25</bdi> (misheyakir) hasta <bdi>16:36</bdi> (puesta de sol), y el amanecer (netz) en Tel Aviv es a las <bdi>06:19</bdi>. Según algunas autoridades halájicas contemporáneas (66 minutos proporcionales antes del amanecer), el horario en Tel Aviv comienza a las <bdi>05:22</bdi>, y quien desee basarse en esto debe consultar a su rabino.</p>
+  <h3>Tabla anual de horarios de tefilín para Tel Aviv</h3>
+  <div class="tf-tbl-wrap" tabindex="0" role="region" aria-label="Tabla de horarios de tefilín en Tel Aviv"><table class="tf-tbl">
+  <caption>Horarios de tefilín en Tel Aviv, de diciembre de 2026 a noviembre de 2027, en hora de Israel (incluido el horario de verano).</caption>
+  <thead><tr><th scope="col">Fecha</th><th scope="col">Temprano*</th><th scope="col">Misheyakir</th><th scope="col">Amanecer</th><th scope="col">Puesta del sol</th><th scope="col">Estrellas</th></tr></thead>
+  <tbody>
+<tr><th scope="row">1 de diciembre</th><td>05:27</td><td>05:29</td><td>06:23</td><td>16:36</td><td>17:15</td></tr>
+<tr><th scope="row">15 de diciembre</th><td>05:38</td><td>05:38</td><td>06:33</td><td>16:37</td><td>17:17</td></tr>
+<tr><th scope="row">1 de enero</th><td>05:46</td><td>05:46</td><td>06:41</td><td>16:47</td><td>17:26</td></tr>
+<tr><th scope="row">15 de enero</th><td>05:45</td><td>05:47</td><td>06:41</td><td>16:58</td><td>17:37</td></tr>
+<tr><th scope="row">1 de febrero</th><td>05:36</td><td>05:42</td><td>06:34</td><td>17:14</td><td>17:52</td></tr>
+<tr><th scope="row">15 de febrero</th><td>05:22</td><td>05:32</td><td>06:23</td><td>17:26</td><td>18:03</td></tr>
+<tr><th scope="row">1 de marzo</th><td>05:05</td><td>05:18</td><td>06:08</td><td>17:38</td><td>18:14</td></tr>
+<tr><th scope="row">15 de marzo</th><td>04:45</td><td>05:01</td><td>05:51</td><td>17:48</td><td>18:24</td></tr>
+<tr><th scope="row">1 de abril</th><td>05:21</td><td>05:38</td><td>06:29</td><td>19:00</td><td>19:36</td></tr>
+<tr><th scope="row">15 de abril</th><td>05:01</td><td>05:20</td><td>06:12</td><td>19:09</td><td>19:47</td></tr>
+<tr><th scope="row">1 de mayo</th><td>04:41</td><td>05:00</td><td>05:55</td><td>19:21</td><td>20:00</td></tr>
+<tr><th scope="row">15 de mayo</th><td>04:27</td><td>04:47</td><td>05:43</td><td>19:31</td><td>20:11</td></tr>
+<tr><th scope="row">1 de junio</th><td>04:17</td><td>04:36</td><td>05:35</td><td>19:42</td><td>20:23</td></tr>
+<tr><th scope="row">15 de junio</th><td>04:15</td><td>04:34</td><td>05:34</td><td>19:48</td><td>20:30</td></tr>
+<tr><th scope="row">1 de julio</th><td>04:19</td><td>04:38</td><td>05:38</td><td>19:51</td><td>20:33</td></tr>
+<tr><th scope="row">15 de julio</th><td>04:27</td><td>04:46</td><td>05:45</td><td>19:48</td><td>20:29</td></tr>
+<tr><th scope="row">1 de agosto</th><td>04:40</td><td>04:59</td><td>05:55</td><td>19:38</td><td>20:18</td></tr>
+<tr><th scope="row">15 de agosto</th><td>04:51</td><td>05:11</td><td>06:05</td><td>19:25</td><td>20:03</td></tr>
+<tr><th scope="row">1 de septiembre</th><td>05:05</td><td>05:23</td><td>06:15</td><td>19:05</td><td>19:42</td></tr>
+<tr><th scope="row">15 de septiembre</th><td>05:16</td><td>05:33</td><td>06:24</td><td>18:47</td><td>19:23</td></tr>
+<tr><th scope="row">1 de octubre</th><td>05:29</td><td>05:44</td><td>06:34</td><td>18:26</td><td>19:02</td></tr>
+<tr><th scope="row">15 de octubre</th><td>05:41</td><td>05:53</td><td>06:44</td><td>18:08</td><td>18:45</td></tr>
+<tr><th scope="row">1 de noviembre</th><td>04:57</td><td>05:05</td><td>05:57</td><td>16:51</td><td>17:28</td></tr>
+<tr><th scope="row">15 de noviembre</th><td>05:11</td><td>05:16</td><td>06:09</td><td>16:41</td><td>17:19</td></tr>
+  </tbody></table></div>
+  <p class="note">* Temprano: según algunas autoridades halájicas contemporáneas. La tabla de Tel Aviv se calcula al nivel del mar.</p>
+  <h3>Cómo cambian los horarios en Tel Aviv a lo largo del año</h3>
+  <p>El misheyakir en Tel Aviv va entre <bdi>04:34</bdi> (14 de junio de 2027) y <bdi>06:03</bdi> (30 de octubre de 2027). La puesta de sol más temprana en Tel Aviv es a las <bdi>16:35</bdi> (3 de diciembre de 2026), y la más tardía a las <bdi>19:51</bdi> (30 de junio de 2027). En el día más corto, Tel Aviv tiene 10 horas y 58 minutos (21 de diciembre de 2026, de 05:42 a 16:40), y en el día más largo 15 horas y 15 minutos (21 de junio de 2027, de 04:35 a 19:50).</p>
+  <p>El amanecer (netz) en Tel Aviv también cambia: el más temprano es a las <bdi>05:34</bdi> (4 de junio de 2027) y el más tarde a las <bdi>06:55</bdi> (30 de octubre de 2027). Quienes en Tel Aviv recen vatikín (al amanecer) se ponen el tefilín antes del amanecer, desde el misheyakir, y pueden encontrar ambos horarios para cada período en la tabla de Tel Aviv.</p>
+  <p>El anochecer (tzeit hakojavim) en Tel Aviv hoy, 26 de noviembre de 2026, es a las <bdi>17:15</bdi>. Los horarios de Tel Aviv en la herramienta de arriba de la página se actualizan cada día, y allí puede elegir otro lugar o usar su propia ubicación.</p>
+  <h3>Tel Aviv: ubicación y puesta de sol</h3>
+  <p>Tel Aviv se encuentra en la costa del Mediterráneo, casi al nivel del mar, por lo que la puesta de sol calculada aquí es muy cercana a la que se ve sobre el mar. La ciudad está al oeste de Jerusalén, así que allí el sol se pone unos minutos más tarde.</p>
+  <h3>Tel Aviv comparado con Jerusalén</h3>
+  <p>En verano, el 21 de junio de 2027, el misheyakir en Tel Aviv es un minuto después que en Jerusalén, y la puesta de sol en Tel Aviv es 3 minutos después que en Jerusalén. En invierno, el 21 de diciembre de 2026, el misheyakir en Tel Aviv es dos minutos después que en Jerusalén, y la puesta de sol en Tel Aviv es un minuto después que en Jerusalén.</p>
+  <h3>Ciudades cercanas a Tel Aviv</h3>
+  <ul>
+    <li><a href="/kodesh/tefillin/ramat-gan/">Horarios de tefilín en Ramat Gan</a>: aproximadamente a 4 km de Tel Aviv, misheyakir <bdi>05:25</bdi> y puesta del sol <bdi>16:36</bdi></li>
+    <li><a href="/kodesh/tefillin/bnei-brak/">Horarios de tefilín en Bnei Brak</a>: aproximadamente a 5 km de Tel Aviv, misheyakir <bdi>05:25</bdi> y puesta del sol <bdi>16:36</bdi></li>
+    <li><a href="/kodesh/tefillin/holon/">Horarios de tefilín en Holón</a>: aproximadamente a 7 km de Tel Aviv, misheyakir <bdi>05:25</bdi> y puesta del sol <bdi>16:36</bdi></li>
+    <li><a href="/kodesh/tefillin/bat-yam/">Horarios de tefilín en Bat Yam</a>: aproximadamente a 7 km de Tel Aviv, misheyakir <bdi>05:25</bdi> y puesta del sol <bdi>16:37</bdi></li>
+  </ul>
+  <p><a href="/kodesh/tefillin/">El orden completo para colocarse los tefilín</a> · <a href="/kodesh/zmanim/tel-aviv/">Horarios de hoy en Tel Aviv</a> · <a href="/kodesh/shabat/tel-aviv/">Encendido de velas de Shabat en Tel Aviv</a></p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Preguntas y respuestas</h2>
+  <details><summary>¿Desde qué hora se puede ponerse el tefilín en Tel Aviv hoy?</summary><p>El 26 de noviembre de 2026, en Tel Aviv se puede hacer desde el misheyakir a las 05:25, y según algunas autoridades halájicas contemporáneas desde las 05:22. Para otros días en Tel Aviv, consulte la tabla de esta página.</p></details>
+  <details><summary>¿Hasta cuándo se puede ponerse el tefilín en Tel Aviv?</summary><p>Hasta la puesta de sol en Tel Aviv: el 26 de noviembre de 2026, a las 16:36, y a lo largo del año entre las 16:35 y las 19:51.</p></details>
+  <details><summary>¿Cuándo es el misheyakir más temprano y más tarde en Tel Aviv?</summary><p>El más temprano en Tel Aviv es el 14 de junio de 2027, a las 04:34. El más tarde es el 30 de octubre de 2027, a las 06:03.</p></details>
+  <details><summary>¿Cuánto tiempo hay para ponerse el tefilín en Tel Aviv en un día corto de invierno?</summary><p>Entre el misheyakir y la puesta de sol en Tel Aviv hay 10 horas y 58 minutos en el día más corto del año (21 de diciembre de 2026, de 05:42 a 16:40), y 15 horas y 15 minutos en el día más largo (21 de junio de 2027, de 04:35 a 19:50).</p></details>
+  <details><summary>¿En qué se diferencian los horarios del tefilín en Tel Aviv de Jerusalén?</summary><p>A finales de junio, el misheyakir en Tel Aviv es un minuto después que en Jerusalén, y la puesta de sol en Tel Aviv es 3 minutos después que en Jerusalén. A finales de diciembre, el misheyakir en Tel Aviv es dos minutos después que en Jerusalén, y la puesta de sol en Tel Aviv es un minuto después que en Jerusalén.</p></details>
+  <details><summary>¿Cómo obtengo un recordatorio del tefilín según los horarios de Tel Aviv?</summary><p>En la herramienta, toque "Calendario de seis meses para Tel Aviv" y abra el archivo en su celular. Cada recordatorio se calcula a partir de la puesta de sol de ese día en Tel Aviv, gratis y sin registro.</p></details>
+</section>
+<!--/seo-txt-->
+<section class="k-sec" aria-labelledby="tf-other-h">
+  <h2 id="tf-other-h">Horarios de tefilín en más ciudades</h2>
+  <nav class="sb-chips" aria-label="Horarios de tefilín en más ciudades"><a href="/kodesh/tefillin/yerushalaim/">Jerusalén</a><a href="/kodesh/tefillin/tel-aviv/" aria-current="page">Tel Aviv</a><a href="/kodesh/tefillin/haifa/">Haifa</a><a href="/kodesh/tefillin/beer-sheva/">Beerseba</a><a href="/kodesh/tefillin/petah-tikva/">Petaj Tikva</a><a href="/kodesh/tefillin/rishon-lezion/">Rishon LeZion</a><a href="/kodesh/tefillin/netanya/">Netanya</a><a href="/kodesh/tefillin/ashdod/">Ashdod</a><a href="/kodesh/tefillin/bnei-brak/">Bnei Brak</a><a href="/kodesh/tefillin/holon/">Holon</a><a href="/kodesh/tefillin/ramat-gan/">Ramat Gan</a><a href="/kodesh/tefillin/bat-yam/">Bat Yam</a><a href="/kodesh/tefillin/rehovot/">Rehovot</a><a href="/kodesh/tefillin/ashkelon/">Ashkelón</a><a href="/kodesh/tefillin/beit-shemesh/">Bet Shemesh</a><a href="/kodesh/tefillin/modiin/">Modiín</a><a href="/kodesh/tefillin/herzliya/">Herzliya</a><a href="/kodesh/tefillin/kfar-saba/">Kfar Saba</a><a href="/kodesh/tefillin/raanana/">Ra'anana</a><a href="/kodesh/tefillin/hadera/">Hadera</a><a href="/kodesh/tefillin/lod/">Lod</a><a href="/kodesh/tefillin/ramla/">Ramla</a><a href="/kodesh/tefillin/kiryat-gat/">Kiryat Gat</a><a href="/kodesh/tefillin/dimona/">Dimona</a><a href="/kodesh/tefillin/eilat/">Eilat</a><a href="/kodesh/tefillin/hevron/">Hebrón y Kiryat Arba</a><a href="/kodesh/tefillin/tveria/">Tiberíades</a><a href="/kodesh/tefillin/tzfat/">Safed</a><a href="/kodesh/tefillin/afula/">Afula</a><a href="/kodesh/tefillin/akko/">Acre</a><a href="/kodesh/tefillin/nahariya/">Nahariya</a><a href="/kodesh/tefillin/karmiel/">Karmiel</a><a href="/kodesh/tefillin/kiryat-shmona/">Kiryat Shmona</a></nav>
+</section>

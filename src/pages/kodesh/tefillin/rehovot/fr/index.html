@@ -1,0 +1,121 @@
+<!--meta {
+ "site": "kodesh",
+ "nav": "rabanim",
+ "lang": "fr",
+ "crumb_root": "Outils juifs",
+ "tool": "tefillin_ir_fr",
+ "title": "Horaires téfilines Rehovot : consultez-les",
+ "description": "Horaires téfilines à Rehovot : michéyakir et coucher du jour, tableau annuel et rappel. Gratuit, sans inscription. Consultez-les dès maintenant.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/kodesh-shabat.css\"><link rel=\"stylesheet\" href=\"/assets/boker.css\"><link rel=\"stylesheet\" href=\"/assets/kodesh-tefillin.css\"><style>.tf-tbl-wrap{overflow-x:auto}.tf-tbl{width:100%;border-collapse:collapse;font-size:.88rem;text-align:center}.tf-tbl th,.tf-tbl td{padding:.35rem .2rem;border-bottom:1px solid rgba(212,176,98,.25)}.tf-tbl th{color:var(--gold)}.tf-tbl caption{caption-side:bottom;padding-top:.5rem;font-size:.85rem}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"À partir de quelle heure peut-on mettre les téfilines à Rehovot aujourd'hui ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Le 26 novembre 2026, à Rehovot, on peut les mettre à partir du michéyakir à 05:24, et selon certains poskim contemporains à partir de 05:21. Pour un autre jour à Rehovot, consultez le tableau de cette page.\"}}, {\"@type\": \"Question\", \"name\": \"Jusqu'à quelle heure peut-on mettre les téfilines à Rehovot ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Jusqu'au coucher du soleil à Rehovot : 16:37 le 26 novembre 2026, et entre 16:36 et 19:50 au cours de l'année.\"}}, {\"@type\": \"Question\", \"name\": \"Quels sont les horaires au plus tôt et au plus tard du michéyakir à Rehovot ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Le plus tôt à Rehovot est le 13 juin 2027, à 04:34. Le plus tard est le 30 octobre 2027, à 06:03.\"}}, {\"@type\": \"Question\", \"name\": \"Combien de temps a-t-on pour mettre les téfilines à Rehovot un court jour d'hiver ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Du michéyakir au coucher du soleil à Rehovot, le jour le plus court de l'année dure 10 heures et 59 minutes (21 décembre 2026, de 05:41 à 16:40), et le plus long 15 heures et 14 minutes (21 juin 2027, de 04:35 à 19:49).\"}}, {\"@type\": \"Question\", \"name\": \"En quoi les horaires des téfilines à Rehovot diffèrent-ils de Jérusalem ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Fin juin, le michéyakir à Rehovot est une minute après Jérusalem, et le coucher du soleil à Rehovot est deux minutes après Jérusalem. Fin décembre, le michéyakir à Rehovot est deux minutes après Jérusalem, et le coucher du soleil à Rehovot est une minute après Jérusalem.\"}}, {\"@type\": \"Question\", \"name\": \"Comment recevoir un rappel des téfilines basé sur Rehovot ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Dans l'outil, appuyez sur « Calendrier sur six mois pour Rehovot » et ouvrez le fichier sur votre téléphone. Chaque rappel est calculé à partir du coucher du soleil de ce jour à Rehovot, gratuitement et sans inscription.\"}}]}</script>",
+ "foot": "<script src=\"/assets/vendor/hebcal-bundle/hebcal-core-6.14.7.min.js\" data-hebcal defer></script><script src=\"/assets/kodesh-tefillin-fr.js\" defer></script>",
+ "og_title": "Horaires des téfilines Rehovot",
+ "priority": "0.6",
+ "crumbs": [
+  [
+   "Mettre les téfilines, pas à pas",
+   "/kodesh/tefillin/fr/"
+  ],
+  [
+   "Rehovot",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Horaires des téfilines à Rehovot : de quand à quand</h1>
+  <p class="sub">Michéyakir et coucher du soleil du jour à Rehovot, temps restant, rappel et tableau sur un an. Gratuit, sans inscription et sans publicité.</p>
+</header>
+<div class="tool tf-card" id="tf" data-place="31.89,34.81" data-name="Rehovot">
+  <div class="tf-status" id="tf-status" aria-live="polite"><b>Vérification du coucher du soleil à Rehovot…</b></div>
+  <div class="tf-times" id="tf-times"></div>
+  <button type="button" class="tf-done" id="tf-done">J'ai mis les téfilines ✓</button>
+  <button type="button" class="tf-ptur" id="tf-ptur">J'étais dispensé aujourd'hui</button>
+  <p class="tf-toast" id="tf-toast" aria-live="polite" hidden></p>
+  <div class="tf-week" id="tf-week" aria-label="La semaine passée. Touchez un jour passé : j'ai mis les téfilines / j'étais dispensé"></div>
+  <p class="tf-streak" id="tf-streak"></p>
+  <div class="tf-game" id="tf-game">
+    <div class="tf-lvl"><span class="tf-pts" id="tf-pts">0</span><span>Pointillé</span><b id="tf-lvl">Première étape</b></div>
+    <div class="tf-bar" aria-hidden="true"><i id="tf-bar"></i></div>
+    <p class="tf-next" id="tf-next"></p>
+    <p class="tf-cheer" id="tf-cheer"></p>
+  </div>
+  <div class="tf-place">
+    <label for="tf-city">Le lieu :</label>
+    <select id="tf-city"></select>
+    <button type="button" class="btn btn-sm btn-line" id="tf-gps">📍 Ma position</button>
+  </div>
+  <p class="tf-msg" id="tf-gps-msg"></p>
+  <div class="tf-row"><label for="tf-before">Rappel avant le coucher du soleil à Rehovot</label>
+    <select id="tf-before"><option value="15">15 minutes</option><option value="30">30 minutes</option><option value="45">45 minutes</option><option value="60">Heure</option><option value="90">Une heure et demie</option></select></div>
+  <div class="tf-btns">
+    <button type="button" class="btn btn-gold" id="tf-ics">📅 Calendrier sur six mois pour Rehovot</button>
+    <button type="button" class="btn btn-line" id="tf-notif">🔔 Activer les notifications du téléphone</button>
+  </div>
+  <p class="tf-msg" id="tf-ics-msg"></p>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Horaires des téfilines à Rehovot aujourd'hui, 26 novembre 2026</h2>
+  <p>À Rehovot aujourd'hui, les téfilines peuvent être mises à partir de<bdi>05:24</bdi> (misheyakir) jusqu'à <bdi>16:37</bdi> (coucher du soleil), et le lever du soleil (netz) à Rehovot est à<bdi>06:18</bdi>. Selon certains poskim contemporains (66 minutes halakhiques avant le lever du soleil), le moment à Rehovot commence à<bdi>05:21</bdi>, et quiconque souhaite s'appuyer sur cet avis doit interroger son rav.</p>
+  <h3>Tableau annuel des horaires des téfilines à Rehovot</h3>
+  <div class="tf-tbl-wrap" tabindex="0" role="region" aria-label="Tableau des horaires des téfilines à Rehovot"><table class="tf-tbl">
+  <caption>Horaires des téfilines à Rehovot de décembre 2026 à novembre 2027, heure d'Israël, heure d'été incluse.</caption>
+  <thead><tr><th scope="col">Date</th><th scope="col">Tôt*</th><th scope="col">Misheyakir</th><th scope="col">Lever du soleil</th><th scope="col">Coucher du soleil</th><th scope="col">Étoiles</th></tr></thead>
+  <tbody>
+<tr><th scope="row">1er décembre</th><td>05:26</td><td>05:28</td><td>06:22</td><td>16:36</td><td>17:15</td></tr>
+<tr><th scope="row">15 décembre</th><td>05:37</td><td>05:38</td><td>06:33</td><td>16:38</td><td>17:18</td></tr>
+<tr><th scope="row">1er janvier</th><td>05:45</td><td>05:46</td><td>06:40</td><td>16:47</td><td>17:27</td></tr>
+<tr><th scope="row">15 janvier</th><td>05:44</td><td>05:47</td><td>06:41</td><td>16:58</td><td>17:37</td></tr>
+<tr><th scope="row">1er février</th><td>05:35</td><td>05:42</td><td>06:34</td><td>17:14</td><td>17:52</td></tr>
+<tr><th scope="row">15 février</th><td>05:22</td><td>05:32</td><td>06:23</td><td>17:26</td><td>18:03</td></tr>
+<tr><th scope="row">1er mars</th><td>05:05</td><td>05:18</td><td>06:08</td><td>17:38</td><td>18:14</td></tr>
+<tr><th scope="row">15 mars</th><td>04:45</td><td>05:01</td><td>05:51</td><td>17:48</td><td>18:24</td></tr>
+<tr><th scope="row">1er avril</th><td>05:21</td><td>05:38</td><td>06:29</td><td>19:00</td><td>19:36</td></tr>
+<tr><th scope="row">15 avril</th><td>05:01</td><td>05:20</td><td>06:12</td><td>19:09</td><td>19:46</td></tr>
+<tr><th scope="row">1er mai</th><td>04:41</td><td>05:01</td><td>05:55</td><td>19:20</td><td>19:59</td></tr>
+<tr><th scope="row">15 mai</th><td>04:28</td><td>04:47</td><td>05:43</td><td>19:30</td><td>20:10</td></tr>
+<tr><th scope="row">1er juin</th><td>04:18</td><td>04:37</td><td>05:35</td><td>19:41</td><td>20:23</td></tr>
+<tr><th scope="row">15 juin</th><td>04:16</td><td>04:34</td><td>05:34</td><td>19:47</td><td>20:30</td></tr>
+<tr><th scope="row">1er juillet</th><td>04:20</td><td>04:38</td><td>05:38</td><td>19:50</td><td>20:32</td></tr>
+<tr><th scope="row">15 juillet</th><td>04:28</td><td>04:47</td><td>05:45</td><td>19:47</td><td>20:29</td></tr>
+<tr><th scope="row">1er août</th><td>04:40</td><td>05:00</td><td>05:56</td><td>19:37</td><td>20:17</td></tr>
+<tr><th scope="row">15 août</th><td>04:51</td><td>05:11</td><td>06:05</td><td>19:24</td><td>20:03</td></tr>
+<tr><th scope="row">1er septembre</th><td>05:05</td><td>05:24</td><td>06:15</td><td>19:05</td><td>19:42</td></tr>
+<tr><th scope="row">15 septembre</th><td>05:16</td><td>05:33</td><td>06:24</td><td>18:47</td><td>19:23</td></tr>
+<tr><th scope="row">1er octobre</th><td>05:29</td><td>05:44</td><td>06:34</td><td>18:26</td><td>19:02</td></tr>
+<tr><th scope="row">15 octobre</th><td>05:40</td><td>05:53</td><td>06:43</td><td>18:08</td><td>18:45</td></tr>
+<tr><th scope="row">1er novembre</th><td>04:56</td><td>05:05</td><td>05:56</td><td>16:51</td><td>17:28</td></tr>
+<tr><th scope="row">15 novembre</th><td>05:10</td><td>05:15</td><td>06:08</td><td>16:41</td><td>17:19</td></tr>
+  </tbody></table></div>
+  <p class="note">* Au plus tôt : selon certains poskim contemporains. Le tableau de Rehovot est calculé au niveau de la mer.</p>
+  <h3>Comment l'heure à Rehovot évolue au fil de l'année</h3>
+  <p>Le michéyakir à Rehovot varie entre <bdi>04:34</bdi> (13 juin 2027) et <bdi>06:03</bdi> (30 octobre 2027). Le coucher du soleil le plus tôt à Rehovot est à<bdi>16:36</bdi> (3 décembre 2026), et le plus tard à <bdi>19:50</bdi> (30 juin 2027). Le jour le plus court à Rehovot dure 10 heures et 59 minutes (21 décembre 2026, de 05:41 à 16:40), et le plus long 15 heures et 14 minutes (21 juin 2027, de 04:35 à 19:49).</p>
+  <p>Le lever du soleil (netz) à Rehovot varie aussi : le plus tôt est à<bdi>05:34</bdi> (6 juin 2027) et le plus tardif est à <bdi>06:55</bdi> (30 octobre 2027). Ceux qui prient vatikin à Rehovot mettent les téfilines avant le lever du soleil, dès le michéyakir, et peuvent trouver les deux horaires pour chaque saison dans le tableau de Rehovot.</p>
+  <p>La tsèt hakokhavim (tombée de la nuit) à Rehovot aujourd'hui, 26 novembre 2026, est à<bdi>17:16</bdi>. Les horaires de Rehovot dans l'outil en haut de la page se mettent à jour chaque jour ; vous pouvez choisir un autre lieu ou utiliser votre position.</p>
+  <h3>Rehovot : situation et coucher du soleil</h3>
+  <p>Rehovot se situe dans la Chefela (plaine côtière), au sud de Rishon LeZion, à environ dix kilomètres de la mer. Le soleil s'y couche presque comme dans la région de Tel Aviv (Gush Dan).</p>
+  <h3>Rehovot comparée à Jérusalem</h3>
+  <p>En été, le 21 juin 2027, le michéyakir à Rehovot est une minute après Jérusalem, et le coucher du soleil à Rehovot est deux minutes après Jérusalem. En hiver, le 21 décembre 2026, le michéyakir à Rehovot est deux minutes après Jérusalem, et le coucher du soleil à Rehovot est une minute après Jérusalem.</p>
+  <h3>Villes proches de Rehovot</h3>
+  <ul>
+    <li><a href="/kodesh/tefillin/ramla/">Horaires des téfilines à Ramla</a> : à environ 7 km de Rehovot, michéyakir <bdi>05:24</bdi> et coucher du soleil <bdi>16:36</bdi></li>
+    <li><a href="/kodesh/tefillin/rishon-lezion/">Horaires des téfilines à Rishon LeZion</a> : à environ 9 km de Rehovot, michéyakir <bdi>05:25</bdi> et coucher du soleil <bdi>16:37</bdi></li>
+    <li><a href="/kodesh/tefillin/lod/">Horaires des téfilines à Lod</a> : à environ 10 km de Rehovot, michéyakir <bdi>05:24</bdi> et coucher du soleil <bdi>16:36</bdi></li>
+    <li><a href="/kodesh/tefillin/holon/">Horaires des téfilines à Holon</a> : à environ 15 km de Rehovot, michéyakir <bdi>05:25</bdi> et coucher du soleil <bdi>16:36</bdi></li>
+  </ul>
+  <p><a href="/kodesh/tefillin/">L'ordre complet pour mettre les téfilines</a> · <a href="/kodesh/zmanim/rehovot/">Zmanim à Rehovot</a> · <a href="/kodesh/shabat/rehovot/">Allumage des bougies de Chabbat à Rehovot</a></p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions et réponses</h2>
+  <details><summary>À partir de quelle heure peut-on mettre les téfilines à Rehovot aujourd'hui ?</summary><p>Le 26 novembre 2026, à Rehovot, on peut les mettre à partir du michéyakir à 05:24, et selon certains poskim contemporains à partir de 05:21. Pour un autre jour à Rehovot, consultez le tableau de cette page.</p></details>
+  <details><summary>Jusqu'à quelle heure peut-on mettre les téfilines à Rehovot ?</summary><p>Jusqu'au coucher du soleil à Rehovot : 16:37 le 26 novembre 2026, et entre 16:36 et 19:50 au cours de l'année.</p></details>
+  <details><summary>Quels sont les horaires au plus tôt et au plus tard du michéyakir à Rehovot ?</summary><p>Le plus tôt à Rehovot est le 13 juin 2027, à 04:34. Le plus tard est le 30 octobre 2027, à 06:03.</p></details>
+  <details><summary>Combien de temps a-t-on pour mettre les téfilines à Rehovot un court jour d'hiver ?</summary><p>Du michéyakir au coucher du soleil à Rehovot, le jour le plus court de l'année dure 10 heures et 59 minutes (21 décembre 2026, de 05:41 à 16:40), et le plus long 15 heures et 14 minutes (21 juin 2027, de 04:35 à 19:49).</p></details>
+  <details><summary>En quoi les horaires des téfilines à Rehovot diffèrent-ils de Jérusalem ?</summary><p>Fin juin, le michéyakir à Rehovot est une minute après Jérusalem, et le coucher du soleil à Rehovot est deux minutes après Jérusalem. Fin décembre, le michéyakir à Rehovot est deux minutes après Jérusalem, et le coucher du soleil à Rehovot est une minute après Jérusalem.</p></details>
+  <details><summary>Comment recevoir un rappel des téfilines basé sur Rehovot ?</summary><p>Dans l'outil, appuyez sur « Calendrier sur six mois pour Rehovot » et ouvrez le fichier sur votre téléphone. Chaque rappel est calculé à partir du coucher du soleil de ce jour à Rehovot, gratuitement et sans inscription.</p></details>
+</section>
+<!--/seo-txt-->
+<section class="k-sec" aria-labelledby="tf-other-h">
+  <h2 id="tf-other-h">Horaires des téfilines dans d'autres villes</h2>
+  <nav class="sb-chips" aria-label="Horaires des téfilines dans d'autres villes"><a href="/kodesh/tefillin/yerushalaim/">Jérusalem</a><a href="/kodesh/tefillin/tel-aviv/">Tel Aviv</a><a href="/kodesh/tefillin/haifa/">Haïfa</a><a href="/kodesh/tefillin/beer-sheva/">Beer-Chéva</a><a href="/kodesh/tefillin/petah-tikva/">Petah Tikva</a><a href="/kodesh/tefillin/rishon-lezion/">Rishon LeZion</a><a href="/kodesh/tefillin/netanya/">Netanya</a><a href="/kodesh/tefillin/ashdod/">Ashdod</a><a href="/kodesh/tefillin/bnei-brak/">Bné Brak</a><a href="/kodesh/tefillin/holon/">Holon</a><a href="/kodesh/tefillin/ramat-gan/">Ramat Gan</a><a href="/kodesh/tefillin/bat-yam/">Bat Yam</a><a href="/kodesh/tefillin/rehovot/" aria-current="page">Rehovot</a><a href="/kodesh/tefillin/ashkelon/">Achkelon</a><a href="/kodesh/tefillin/beit-shemesh/">Beit Chemech</a><a href="/kodesh/tefillin/modiin/">Modiin</a><a href="/kodesh/tefillin/herzliya/">Herzliya</a><a href="/kodesh/tefillin/kfar-saba/">Kfar Saba</a><a href="/kodesh/tefillin/raanana/">Ra'anana</a><a href="/kodesh/tefillin/hadera/">Hadera</a><a href="/kodesh/tefillin/lod/">Lod</a><a href="/kodesh/tefillin/ramla/">Ramla</a><a href="/kodesh/tefillin/kiryat-gat/">Kiryat Gat</a><a href="/kodesh/tefillin/dimona/">Dimona</a><a href="/kodesh/tefillin/eilat/">Eilat</a><a href="/kodesh/tefillin/hevron/">Hébron et Kiryat Arba</a><a href="/kodesh/tefillin/tveria/">Tibériade</a><a href="/kodesh/tefillin/tzfat/">Safed</a><a href="/kodesh/tefillin/afula/">Afoula</a><a href="/kodesh/tefillin/akko/">Acre</a><a href="/kodesh/tefillin/nahariya/">Nahariya</a><a href="/kodesh/tefillin/karmiel/">Karmiel</a><a href="/kodesh/tefillin/kiryat-shmona/">Kiryat Shmona</a></nav>
+</section>

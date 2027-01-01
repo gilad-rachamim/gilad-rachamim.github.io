@@ -1,0 +1,121 @@
+<!--meta {
+ "site": "kodesh",
+ "nav": "rabanim",
+ "lang": "es",
+ "crumb_root": "Herramientas judías",
+ "tool": "tefillin_ir_es",
+ "title": "Horario de tefilín en Be'er Sheva: consulte hoy",
+ "description": "Horario de tefilín en Be'er Sheva: misheyakir y puesta del sol de hoy, tabla anual y recordatorio. Gratis, sin registro. Consulte ahora.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/kodesh-shabat.css\"><link rel=\"stylesheet\" href=\"/assets/boker.css\"><link rel=\"stylesheet\" href=\"/assets/kodesh-tefillin.css\"><style>.tf-tbl-wrap{overflow-x:auto}.tf-tbl{width:100%;border-collapse:collapse;font-size:.88rem;text-align:center}.tf-tbl th,.tf-tbl td{padding:.35rem .2rem;border-bottom:1px solid rgba(212,176,98,.25)}.tf-tbl th{color:var(--gold)}.tf-tbl caption{caption-side:bottom;padding-top:.5rem;font-size:.85rem}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿Desde qué hora puede poner el tefilín en Be'er Sheva hoy?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"El 26 de noviembre de 2026, en Be'er Sheva puede ponerse el tefilín desde el misheyakir a las 05:23, y según algunas autoridades halájicas contemporáneas, desde las 05:20. Para cualquier otro día en Be'er Sheva, hay un calendario en esta página.\"}}, {\"@type\": \"Question\", \"name\": \"¿Hasta qué hora puede poner el tefilín en Be'er Sheva?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Hasta el atardecer en Be'er Sheva: el 26 de noviembre de 2026, a las 16:38, y durante el año entre las 16:37 y las 19:49.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cuándo es el misheyakir más temprano y más tarde en Be'er Sheva?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"El más temprano en Be'er Sheva es el 13 de junio de 2027, a las 04:37. El más tarde es el 30 de octubre de 2027, a las 06:03.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cuánto tiempo hay para poner el tefilín en Be'er Sheva en un día corto de invierno?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"El día más corto del año hay 11 horas y 2 minutos entre el misheyakir y el atardecer en Be'er Sheva (21 de diciembre de 2026, de 05:40 a 16:42), y el día más largo 15 horas y 10 minutos (21 de junio de 2027, de 04:37 a 19:48).\"}}, {\"@type\": \"Question\", \"name\": \"¿En qué se diferencian los horarios de tefilín en Be'er Sheva de los de Jerusalén?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"A fines de junio, el misheyakir en Be'er Sheva es 4 minutos posterior al de Jerusalén, y el atardecer en Be'er Sheva es prácticamente en el mismo minuto que en Jerusalén. A fines de diciembre, el misheyakir en Be'er Sheva es 1 minuto posterior al de Jerusalén, y el atardecer en Be'er Sheva es 3 minutos posterior al de Jerusalén.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cómo obtengo un recordatorio de tefilín basado en Be'er Sheva?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"En la herramienta, toque \\\"Calendario de seis meses para Be'er Sheva\\\" y abra el archivo en su celular. Cada recordatorio se calcula según el atardecer de ese día en Be'er Sheva, gratis y sin registro.\"}}]}</script>",
+ "foot": "<script src=\"/assets/vendor/hebcal-bundle/hebcal-core-6.14.7.min.js\" data-hebcal defer></script><script src=\"/assets/kodesh-tefillin-es.js\" defer></script>",
+ "og_title": "Horarios de tefilín en Be'er Sheva",
+ "priority": "0.6",
+ "crumbs": [
+  [
+   "Cómo ponerse los tefilín",
+   "/kodesh/tefillin/es/"
+  ],
+  [
+   "Beerseba",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Horario de tefilín en Be'er Sheva</h1>
+  <p class="sub">El misheyakir y el atardecer de hoy en Be'er Sheva, tiempo restante, un recordatorio y un calendario anual. Gratis, sin registro y sin anuncios.</p>
+</header>
+<div class="tool tf-card" id="tf" data-place="31.25,34.79" data-name="Beerseba">
+  <div class="tf-status" id="tf-status" aria-live="polite"><b>Consultando el atardecer en Be'er Sheva…</b></div>
+  <div class="tf-times" id="tf-times"></div>
+  <button type="button" class="tf-done" id="tf-done">Me puse los tefilín ✓</button>
+  <button type="button" class="tf-ptur" id="tf-ptur">Hoy estuve exento</button>
+  <p class="tf-toast" id="tf-toast" aria-live="polite" hidden></p>
+  <div class="tf-week" id="tf-week" aria-label="La semana pasada. Toque un día anterior: me puse los tefilín / estuve exento"></div>
+  <p class="tf-streak" id="tf-streak"></p>
+  <div class="tf-game" id="tf-game">
+    <div class="tf-lvl"><span class="tf-pts" id="tf-pts">0</span><span>Puntos</span><b id="tf-lvl">Primer paso</b></div>
+    <div class="tf-bar" aria-hidden="true"><i id="tf-bar"></i></div>
+    <p class="tf-next" id="tf-next"></p>
+    <p class="tf-cheer" id="tf-cheer"></p>
+  </div>
+  <div class="tf-place">
+    <label for="tf-city">El lugar:</label>
+    <select id="tf-city"></select>
+    <button type="button" class="btn btn-sm btn-line" id="tf-gps">📍 Mi ubicación</button>
+  </div>
+  <p class="tf-msg" id="tf-gps-msg"></p>
+  <div class="tf-row"><label for="tf-before">Recordatorio antes del atardecer en Be'er Sheva</label>
+    <select id="tf-before"><option value="15">15 minutos</option><option value="30">30 minutos</option><option value="45">45 minutos</option><option value="60">Hora</option><option value="90">Una hora y media</option></select></div>
+  <div class="tf-btns">
+    <button type="button" class="btn btn-gold" id="tf-ics">📅 Calendario de seis meses para Be'er Sheva</button>
+    <button type="button" class="btn btn-line" id="tf-notif">🔔 Activar notificaciones en el teléfono</button>
+  </div>
+  <p class="tf-msg" id="tf-ics-msg"></p>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Horarios de tefilín en Be'er Sheva para hoy, 26 de noviembre de 2026</h2>
+  <p>En Be'er Sheva, hoy se puede poner el tefilín desde <bdi>05:23</bdi> (misheyakir) hasta <bdi>16:38</bdi> (atardecer), y el amanecer (netz) en Be'er Sheva es a las <bdi>06:17</bdi>. Según algunas autoridades halájicas contemporáneas (66 minutos proporcionales antes del amanecer), el horario en Be'er Sheva comienza a las <bdi>05:20</bdi>, y quien desee basarse en esto debe consultar a su rabino.</p>
+  <h3>Calendario anual de horarios de tefilín en Be'er Sheva</h3>
+  <div class="tf-tbl-wrap" tabindex="0" role="region" aria-label="Tabla de horarios de tefilín en Be'er Sheva"><table class="tf-tbl">
+  <caption>Horarios de tefilín en Be'er Sheva, de diciembre de 2026 a noviembre de 2027, en hora de Israel (incluido el horario de verano).</caption>
+  <thead><tr><th scope="col">Fecha</th><th scope="col">Temprano*</th><th scope="col">Misheyakir</th><th scope="col">Amanecer</th><th scope="col">Puesta del sol</th><th scope="col">Estrellas</th></tr></thead>
+  <tbody>
+<tr><th scope="row">1 de diciembre</th><td>05:25</td><td>05:27</td><td>06:21</td><td>16:37</td><td>17:16</td></tr>
+<tr><th scope="row">15 de diciembre</th><td>05:36</td><td>05:37</td><td>06:31</td><td>16:39</td><td>17:19</td></tr>
+<tr><th scope="row">1 de enero</th><td>05:43</td><td>05:45</td><td>06:39</td><td>16:49</td><td>17:28</td></tr>
+<tr><th scope="row">15 de enero</th><td>05:43</td><td>05:46</td><td>06:40</td><td>17:00</td><td>17:39</td></tr>
+<tr><th scope="row">1 de febrero</th><td>05:34</td><td>05:41</td><td>06:33</td><td>17:15</td><td>17:53</td></tr>
+<tr><th scope="row">15 de febrero</th><td>05:21</td><td>05:31</td><td>06:22</td><td>17:27</td><td>18:04</td></tr>
+<tr><th scope="row">1 de marzo</th><td>05:04</td><td>05:18</td><td>06:08</td><td>17:38</td><td>18:14</td></tr>
+<tr><th scope="row">15 de marzo</th><td>04:45</td><td>05:01</td><td>05:51</td><td>17:48</td><td>18:24</td></tr>
+<tr><th scope="row">1 de abril</th><td>05:21</td><td>05:39</td><td>06:30</td><td>18:59</td><td>19:36</td></tr>
+<tr><th scope="row">15 de abril</th><td>05:02</td><td>05:21</td><td>06:13</td><td>19:09</td><td>19:46</td></tr>
+<tr><th scope="row">1 de mayo</th><td>04:42</td><td>05:02</td><td>05:56</td><td>19:19</td><td>19:58</td></tr>
+<tr><th scope="row">15 de mayo</th><td>04:29</td><td>04:49</td><td>05:45</td><td>19:29</td><td>20:09</td></tr>
+<tr><th scope="row">1 de junio</th><td>04:20</td><td>04:39</td><td>05:37</td><td>19:40</td><td>20:21</td></tr>
+<tr><th scope="row">15 de junio</th><td>04:18</td><td>04:37</td><td>05:36</td><td>19:46</td><td>20:28</td></tr>
+<tr><th scope="row">1 de julio</th><td>04:22</td><td>04:41</td><td>05:40</td><td>19:49</td><td>20:30</td></tr>
+<tr><th scope="row">15 de julio</th><td>04:29</td><td>04:49</td><td>05:46</td><td>19:46</td><td>20:27</td></tr>
+<tr><th scope="row">1 de agosto</th><td>04:42</td><td>05:01</td><td>05:57</td><td>19:36</td><td>20:16</td></tr>
+<tr><th scope="row">15 de agosto</th><td>04:53</td><td>05:12</td><td>06:06</td><td>19:24</td><td>20:02</td></tr>
+<tr><th scope="row">1 de septiembre</th><td>05:06</td><td>05:25</td><td>06:16</td><td>19:04</td><td>19:41</td></tr>
+<tr><th scope="row">15 de septiembre</th><td>05:16</td><td>05:34</td><td>06:24</td><td>18:47</td><td>19:23</td></tr>
+<tr><th scope="row">1 de octubre</th><td>05:28</td><td>05:44</td><td>06:34</td><td>18:26</td><td>19:02</td></tr>
+<tr><th scope="row">15 de octubre</th><td>05:40</td><td>05:53</td><td>06:43</td><td>18:09</td><td>18:45</td></tr>
+<tr><th scope="row">1 de noviembre</th><td>04:55</td><td>05:04</td><td>05:56</td><td>16:52</td><td>17:29</td></tr>
+<tr><th scope="row">15 de noviembre</th><td>05:09</td><td>05:15</td><td>06:07</td><td>16:42</td><td>17:20</td></tr>
+  </tbody></table></div>
+  <p class="note">* Temprano: según algunas autoridades halájicas contemporáneas. El calendario de Be'er Sheva se calcula al nivel del mar.</p>
+  <h3>Cómo cambia el horario en Be'er Sheva a lo largo del año</h3>
+  <p>El misheyakir en Be'er Sheva oscila entre <bdi>04:37</bdi> (13 de junio de 2027) y <bdi>06:03</bdi> (30 de octubre de 2027). El atardecer más temprano en Be'er Sheva es a las <bdi>16:37</bdi> (3 de diciembre de 2026), y la más tardía a las <bdi>19:49</bdi> (30 de junio de 2027). El día más corto, Be'er Sheva tiene 11 horas y 2 minutos (21 de diciembre de 2026, de 05:40 a 16:42), y el día más largo 15 horas y 10 minutos (21 de junio de 2027, de 04:37 a 19:48).</p>
+  <p>El amanecer (netz) en Be'er Sheva también cambia: el más temprano es a las <bdi>05:36</bdi> (4 de junio de 2027) y el más tarde a las <bdi>06:54</bdi> (30 de octubre de 2027). Quienes rezan vatikín (al amanecer) en Be'er Sheva se ponen el tefilín antes del amanecer, desde el misheyakir, y pueden consultar ambos horarios de cada temporada en el calendario de Be'er Sheva.</p>
+  <p>La caída de la noche (tzeit hakojavim) en Be'er Sheva hoy, 26 de noviembre de 2026, es a las <bdi>17:17</bdi>. Los horarios de Be'er Sheva se actualizan a diario en la herramienta, en la parte superior de la página, donde también puede elegir otro lugar o su propia ubicación.</p>
+  <h3>Be'er Sheva: ubicación y atardecer</h3>
+  <p>Beersheba es la ciudad más grande del Néguev, a una altitud de unos 260 metros. Está al sur de la mayoría de las ciudades de Israel, así que la diferencia entre un Shabat de invierno y uno de verano es un poco menor que en el norte.</p>
+  <h3>Be'er Sheva frente a Jerusalén</h3>
+  <p>En verano, el 21 de junio de 2027, el misheyakir en Be'er Sheva es 4 minutos posterior al de Jerusalén, y el atardecer en Be'er Sheva es prácticamente en el mismo minuto que en Jerusalén. En invierno, el 21 de diciembre de 2026, el misheyakir en Be'er Sheva es 1 minuto posterior al de Jerusalén, y el atardecer en Be'er Sheva es 3 minutos posterior al de Jerusalén.</p>
+  <h3>Ciudades cercanas a Be'er Sheva</h3>
+  <ul>
+    <li><a href="/kodesh/tefillin/dimona/">Horarios de tefilín en Dimona</a>: a unos 30 km de Be'er Sheva, misheyakir <bdi>05:22</bdi> y puesta del sol <bdi>16:37</bdi></li>
+    <li><a href="/kodesh/tefillin/kiryat-gat/">Horarios de tefilín en Kiryat Gat</a>: a unos 40 km de Be'er Sheva, misheyakir <bdi>05:24</bdi> y puesta del sol <bdi>16:37</bdi></li>
+    <li><a href="/kodesh/tefillin/hevron/">Horarios de tefilín en Hebrón y Kiryat Arba</a>: a unos 43 km de Be'er Sheva, misheyakir <bdi>05:23</bdi> y puesta del sol <bdi>16:36</bdi></li>
+    <li><a href="/kodesh/tefillin/ashkelon/">Horarios de tefilín en Ashkelon</a>: a unos 51 km de Be'er Sheva, misheyakir <bdi>05:25</bdi> y puesta del sol <bdi>16:38</bdi></li>
+  </ul>
+  <p><a href="/kodesh/tefillin/">El orden completo para colocarse los tefilín</a> · <a href="/kodesh/zmanim/beer-sheva/">Zmanim de hoy en Beerseba</a> · <a href="/kodesh/shabat/beer-sheva/">Hora de inicio del Shabat en Be'er Sheva</a></p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Preguntas y respuestas</h2>
+  <details><summary>¿Desde qué hora puede poner el tefilín en Be'er Sheva hoy?</summary><p>El 26 de noviembre de 2026, en Be'er Sheva puede ponerse el tefilín desde el misheyakir a las 05:23, y según algunas autoridades halájicas contemporáneas, desde las 05:20. Para cualquier otro día en Be'er Sheva, hay un calendario en esta página.</p></details>
+  <details><summary>¿Hasta qué hora puede poner el tefilín en Be'er Sheva?</summary><p>Hasta el atardecer en Be'er Sheva: el 26 de noviembre de 2026, a las 16:38, y durante el año entre las 16:37 y las 19:49.</p></details>
+  <details><summary>¿Cuándo es el misheyakir más temprano y más tarde en Be'er Sheva?</summary><p>El más temprano en Be'er Sheva es el 13 de junio de 2027, a las 04:37. El más tarde es el 30 de octubre de 2027, a las 06:03.</p></details>
+  <details><summary>¿Cuánto tiempo hay para poner el tefilín en Be'er Sheva en un día corto de invierno?</summary><p>El día más corto del año hay 11 horas y 2 minutos entre el misheyakir y el atardecer en Be'er Sheva (21 de diciembre de 2026, de 05:40 a 16:42), y el día más largo 15 horas y 10 minutos (21 de junio de 2027, de 04:37 a 19:48).</p></details>
+  <details><summary>¿En qué se diferencian los horarios de tefilín en Be'er Sheva de los de Jerusalén?</summary><p>A fines de junio, el misheyakir en Be'er Sheva es 4 minutos posterior al de Jerusalén, y el atardecer en Be'er Sheva es prácticamente en el mismo minuto que en Jerusalén. A fines de diciembre, el misheyakir en Be'er Sheva es 1 minuto posterior al de Jerusalén, y el atardecer en Be'er Sheva es 3 minutos posterior al de Jerusalén.</p></details>
+  <details><summary>¿Cómo obtengo un recordatorio de tefilín basado en Be'er Sheva?</summary><p>En la herramienta, toque "Calendario de seis meses para Be'er Sheva" y abra el archivo en su celular. Cada recordatorio se calcula según el atardecer de ese día en Be'er Sheva, gratis y sin registro.</p></details>
+</section>
+<!--/seo-txt-->
+<section class="k-sec" aria-labelledby="tf-other-h">
+  <h2 id="tf-other-h">Horarios de tefilín en más ciudades</h2>
+  <nav class="sb-chips" aria-label="Horarios de tefilín en más ciudades"><a href="/kodesh/tefillin/yerushalaim/">Jerusalén</a><a href="/kodesh/tefillin/tel-aviv/">Tel Aviv</a><a href="/kodesh/tefillin/haifa/">Haifa</a><a href="/kodesh/tefillin/beer-sheva/" aria-current="page">Beerseba</a><a href="/kodesh/tefillin/petah-tikva/">Petaj Tikva</a><a href="/kodesh/tefillin/rishon-lezion/">Rishon LeZion</a><a href="/kodesh/tefillin/netanya/">Netanya</a><a href="/kodesh/tefillin/ashdod/">Ashdod</a><a href="/kodesh/tefillin/bnei-brak/">Bnei Brak</a><a href="/kodesh/tefillin/holon/">Holon</a><a href="/kodesh/tefillin/ramat-gan/">Ramat Gan</a><a href="/kodesh/tefillin/bat-yam/">Bat Yam</a><a href="/kodesh/tefillin/rehovot/">Rehovot</a><a href="/kodesh/tefillin/ashkelon/">Ashkelón</a><a href="/kodesh/tefillin/beit-shemesh/">Bet Shemesh</a><a href="/kodesh/tefillin/modiin/">Modiín</a><a href="/kodesh/tefillin/herzliya/">Herzliya</a><a href="/kodesh/tefillin/kfar-saba/">Kfar Saba</a><a href="/kodesh/tefillin/raanana/">Ra'anana</a><a href="/kodesh/tefillin/hadera/">Hadera</a><a href="/kodesh/tefillin/lod/">Lod</a><a href="/kodesh/tefillin/ramla/">Ramla</a><a href="/kodesh/tefillin/kiryat-gat/">Kiryat Gat</a><a href="/kodesh/tefillin/dimona/">Dimona</a><a href="/kodesh/tefillin/eilat/">Eilat</a><a href="/kodesh/tefillin/hevron/">Hebrón y Kiryat Arba</a><a href="/kodesh/tefillin/tveria/">Tiberíades</a><a href="/kodesh/tefillin/tzfat/">Safed</a><a href="/kodesh/tefillin/afula/">Afula</a><a href="/kodesh/tefillin/akko/">Acre</a><a href="/kodesh/tefillin/nahariya/">Nahariya</a><a href="/kodesh/tefillin/karmiel/">Karmiel</a><a href="/kodesh/tefillin/kiryat-shmona/">Kiryat Shmona</a></nav>
+</section>

@@ -1,0 +1,80 @@
+<!--meta {
+ "site": "kodesh",
+ "nav": "rabanim",
+ "lang": "pt",
+ "crumb_root": "Ferramentas judaicas",
+ "tool": "shiur_pt",
+ "title": "Gerador de panfleto para shiur: crie agora",
+ "description": "Gerador de panfleto para shiur, grátis: informe tema, palestrante, dia e local. Gere imagem, texto com rota e página A5. Experimente já.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><style>#si-canvas{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line);margin-top:1rem;background:#000}.si-row{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}#kc-print{display:none}@media print{@page{size:A5;margin:0}body>*:not(#kc-print){display:none!important}#kc-print{display:block}#kc-print img{width:100%;height:auto;display:block}}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Como fazer um anúncio para uma aula de Torá?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Preencha o tema, o professor, o horário e o local, escolha um modelo e um tamanho, e compartilhe.\"}}, {\"@type\": \"Question\", \"name\": \"Posso imprimir?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim, uma página A5, ou salve como PDF.\"}}, {\"@type\": \"Question\", \"name\": \"Existe um anúncio para estudo em memória de alguém?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim, é um dos tipos de anúncio.\"}}, {\"@type\": \"Question\", \"name\": \"É grátis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim, grátis e sem cadastro.\"}}]}</script>",
+ "foot": "<script src=\"/assets/kcard-pt.js\" defer></script><script src=\"/assets/shiur-pt.js\" defer></script>",
+ "og_title": "Um panfleto para shiur ou noite de estudo – grátis, em um minuto",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Panfleto de Shiur",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Gerador de Panfleto de Shiur</h1>
+  <p class="sub">Para um shiur, uma aula semanal, uma noite de estudo ou uma palestra. Preencha o tema, quem está dando, quando e onde. Gere uma imagem para o grupo e uma página A5 para pendurar na sinagoga.</p>
+</header>
+<div class="tool">
+  <form class="k-form lead-form" id="si-form" novalidate>
+    <div class="si-row">
+      <div class="field"><label for="si-k">Tipo</label><select id="si-k" name="k"><option value="shiur">Shiur</option><option value="kavua">Shiur semanal</option><option value="erev">Noite de estudo</option><option value="harzaa">Palestra</option><option value="siyum">Siyum e seudat mitzvá</option><option value="limud">Estudo para a elevação da alma de</option><option value="other">Outro</option></select></div>
+      <div class="field" id="si-kother-wrap" hidden><label for="si-kother">Texto do título</label><input id="si-kother" name="kother" type="text" maxlength="30" placeholder="Noite de estudo"></div>
+    </div>
+    <div class="field"><label for="si-topic">Tema</label><input id="si-topic" name="topic" type="text" maxlength="60" placeholder="Leis de Shabat em Casa"></div>
+    <div class="field"><label for="si-sub">Linha de descrição <span class="opt">(opcional)</span></label><input id="si-sub" name="sub" type="text" maxlength="80" placeholder="Da Guemará à halachá prática, em linguagem simples"></div>
+    <div class="field"><label for="si-by">Ministrado por</label><input id="si-by" name="by" type="text" maxlength="40" placeholder="Rabino Moshe Cohen"></div>
+    <div class="si-row">
+      <div class="field"><label for="si-day">Quando</label><input id="si-day" name="day" type="text" maxlength="50" placeholder="Toda terça-feira"></div>
+      <div class="field"><label for="si-time">Horário</label><input id="si-time" name="time" type="text" maxlength="20" placeholder="20:30"></div>
+    </div>
+    <div class="field"><label for="si-place">Onde</label><input id="si-place" name="place" type="text" maxlength="70" placeholder="Sinagoga Ohel Yitzchak, Rua Herzl, 10"></div>
+    <div class="field"><label for="si-note">Linha adicional <span class="opt">(opcional)</span></label><input id="si-note" name="note" type="text" maxlength="70" placeholder="Lanche leve · Para homens e mulheres"></div>
+    <div class="field"><label for="si-contact">Detalhes <span class="opt">(opcional)</span></label><input id="si-contact" name="contact" type="text" maxlength="50" placeholder="Informações: 050-0000000"></div>
+    <div class="si-row">
+      <div class="field"><label for="si-theme">Design</label><select id="si-theme" name="theme"><option value="night">Azul e dourado</option><option value="parch">Pergaminho</option><option value="black">Preto e dourado</option><option value="white">Branco limpo (economiza tinta)</option><option value="sky">Azul claro</option><option value="olive">Verde-oliva</option></select></div>
+      <div class="field"><label for="si-size">Tamanho</label><select id="si-size" name="size"><option value="square">Quadrado (grupo)</option><option value="story">Retrato (status)</option><option value="a5">Página A5</option></select></div>
+    </div>
+  </form>
+  <canvas id="si-canvas" width="1080" height="1080" role="img" aria-label="Prévia do panfleto"></canvas>
+  <div class="share-row">
+    <button class="btn btn-gold btn-sm" type="button" id="si-share"><svg class="ic"><use href="#wa"/></svg> Compartilhar a imagem</button>
+    <button class="btn btn-line btn-sm" type="button" id="si-print">Imprimir página A5</button>
+    <a class="btn btn-line btn-sm" href="https://wa.me/" id="si-wa" target="_blank" rel="noopener">Enviar como texto no WhatsApp</a>
+    <button class="btn btn-line btn-sm" type="button" id="si-dl">Salvar a imagem</button>
+    <button class="btn btn-line btn-sm" type="button" id="si-text">Copiar como texto</button>
+  </div>
+  <p class="ios-tip" id="si-tip" hidden>A imagem foi salva no seu celular. Agora abra o WhatsApp e anexe-a da galeria.</p>
+  <p class="disclaimer">Ao imprimir, você pode escolher "Salvar como PDF" e enviar o arquivo. O panfleto é criado no seu celular e não é salvo por nós.</p>
+  <p class="disclaimer">Parte de <a class="gold" href="/kodesh/">Klei Kodesh</a>. Gravando o shiur? <a class="gold" href="/kelim/tamlul/shiur/">Transcreva um shiur em texto</a>.</p>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Um anúncio para shiur ou noite de estudo, em um minuto</h2>
+  <p>Para shiur, aula semanal, noite de estudo, palestra, siyum e seudat mitzvá, ou estudo para a elevação de uma alma. Preencha o tema, quem está dando, quando e onde, e receba um panfleto pronto.</p>
+  <h3>Imagem e página para imprimir</h3>
+  <p>Um quadrado para o grupo, um vertical para o seu status, ou uma página A5 para pendurar na sinagoga. Seis modelos. Você também pode enviar como texto no WhatsApp.</p>
+  <p>O panfleto é criado no seu celular e não é salvo por nós. Vai gravar a aula? <a class="gold" href="/kelim/tamlul/shiur/">Transcreva um shiur em texto</a>. E um material para os participantes: <a class="gold" href="/kodesh/mekorot/">Folha de fontes</a>.</p>
+  <h2>Modelo de panfleto: o que escrever nele</h2>
+  <p>Um panfleto para uma aula de Torá precisa responder rapidamente às perguntas de quem o vê: qual é o tema, quem está ensinando, quando e onde. O tema é o principal, por isso aparece em letras grandes. Abaixo dele, você pode acrescentar uma linha explicativa, como "Leis práticas de Shabat". Em seguida vêm o nome do professor, o dia e o horário, o local e uma linha extra, como "Para homens e mulheres" ou "Lanche leve". No final, um telefone para informações. É bom pedir a alguém que leia o panfleto antes de enviar, para confirmar se o dia e o horário estão corretos.</p>
+  <h3>Um panfleto para aula semanal e para evento único</h3>
+  <p>Para uma aula semanal, faça um panfleto e use-o toda semana: envie ao grupo no dia da aula e pendure-o na sinagoga. Para uma noite de estudo, uma palestra, um siyum com seudat mitzvá (refeição festiva), ou estudo em memória de um ente querido, escolha o tipo correspondente. Se o horário mudar, corrija uma linha e envie novamente.</p>
+  <h3>Seis modelos, três tamanhos</h3>
+  <p>Azul e dourado, pergaminho, preto e dourado, branco limpo que economiza tinta, azul claro e verde-oliva. Um quadrado para o grupo do WhatsApp, um vertical para o seu status e uma página A5 para imprimir. Você também pode enviar os detalhes como texto, para quem prefere uma mensagem comum. Escolha um modelo que combine com o momento: festivo para completar um tratado, sereno para estudar em memória de alguém.</p>
+  <h3>Por que é grátis</h3>
+  <p>Pessoas que dão uma aula ou organizam uma noite de estudo costumam fazer isso como voluntárias, sem tempo ou verba para um designer. A ferramenta faz parte do Klei Kodesh: sem cadastro, sem anúncios, e o panfleto não é salvo por nós.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Perguntas e respostas</h2>
+  <details><summary>Como fazer um anúncio para uma aula de Torá?</summary><p>Preencha o tema, o professor, o horário e o local, escolha um modelo e um tamanho, e compartilhe.</p></details>
+  <details><summary>Posso imprimir?</summary><p>Sim, uma página A5, ou salve como PDF.</p></details>
+  <details><summary>Existe um anúncio para estudo em memória de alguém?</summary><p>Sim, é um dos tipos de anúncio.</p></details>
+  <details><summary>É grátis?</summary><p>Sim, grátis e sem cadastro.</p></details>
+</section>
+<!--/seo-txt-->

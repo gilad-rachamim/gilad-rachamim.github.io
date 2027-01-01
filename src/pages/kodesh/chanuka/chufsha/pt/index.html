@@ -1,0 +1,86 @@
+<!--meta {
+ "site": "kodesh",
+ "nav": "rabanim",
+ "lang": "pt",
+ "crumb_root": "Ferramentas judaicas",
+ "tool": "chanuka_chufsha_pt",
+ "title": "Atividades de Chanucá: uma ideia por dia, veja hoje",
+ "description": "Atividades de Chanucá nas férias: uma ideia para cada um dos oito dias, organizada por idade e pronta para imprimir. Veja a atividade de hoje agora.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/chanuka-games.css\"><style>#cf-tabs{display:flex;flex-wrap:wrap;gap:.4rem;justify-content:center;margin-bottom:.8rem}#cf-tabs button{padding:.45rem .85rem;border:1px solid var(--line);border-radius:99px;background:none;color:var(--body);cursor:pointer;font-size:.98rem}#cf-tabs button[aria-selected=true]{border-color:var(--gold);color:var(--gold);background:rgba(212,176,98,.1);font-weight:700}#cf-tabs button.done{color:var(--cream)}.cf-title{font-family:var(--serif);color:var(--cream);text-align:center;margin:.2rem 0 .8rem}#cf-ideas{list-style:none;margin:0;padding:0;display:grid;gap:.7rem}#cf-ideas li{padding:.85rem 1rem;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.025);line-height:1.65;font-size:1.05rem;color:var(--body)}#cf-ideas b{display:block;color:var(--gold);font-family:var(--serif);margin-bottom:.15rem}.cf-st{color:var(--muted);font-size:.92rem;text-align:center}#cf-all{display:none}@media print{.topbar,.site-foot,.crumbs,.no-print,.k-hero .sub,#cf-day{display:none!important}body{background:#fff!important;color:#000!important}#cf-all{display:block}.cf-p{break-inside:avoid;margin-bottom:5mm}.cf-p h3{margin:0 0 1mm;font-size:13pt}.cf-p ul{margin:0;padding-inline-start:5mm}.cf-p li{font-size:10.5pt;line-height:1.45}h1{color:#000!important}}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"O que fazer com as crianças em casa em Chanucá?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"A página tem uma ideia para cada um dos oito dias, por idade, em casa e de graça.\"}}, {\"@type\": \"Question\", \"name\": \"Posso imprimir o calendário?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. O botão \\\"Imprimir a semana inteira\\\" prepara uma página para a geladeira.\"}}, {\"@type\": \"Question\", \"name\": \"As ideias custam dinheiro?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Não. Todas as ideias são feitas em casa e são grátis.\"}}, {\"@type\": \"Question\", \"name\": \"Quando são as férias de Chanucá 2026?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"O Chanucá começa na noite de 4 de dezembro de 2026. As datas exatas das férias são definidas pelo Ministério da Educação e pela sua escola.\"}}, {\"@type\": \"Question\", \"name\": \"Esta página é grátis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. Tudo aqui é grátis, sem cadastro e sem anúncios.\"}}, {\"@type\": \"Question\", \"name\": \"Funciona também no celular?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. A página abre no navegador do seu celular ou computador, e não há nada para instalar.\"}}]}</script>",
+ "foot": "<script src=\"/assets/vendor/hebcal-bundle/hebcal-core-6.14.7.min.js\" data-hebcal defer></script><script src=\"/assets/chanuka-chufsha-pt.js\" defer></script>",
+ "og_title": "Calendário de atividades das férias de Chanucá",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Chanucá em família",
+   "/kodesh/chanuka/pt/"
+  ],
+  [
+   "Calendário de atividades de férias",
+   null
+  ]
+ ]
+} -->
+<style>#cf-ideas:empty{min-height:100vh}</style>
+<header class="k-hero">
+  <span class="bsd">BS"D</span>
+  <h1>Atividades de Chanucá: um calendário de férias</h1>
+  <p class="sub">Uma ideia para cada dia das férias, em casa e de graça: para os pequenos, para as crianças em idade escolar e para os maiores.</p>
+</header>
+
+<section class="k-sec" id="cf-day" aria-labelledby="cf-title">
+  <div id="cf-tabs" role="tablist" aria-label="Dias da festa"></div>
+  <h2 class="cf-title" id="cf-title"></h2>
+  <p class="cf-st" id="cf-shabbat"></p>
+  <ul id="cf-ideas"></ul>
+  <div class="actions" style="justify-content:center">
+    <button class="btn btn-gold" type="button" id="cf-done">Fizemos hoje ✓</button>
+    <a class="btn btn-line" href="#" id="cf-wa" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar esta ideia</a>
+    <button class="btn btn-line" type="button" id="cf-print">Imprimir a semana inteira</button>
+  </div>
+  <p class="cf-st" id="cf-count" aria-live="polite"></p>
+  <p class="cf-st" id="cf-when"></p>
+</section>
+
+<section class="k-sec" aria-label="A semana inteira, para imprimir"><div id="cf-all"></div></section>
+
+<section class="k-sec no-print" aria-labelledby="cf-more-h">
+  <h2 id="cf-more-h">Mais para Chanucá</h2>
+  <div class="actions"><a class="btn btn-line" href="/kodesh/chanuka/tashbetz/">Palavras cruzadas e caça-palavras</a><a class="btn btn-line" href="/kodesh/chanuka/sipurim/">Uma história para cada noite</a><a class="btn btn-line" href="/kodesh/chanuka/">Para o pacote de Chanucá da família</a></div>
+</section>
+<!--cp-links-->
+<section class="k-sec no-print" aria-label="Mais para Chanucá">
+  <h2>Mais para Chanucá</h2>
+  <div class="actions"><a class="btn btn-line" href="/kodesh/chanuka/mischakim/">Jogos de Chanucá</a><a class="btn btn-line" href="/kodesh/chanuka/yetzira/">Artesanato de Chanucá</a><a class="btn btn-line" href="/kodesh/chanuka/shirim/">Canções de Chanucá para crianças</a><a class="btn btn-line" href="/kodesh/chanuka/megila/">A Megilat Antíochus</a><a class="btn btn-line" href="/kodesh/chanuka/mekabim/">O Livro dos Macabeus em resumo</a></div>
+</section>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">O que fazer com as crianças nas férias de Chanucá</h2>
+  <p>Oito dias de folga, as crianças em casa, e você não pode viajar nem pagar por uma atração todos os dias. Aqui está uma ideia para cada dia das férias de Chanucá: em casa, de graça e sem preparação complicada.</p>
+  <h3>Para todas as idades</h3>
+  <p>Ideias para os pequenos, para as crianças em idade escolar e para os maiores. Marque "Fizemos hoje", envie a ideia para o seu cônjuge ou companheiro, ou imprima a semana inteira e pendure na geladeira.</p>
+  <p>Mais sobre as férias: <a class="gold" href="/kodesh/chanuka/tashbetz/">Palavras cruzadas e caça-palavras de Chanucá</a>, <a class="gold" href="/kodesh/chanuka/tzviya/">Desenhos para colorir</a>, <a class="gold" href="/kodesh/chanuka/sipurim/">Uma história para cada noite</a> e <a class="gold" href="/kodesh/chanuka/matkonim/">Receitas de Chanucá</a> para fazer juntos.</p>
+  <h2>Atividades de Chanucá em casa: uma ideia por dia</h2>
+  <p>Você não precisa preencher cada hora. Uma boa ideia por dia basta para dar às crianças algo para esperar e aos pais um plano. O calendário sugere uma atividade para cada dia das férias, em casa, sem compras especiais e sem preparação longa. Você pode pular, trocar os dias e voltar a uma ideia que funcionou.</p>
+  <h2>Atividades de Chanucá por idade</h2>
+  <p>Os pequenos, as crianças em idade escolar e os maiores recebem uma ideia diferente para o mesmo dia, porque o que mantém uma criança de quatro anos ocupada não interessa a uma de dez. Em uma família com várias idades, escolha uma ideia de que todos possam participar ou deixe os mais velhos conduzirem a atividade para os menores.</p>
+  <h3>Um calendário na geladeira</h3>
+  <p>Imprima a semana inteira e pendure na geladeira. As crianças podem ver o que as espera amanhã e marcar "Fizemos" no que já aconteceu. Você também pode enviar a ideia de hoje para o seu cônjuge ou companheiro, ou para a vovó que está cuidando das crianças.</p>
+  <h3>E à noite</h3>
+  <p>Depois de acender as velas, você pode continuar com uma história para cada noite, um quiz de Chanucá ou um jogo de sevivon, tudo no mesmo pacote de Chanucá.</p>
+  <h3>Por que é grátis</h3>
+  <p>As férias de Chanucá podem custar caro, e isso não funciona para todas as famílias. O calendário foi criado para que haja o que fazer mesmo sem sair de casa e sem gastar. Não há cadastro nem anúncios.</p>
+  <p>Quer enviar uma saudação de festa? <a class="gold" href="/kodesh/chanuka/bracha/">Saudações de Chanucá em um cartão com design</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Perguntas e respostas</h2>
+  <details><summary>O que fazer com as crianças em casa em Chanucá?</summary><p>A página tem uma ideia para cada um dos oito dias, por idade, em casa e de graça.</p></details>
+  <details><summary>Posso imprimir o calendário?</summary><p>Sim. O botão "Imprimir a semana inteira" prepara uma página para a geladeira.</p></details>
+  <details><summary>As ideias custam dinheiro?</summary><p>Não. Todas as ideias são feitas em casa e são grátis.</p></details>
+  <details><summary>Quando são as férias de Chanucá 2026?</summary><p>O Chanucá começa na noite de 4 de dezembro de 2026. As datas exatas das férias são definidas pelo Ministério da Educação e pela sua escola.</p></details>
+  <details><summary>Esta página é grátis?</summary><p>Sim. Tudo aqui é grátis, sem cadastro e sem anúncios.</p></details>
+  <details><summary>Funciona também no celular?</summary><p>Sim. A página abre no navegador do seu celular ou computador, e não há nada para instalar.</p></details>
+  <details><summary>Qual atividade de Chanucá é boa para adultos?</summary><p>Uma noite em volta da chanukiá: cada pessoa compartilha uma pequena luz que teve neste ano, um quiz rápido sobre a história dos Hasmoneus ou uma oficina na cozinha para fazer latkes (levivot) de sabores diferentes. O ideal é escolher uma atividade de meia hora em vez de encher a noite inteira.</p></details>
+  <details><summary>Quais atividades infantis você pode fazer para um grupo ou como oficina em casa?</summary><p>Três estações que trocam a cada quinze minutos: uma estação de artesanato (uma chanukiá feita com materiais de casa), uma estação de jogos (pião para pontuar) e uma estação de cozinha (decorar sufganiyot). Assim, crianças de idades diferentes encontram algo para fazer.</p></details>
+</section>
+<!--/seo-txt-->

@@ -1,0 +1,93 @@
+<!--meta {
+ "site": "kodesh",
+ "nav": "rabanim",
+ "lang": "pt",
+ "crumb_root": "Ferramentas judaicas",
+ "tool": "prompter_pt",
+ "title": "Teleprompter que acompanha a voz. Teste grátis",
+ "description": "Teleprompter que acompanha a voz: cole o texto, fale e ele rola conforme você avança. Modo espelho e gravação com câmera frontal. Experimente grátis.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><style>.tp-row{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}.k-form textarea#tp-text{min-height:13rem;font-size:1.05rem;line-height:1.6}#tp-stage{position:fixed;inset:0;z-index:9999;background:#000;color:#fff;display:none;overflow:hidden}#tp-stage.on{display:block}#tp-cam{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.28;transform:scaleX(-1)}#tp-scroll{position:absolute;inset:0;overflow:hidden;padding:0 7vw}#tp-words{direction:rtl;text-align:right;font-family:Assistant,Arial,sans-serif;font-weight:600;line-height:1.45;padding:38vh 0 80vh;will-change:transform}#tp-words.mirror{transform-origin:center}#tp-words span{transition:color .2s}#tp-words span.done{color:rgba(255,255,255,.38)}#tp-words span.now{color:#e6c57e}#tp-mark{position:absolute;left:0;right:0;top:34vh;height:0;border-top:2px dashed rgba(230,197,126,.45);pointer-events:none}#tp-bar{position:absolute;left:0;right:0;bottom:0;display:flex;flex-wrap:wrap;gap:.4rem;justify-content:center;padding:.6rem .6rem calc(.6rem + env(safe-area-inset-bottom));background:linear-gradient(transparent,rgba(0,0,0,.85))}#tp-bar button{font:inherit;font-size:1rem;padding:.55rem .9rem;border-radius:12px;border:1px solid rgba(255,255,255,.3);background:rgba(20,20,20,.75);color:#fff;cursor:pointer}#tp-bar button.rec{border-color:#e55;color:#f88}#tp-state{position:absolute;top:.6rem;right:.8rem;font:600 .95rem Assistant,Arial,sans-serif;color:#e6c57e;background:rgba(0,0,0,.55);padding:.25rem .6rem;border-radius:9px}#tp-result{margin-top:1rem;text-align:center}#tp-result video{max-width:100%;max-height:60vh;border-radius:14px;background:#000}@media(max-width:520px){.tp-row{grid-template-columns:1fr}}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Como funciona um teleprompter que acompanha a voz?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"O navegador reconhece as palavras que você fala, e o texto rola até essa palavra.\"}}, {\"@type\": \"Question\", \"name\": \"Funciona no iPhone?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Em um navegador que não oferece suporte ao reconhecimento de fala, o texto rola em velocidade constante que você escolhe.\"}}, {\"@type\": \"Question\", \"name\": \"Posso gravar um vídeo ao mesmo tempo?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. Escolha \\\"Ver a mim mesmo e gravar vídeo\\\" e salve no final.\"}}, {\"@type\": \"Question\", \"name\": \"Preciso me cadastrar?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Não. É grátis e não exige cadastro.\"}}, {\"@type\": \"Question\", \"name\": \"Posso gravar um vídeo com o teleprompter?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. Escolha \\\"Ver a mim mesmo e gravar vídeo\\\", filme com a câmera frontal e salve o vídeo no seu celular.\"}}, {\"@type\": \"Question\", \"name\": \"Esta página é grátis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. Tudo aqui é grátis, sem cadastro e sem anúncios.\"}}]}</script>",
+ "foot": "<script src=\"/assets/olpan-prompter-pt.js\" defer></script>",
+ "og_title": "Teleprompter que acompanha a voz – Grátis",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Estúdio para rabinos",
+   "/kodesh/olpan/pt/"
+  ],
+  [
+   "teleprompter",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Um teleprompter grátis que acompanha a sua voz</h1>
+  <p class="sub">Cole seu shiur ou dvar Torá e comece a falar. O texto rola sozinho conforme o que você diz, e a palavra atual fica destacada em dourado. Você para? Ele para também.</p>
+</header>
+<div class="tool">
+  <form class="k-form lead-form" id="tp-form" novalidate>
+    <div class="field"><label for="tp-text">O texto</label><textarea id="tp-text" name="text" maxlength="20000" placeholder="Cole aqui o texto que você quer falar. Um roteiro também funciona."></textarea></div>
+    <div class="tp-row">
+      <div class="field"><label for="tp-mode">Como rolar o texto</label><select id="tp-mode" name="mode"><option value="voice">Pela voz (recomendado)</option><option value="fixed">Em velocidade constante</option></select></div>
+      <div class="field"><label for="tp-speed">Velocidade constante de rolagem</label><select id="tp-speed" name="speed"><option value="25">Lenta</option><option value="40" selected>Normal</option><option value="60">Rápida</option></select></div>
+    </div>
+    <div class="tp-row">
+      <div class="field"><label for="tp-size">Tamanho do texto</label><select id="tp-size" name="size"><option value="32">Normal</option><option value="42" selected>Grande</option><option value="56">Muito grande</option></select></div>
+      <div class="field"><label for="tp-cam-on">Câmera</label><select id="tp-cam-on" name="cam"><option value="off">Sem câmera</option><option value="show">Ver a mim mesmo no fundo</option><option value="rec">Ver a mim mesmo e gravar vídeo</option></select></div>
+    </div>
+    <label class="check"><input type="checkbox" id="tp-mirror" name="mirror"> <span>Modo espelho (texto invertido, para vidro de teleprompter)</span></label>
+  </form>
+  <div class="share-row"><button class="btn btn-gold" type="button" id="tp-start">▶ Iniciar</button></div>
+  <p class="disclaimer" id="tp-note">O acompanhamento por voz funciona no Chrome, no Android e em computadores. Em um navegador que não oferece suporte, o texto rola em velocidade constante. Não armazenamos a sua voz; no Chrome, o reconhecimento de fala passa pelo serviço do Google.</p>
+  <p class="disclaimer">⌨️ <b>No computador:</b> Espaço = pausar e retomar · Seta para baixo / para cima = pular no texto · Esc = encerrar</p>
+  <div id="tp-result" hidden>
+    <video id="tp-video" controls playsinline></video>
+    <div class="share-row">
+      <button class="btn btn-gold btn-sm" type="button" id="tp-share"><svg class="ic"><use href="#wa"/></svg> Compartilhar</button>
+      <button class="btn btn-line btn-sm" type="button" id="tp-dl">Salve o vídeo</button>
+    </div>
+  </div>
+  <p class="disclaimer">Parte de <a class="gold" href="/kodesh/olpan/">Rabbi's Studio</a>. Antes de gravar, vale a pena verificar com o <a class="gold" href="/kodesh/olpan/mara/">Espelho Inteligente</a>.</p>
+</div>
+<div id="tp-stage" aria-live="off">
+  <video id="tp-cam" playsinline muted hidden></video>
+  <div id="tp-scroll"><div id="tp-words"></div></div>
+  <div id="tp-mark"></div>
+  <div id="tp-state"></div>
+  <div id="tp-bar">
+    <button type="button" id="tp-pause">⏸ Pausar</button>
+    <button type="button" id="tp-back">↑ Voltar</button>
+    <button type="button" id="tp-fwd">↓ Avançar</button>
+    <button type="button" id="tp-rec" hidden class="rec">● Gravar</button>
+    <button type="button" id="tp-exit">✕ Encerrar</button>
+  </div>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Um teleprompter grátis no seu celular que rola pela voz</h2>
+  <p>Cole seu shiur ou dvar Torá e comece a falar. O texto rola sozinho conforme você fala, e a palavra atual fica destacada em dourado. Pausou, ele pausa também. Você também pode rolar em velocidade constante.</p>
+  <h3>Grave enquanto fala</h3>
+  <p>Escolha um tamanho de texto e veja a si mesmo no fundo ou grave um vídeo com a câmera frontal. Há um modo espelho para vidro de teleprompter. No computador: Espaço para pausar, setas para pular e Esc para encerrar.</p>
+  <p>O acompanhamento por voz funciona no Chrome, no Android e em computadores. Antes de gravar, vale a pena conferir <a class="gold" href="/kodesh/olpan/mara/">Espelho Inteligente</a>. Parte de <a class="gold" href="/kodesh/olpan/">Rabbi's Studio</a>.</p>
+  <h3>Como usar</h3>
+  <p>Cole o seu texto, escolha como rolar, pela voz ou em velocidade constante (lenta, normal ou rápida), e escolha um tamanho de texto. Toque em "Iniciar" e fale. Os botões "Voltar" e "Avançar" movem o texto se você perder o ponto, e "Pausar" o interrompe. Você pode voltar ao texto e corrigi-lo a qualquer momento.</p>
+  <h3>Gravando com a câmera do celular</h3>
+  <p>No modo "Ver a mim mesmo e gravar vídeo", a câmera frontal fica ativa atrás do texto, e você toca em "Gravar". Ao terminar, salve o vídeo no seu celular. O ideal é posicionar o celular na altura dos olhos e ler a partir da parte superior da tela, perto da câmera, para parecer que está olhando diretamente para frente. Recomendamos uma gravação curta de teste antes da real.</p>
+  <h3>Para um shiur, um dvar Torá ou uma palestra</h3>
+  <p>O teleprompter foi criado para rabinos que gravam um shiur ou dvar Torá, mas serve para qualquer pessoa que fala para uma câmera: um professor gravando uma aula, um palestrante ou alguém fazendo um vídeo de saudação para um evento.</p>
+  <h3>No computador e com vidro de teleprompter</h3>
+  <p>No computador você controla pelo teclado: Espaço para pausar, setas para avançar e voltar, e Esc para encerrar. O modo espelho inverte o texto, para quem usa vidro de teleprompter na frente da câmera. O acompanhamento por voz funciona no Chrome, no Android e em computadores.</p>
+  <h3>Quanto custa?</h3>
+  <p>Nada. A ferramenta foi criada como um ato de chéssed (bondade), sem anúncios e sem coleta de dados pessoais. Você pode usá-la quantas vezes quiser e enviá-la a um gabai, a um rabino ou a amigos.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Perguntas e respostas</h2>
+  <details><summary>Como funciona um teleprompter que acompanha a voz?</summary><p>O navegador reconhece as palavras que você fala, e o texto rola até essa palavra.</p></details>
+  <details><summary>Funciona no iPhone?</summary><p>Em um navegador que não oferece suporte ao reconhecimento de fala, o texto rola em velocidade constante que você escolhe.</p></details>
+  <details><summary>Posso gravar um vídeo ao mesmo tempo?</summary><p>Sim. Escolha "Ver a mim mesmo e gravar vídeo" e salve no final.</p></details>
+  <details><summary>Preciso me cadastrar?</summary><p>Não. É grátis e não exige cadastro.</p></details>
+  <details><summary>Posso gravar um vídeo com o teleprompter?</summary><p>Sim. Escolha "Ver a mim mesmo e gravar vídeo", filme com a câmera frontal e salve o vídeo no seu celular.</p></details>
+  <details><summary>Esta página é grátis?</summary><p>Sim. Tudo aqui é grátis, sem cadastro e sem anúncios.</p></details>
+</section>
+<!--/seo-txt-->
