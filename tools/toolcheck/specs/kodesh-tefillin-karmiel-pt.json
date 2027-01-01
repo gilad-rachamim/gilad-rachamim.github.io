@@ -1,0 +1,21 @@
+{
+ "page": "/kodesh/tefillin/karmiel/pt/",
+ "steps": [
+  {
+   "select": "#tf-city",
+   "value": "32.08,34.78"
+  },
+  {
+   "select": "#tf-before",
+   "value": "30"
+  },
+  {
+   "click": "#tf-done"
+  }
+ ],
+ "expect": {
+  "selector": "#tf-city",
+  "contains": "32.08,34.78"
+ },
+ "inherit": false
+}

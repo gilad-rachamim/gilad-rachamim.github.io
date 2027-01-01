@@ -2,7 +2,7 @@
 // בלי טעמים, עם ניקוד. השם המפורש נכתב ה' (הדף מודפס ונשלח). תקלת רשת: עוד שני ניסיונות.
 (function () {
   'use strict';
-  var HEB = ['', '1', '2', '3', '4', '5', '6', '7', '8', '9'], TENS = ['', '10', '20', '30', '40', '50', '60', '70', '80', '90'], HUND = ['', '100', 'Resh', 'Shin', 'Tav'];
+  var HEB = ['', 'א', 'ב', 'ג', 'ד', 'ה', 'et', 'ז', 'ח', 'ט'], TENS = ['', 'י', 'כ', 'ל', 'מ', 'נ', 'ס', 'ע', 'פ', 'צ'], HUND = ['', 'ק', 'ר', 'ש', 'ת'];
   // מספר → אותיות (טו, טז במקום יה, יו)
   function num(n) {
     var s = HUND[Math.floor(n / 100)] || '', r = n % 100;
@@ -18,7 +18,7 @@
       .replace(/<[^>]+>/g, '').replace(/&nbsp;|&thinsp;/g, ' ')
       .replace(/[֑-ֽ֯]/g, '')                                    // טעמים ומתג
       .replace(/\{[פס]\}/g, '')
-      .replace(/י[ְ-ׇ]*ה[ְ-ׇ]*ו[ְ-ׇ]*ה[ְ-ׇ]*/g, "Hachem") // השם
+      .replace(/י[ְ-ׇ]*ה[ְ-ׇ]*ו[ְ-ׇ]*ה[ְ-ׇ]*/g, "5") // השם
       .replace(/\s+/g, ' ').trim();
   }
   var cache = {};
@@ -45,11 +45,11 @@
   // מטרות התפילה – משותף לסיום ולתהילים לפי שם. [מפתח, ניסוח לפני השם, שם ברירת מחדל]
   // הבסיסיות נשמרות בשרת כ-p; כל השאר נשלחות כ-p:'other' עם הניסוח (pt), כך שאפשר להוסיף בלי לשנות את השרת.
   var PURPOSES = [
-    ['niftar', 'En mémoire de'], ['refua', 'Pour la guérison de'], ['refua-nefesh', 'Pour la guérison émotionnelle de'],
-    ['parnasa', 'Pour une subsistance bonne et abondante pour '], ['zivug', 'Pour un bon mariage de'], ['shalom-bait', 'Pour la paix au foyer de '],
-    ['zera', 'Pour des enfants sains et durables pour '], ['leida', 'Pour un accouchement facile et à temps pour '], ['hatzlacha', 'Pour la réussite de'],
+    ['niftar', 'En mémoire de'], ['refua', 'Pour le rétablissement de'], ['refua-nefesh', 'Pour la guérison émotionnelle de'],
+    ['parnasa', 'Pour une subsistance bonne et abondante pour '], ['zivug', 'Pour un mariage convenable pour '], ['shalom-bait', 'Pour la paix au foyer de '],
+    ['zera', 'Pour des enfants en bonne santé pour '], ['leida', 'Pour un accouchement facile et à terme pour '], ['hatzlacha', 'Pour la réussite de'],
     ['limudim', 'Pour la réussite dans les études et les examens de'], ['yeshua', 'Pour le salut de'], ['shmira', 'Pour la protection de'],
-    ['chayalim', 'Pour la protection de', 'Soldats de Tsahal et forces de sécurité'], ['hodaya', 'En remerciement et pour le mérite de'], ['zchut', 'Pour le mérite de'], ['other', '']
+    ['chayalim', 'Pour la protection de', 'Soldats de Tsahal et forces de sécurité'], ['hodaya', 'En reconnaissance et au mérite de'], ['zchut', 'Au mérite de'], ['other', '']
   ];
   var CORE = { niftar: 1, refua: 1, hatzlacha: 1, zivug: 1, zchut: 1, other: 1 };
   function phrase(k) { for (var i = 0; i < PURPOSES.length; i++) if (PURPOSES[i][0] === k) return PURPOSES[i][1]; return ''; }
@@ -59,7 +59,7 @@
   function fill(sel, withOther, otherLabel) {
     var cur = sel.value;
     sel.innerHTML = PURPOSES.filter(function (p) { return withOther || p[0] !== 'other'; }).map(function (p) {
-      var lab = p[0] === 'other' ? (otherLabel || 'Autre formulation') : p[0] === 'chayalim' ? 'Pour la protection des soldats de Tsahal' : p[1].replace(/ (ל|של)$/, '').replace(/^לזרע של קיימא$/, 'Pour des enfants sains et durables');
+      var lab = p[0] === 'other' ? (otherLabel || 'Formulation différente') : p[0] === 'chayalim' ? 'Pour la protection des soldats de Tsahal' : p[1].replace(/ (ל|של)$/, '').replace(/^לזרע של קיימא$/, 'Pour des enfants en bonne santé');
       return '<option value="' + p[0] + '">' + lab + '</option>';
     }).join('');
     if (cur && sel.querySelector('option[value="' + cur + '"]')) sel.value = cur;

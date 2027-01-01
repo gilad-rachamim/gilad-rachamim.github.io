@@ -1,0 +1,22 @@
+{
+ "page": "/kodesh/chanuka/tshii/pt/",
+ "steps": [
+  {
+   "fill": "#ts-place",
+   "value": "Ana"
+  },
+  {
+   "fill": "#ts-time",
+   "value": "10:30"
+  },
+  {
+   "click": "#ts-ics"
+  }
+ ],
+ "expect": {
+  "download": {
+   "min_bytes": 100
+  }
+ },
+ "inherit": false
+}

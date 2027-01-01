@@ -1,0 +1,29 @@
+{
+ "page": "/kodesh/zmanim/kiryat-shmona/pt/",
+ "steps": [
+  {
+   "select": "#zm-place",
+   "value": "32.08,34.78"
+  },
+  {
+   "fill": "#zm-elev",
+   "value": "800"
+  },
+  {
+   "fill": "#zm-date",
+   "value": "2026-03-15"
+  },
+  {
+   "select": "#zm-candle",
+   "value": "18"
+  },
+  {
+   "click": "#zm-gps"
+  }
+ ],
+ "expect": {
+  "selector": "#zm-place",
+  "contains": "32.08,34.78"
+ },
+ "inherit": false
+}

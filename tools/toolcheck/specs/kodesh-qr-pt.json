@@ -1,0 +1,42 @@
+{
+ "page": "/kodesh/qr/pt/",
+ "steps": [
+  {
+   "select": "#qr-type",
+   "value": "link"
+  },
+  {
+   "fill": "#qr-val",
+   "value": "Ana"
+  },
+  {
+   "fill": "#qr-title",
+   "value": "Ana"
+  },
+  {
+   "fill": "#qr-sub",
+   "value": "Ana"
+  },
+  {
+   "fill": "#qr-cta",
+   "value": "Ana"
+  },
+  {
+   "fill": "#qr-org",
+   "value": "Ana"
+  },
+  {
+   "select": "#qr-theme",
+   "value": "paper"
+  },
+  {
+   "select": "#qr-size",
+   "value": "square"
+  }
+ ],
+ "expect": {
+  "selector": "#qr-val-l",
+  "contains": "Endereço do link"
+ },
+ "inherit": false
+}

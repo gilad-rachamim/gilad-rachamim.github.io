@@ -1,0 +1,42 @@
+{
+ "page": "/kodesh/chag-basis/pt/",
+ "steps": [
+  {
+   "fill": "#cb-chag",
+   "value": "Ana"
+  },
+  {
+   "fill": "#cb-unit",
+   "value": "Ana"
+  },
+  {
+   "fill": "#cb-place",
+   "value": "Ana"
+  },
+  {
+   "fill": "#cb-times",
+   "value": "Ana 12 34\nBruno 56\nCarla 78"
+  },
+  {
+   "fill": "#cb-what",
+   "value": "Ana 12 34\nBruno 56\nCarla 78"
+  },
+  {
+   "fill": "#cb-msg",
+   "value": "Ana 12 34\nBruno 56\nCarla 78"
+  },
+  {
+   "fill": "#cb-sig",
+   "value": "050"
+  },
+  {
+   "select": "#cb-theme",
+   "value": "kachol"
+  }
+ ],
+ "expect": {
+  "selector": "#dp-sheet",
+  "contains": "Carla 78"
+ },
+ "inherit": false
+}
