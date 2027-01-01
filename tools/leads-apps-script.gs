@@ -593,6 +593,7 @@ function dailyNurtureRun_(dryRun) {
   }
   // ערכת הפרשה (ימי חמישי) ראשונה, כדי ששום סדרה לא תגמור לפניה את המכסה
   try { first_ = parashaWeekly_(dryRun); } catch (eP) { log('parashaWeekly: ' + eP); }
+  try { first_ = first_.concat(contWeekly_(dryRun)); } catch (eCW1) { log('contWeekly: ' + eCW1); }
   try { first_ = first_.concat(parashaFeedback_(dryRun)); } catch (eF) { log('parashaFeedback: ' + eF); }
   try { first_ = first_.concat(sipurDaily_(dryRun)); } catch (eS2) { log('sipurDaily: ' + eS2); }
   if (!dryRun) {
@@ -2524,7 +2525,7 @@ function parashaWeekly_(dryRun) {
 // ---------- אף ליד בלי מסלול (28.12.2026, אישור גילעד) ----------
 // מי שסיים את הסדרה שלו מקבל כל חמישי את ערכת שולחן השבת, עם הסרה בלחיצה. קונים: עוד 6 מיילים ואז גם הם.
 // כל שלושה שבועות יש בסוף המייל הצעה אחת לפי מי שהוא (ואז הנושא מקבל "פרסומת:"). כיבוי: Script property CONT_ON = 0
-var CONT_WHY = 'קיבלתם את המייל כי ביקשתם מאיתנו מתנה או עדכון באתר וסימנתם שתרצו לקבל.';
+var CONT_WHY = 'קיבלתם את המייל כי ביקשתם מאיתנו מתנה או עדכון באתר. אפשר להסיר בכל רגע.';
 var FOLLOW_STEPS = 6, FOLLOW_FIRST_DAYS = 8, FOLLOW_GAP_DAYS = 4;
 function contOn_() { return PropertiesService.getScriptProperties().getProperty('CONT_ON') !== '0'; }
 function emailOf_(r) { return String(r[C['מייל']] || '').trim().toLowerCase(); }
@@ -2618,6 +2619,22 @@ function contSend_(email, subject, inner, unsub) {
   deliver_({ to: email, subject: subject, htmlBody: html, body: toText(html), name: PARASHA_FROM, replyTo: SENDER_FROM });
 }
 // חמישי, ושישי בבוקר להשלמה. פעם אחת לשבוע לכל כתובת
+// ערכת הפרשה בחמישי לכל הלידים בתפוצה (גילעד, 1.1.2027: "לכל הלידים כולל כולם כל שבוע"). נרשמי הפרשה מקבלים ב-parashaWeekly_
+function weeklyAll_(data) {
+  var blocked = removedEmails_(data), all = {};
+  for (var i = data.length - 1; i >= 1; i--) {
+    var r = data[i], em = String(r[C['מייל']] || '').trim().toLowerCase();
+    if (!em || em.indexOf('@') < 0 || blocked[em]) continue;
+    var a = all[em] || (all[em] = { rows: [], row: null, skip: false });
+    a.rows.push(r);
+    var yes = String(r[C['הסכמה לדיוור']]).indexOf('כן') === 0;
+    if (r[C['סטטוס']] === 'לא רלוונטי' || (isParasha_(r[C['מקור']]) && r[C['הסכמה לדיוור']] === 'כן')) a.skip = true;
+    if (yes && !a.row) a.row = r;
+  }
+  var out = {};
+  Object.keys(all).forEach(function (em) { if (all[em].row && !all[em].skip) out[em] = all[em]; });
+  return out;
+}
 function contWeekly_(dryRun) {
   dryRun = dryRun === true;
   if (!contOn_() && !dryRun) return [];
@@ -2625,10 +2642,9 @@ function contWeekly_(dryRun) {
   if (!(u === '4' || (u === '5' && h < 12))) return [];
   if (!dryRun && isShabbatOrHoliday(today)) return [];
   var sh = sheet(SpreadsheetApp.getActive(), CFG.SHEET_LEADS, COLS), data = sh.getDataRange().getValues();
-  var week = parashaWeek_(today), tr = tracks_(data, today), sent = [], lastTo = lastSentByEmail_(data);
+  var week = parashaWeek_(today), tr = weeklyAll_(data), sent = [], lastTo = lastSentByEmail_(data);
   var todo = Object.keys(tr).filter(function (em) {
     var t = tr[em];
-    if (t.name !== 'cont') return false;
     if (t.rows.some(function (r) { return parashaMarkDate_(r[C['המשך']]) >= week || String(r[C['הערות']] || '').indexOf(PENDING) > -1; })) return false;
     return !(lastTo[em] && today - lastTo[em] < DAILY_GAP_H * 3600e3);   // לא באותו יום עם מייל אחר
   });
@@ -2644,6 +2660,7 @@ function contWeekly_(dryRun) {
     if (dryRun) { sent.push((n + 1) + ':cont:K' + week + (first ? ':first' : '')); continue; }
     if (!takeSeries_()) { log('contWeekly: נעצר (מכסה או זמן), נשארו ' + (todo.length - j)); break; }
     try {
+      if (!t.row[C['טוקן']]) { t.row[C['טוקן']] = Utilities.getUuid().replace(/-/g, '').slice(0, 20); sh.getRange(n + 1, C['טוקן'] + 1).setValue(t.row[C['טוקן']]); }
       var unsub = unsubLink(t.row[C['טוקן']]), m = contMail_(t.row[C['שם']], kit, t.rows, first, unsub);
       contSend_(String(t.row[C['מייל']]).trim(), m[0], m[1], unsub);
       sh.getRange(n + 1, C['המשך'] + 1).setValue('K' + week);

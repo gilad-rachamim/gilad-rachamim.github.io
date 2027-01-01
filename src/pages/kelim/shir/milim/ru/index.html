@@ -1,0 +1,126 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "ru",
+ "crumb_root": "Бесплатные инструменты",
+ "tool": "shir_milim_ru",
+ "title": "Написать песню онлайн с ИИ, бесплатно: с рифмами",
+ "description": "Написать песню онлайн шаг за шагом: выберите тему и настроение, ответьте на вопросы и соберите куплеты и припев. ИИ подсказывает строки. Бесплатно.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/shir.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Как начать писать песню?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Напишите одно предложение о том, про что песня, и ответьте на несколько вопросов. Дальше инструмент поможет собрать куплеты и припев.\"}}, {\"@type\": \"Question\", \"name\": \"Обязательны ли рифмы?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Нет. Можно с рифмами, только в припеве или без них.\"}}, {\"@type\": \"Question\", \"name\": \"Инструмент пишет песню за меня?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Нет. Он предлагает, когда вы просите, а выбираете вы. Песня ваша.\"}}, {\"@type\": \"Question\", \"name\": \"Мои строки у кого-то сохраняются?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Песня хранится только в телефоне. Когда вы нажимаете «Подскажи», строки отправляются помощнику только для подсказки и там не сохраняются.\"}}, {\"@type\": \"Question\", \"name\": \"Это создание песни с помощью ИИ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Отчасти. Песню пишете вы, а ИИ-помощник предлагает строки и рифмы, когда вы нажимаете «Подскажи». Вы сами решаете, что войдёт. После слов можно перейти к мелодии и записи на следующих этапах «Моей песни».\"}}]}</script>",
+ "foot": "<script src=\"/assets/hk-result-ru.js\" defer></script><script src=\"/assets/shir-core-ru.js\" defer></script><script src=\"/assets/shir-milim-ru.js\" defer></script><script src=\"/assets/shir-map-ru.js\" defer></script>",
+ "og_title": "Написать песню онлайн вместе с помощником",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Моя песня",
+   "/kelim/shir/ru/"
+  ],
+  [
+   "Пишем слова",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero no-print">
+  <h1>Написать песню онлайн: пишем слова</h1>
+  <p class="sub">Своя песня, шаг за шагом. Инструмент спрашивает и предлагает, а выбираете вы. Песня ваша.</p>
+</header>
+<div class="tool no-print">
+  <nav class="shr-steps" aria-label="Этапы песни"><a class="on" href="/kelim/shir/milim/ru/"><b>1</b>Слова</a><a href="/kelim/shir/lachan/"><b>2</b>Мелодия</a><a href="/kelim/shir/haklata/ru/"><b>3</b>Запись</a><a href="/kelim/shir/clip/"><b>4</b>Клип</a></nav>
+  <div class="shr-top">
+    <select id="sm-songs" aria-label="Мои песни"></select>
+    <span><button class="shr-mini" type="button" id="sm-new">+ Новая песня</button> <button class="shr-mini" type="button" id="sm-del">Удалить песню</button></span>
+  </div>
+  <div class="shr-demo" id="sm-demo" hidden><span>Это пример песни, чтобы показать, как это выглядит. Его можно изменить или начать свою песню.</span><button class="btn btn-gold btn-sm" type="button" id="sm-start">Начать свою песню</button></div>
+  <p class="hint" id="sm-where" aria-live="polite"></p>
+
+  <section class="shr-screen k-form" data-s="1">
+    <h2>О чём песня?</h2>
+    <p class="hint">Достаточно одного предложения. Потом можно изменить.</p>
+    <div class="field"><label for="sm-topic">Тема</label><input id="sm-topic" type="text" maxlength="120" placeholder="Например: новое утро после трудного времени"></div>
+    <div class="field"><label for="sm-for">Для кого песня? <span class="opt">(необязательно)</span></label><input id="sm-for" type="text" maxlength="60" placeholder="Для себя / для мамы / для друзей из части"></div>
+    <div class="field"><span class="label">Настроение</span><div class="shr-chips" id="sm-mood"></div></div>
+  </section>
+
+  <section class="shr-screen k-form" data-s="2" hidden>
+    <h2>Рифмы?</h2>
+    <div class="shr-big" id="sm-rhyme">
+      <button type="button" data-v="yes"><b>Да, с рифмами</b><span>Концы строк рифмуются. Звучит как «классическая» песня.</span></button>
+      <button type="button" data-v="chorus"><b>Только в припеве</b><span>Куплеты свободные, припев рифмуется и запоминается.</span></button>
+      <button type="button" data-v="no"><b>Без рифм</b><span>Говорите именно то, что на сердце, не подбирая рифму.</span></button>
+    </div>
+    <h2 style="margin-top:1.1rem">Структура</h2>
+    <p class="hint">Куплет, припев, куплет, припев. Можно добавить бридж или третий куплет.</p>
+    <p class="shr-order" id="sm-order2"></p>
+    <div class="shr-add"><button class="shr-mini" type="button" data-add="bridge">+ Бридж</button><button class="shr-mini" type="button" data-add="verse">+ Третий куплет</button></div>
+  </section>
+
+  <section class="shr-screen k-form" data-s="3" hidden>
+    <h2>Несколько вопросов, прежде чем писать</h2>
+    <p class="hint">Ответы – это сырой материал для песни. Пишите своими словами, не думая о рифме. Что не подходит – пропускайте.</p>
+    <div id="sm-qs"></div>
+  </section>
+
+  <section class="shr-screen" data-s="4" hidden>
+    <h2>Пишем</h2>
+    <p class="hint">По строке в каждом поле. Рядом с каждой строкой: сколько в ней слогов (примерно) и кнопка «Подскажи» – подсказка попадает в песню, только когда вы на неё нажмёте.</p>
+    <details class="shr-raw" id="sm-raw" open><summary>Ваш сырой материал</summary><ul id="sm-rawl"></ul></details>
+    <p class="shr-order" id="sm-order"></p>
+    <div id="sm-parts"></div>
+    <div class="shr-add"><button class="shr-mini" type="button" data-add="verse">+ Ещё куплет</button><button class="shr-mini" type="button" data-add="bridge">+ Бридж</button><button class="shr-mini gold" type="button" id="sm-chorus-ai">Подскажи припев</button></div>
+    <p class="shr-msg" id="sm-msg" aria-live="polite"></p>
+    <details class="shr-raw" id="sm-map" open hidden><summary>Карта песни</summary><div id="sm-map-body"></div><div id="sm-map-bar"></div></details>
+  </section>
+
+  <section class="shr-screen" data-s="5" hidden>
+    <h2>Ваша песня</h2>
+    <div class="k-form">
+      <div class="field"><label for="sm-title">Название песни</label><input id="sm-title" type="text" maxlength="60" placeholder="Новое утро"> <button class="shr-mini gold" type="button" id="sm-title-ai" style="margin-top:.4rem">Подскажи название</button><div id="sm-title-sug"></div></div>
+      <div class="field"><label for="sm-author">Слова: <span class="opt">(ваше имя появится на странице и в клипе)</span></label><input id="sm-author" type="text" maxlength="50" placeholder="Ваше имя"></div>
+    </div>
+  </section>
+
+  <div class="shr-nav"><button class="btn btn-line" type="button" id="sm-prev">← Назад</button><button class="btn btn-gold" type="button" id="sm-next">Далее →</button></div>
+</div>
+
+<div id="sm-final" hidden>
+  <div id="sm-card" class="shr-card t-klaf"></div>
+  <div class="tool no-print">
+    <div class="shr-themes" id="sm-theme"><button type="button" data-t="lavan">Белый, экономит чернила</button><button type="button" data-t="zayit">Оливково-зелёный</button><button type="button" data-t="klaf">Пергамент</button><button type="button" data-t="layla">Ночь</button></div>
+    <div class="share-row">
+      <a class="btn btn-gold btn-sm" href="#" id="sm-wa" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Отправить в WhatsApp</a>
+      <button class="btn btn-line btn-sm" type="button" id="sm-print">Распечатать</button>
+    </div>
+    <div class="shr-next"><a class="btn btn-gold" href="/kelim/shir/lachan/" id="sm-go">Следующий этап: мелодия (иврит) → (на иврите)</a></div>
+  </div>
+</div>
+
+<div class="tool no-print">
+  <p class="disclaimer">Песня хранится только в этом телефоне. Когда вы нажимаете «Подскажи», строки отправляются помощнику только ради подсказки и там не сохраняются. Рифмы «примерные» – без огласовок нельзя определить наверняка.</p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Бесплатный инструмент, чтобы написать свою песню, с подсказками строк и рифм:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Отправить инструмент другу</a></div>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Написать свою песню, шаг за шагом</h2>
+  <p>Выберите, о чём песня, для кого и с каким настроением. Рифмы – во всей песне, только в припеве или без рифм вообще. Структура: куплет, припев, куплет, припев, и можно добавить бридж или третий куплет.</p>
+  <h3>Вопросы перед тем, как писать</h3>
+  <p>Несколько простых вопросов, и ваши ответы – это сырой материал для песни. Напишите по строке в каждом поле, смотрите, сколько в ней слогов, и нажимайте «Подскажи», когда застрянете. Подсказка попадает в песню, только когда вы на неё нажмёте.</p>
+  <p>Песня хранится только в телефоне. Следующий этап: <a class="gold" href="/kelim/shir/lachan/">сочиняете мелодию (иврит) (на иврите)</a>. Все этапы: <a class="gold" href="/kelim/shir/ru/">Моя песня</a>.</p>
+  <h2>Написать песню: с чего начать</h2>
+  <p>Начинайте не с рифмы, а с того, что хотите сказать. Напишите одно предложение о теме, выберите, для кого песня и с каким настроением, и ответьте на несколько вопросов своими словами. Ответы – это сырой материал. Из него строка за строкой складываются куплет, который рассказывает, припев, который повторяется и запоминается, и ещё один куплет. Рядом с каждой строкой видно примерное число слогов, чтобы строки были похожей длины и их было легко положить на музыку. Не обязательно заканчивать за один раз, и даже тот, кто никогда не писал песен, может начать здесь.</p>
+  <h2>Создать песню с помощью ИИ, не отказываясь от своих слов</h2>
+  <p>Есть инструменты, которые пишут целую песню одним нажатием, но тогда она не совсем ваша. Здесь ИИ – помощник: когда вы застряли, нажмите «Подскажи» и получите вариант строки, припева или названия. Подсказка попадает в песню, только если вы на неё нажали, и её можно изменить. Так получается песня на день рождения, свадьбу, для друга или для себя, в которой слышен тот, кто её написал.</p>
+  <h3>Карта песни: рифмы и длина строк</h3>
+  <p>Под редактором появляется карта песни. Строки, у которых последнее слово заканчивается на одни и те же две буквы, окрашиваются одним цветом, так что сразу видно, где рифма есть, а где её не хватает. Строка, в которой слогов на два и больше отличается от средней длины строк песни, помечается «Здесь будет трудно петь», и её стоит сократить или удлинить до сочинения мелодии. Подсчёт и рифмы примерные, потому что текст без огласовок.</p>
+  <h3>От слов до записанной песни</h3>
+  <p>Слова – это первый из четырёх этапов: слова, мелодия, запись и клип. Можно остановиться после слов, распечатать песню в красивом оформлении или отправить в WhatsApp, а можно идти дальше. Всё бесплатно, без регистрации и без рекламы. Песня хранится только в вашем телефоне, к ней можно вернуться и продолжить когда угодно.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Вопросы и ответы</h2>
+  <details><summary>Как начать писать песню?</summary><p>Напишите одно предложение о том, про что песня, и ответьте на несколько вопросов. Дальше инструмент поможет собрать куплеты и припев.</p></details>
+  <details><summary>Обязательны ли рифмы?</summary><p>Нет. Можно с рифмами, только в припеве или без них.</p></details>
+  <details><summary>Инструмент пишет песню за меня?</summary><p>Нет. Он предлагает, когда вы просите, а выбираете вы. Песня ваша.</p></details>
+  <details><summary>Мои строки у кого-то сохраняются?</summary><p>Песня хранится только в телефоне. Когда вы нажимаете «Подскажи», строки отправляются помощнику только для подсказки и там не сохраняются.</p></details>
+  <details><summary>Это создание песни с помощью ИИ?</summary><p>Отчасти. Песню пишете вы, а ИИ-помощник предлагает строки и рифмы, когда вы нажимаете «Подскажи». Вы сами решаете, что войдёт. После слов можно перейти к мелодии и записи на следующих этапах «Моей песни».</p></details>
+</section>
+<!--/seo-txt-->

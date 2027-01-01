@@ -1,0 +1,18 @@
+{
+ "allow_console": [
+  "INFO: Created TensorFlow Lite"
+ ],
+ "page": "/kelim/shir/charuzim/ru/",
+ "steps": [
+  {
+   "fill": "#rh-q",
+   "value": "Ana"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "Мы не нашли"
+ },
+ "inherit": false,
+ "timeout": 20
+}
