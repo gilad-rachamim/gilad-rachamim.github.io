@@ -64,9 +64,9 @@
       S.doc = doc; S.bytes = bytes; S.name = name; S.sample = sample; S.items = []; S.sel = null; S.dirty = false; S.out = null;
       $('ch-out').hidden = true; $('ch-sample').hidden = !sample; $('ch-fname').textContent = sample ? '' : name;
       root.classList.add('has-doc');
-      modesOn(true);
       return renderAll();
     }).then(function () {
+      modesOn(true);   // only now do the pages listen to clicks
       msg(sample ? '' : tr({ he: 'O arquivo está aberto. ', en: 'The file is open. ', es: 'O arquivo está aberto. ', ru: 'Файл открыт. ' }) + MODES[S.mode], sample ? '' : 'ok');
       if (!sample) { used('open', { src: how || 'file' }); }
       if (sample && !ls('chatima-seen' + SFX)) { ls('chatima-seen' + SFX, '1'); try { demo(); } catch (e) {} }

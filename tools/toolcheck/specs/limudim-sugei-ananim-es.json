@@ -1,0 +1,13 @@
+{
+ "page": "/limudim/sugei-ananim/es/",
+ "steps": [
+  {
+   "click": ".g109g-node[data-node=\"start\"] button >> nth=0"
+  }
+ ],
+ "expect": {
+  "selector": ".g109g-res[data-res=\"ci\"]:not([hidden])",
+  "contains": "Probablemente cirro (Cirro). Altitud: alta."
+ },
+ "timeout": 30
+}
