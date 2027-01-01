@@ -1,0 +1,47 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "watch_nvidia_smi_docker_pytorch_command_builder_fr",
+ "title": "Commande nvidia-smi : qui utilise votre GPU, vérifiez",
+ "description": "Commande nvidia-smi pour Docker ou PyTorch : choisissez une tâche et obtenez la bonne commande, expliquée en hébreu. Regardez la vidéo et essayez.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\">",
+ "og_title": "Vidéo : qui utilise la mémoire de votre GPU ? Vérifiez avec nvidia-smi",
+ "priority": "0.5",
+ "crumbs": [
+  [
+   "Guides vidéo",
+   "/kelim/madrichim/fr/"
+  ],
+  [
+   "Générateur de commandes GPU",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Commande nvidia-smi : obtenez la bonne commande GPU</h1>
+  <p class="sub">La vidéo montre le générateur de commandes pour les cartes NVIDIA : choisissez une tâche et obtenez une commande expliquée (en hébreu).</p>
+</header>
+<!--watch-demo:tichnut_pkudot-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Ce qui apparaît à l'écran</h2>
+  <p>La vidéo dure 28 secondes et est une démonstration entièrement muette avec sous-titres. Après le titre d'ouverture, à 4 secondes, vous voyez l'outil lui-même : choisissez ce que vous voulez faire avec votre carte NVIDIA, sans avoir à mémoriser une commande à l'avance. À partir de 10,5 secondes, il montre ce que contient l'outil, par exemple le choix de votre système, les commandes de base et quoi faire lorsque quelque chose échoue.</p>
+  <h2>Comment utiliser l'outil</h2>
+  <p>Commencez par choisir votre système : Linux, WSL, Mac ou Windows avec PowerShell, pour que la syntaxe soit correcte. Choisissez ensuite une tâche, ou tapez un mot comme memory ou docker dans la recherche. Remplissez les quelques informations requises, lisez l'explication à côté de chaque partie et touchez pour copier.</p>
+  <p>Par exemple, nvidia-smi affiche la carte, la mémoire utilisée et les processus qui tournent dessus. Dans PyTorch, la vérification torch.cuda.is_available indique si la bibliothèque détecte la carte, et nvcc --version montre quelle version de CUDA est installée pour la compilation.</p>
+  <h2>L'erreur à éviter</h2>
+  <p>Les commandes qui modifient quelque chose sur l'ordinateur, comme limiter la puissance ou arrêter un processus, sont marquées d'un signe d'avertissement. Ne les collez pas dans le terminal sans les avoir lues au préalable. Et si une commande échoue, il s'agit généralement d'une incompatibilité entre le pilote, la version de CUDA et la version de PyTorch. Dans ce cas, collez l'erreur dans l'explicateur d'erreurs du site et obtenez une explication en hébreu de ce qu'il faut vérifier.</p>
+  <h2>Trois commandes à connaître</h2>
+  <p>Pour n'obtenir que les données importantes, vous pouvez utiliser nvidia-smi avec query-gpu et format=csv, ce qui affiche une ligne par carte avec son nom, sa mémoire et son taux d'utilisation. L'ajout de -l 2 actualise l'affichage toutes les deux secondes. Et lorsqu'il y a plusieurs cartes, la variable CUDA_VISIBLE_DEVICES=1 lance le script uniquement sur la deuxième, car le comptage commence à zéro. Dans PowerShell, définissez la variable sur une ligne séparée avant de lancer la commande.</p>
+  <p>L'avantage par rapport à une copie depuis un forum est que vous comprenez ce que fait chaque option et pourquoi elle est là, si bien que la prochaine fois vous pourrez adapter la commande vous-même. C'est utile aux étudiants, aux développeurs et à toute personne à qui l'on a donné accès à un serveur GPU et qui ne se souvient plus de la syntaxe.</p>
+  <h2>Questions et réponses</h2>
+  <h3>Les commandes sont-elles sûres à copier ?</h3>
+  <p>Selon la page de l'outil, elles ont été vérifiées par rapport à la documentation de NVIDIA, Docker et PyTorch, mais les versions évoluent. Lisez attentivement tout ce qui est marqué d'un avertissement avant de l'exécuter.</p>
+  <h3>Faut-il s'inscrire ou payer ?</h3>
+  <p>Non. L'outil est gratuit, sans inscription ni publicité, et fonctionne dans le navigateur, aussi bien sur un ordinateur personnel que sur un serveur cloud.</p>
+  <h3>Comment vérifier que Docker voit la carte ?</h3>
+  <p>Lancez un conteneur nvidia/cuda avec l'option --gpus all et la commande nvidia-smi. Si un tableau apparaît, tout est correctement connecté.</p>
+  <p>Essayez maintenant : <a class="gold" href="/kelim/tichnut/pkudot/fr/">Obtenez la commande exacte pour votre carte</a>.</p>
+</section>

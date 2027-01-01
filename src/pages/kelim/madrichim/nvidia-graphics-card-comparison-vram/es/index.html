@@ -1,0 +1,48 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "es",
+ "crumb_root": "Herramientas gratis",
+ "tool": "watch_nvidia_graphics_card_comparison_vram_es",
+ "title": "Comparar tarjetas NVIDIA por VRAM: compárelas aquí",
+ "description": "Comparar tarjetas NVIDIA por VRAM: filtre por VRAM y Compute Capability y compare hasta tres tarjetas lado a lado. Mire el video y pruébelo.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\">",
+ "og_title": "Mira: Comparar tarjetas NVIDIA por VRAM y ancho de banda",
+ "priority": "0.5",
+ "crumbs": [
+  [
+   "Guías en video",
+   "/kelim/madrichim/es/"
+  ],
+  [
+   "Comparador de tarjetas",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Comparar tarjetas NVIDIA por VRAM, lado a lado</h1>
+  <p class="sub">El video muestra una tabla de tarjetas, desde la tarjeta de casa hasta el servidor en la nube.</p>
+</header>
+<!--watch-demo:tichnut_gpu-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Lo que puede comparar</h2>
+  <p>En el video de 28 segundos, a partir de los 10.5 segundos, verá cómo se revisan las especificaciones: tamaño de memoria, ancho de banda, consumo, arquitectura y Compute Capability. La página tiene 30 tarjetas: GeForce para casa, estaciones de trabajo, servidores como A100, H100, H200 y B200, y también Jetson.</p>
+  <h2>Cómo reducir la lista</h2>
+  <p>Primero elija el tipo de tarjeta, luego la VRAM mínima, por ejemplo 16 o 24 GB, y el requisito de Compute Capability. Puede ordenar por más memoria, por velocidad de memoria, por memoria por vatio o por generación más nueva. Por último, marque hasta tres modelos con una estrella y compárelos lado a lado.</p>
+  <p>Antes de visitar una tienda o pedir un presupuesto, puede imprimir la tabla o enviar la comparación.</p>
+  <h2>Qué mirar primero</h2>
+  <p>Al trabajar con modelos, la VRAM determina qué se puede cargar, y el ancho de banda afecta la velocidad de respuesta. Desde la versión 8.0 hay soporte para BF16, y desde la 8.9 también para FP8, formatos que ahorran memoria y aceleran el trabajo.</p>
+  <p>Nota: los datos provienen de las especificaciones oficiales de NVIDIA y corresponden a la versión común. Algunos modelos vienen con otra cantidad de memoria, así que antes de comprar revise el modelo exacto y no solo el nombre de la familia.</p>
+  <h2>Ejemplo de cálculo de velocidad</h2>
+  <p>La página muestra una estimación aproximada para un solo usuario: el ancho de banda dividido por el tamaño del modelo en memoria. Una RTX 4090 con unos 1,000 GB por segundo, ejecutando un modelo de 8,000 millones de parámetros en 4 bits con un tamaño de unos 5 GB, alcanza un techo de unos 200 tokens por segundo. En la práctica el resultado es menor, pero la proporción entre tarjetas se mantiene. Por eso la H100, con más de tres veces el ancho de banda, es mucho más rápida aunque ambas tengan memoria suficiente.</p>
+  <p>La comparación es útil para un estudiante que evalúa una compra, para quien arma una estación de trabajo y para un equipo que decide qué alquilar en la nube. Puede volver al ejemplo inicial en cualquier momento y probar otro filtro.</p>
+  <h2>Preguntas y respuestas</h2>
+  <h3>¿GeForce o tarjeta de servidor?</h3>
+  <p>GeForce es más económica y sirve para uso doméstico y juegos. Las tarjetas de estación de trabajo suelen traer más memoria, y las de servidor como la H100 suelen alquilarse en la nube por hora.</p>
+  <h3>¿Por qué importa el ancho de banda?</h3>
+  <p>Para escribir cada token, el modelo lee todos los pesos desde la memoria. Por eso una memoria más rápida permite un techo mayor de tokens por segundo.</p>
+  <h3>¿Necesito instalar algo?</h3>
+  <p>No. La herramienta funciona en el navegador, es gratis y no requiere registro, y además tiene una búsqueda por nombre de modelo.</p>
+  <p>Pruébelo ahora: <a class="gold" href="/kelim/tichnut/gpu/es/">Compare tarjetas NVIDIA ahora</a>.</p>
+</section>

@@ -1,0 +1,50 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "pt",
+ "crumb_root": "Ferramentas grátis",
+ "tool": "watch_sibuchiyut_pt",
+ "title": "Complexidade de algoritmo e Big-O: estime agora",
+ "description": "Estime o tempo de execução pela complexidade: escolha n, leia a tabela, identifique o Big-O no código e evite uma armadilha com listas. Teste grátis.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\">",
+ "og_title": "Assista: Quantos segundos o seu código vai levar? Pela complexidade",
+ "priority": "0.5",
+ "crumbs": [
+  [
+   "Guias em vídeo",
+   "/kelim/madrichim/pt/"
+  ],
+  [
+   "Guia de complexidade de tempo",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Estime o tempo de execução pela complexidade</h1>
+  <p class="sub">De um conceito abstrato a um tempo que você consegue imaginar</p>
+</header>
+<!--watch:hlPld3cDqbg-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Três valores que você informa</h2>
+  <p>O exemplo que abre o vídeo ilustra a diferença: com um milhão de itens, um algoritmo quadrático levará cerca de três horas, enquanto uma ordenação eficiente terminará em menos de um segundo.</p>
+  <p>Para verificar o seu próprio caso, informe o tamanho da entrada, indicado pela letra n, o tempo máximo que você tem em segundos e o número de operações que o computador realiza por segundo. Você pode escolher o último valor de acordo com a linguagem de programação.</p>
+  <h2>Como ler a tabela</h2>
+  <p>Cada linha representa uma ordem de crescimento diferente e mostra o número de operações, o tempo de execução e a maior entrada que ainda cabe no limite de tempo. O(1) é, por exemplo, acessar um vetor pelo índice, e a busca binária é logarítmica. Uma única passagem por um milhão de valores leva cerca de dez milissegundos.</p>
+  <p>Uma linha em vermelho significa que o limite foi ultrapassado. Dois laços aninhados, com um orçamento de um segundo, suportam apenas até cerca de 10.000 itens. No exemplo, a complexidade exponencial já alcança números maiores que a idade do universo.</p>
+  <h2>Identificando no seu próprio código</h2>
+  <p>Um laço simples sobre todos os itens é O(n), e um laço dentro de outro laço é O(n²). Se cada passo reduz o intervalo pela metade, é um logaritmo, e cerca de vinte passos bastam para um milhão. Uma função que chama a si mesma duas vezes em cada nível cresce como 2 elevado a n.</p>
+  <p>A armadilha que vale conhecer: um único laço com uma verificação dentro dele para saber se um valor está em uma lista. A própria verificação percorre a lista, então o resultado é quadrático. Converter a lista em um conjunto reduz a verificação para tempo constante, em média.</p>
+  <p>Mais abaixo na página há tabelas de estruturas de dados e algoritmos de ordenação, e um botão para imprimir um resumo antes de uma prova ou entrevista. Considere os números como uma estimativa aproximada, já que não foram medidos no seu hardware.</p>
+  <p>As tabelas mais abaixo na página também valem o seu tempo. A tabela de estruturas de dados compara o custo de quatro operações (acesso, busca, inserção e remoção), para que você perceba que uma estrutura que se destaca em uma não é necessariamente boa nas outras. Um vetor oferece acesso rápido, mas busca mais lenta; uma tabela hash busca rapidamente em média; e uma árvore balanceada mantém todas as operações logarítmicas. Uma tabela separada é dedicada aos algoritmos de ordenação. Para um estudante que se prepara para uma prova, é um lugar para revisar a matéria; e para um programador cujo código trava com entradas grandes, é uma forma de entender se o problema está no próprio algoritmo. Nesse caso, primeiro verifique qual operação se repete dentro do laço e só então pense em um computador mais potente.</p>
+  <h2>Perguntas e respostas</h2>
+  <h3>Os tempos da tabela são precisos para o meu computador?</h3>
+  <p>Não. Eles dão uma ordem de grandeza com base no número de operações por segundo que você escolheu, e não são o resultado de um teste no seu computador.</p>
+  <h3>O que significa uma linha vermelha?</h3>
+  <p>Que, com o tamanho da entrada que você informou, essa complexidade ultrapassa o limite de tempo definido por você.</p>
+  <h3>Por que verificar uma lista dentro de um laço é um problema?</h3>
+  <p>Porque cada verificação percorre a própria lista. Junto com o laço externo, isso resulta em O(n²), e um conjunto resolve o problema, em média.</p>
+  <h3>Quanto tempo leva para assistir?</h3>
+  <p>Dois minutos e 47 segundos, incluindo a identificação da complexidade a partir do código.</p>
+  <p>Seus números, a resposta aqui: <a class="gold" href="/kelim/tichnut/sibuchiyut/pt/">Calculadora de complexidade de tempo</a>.</p>
+</section>

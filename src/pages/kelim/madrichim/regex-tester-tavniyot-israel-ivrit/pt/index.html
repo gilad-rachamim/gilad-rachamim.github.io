@@ -1,0 +1,52 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "pt",
+ "crumb_root": "Ferramentas grátis",
+ "tool": "watch_regex_tester_tavniyot_israel_ivrit_pt",
+ "title": "Como testar uma regex online: experimente grátis",
+ "description": "Como testar uma regex? Escreva um padrão ou escolha um predefinido, veja as correspondências no seu texto e copie o código. Experimente grátis.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\">",
+ "og_title": "Assista: Teste uma regex e encontre números de telefone e hebraico",
+ "priority": "0.5",
+ "crumbs": [
+  [
+   "Guias em vídeo",
+   "/kelim/madrichim/pt/"
+  ],
+  [
+   "Testador de regex",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Como testar uma regex e ver o que ela encontra</h1>
+  <p class="sub">O vídeo mostra um padrão e as correspondências destacadas em cores no texto.</p>
+</header>
+<!--watch-demo:tichnut_regex-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">O que você vê na demonstração</h2>
+  <p>O vídeo mostra o testador de regex em hebraico: você escreve um padrão e vê imediatamente o que ele encontra, com uma cor para cada correspondência. Há padrões prontos para Israel: celular, e-mail, data e palavras em hebraico. Escolha um, veja como ele é construído e altere conforme necessário.</p>
+  <h2>Grupos, flags e substituição</h2>
+  <p>Para cada correspondência, os grupos entre parênteses são mostrados. A flag g encontra todas as correspondências, i ignora maiúsculas e minúsculas, m se aplica a cada linha, s permite que o ponto corresponda a uma quebra de linha, e u é para Unicode.</p>
+  <p>Marque "Substituir também", digite o texto de substituição com $1 e $2 para os grupos, e veja o resultado. No final, você pode copiar tudo como código JavaScript, pronto para colar.</p>
+  <h2>A armadilha do hebraico</h2>
+  <p>A abreviação para uma letra ou dígito em inglês não encontra uma palavra em hebraico, e o limite de palavra também funciona pior. Para letras hebraicas, use um intervalo de alef a tav dentro de colchetes. Este é um erro comum ao copiar um padrão escrito para o inglês.</p>
+  <p>Vale lembrar também: o sinal de mais significa uma ou mais vezes, o asterisco zero ou mais vezes, e o ponto de interrogação torna uma parte opcional.</p>
+  <h2>Diferenças entre linguagens e exemplos para testar</h2>
+  <p>O teste roda no motor JavaScript. A maioria dos padrões é idêntica em Python e C++, com pequenas diferenças, por exemplo em grupos nomeados. Tudo roda no seu navegador, então você pode até testar textos com informações pessoais.</p>
+  <p>Para um celular israelense, comece com o prefixo 05, seguido de um dígito, um hífen opcional e mais sete dígitos; para um CEP, verifique sete dígitos seguidos. Os padrões prontos poupam você de escrever do zero, e você pode ajustá-los conforme precisar, por exemplo para aceitar um espaço.</p>
+  <p>É uma boa ideia colar na caixa tanto exemplos que devem ser encontrados quanto os que não devem, e verificar se o padrão pega apenas o que você quer. O botão para voltar ao exemplo ajuda você a recomeçar depois de experimentar. Isso é útil para quem testa formulários, procura em um documento ou substitui textos em massa.</p>
+  <p>Quando o padrão funcionar no teste, copie-o para o seu código e teste de novo no ambiente onde ele será executado.</p>
+  <h2>Perguntas e respostas</h2>
+  <h3>Afinal, o que é Regex?</h3>
+  <p>Um padrão que descreve o texto que você procura, usado para pesquisar, validar formulários e substituir.</p>
+  <h3>Há mais ferramentas para programadores?</h3>
+  <p>Sim, um formatador de JSON e um conversor de Base64 estão linkados na página.</p>
+  <h3>Preciso me cadastrar?</h3>
+  <p>Não. É grátis, sem cadastro e sem anúncios.</p>
+  <h3>Por que o padrão não encontra nada?</h3>
+  <p>Verifique se as flags estão corretas, se não há espaço extra e se as letras hebraicas estão cobertas pelo próprio intervalo, e não pela abreviação que serve para o inglês.</p>
+  <p>Experimente agora: <a class="gold" href="/kelim/tichnut/regex/pt/">Teste sua expressão</a>.</p>
+</section>

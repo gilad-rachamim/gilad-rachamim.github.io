@@ -1,0 +1,47 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "pt",
+ "crumb_root": "Ferramentas grátis",
+ "tool": "watch_tokenim_leshniya_mehirut_model_safa_pt",
+ "title": "Tokens por segundo de uma placa de vídeo. Teste grátis",
+ "description": "Tokens por segundo de uma placa de vídeo para modelos de linguagem: escolha o modelo, a precisão e a placa. Assista ao vídeo e experimente de graça.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\">",
+ "og_title": "Assista: como estimar os tokens por segundo de uma placa de vídeo",
+ "priority": "0.5",
+ "crumbs": [
+  [
+   "Guias em vídeo",
+   "/kelim/madrichim/pt/"
+  ],
+  [
+   "Tokens por segundo",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Calculadora de velocidade de LLM para placas NVIDIA</h1>
+  <p class="sub">O vídeo mostra a escolha de um modelo e de uma placa, e os tempos de resposta estimados</p>
+</header>
+<!--watch-demo:tichnut_mehirut-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">O que entra e o que sai</h2>
+  <p>Escolha um modelo, a precisão (FP16, 8 bits ou 4 bits), uma placa NVIDIA e a quantidade de placas, depois acrescente o tamanho da pergunta, o tamanho da resposta e o número de usuários simultâneos. O vídeo de 28 segundos mostra o resultado: tokens por segundo, tempo até a primeira palavra e tempo da resposta completa. Na parte de baixo, há uma comparação do mesmo modelo em outras placas.</p>
+  <h2>Dois estágios, dois gargalos</h2>
+  <p>Primeiro, o modelo lê a pergunta e o contexto, o que depende principalmente da potência de computação. Depois, ele escreve token após token, o que depende principalmente da largura de banda da memória. Quando várias pessoas perguntam ao mesmo tempo, a vazão total aumenta, mas cada uma recebe as respostas um pouco mais devagar e precisa de memória própria.</p>
+  <h2>Um exemplo prático</h2>
+  <p>Um modelo de 8 bilhões de parâmetros em 4 bits ocupa cerca de 4,5 GB. Em uma RTX 4090, com largura de banda de cerca de 1.000 GB por segundo, o teto é de cerca de 220 tokens por segundo, e, na prática, cerca de 150 para um único usuário. Trata-se apenas de uma estimativa, e o resultado também depende do software.</p>
+  <h2>Antes de comprar ou alugar uma placa</h2>
+  <p>A calculadora é especialmente útil quando você está escolhendo entre placas. Informe o modelo e o tamanho de contexto que você realmente precisa, e veja a tabela de comparação no final. Assim você consegue ver se uma placa mais barata basta para o seu uso ou se você precisa de várias placas.</p>
+  <p>Atenção à precisão: o mesmo modelo em FP16 ocupa cerca de 16 GB em vez de 4,5 em 4 bits, por isso escreve cerca de três vezes e meia mais devagar. O cálculo considera que 70% da largura de banda é utilizada. Em softwares que usam decodificação especulativa, o resultado pode ser mais rápido. Para verificar se o modelo cabe na memória, a página traz um link para uma calculadora de VRAM.</p>
+  <p>Os resultados são uma estimativa para planejamento, então vale conferi-los com uma medição assim que você instalar o modelo. Se o número ficar próximo do seu limite de conforto, experimente uma precisão menor ou outra placa e compare.</p>
+  <h2>Perguntas e respostas</h2>
+  <h3>Qual velocidade é confortável?</h3>
+  <p>Segundo a página, mais de 20 tokens por segundo tem a sensação de leitura normal.</p>
+  <h3>Quanto vale um token em hebraico?</h3>
+  <p>Cerca de meia palavra. Em inglês, cerca de três quartos de palavra.</p>
+  <h3>Como começo de novo?</h3>
+  <p>Toque em "Voltar ao exemplo" e os campos voltam aos valores iniciais. Você também pode enviar o resultado.</p>
+  <p>Experimente agora: <a class="gold" href="/kelim/tichnut/mehirut/pt/">Calcular a velocidade do modelo</a>.</p>
+</section>

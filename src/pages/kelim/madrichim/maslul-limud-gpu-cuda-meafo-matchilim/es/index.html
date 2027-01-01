@@ -1,0 +1,52 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "es",
+ "crumb_root": "Herramientas gratis",
+ "tool": "watch_maslul_limud_gpu_cuda_meafo_matchilim_es",
+ "title": "Cómo empezar a aprender GPU y CUDA: siga estos pasos",
+ "description": "Cómo empezar a aprender GPU y CUDA: revise su tarjeta, instale PyTorch y ejecute su primer modelo de lenguaje. Gratis y sin anuncios. Vea el video.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\">",
+ "og_title": "Vea: Empiece a aprender GPU y CUDA en hebreo",
+ "priority": "0.5",
+ "crumbs": [
+  [
+   "Guías en video",
+   "/kelim/madrichim/es/"
+  ],
+  [
+   "Camino de aprendizaje de GPU y CUDA",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Cómo empezar a aprender GPU y CUDA paso a paso</h1>
+  <p class="sub">El video muestra dos caminos de aprendizaje cortos en hebreo y sus primeros pasos.</p>
+</header>
+<!--watch-demo:tichnut_maslul-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Dos caminos, según quién aprende</h2>
+  <p>El video es breve, de 28 segundos. Alrededor del segundo 4 se ve la página con dos caminos: uno para quienes quieren ejecutar IA en una tarjeta NVIDIA, y otro para estudiantes de ingeniería en computación que aprenden programación paralela y arquitectura.</p>
+  <p>Cada paso tiene un solo concepto, un pequeño ejercicio y una herramienta que ayuda. No hace falta conocimiento previo de GPU, pero sí una computadora con una tarjeta NVIDIA o una cuenta en la nube, y Python básico.</p>
+  <p>El video también muestra, desde el segundo 10 aproximadamente, un resumen de lo que incluye: conocer su tarjeta, instalar un PyTorch que la reconozca, ejecutar un primer modelo de lenguaje y entender por qué es rápido o lento. Puede marcar un paso como hecho y pasar al siguiente.</p>
+  <h2>El orden de los pasos en el camino de IA</h2>
+  <p>1. Conozca su tarjeta: qué tarjeta es, cuánta memoria tiene y qué controlador usa. El comando nvidia-smi muestra los detalles.</p>
+  <p>2. Instale un PyTorch que reconozca la tarjeta.</p>
+  <p>3. Ejecute un primer modelo de lenguaje con Ollama: un solo comando, y el modelo corre en su propia computadora, sin internet y sin costo.</p>
+  <p>4. Entienda por qué es rápido o lento: para escribir cada palabra, la tarjeta lee todo el modelo desde la memoria, así que la velocidad de la memoria importa más que la potencia de cálculo. Más adelante también hay un pequeño entrenamiento con LoRA.</p>
+  <p>Cada paso enlaza a una herramienta que le corresponde: un generador de comandos y comparación de tarjetas, el comando de instalación correcto, una calculadora de VRAM y la configuración de ejecución. En el pequeño paso de entrenamiento con LoRA, toma un modelo existente y le enseña un estilo, tema o formato, sin entrenar desde cero.</p>
+  <h2>El error que conviene conocer de antemano</h2>
+  <p>El error más común es instalar PyTorch sin CUDA. Todo funciona, pero lento, en la CPU, sin que usted lo note. Por eso, después de instalar, verifique que la respuesta sea True y que aparezca el nombre de la tarjeta.</p>
+  <p>En la ruta de ingeniería aprende sobre grid, bloque e hilo (thread), y sobre un warp de 32 hilos que ejecutan juntos la misma instrucción. En el ejercicio de suma de vectores, no olvide la verificación de que i sea menor que n.</p>
+  <h2>Preguntas y respuestas</h2>
+  <h3>¿Para quién es la ruta de ingeniería?</h3>
+  <p>Para cursos como programación paralela, arquitectura de computadoras y sistemas de cómputo. Necesita C básico, una tarjeta NVIDIA y el CUDA Toolkit, o Google Colab con GPU.</p>
+  <h3>¿Qué es la VRAM y por qué importa?</h3>
+  <p>Es la memoria de la propia tarjeta, y determina qué modelo cabe en ella. El primer paso explica cómo comprobar cuánta tiene.</p>
+  <h3>¿Qué es la cuantización?</h3>
+  <p>Consiste en guardar cada número del modelo con menos bits, 8 o 4 en lugar de 16. El modelo se vuelve de 2 a 4 veces más pequeño y cabe en una tarjeta más pequeña.</p>
+  <h3>¿Por qué importa la velocidad de la memoria?</h3>
+  <p>Porque para escribir cada palabra, la tarjeta lee todo el modelo desde la memoria, así que el ancho de banda afecta mucho la velocidad.</p>
+  <p>Pruébelo ahora: <a class="gold" href="/kelim/tichnut/maslul/es/">Elija una ruta y comience a aprender</a>.</p>
+</section>

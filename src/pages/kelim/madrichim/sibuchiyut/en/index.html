@@ -1,0 +1,50 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "watch_sibuchiyut_en",
+ "title": "Estimate Code Run Time by Complexity: Try It",
+ "description": "Estimate code run time for programming students: pick n and a time limit, read the complexity table and spot Big-O in code. Watch the video and try free.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\">",
+ "og_title": "Watch: How many seconds will your code run? By complexity",
+ "priority": "0.5",
+ "crumbs": [
+  [
+   "Video guides",
+   "/kelim/madrichim/en/"
+  ],
+  [
+   "Time complexity guide",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Estimate Code Run Time from Its Complexity</h1>
+  <p class="sub">From an abstract concept to a time you can picture</p>
+</header>
+<!--watch:hlPld3cDqbg-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Three values you enter</h2>
+  <p>The example that opens the video illustrates the gap: on a million items, a quadratic algorithm will run for about three hours, while an efficient sort will finish in less than a second.</p>
+  <p>To check your own case, set the input size, marked by the letter n, the maximum time you have in seconds, and the number of operations the computer performs per second. You can choose the last value by programming language.</p>
+  <h2>How to read the table</h2>
+  <p>Each row represents a different order of growth and shows the number of operations, the running time and the largest input that still fits within the budget. O(1) is, for example, fetching from an array by index, and binary search is logarithmic. A single pass over a million values takes about ten milliseconds.</p>
+  <p>A row colored red has exceeded the limit. Two nested loops, with a budget of one second, manage only up to about 10,000 items. In the example, exponential complexity already reaches numbers larger than the age of the universe.</p>
+  <h2>Spotting it in your own code</h2>
+  <p>A simple loop over all the items is O(n), and a loop inside a loop is O(n²). If each step cuts the range in half, it's a logarithm, and about twenty steps are enough for a million. A function that calls itself twice at every level grows like 2 to the power of n.</p>
+  <p>The trap worth knowing: a single loop with a check inside it for whether a value is in a list. The check itself scans the list, so the result is quadratic. Converting the list to a set brings the check down to constant time on average.</p>
+  <p>Further down the page there are tables of data structures and sorting algorithms, and a button to print a summary before an exam or interview. Treat the numbers as a rough estimate, since they weren't measured on your hardware.</p>
+  <p>The tables further down the page are also worth your time. The data structure table compares the cost of four operations (access, search, insertion and deletion), so you can see that a structure that excels at one isn't necessarily good at the others. An array gives fast access but slower search, a hash table searches quickly on average, and a balanced tree keeps all operations logarithmic. A separate table is devoted to sorting algorithms. For a student preparing for an exam, it's one place to review the material, and for a programmer whose code gets stuck on large input, it's a way to understand whether the problem is the algorithm itself. In that case, first check which operation repeats inside the loop, and only then think about a more powerful computer.</p>
+  <h2>Questions and answers</h2>
+  <h3>Are the times in the table accurate for my computer?</h3>
+  <p>No. They give an order of magnitude based on the number of operations per second you chose, and aren't the result of a test on your computer.</p>
+  <h3>What does a red row mean?</h3>
+  <p>That with the input size you entered, this complexity exceeds the time limit you set.</p>
+  <h3>Why is checking a list inside a loop a problem?</h3>
+  <p>Because each check goes through the list itself. Together with the outer loop that's O(n²), and a set solves this on average.</p>
+  <h3>How long does it take to watch?</h3>
+  <p>Two minutes and 47 seconds, including identifying complexity from code.</p>
+  <p>Your numbers, the answer here: <a class="gold" href="/kelim/tichnut/sibuchiyut/en/">Time complexity calculator</a>.</p>
+</section>
