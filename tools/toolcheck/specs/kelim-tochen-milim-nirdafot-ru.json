@@ -1,0 +1,24 @@
+{
+ "page": "/kelim/tochen/milim-nirdafot/ru/",
+ "steps": [
+  {
+   "fill": "#sy-q",
+   "value": "שמחה"
+  }
+ ],
+ "expect": {
+  "selector": "[data-count]",
+  "contains": "Найдено"
+ },
+ "inherit": false,
+ "heavy": [
+  {
+   "block": "*/assets/gal26-syn.json",
+   "error": {
+    "selector": "[data-count]",
+    "matches_ru": "Не удалось"
+   },
+   "within": 60
+  }
+ ]
+}
