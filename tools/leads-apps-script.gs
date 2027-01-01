@@ -3377,6 +3377,110 @@ function askedAtSignup_(r, now) {
     t instanceof Date && now - t < 30 * 864e5 && Utilities.formatDate(t, CFG.TZ, 'yyyy-MM-dd') >= (own ? '2026-12-07' : '2026-12-06');
 }
 // תשובה ראשונה מכל כתובת שהתבקשה לענות ב-30 הימים האחרונים ועוד לא טופלה
+// ---------- מייל שנה אזרחית למקבלי המתנות (1.1.2027, גילעד: "תשלח ככה", "לכולם, עכשיו") ----------
+var NY27_SUBJECT = 'מתנה לשנה החדשה?';
+var NY27_TAG = 'ny27';
+var NY27_GIFTS = {
+  'claude': ['12 בקשות מוכנות ל-Claude', '/claude-kvutza/'], 'kelim': ['10 הכלים השימושיים', '/matana/kelim/asara/'],
+  'parasha': ['ערכת שולחן השבת', '/matana/parasha/'], 'sheelot': ['30 שאלות לפגישה ראשונה', '/kelim/matanot/30-sheelot/'],
+  'madrich': ['מדריך ההכנה לברית', '/mohel/madrich/'], 'mohel-kurs': ['מפת הדרך למוהל', '/assets/mohel-mapat-derech.pdf'],
+  'orchei-din': ['המתנות לעורכי דין', '/kelim/mah-magia-leoved-sheputar/'], 'roe': ['המתנות לרואי חשבון', '/kelim/mismachim-leroe-cheshbon/'],
+  'esek': ['המתנות לבעלי עסקים', '/esek/'], 'sipur': ['חוברת סיפור הפרשה והצביעה', '']
+};
+function ny27Slug_(src) {
+  src = String(src || '');
+  if (src === 'עמוד המדריך') return 'madrich';
+  if (src.indexOf('30 שאלות') > -1) return 'sheelot';
+  var s = isGift_(src) ? giftSlug_(src) : '';
+  return NY27_GIFTS.hasOwnProperty(s) ? s : '';
+}
+function ny27Mail_(name, slug) {
+  var g = NY27_GIFTS[slug], path = slug === 'sipur' ? sipurWeek_().pdf.replace(CFG.SITE, '') : g[1], url = CFG.SITE + path;
+  var first = heName_(firstPlain_(name));
+  var text = 'היי' + (first ? ' ' + first : '') + ',\nקיבלתם ממני מתנה: ' + g[0] + '. הנה היא שוב:\n' + url + '\n\n' +
+    'רוצים עוד מתנה לכבוד השנה האזרחית החדשה? השיבו למייל במילה "מתנה".\n' +
+    'בתשובה אתם מאשרים לקבל ממני במייל עוד כלים והפתעות חינמיים והצעות מדי פעם.\n\nגילעד רחמים\nלא רוצים? השיבו "הסר".';
+  var html = '<div dir="rtl" style="text-align:right">' + esc(text).replace(url, '<a href="' + url + '">' + url + '</a>').replace(/\n/g, '<br>') + '</div>';
+  return { subject: (first ? first + ', ' : '') + NY27_SUBJECT, body: text, htmlBody: html, name: 'גילעד רחמים – מיזם הכלים', replyTo: SENDER_FROM };
+}
+// כתובת אחת לכל אדם; המתנה האחרונה שלו
+function ny27List_(data) {
+  var blocked = removedEmails_(data), by = {}, order = [];
+  for (var i = 1; i < data.length; i++) {
+    var r = data[i], raw = noHidden_(String(r[C['מייל']] || '')).trim(), em = raw.toLowerCase(), note = String(r[C['הערות']] || '');
+    if (!em) continue;
+    var o = by[em] || (by[em] = { em: em, to: raw, slug: '', name: '', row: 0, skip: false });
+    if (blocked[em] || r[C['הסכמה לדיוור']] === 'הוסר' || r[C['סטטוס']] === 'לא רלוונטי' || /כתובת לא קיימת|מייל חזר/.test(note) || note.indexOf(NY27_TAG) > -1) o.skip = true;
+    var s = ny27Slug_(r[C['מקור']]);
+    if (!s) continue;
+    if (!o.row) order.push(o);
+    o.slug = s; o.row = i + 1;
+    if (firstPlain_(r[C['שם']])) o.name = r[C['שם']];
+  }
+  return order.filter(function (o) {
+    return !o.skip && /^[^@\s,;<>]+@[a-z0-9-]+(\.[a-z0-9-]+)+$/.test(o.em) && !/@(gamil|gmial|gmai|walls)\.|\.con$/.test(o.em) && !/hakelim|^gilad/.test(o.em) && o.em !== String(CFG.OWNER_EMAIL).toLowerCase();
+  });
+}
+function ny27Data_() { return sheet(SpreadsheetApp.getActive(), CFG.SHEET_LEADS, COLS).getDataRange().getValues(); }
+function ny27Dry() {
+  var list = ny27List_(ny27Data_()), by = {};
+  list.forEach(function (o) { by[o.slug] = (by[o.slug] || 0) + 1; });
+  log('dry ny27: ' + list.length + ' ' + JSON.stringify(by));
+  return list.length;
+}
+function ny27Test() {
+  var m = ny27Mail_('גילעד', 'claude'); m.to = CFG.OWNER_EMAIL;
+  sesSend_(m); sesCount_(); log('ny27Test: נשלח אליך');
+}
+function ny27Send() {
+  var start = Date.now(), n = 0, fail = 0, more = false;
+  dropTriggers_('ny27Send');
+  if (isShabbatOrHoliday(new Date()) || !sesOn_()) { log('ny27: לא עכשיו'); return 0; }
+  var lock = LockService.getScriptLock();
+  if (!lock.tryLock(1000)) { ScriptApp.newTrigger('ny27Send').timeBased().after(2 * 60 * 1000).create(); log('ny27: ריצה אחרת פעילה'); return 0; }
+  var sh = sheet(SpreadsheetApp.getActive(), CFG.SHEET_LEADS, COLS), list = ny27List_(sh.getDataRange().getValues());
+  // טריגר המשך נקבע מראש: אם הריצה נקטעת, השליחה ממשיכה (מי שסומן לא מקבל שוב)
+  ScriptApp.newTrigger('ny27Send').timeBased().after(8 * 60 * 1000).create();
+  for (var i = 0; i < list.length; i++) {
+    if (Date.now() - start > 270000) { more = true; break; }
+    var o = list[i], cell = sh.getRange(o.row, C['הערות'] + 1), old = String(cell.getValue() || '');
+    try {
+      var m = ny27Mail_(o.name, o.slug); m.to = o.to;
+      cell.setValue(addNote_(old, NY27_TAG));   // מסמנים לפני השליחה: עדיף לפספס אחד מאשר לשלוח פעמיים
+      sesSend_(m);
+      sesCount_();
+      n++; fail = 0;
+    } catch (err) {
+      log('ny27, שורה ' + o.row + ': ' + err);
+      var limit = err.sesCode === 429 || /quota|per day|daily|throttl|rate exceed|TooMany|LimitExceeded/i.test(String(err));
+      if (limit) { cell.setValue(old); more = true; break; }
+      if (++fail >= 8) { log('ny27: נעצר אחרי 8 כשלים'); dropTriggers_('ny27Send'); return n; }
+    }
+  }
+  dropTriggers_('ny27Send');
+  if (more) ScriptApp.newTrigger('ny27Send').timeBased().after(60 * 1000).create();
+  log('ny27: ' + n + ' מתוך ' + list.length + (more ? ' (ממשיך)' : ' (סיום)'));
+  return n;
+}
+// תשובה למייל הזה: "הסר" מסיר; "מתנה" / "כן" רושם הסכמה לדיוור. את המתנה השנייה שולח warmReplies_
+function ny27Reply_(addr, msg, data, sh, blocked) {
+  if (warmHeader_(msg, 'Subject').indexOf(NY27_SUBJECT) < 0) return;
+  var t = warmNewText_(warmText_(msg.payload));
+  var stop = t.split(/\s+/).length <= 8 && /(^|\s)(הסר|הסרה|להסיר|תסירו|תסיר|stop|unsubscribe)([\s.,!?"]|$)/i.test(t);
+  var yes = !stop && !/(^|\s)(לא|אין צורך)(\s|[.,!]|$)/.test(t) && /מתנה|(^|\s)(כן|אשמח|רוצה|רוצים|מעוניין|מעוניינת)(\s|[.,!]|$)/.test(t);
+  if (!stop && (!yes || blocked[addr])) return;
+  for (var i = 1; i < data.length; i++) {
+    if (String(data[i][C['מייל']]).trim().toLowerCase() !== addr) continue;
+    var cur = String(data[i][C['הסכמה לדיוור']]);
+    if (stop) { if (cur !== 'הוסר') unsubscribe_(String(data[i][C['טוקן']])); data[i][C['הסכמה לדיוור']] = 'הוסר'; }
+    else if (cur.indexOf('כן') !== 0 && cur !== 'הוסר') {
+      sh.getRange(i + 1, C['הסכמה לדיוור'] + 1).setValue('כן');
+      data[i][C['הסכמה לדיוור']] = 'כן';
+      var c = sh.getRange(i + 1, C['הערות'] + 1);
+      c.setValue(addNote_(String(c.getValue() || ''), 'אישר דיוור בתשובה ' + today_()));
+    }
+  }
+}
 function warmReplies_(dryRun) {
   var now = new Date();
   if (!(warmOn_() || bridgeOn_()) || typeof Gmail === 'undefined' || (!dryRun && isShabbatOrHoliday(now))) return [];
@@ -3392,6 +3496,7 @@ function warmReplies_(dryRun) {
       // גשר בכל מייל (6.12.2026): כל מי שהסכים לדיוור וקיבל מייל ב-30 הימים האחרונים יכול לענות, גם בלי הערה
       else if (bridgeOn_() && !blocked[em] && !open[em] && data[i][C['הסכמה לדיוור']] === 'כן' && data[i][C['נשלח לאחרונה']] instanceof Date && now - data[i][C['נשלח לאחרונה']] < 30 * 864e5) open[em] = i + 1;
       else if (bridgeOn_() && !blocked[em] && !open[em] && askedAtSignup_(data[i], now)) open[em] = i + 1;
+      else if (bridgeOn_() && !blocked[em] && !open[em] && note.indexOf(NY27_TAG) > -1) open[em] = i + 1;
     }
     if (!Object.keys(open).some(function (a) { return !done[a]; })) return [];
     var list = Gmail.Users.Messages.list('me', { q: 'to:' + SENDER_FROM + ' -from:' + SENDER_FROM + ' newer_than:30d', maxResults: 200 });
@@ -3400,6 +3505,7 @@ function warmReplies_(dryRun) {
       if (SERIES_START && elapsed_() > SEND_STOP_MS) break;
       var msg = Gmail.Users.Messages.get('me', msgs[k].id, { format: 'full' });
       var from = warmHeader_(msg, 'From'), addr = ((from.match(/<([^>]+)>/) || [])[1] || from).trim().toLowerCase();
+      if (!dryRun) ny27Reply_(addr, msg, data, sh, blocked);
       if (!open.hasOwnProperty(addr) || done[addr]) continue;
       var auto = warmHeader_(msg, 'Auto-Submitted');
       if ((auto && auto.toLowerCase() !== 'no') || warmHeader_(msg, 'X-Autoreply') || warmHeader_(msg, 'X-Autorespond')) continue;
