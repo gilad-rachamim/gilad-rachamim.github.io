@@ -3411,6 +3411,7 @@ function ny27List_(data) {
     if (!em) continue;
     var o = by[em] || (by[em] = { em: em, to: raw, slug: '', name: '', row: 0, skip: false });
     if (blocked[em] || r[C['הסכמה לדיוור']] === 'הוסר' || r[C['סטטוס']] === 'לא רלוונטי' || /כתובת לא קיימת|מייל חזר/.test(note) || note.indexOf(NY27_TAG) > -1) o.skip = true;
+    if (String(r[C['הסכמה לדיוור']]).indexOf('כן') === 0) o.skip = true;   // רק מי שלא אישר דיוור (גילעד, 1.1.2027)
     var s = ny27Slug_(r[C['מקור']]);
     if (!s) continue;
     if (!o.row) order.push(o);
