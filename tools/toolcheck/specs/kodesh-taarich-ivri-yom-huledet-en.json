@@ -1,0 +1,17 @@
+{
+ "page": "/kodesh/taarich-ivri/yom-huledet/en/",
+ "steps": [
+  {
+   "fill": "#g72-date",
+   "value": "2026-03-15"
+  },
+  {
+   "click": "body > main:nth-child(7) > section:nth-child(2) > div:nth-child(1) > div:nth-child(4) > button:nth-child(1)"
+  }
+ ],
+ "expect": {
+  "selector": "body > main:nth-child(7) > section:nth-child(2) > div:nth-child(1) > p:nth-child(5)",
+  "contains": "You were born on 26 of אדר TavShinPeand th״e"
+ },
+ "inherit": false
+}

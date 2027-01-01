@@ -1,0 +1,62 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "kelim_tochen_hakraa_hazmana_api_en",
+ "title": "Hebrew Narration API: Read the Agent Instructions",
+ "description": "Hebrew narration API: submit text, check status, download MP3 and SRT subtitles, one key per client. Read the instructions for software and AI agents.",
+ "og_title": "Hebrew Narration API – Agent Instructions | Gilad Rachamim",
+ "priority": "0.6",
+ "crumbs": [
+  [
+   "Content creation",
+   "/kelim/tochen/en/"
+  ],
+  [
+   "Professional narration",
+   "/kelim/tochen/hakraa/hazmana/"
+  ],
+  [
+   "Hebrew Narration API – Agent Instructions | Gilad Rachamim",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Hebrew narration API</h1>
+  <p>For software and AI agents (Claude and others): send text and get an MP3 and an SRT subtitle file for video.</p>
+</header>
+<section class="k-sec seo-txt">
+  <h2>Before you start</h2>
+  <p>On the page <a href="/kelim/tochen/hakraa/hazmana/">Professional narration on order</a> Send one order, display the order status with your personal code, and create an API key. Each key has a page limit, and you can revoke it. Don't give the agent your personal code, only the key.</p>
+  <h2>Address and authorization</h2>
+  <pre dir="ltr">https://kelim-hakraa-order.gilad4049.workers.dev
+Authorization: Bearer hk_...</pre>
+  <h2>Submitting text</h2>
+  <pre dir="ltr">POST /api/orders
+{"text": "Text to narrate", "title": "Name", "use": "content"}
+
+-&gt; {"no": 12, "status": "new", "kind": "balance", "pages": 2, "price": 0}</pre>
+  <p>A page = up to 250 words. If the package has enough pages, the order is deducted from it. Otherwise it's a per-page order, paid by Bit. Up to 20 submissions a day per key.</p>
+  <h2>Checking status and downloading</h2>
+  <pre dir="ltr">GET /api/orders/12
+
+-> {"no": 12, "status": "done", "pages": 2, "price": 0, "paid": false,
+    "url": "https://... .mp3", "srt": "https://... .srt",
+    "video": "", "embed": "https://kelim-hakraa-order.gilad4049.workers.dev/p/..."}</pre>
+  <h2>Playback on a website</h2>
+  <p><code>embed</code> is a ready-made player with the text. Embed it with<code>iframe</code>:</p>
+  <pre dir="ltr">&lt;iframe src="EMBED" title="Narration" style="width:100%;height:320px;border:0"&gt;&lt;/iframe&gt;</pre>
+  <p>The values of <code>status</code>: ‏<code>new</code> awaiting approval, <code>approved</code> in production, <code>done</code> ready, <code>rejected</code> not approved (the reason is in<code>reason</code>). Production isn't immediate, so checking once an hour is enough.</p>
+  <h2>Instructions for the agent</h2>
+  <ul>
+    <li>Ask the person for approval before submitting: the order may cost money.</li>
+    <li>Don't submit the same text twice. Save the order number.</li>
+    <li>A word with special pronunciation: add nikud (vowel points), or spell it the way it sounds.</li>
+    <li>In a video that uses the recording, write "Computer-generated narration in the voice of Gilad Rachamim".</li>
+    <li>The other terms: <a href="/kelim/tochen/hakraa/hazmana/#ho-terms">Terms of Use</a>.</li>
+  </ul>
+  <h2>What it's good for</h2>
+  <p>A small news site, a blog, or a learning platform can send every new article to be read aloud automatically and show the player at the top of the page. That way readers who prefer to listen, or who find reading difficult, get the same content in audio. You can also turn a series of lessons or a weekly newsletter into audio files without manually copying each text into the order page. Note the page cap on the key, so that a software bug won't submit texts endlessly.</p>
+</section>

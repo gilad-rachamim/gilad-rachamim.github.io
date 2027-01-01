@@ -1,0 +1,17 @@
+{
+ "page": "/kodesh/brachot/tu-bishvat/pt/",
+ "steps": [
+  {
+   "select": "#g88-new",
+   "value": "זית"
+  },
+  {
+   "click": "body > main:nth-child(7) > section:nth-child(5) > div:nth-child(9) > button:nth-child(2)"
+  }
+ ],
+ "expect": {
+  "selector": "body > main:nth-child(7) > section:nth-child(2) > div:nth-child(1) > div:nth-child(1) > div:nth-child(5)",
+  "contains": "Quando você chegar a זית pela primeira vez neste ano, acresc"
+ },
+ "inherit": false
+}

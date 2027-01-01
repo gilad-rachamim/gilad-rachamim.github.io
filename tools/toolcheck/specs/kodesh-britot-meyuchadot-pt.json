@@ -1,0 +1,30 @@
+{
+ "page": "/kodesh/britot-meyuchadot/pt/",
+ "steps": [
+  {
+   "fill": "#bm-birth",
+   "value": "2026-03-15"
+  },
+  {
+   "select": "#bm-when",
+   "value": "night"
+  },
+  {
+   "select": "#bm-year",
+   "value": "5787"
+  },
+  {
+   "select": "#bm-il",
+   "value": "0"
+  },
+  {
+   "select": "#bm-city",
+   "value": "32.08,34.78"
+  }
+ ],
+ "expect": {
+  "selector": "#bm-city",
+  "contains": "32.08,34.78"
+ },
+ "inherit": false
+}
