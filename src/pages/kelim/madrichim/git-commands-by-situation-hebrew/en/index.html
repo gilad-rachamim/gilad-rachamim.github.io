@@ -1,0 +1,48 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "watch_git_commands_by_situation_hebrew_en",
+ "title": "How to undo a Git commit safely: watch now",
+ "description": "Stuck on a merge conflict or a wrong branch? Learn how to undo a Git commit with commands, explanations and warnings. Watch and try it free.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\">",
+ "og_title": "Watch: Undo a Git commit without losing work",
+ "priority": "0.5",
+ "crumbs": [
+  [
+   "Video guides",
+   "/kelim/madrichim/en/"
+  ],
+  [
+   "What to do in Git",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>How to undo a Git commit without losing work</h1>
+  <p class="sub">The video shows how to pick a situation and get commands with an explanation in Hebrew.</p>
+</header>
+<!--watch-demo:tichnut_git-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Situations instead of a list of commands</h2>
+  <p>At second 4, the video asks about three familiar mishaps: a forgotten file, a conflict, and a commit that went into the wrong branch. That's also the idea behind the page. You don't learn Git from scratch; you pick what happened, or type a word such as branch (in Hebrew) into the search, and go straight to the solution. The copy button copies the commands exactly as they are.</p>
+  <h2>Three commands for checking the status</h2>
+  <p>Before fixing anything, look. git status shows what has changed and what is ready to be committed. git log --oneline shows the history in brief. git reflog keeps every place HEAD has been, so it lets you go back even after a reset that looks like a disaster.</p>
+  <p>And before a risky step, you can always create a backup branch with the command git branch backup.</p>
+  <h2>Not every reset is the same</h2>
+  <p>The soft option undoes the commit and leaves the changes staged. The default, mixed, leaves them in the files without add. hard, on the other hand, also deletes the changes themselves, and whatever wasn't committed is lost.</p>
+  <p>The serious mistake is rewriting history after a push, because it affects everyone working with you. In that case revert is better, since it fixes things with a new commit.</p>
+  <h2>The daily work cycle</h2>
+  <p>Most of your time with Git follows the same order. git pull brings in what others have done. After working on the files, you check with git status, use git add to mark what you want to save, save with git commit and a short message, and send it with git push. Once you understand the cycle, it's easier to spot at which stage something went wrong, and then choose the matching situation on the page. The 28-second video shows the starting screen. Next to each command there's an explanation in Hebrew, so you understand what you're typing.</p>
+  <p>The rule worth remembering: as long as you haven't pushed your changes to the shared server, almost everything can be fixed. That takes away a lot of the stress when something goes wrong late at night before a deadline.</p>
+  <h2>Questions and answers</h2>
+  <h3>What does HEAD~1 mean?</h3>
+  <p>One commit back. In the same way, HEAD~3 means three commits back.</p>
+  <h3>Who is the page for?</h3>
+  <p>For students, people in their first job and self-learners. It's free with no sign-up, and it has a warning next to every command that can't be reversed.</p>
+  <h3>Can a deleted commit be recovered?</h3>
+  <p>In most cases git reflog saves the day, because it shows every place HEAD has been. Changes that were never committed and were deleted with reset hard are lost.</p>
+  <p>Try it now: <a class="gold" href="/kelim/tichnut/git/">Find the command for your situation</a>.</p>
+</section>

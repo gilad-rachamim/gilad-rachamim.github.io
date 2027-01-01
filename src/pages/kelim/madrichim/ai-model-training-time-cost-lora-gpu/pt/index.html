@@ -1,0 +1,48 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "pt",
+ "crumb_root": "Ferramentas grátis",
+ "tool": "watch_ai_model_training_time_cost_lora_gpu_pt",
+ "title": "Tempo e custo de treinamento de IA: calcule grátis",
+ "description": "Informe parâmetros, tokens, tipo de GPU e preço por hora para estimar o tempo e o custo de treinar um modelo de IA. Experimente a calculadora.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\">",
+ "og_title": "Assista: como estimar o tempo e o custo de treinamento de um modelo de IA",
+ "priority": "0.5",
+ "crumbs": [
+  [
+   "Guias em vídeo",
+   "/kelim/madrichim/pt/"
+  ],
+  [
+   "Custo de treinamento de modelo",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Quantas horas e quanto custa treinar um modelo de IA</h1>
+  <p class="sub">O vídeo mostra uma calculadora que estima o tempo de treinamento em uma GPU NVIDIA e o custo na nuvem.</p>
+</header>
+<!--watch-demo:tichnut_imun-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">O que você informa</h2>
+  <p>O vídeo apresenta a pergunta: quantas horas levará para treinar o modelo, e em qual GPU? Você informa o número de parâmetros em bilhões, escolhe LoRA, QLoRA ou treinamento completo, e especifica os dados por exemplos ou por tokens, incluindo o número de épocas. Depois, escolhe uma GPU, a quantidade de GPUs e a porcentagem de utilização real.</p>
+  <h2>Como a estimativa é calculada</h2>
+  <p>O treinamento completo leva cerca de 6 × parâmetros × tokens operações, e o LoRA, cerca de dois terços disso. Esse valor é dividido pela potência da GPU e pela utilização, que costuma ficar entre 30 e 50 por cento. Em GPUs de consumo e com QLoRA, costuma ser menor.</p>
+  <p>O preço por hora em dólares é o que você vê no seu provedor. Zero significa a sua própria GPU, sem custo.</p>
+  <h2>Não escolha só pelo preço por hora</h2>
+  <p>Por volta do segundo 11, o vídeo explica que uma GPU cara pode sair mais barata: a parte de baixo da página mostra o mesmo trabalho em 14 GPUs, e às vezes uma GPU que custa mais por hora termina tão rápido que o total fica menor. Comparar apenas os preços por hora é um erro comum.</p>
+  <p>A calculadora é útil antes de alugar um servidor na nuvem, ao planejar um projeto final ou uma pesquisa e ao escolher entre LoRA e treinamento completo. A estimativa mostra uma ordem de grandeza, não um orçamento.</p>
+  <h2>Como usar para planejar</h2>
+  <p>É prático começar com o exemplo que já está na calculadora e alterar um valor de cada vez. Assim você vê o que tem mais impacto: o tamanho do modelo, o número de tokens ou o tipo de treinamento. Se a estimativa sair em dias e não em horas, você pode considerar LoRA em vez de treinamento completo, ou mais GPUs.</p>
+  <p>Antes de começar o treinamento, também é importante verificar se o modelo cabe na memória, e a página tem um link para uma calculadora de VRAM separada. Você pode enviar a estimativa a um colega de equipe e comparar provedores de nuvem pelo preço que cada um divulga naquele dia, já que os preços mudam.</p>
+  <h2>Perguntas e respostas</h2>
+  <h3>Qual é a diferença entre LoRA e QLoRA?</h3>
+  <p>O LoRA treina apenas pequenas camadas adicionadas ao modelo. O QLoRA faz isso em um modelo comprimido para 4 bits, o que torna possível treinar um modelo grande em uma única GPU.</p>
+  <h3>Quão precisa é a estimativa?</h3>
+  <p>Ela serve apenas para planejamento. O comprimento da sequência, a biblioteca, a comunicação entre GPUs e o salvamento de checkpoints alteram o resultado.</p>
+  <h3>Como informo a quantidade de dados?</h3>
+  <p>Pelo número de exemplos, tokens por exemplo e épocas, ou diretamente pelos tokens em bilhões, incluindo todas as épocas.</p>
+  <p>Experimente agora: <a class="gold" href="/kelim/tichnut/imun/">Calcule o tempo de treinamento</a>.</p>
+</section>

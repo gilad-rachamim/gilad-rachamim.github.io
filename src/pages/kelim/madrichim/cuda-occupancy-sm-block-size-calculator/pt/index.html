@@ -1,0 +1,46 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "pt",
+ "crumb_root": "Ferramentas grátis",
+ "tool": "watch_cuda_occupancy_sm_block_size_calculator_pt",
+ "title": "Calcular ocupação CUDA sem Excel: teste agora",
+ "description": "Como calcular a ocupação CUDA sem Excel? Informe threads, registradores e memória compartilhada para ver o que limita seu kernel. Assista e experimente.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\">",
+ "og_title": "Assista: calcule a ocupação do CUDA e escolha o tamanho do bloco",
+ "priority": "0.5",
+ "crumbs": [
+  [
+   "Guias em vídeo",
+   "/kelim/madrichim/pt/"
+  ],
+  [
+   "Assista: calcule a ocupação do CUDA e escolha o tamanho do bloco",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Quanto do SM o seu kernel realmente ocupa?</h1>
+  <p class="sub">O vídeo mostra uma calculadora de ocupação: três dados são informados, e você descobre o que está limitando o kernel.</p>
+</header>
+<!--watch-demo:tichnut_occupancy-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Os três passos do vídeo</h2>
+  <p>Aos 10,5 segundos do vídeo, aparecem três passos. Escolha a geração da placa, ou seja, sua Compute Capability. Informe o número de threads em um bloco, os registradores por thread e a memória compartilhada por bloco, em bytes. O resultado é o percentual de ocupação, o fator limitante e o tamanho de bloco que dá o maior valor.</p>
+  <h2>De onde vêm os números</h2>
+  <p>Não precisa adivinhar. Você pode ler os valores de registradores e memória compartilhada na saída do comando nvcc --resource-usage, ou no Nsight Compute. O cálculo se baseia nas tabelas do CUDA Programming Guide e substitui a antiga planilha Excel da NVIDIA. Ele roda no navegador, então você pode consultar também pelo celular, sem instalação.</p>
+  <p>Se você alterou valores e quer recomeçar, o botão para voltar ao exemplo restaura os dados iniciais.</p>
+  <h2>Como ler o resultado</h2>
+  <p>Cada SM pode manter um número limitado de warps ao mesmo tempo, e a ocupação é a razão entre os warps ativos e o máximo. Com muitos warps, a latência de memória fica oculta. Ainda assim, um erro comum é perseguir 100 por cento: às vezes 50 por cento com mais registradores gera um kernel mais rápido. Por isso vale confirmar sua escolha com uma medição real.</p>
+  <h2>Quem a calculadora ajuda</h2>
+  <p>Se você escreve kernels CUDA, seja como estudante de um curso de GPU ou como desenvolvedor ajustando desempenho, você obtém aqui uma resposta rápida para a pergunta sobre o que mudar primeiro. Se os registradores são o limite, não adianta mexer no tamanho da memória compartilhada. Se a memória compartilhada é o gargalo, porém, verifique quanto cada bloco exige. Isso evita experimentos desnecessários e leva você a medir no Nsight Compute com uma hipótese clara. O próprio vídeo tem 36 segundos e apresenta toda a ideia de uma vez.</p>
+  <h2>Perguntas e respostas</h2>
+  <h3>O que pode limitar a ocupação?</h3>
+  <p>Um de três fatores: o número de threads em um bloco, o número de registradores por thread ou a memória compartilhada por bloco. A calculadora indica qual deles é o gargalo, para você saber o que mudar no seu código.</p>
+  <h3>Qual tamanho de bloco devo escolher?</h3>
+  <p>Normalmente um múltiplo de 32, como 128 ou 256. A página tem um gráfico de todos os tamanhos, com o melhor para os seus dados marcado. Ainda assim, meça, porque nem sempre é a escolha mais rápida.</p>
+  <h3>A calculadora tem custo?</h3>
+  <p>Não. Não há assinatura, versão premium nem anúncios, e ela funciona no navegador do seu celular ou computador.</p>
+  <p>Experimente agora: <a class="gold" href="/kelim/tichnut/occupancy/">Calcule agora a ocupação do seu kernel</a>.</p>
+</section>

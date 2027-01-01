@@ -1,0 +1,49 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "es",
+ "crumb_root": "Herramientas gratis",
+ "tool": "watch_binary_hex_twos_complement_ieee754_converter_es",
+ "title": "Convertir un número a binario y hexadecimal: pruébelo",
+ "description": "Convertir un número a binario y hexadecimal: conversor de bases y bits con complemento a dos, desbordamiento e IEEE-754. Vea la demo y pruébelo gratis.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\">",
+ "og_title": "Vea: cómo convertir un número a binario, hexadecimal y complemento a dos",
+ "priority": "0.5",
+ "crumbs": [
+  [
+   "Guías en video",
+   "/kelim/madrichim/es/"
+  ],
+  [
+   "Bases y bits",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Cómo se guarda realmente un número en la memoria</h1>
+  <p class="sub">El video muestra el mismo número en varias bases, y los bits de un float.</p>
+</header>
+<!--watch-demo:tichnut_bits-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Lo que escribe y lo que ve</h2>
+  <p>El video muestra cómo escribir un número en decimal, binario, hex u octal y obtener todas las bases de una vez. Elija un ancho de 8, 16, 32 o 64 bits y vea la representación en complemento a dos, con una advertencia cuando ocurre desbordamiento.</p>
+  <h2>Tres conceptos en breve</h2>
+  <p>Las explicaciones aparecen alrededor del segundo 11. En binario, cada dígito es una potencia de 2: 1011 es 8+2+1, que es 11. Cada dígito hexadecimal equivale a cuatro bits, así que es fácil cambiar entre ellos.</p>
+  <p>En complemento a dos, un número negativo se guarda así: invierta todos los bits y sume 1. En 8 bits, menos 1 es 11111111, y el rango va de menos 128 a 127.</p>
+  <h2>Por qué 0.1 no es exacto</h2>
+  <p>Un float de 32 bits se divide en un bit de signo, un exponente y una fracción. 0.1 es una fracción infinita en binario, y solo se guardan 23 bits de la fracción. Por eso comparar dos floats puede fallar, lo cual es un error común en el código.</p>
+  <p>Sirve para un curso de arquitectura de computadoras, tareas y un error cuya causa no está clara. La visualización es para float. En un double el método es el mismo, con 11 bits para el exponente y 52 para la fracción.</p>
+  <h2>Un pequeño ejercicio para probar</h2>
+  <p>Elija un ancho de 8 bits, escriba 127 y mire los bits. Luego escriba 200 y vea la advertencia de desbordamiento y lo que realmente se guardará. Un experimento así enseña más rápido que una definición de libro y explica los errores en los que un número positivo de pronto se vuelve negativo.</p>
+  <p>El conversor es útil para estudiantes, pero también para programadores que intentan entender un valor extraño que aparece al depurar. La página también enlaza a una calculadora de complejidad, una animación de ordenamiento y una tabla de verdad para un curso de lógica. Puede enviar el enlace a un compañero de clase.</p>
+  <p>El video plantea el objetivo en una frase: entender cómo se guarda realmente un número en la memoria, no solo obtener un resultado de conversión. Vale la pena comparar las bases lado a lado, porque así ve de inmediato qué dígito hexadecimal corresponde a qué bits.</p>
+  <h2>Preguntas y respuestas</h2>
+  <h3>¿Qué es el desbordamiento?</h3>
+  <p>Cuando el número es demasiado grande para el ancho elegido, por ejemplo 200 en un char con signo de 8 bits. La herramienta advierte y muestra lo que realmente se guardará.</p>
+  <h3>¿Necesito instalar algo?</h3>
+  <p>No. La herramienta funciona en su navegador, gratis y sin registro.</p>
+  <h3>¿Cómo convierto binario a decimal?</h3>
+  <p>Sume las potencias de 2 en las posiciones donde hay un 1, o escríbalo en la herramienta y vea el resultado al instante.</p>
+  <p>Pruébelo ahora: <a class="gold" href="/kelim/tichnut/bits/">Convierta un número y revise los bits</a>.</p>
+</section>

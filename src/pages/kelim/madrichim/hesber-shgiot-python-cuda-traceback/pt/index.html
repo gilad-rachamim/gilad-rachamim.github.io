@@ -1,0 +1,53 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "pt",
+ "crumb_root": "Ferramentas grátis",
+ "tool": "watch_hesber_shgiot_python_cuda_traceback_pt",
+ "title": "Explicar erro de Python ou CUDA: teste grátis",
+ "description": "Explicar erro de Python ou CUDA: cole a mensagem completa e entenda em hebraico o que aconteceu e o que verificar. Assista e experimente grátis.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\">",
+ "og_title": "Assista: entendendo erros de Python ou CUDA em hebraico",
+ "priority": "0.5",
+ "crumbs": [
+  [
+   "Guias em vídeo",
+   "/kelim/madrichim/pt/"
+  ],
+  [
+   "Explicador de erros",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Como decodificar um traceback em hebraico simples</h1>
+  <p class="sub">O vídeo mostra como colar um erro e receber uma explicação e o que verificar.</p>
+</header>
+<!--watch-demo:tichnut_shgiot-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Três passos</h2>
+  <p>O vídeo mostra a solução para aquele bloco de texto vermelho em inglês. Copie a mensagem de erro inteira, incluindo as linhas acima dela, cole e clique em "Explicar". Você receberá, em hebraico simples, o que aconteceu, qual arquivo e linha do seu código, o que verificar e um exemplo de correção.</p>
+  <h2>Como ler o erro por conta própria</h2>
+  <p>Em Python, você lê de baixo para cima. A última linha diz o que aconteceu, e as linhas acima mostram o caminho percorrido pelo código. O arquivo importante costuma ser o último da lista que pertence a você e não a uma biblioteca, e a ferramenta destaca essa linha.</p>
+  <p>Por isso, um erro comum é colar apenas a última linha. Cole o traceback inteiro, desde a primeira linha.</p>
+  <h2>Erros que a ferramenta reconhece</h2>
+  <p>Entre outros: CUDA out of memory, mistura de cuda e cpu na mesma operação, NoneType, No module named e index out of range. Por exemplo, quando um pacote não é encontrado, você pode tê-lo instalado em outro Python, então instale com python -m pip install.</p>
+  <p>Outra armadilha: a = a.sort deixa a vazio, porque a ordenação acontece no próprio lugar e retorna None. Quando a placa de vídeo fica sem memória, há um link para uma calculadora de VRAM.</p>
+  <h2>Privacidade e mais dois erros comuns</h2>
+  <p>As explicações vêm de um dicionário fixo no seu navegador. Seu código e seu erro não são enviados para lugar nenhum, nem para uma IA. Quando a ferramenta não reconhece um erro, ela informa isso e não inventa uma explicação.</p>
+  <p>Quando aparece IndexError, você pediu um item que não existe: em uma lista de 5 itens, o último índice é 4, não 5. Quando aparece um TypeError sobre somar str e int, você juntou texto com um número, e pode envolver o número em str ou usar uma f-string.</p>
+  <p>Depois de corrigir, execute o código novamente. Se aparecer um erro diferente, cole o novo completo, porque às vezes uma correção revela o próximo problema. Um botão que limpa a caixa permite recomeçar.</p>
+  <p>Se você trabalha com placa de vídeo, também encontrará na página um link para um gerador de comandos de GPU.</p>
+  <p>Assim, você também aprende a ler erros por conta própria da próxima vez, sem precisar copiá-los de novo.</p>
+  <h2>Perguntas e respostas</h2>
+  <h3>Há exemplos para testar?</h3>
+  <p>Sim, clique em um dos erros comuns abaixo da caixa para ver um exemplo.</p>
+  <h3>Posso enviar a explicação?</h3>
+  <p>Sim, há um botão para enviar a explicação, por exemplo, para um colega de equipe.</p>
+  <h3>Custa algo?</h3>
+  <p>Não. Não há assinatura, plano premium nem anúncios.</p>
+  <h3>O que colo se o erro for muito longo?</h3>
+  <p>Tudo, da primeira linha até a última. A ferramenta encontra nele o seu arquivo e a sua linha.</p>
+  <p>Experimente agora: <a class="gold" href="/kelim/tichnut/shgiot/">Explicar meu erro</a>.</p>
+</section>

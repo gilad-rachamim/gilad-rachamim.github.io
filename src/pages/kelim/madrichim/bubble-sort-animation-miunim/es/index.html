@@ -1,0 +1,46 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "es",
+ "crumb_root": "Herramientas gratis",
+ "tool": "watch_bubble_sort_animation_miunim_es",
+ "title": "Cómo funciona el ordenamiento de burbuja: véalo",
+ "description": "Cómo funciona el ordenamiento de burbuja, paso a paso: vea cómo los algoritmos se mueven, comparan e intercambian en pantalla, y ejecútelos usted mismo.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\">",
+ "og_title": "Video: cómo funciona el ordenamiento de burbuja, paso a paso",
+ "priority": "0.5",
+ "crumbs": [
+  [
+   "Guías en video",
+   "/kelim/madrichim/es/"
+  ],
+  [
+   "Ordenamiento en movimiento",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Cómo funciona el ordenamiento de burbuja en pantalla</h1>
+  <p class="sub">El video muestra cinco algoritmos de ordenamiento en acción</p>
+</header>
+<!--watch-demo:tichnut_miunim-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Qué hay en el video</h2>
+  <p>El video muestra el título Bubble Sort y otros ordenamientos en movimiento, y desde el segundo 4 la demostración: qué compara cada ordenamiento y qué intercambia. Desde el segundo 10.5 aparecen cuatro puntos: entender la diferencia, el ordenamiento de burbuja en código Python, cuántas comparaciones hay realmente y qué usan en la práctica los lenguajes de programación.</p>
+  <h2>Un experimento que vale la pena probar</h2>
+  <p>Primero, elija un ordenamiento: burbuja, inserción, selección, mezcla o rápido. Segundo, elija un arreglo aleatorio, casi ordenado, invertido o ya ordenado, y una cantidad de elementos entre 5 y 60. Tercero, presione iniciar, o avance un paso a la vez y siga los contadores de comparaciones e intercambios.</p>
+  <p>Ejecute el ordenamiento por inserción en un arreglo casi ordenado y luego en uno invertido. El mismo algoritmo realiza una cantidad de trabajo muy distinta, y así la complejidad deja de ser algo memorizado para convertirse en algo que puede ver.</p>
+  <h2>Cómo funciona el ordenamiento de burbuja</h2>
+  <p>El algoritmo recorre el arreglo una y otra vez, compara cada dos elementos adyacentes y los intercambia si el orden es incorrecto. Después de una pasada, el mayor queda al final, por lo que el ciclo interno se acorta cada vez. Una mejora importante en el código: una bandera que marca si hubo algún intercambio. Si no lo hubo, se detiene, y en un arreglo ya ordenado basta una pasada, es decir, O(n). En el peor caso hay n(n-1)/2 comparaciones.</p>
+  <p>Es útil para explicar, pero lento, y ningún lenguaje lo usa realmente. La herramienta es adecuada para un curso de estructuras de datos y para preparar entrevistas.</p>
+  <p>Un error común es pensar que la cantidad de intercambios y la cantidad de comparaciones son lo mismo. La herramienta tiene dos contadores separados, así que conviene seguir ambos. También puede cambiar la velocidad: disminúyala para entender cada paso, o auméntela para comparar el panorama general entre dos ordenamientos.</p>
+  <h2>Preguntas y respuestas</h2>
+  <h3>¿Qué ordenamiento es el más fácil de entender?</h3>
+  <p>El ordenamiento de burbuja. Solo compara vecinos y los intercambia, pero es lento. El ordenamiento por inserción es como ordenar las cartas en la mano.</p>
+  <h3>¿Dónde puedo ver todas las complejidades en una tabla?</h3>
+  <p>En la herramienta calculadora de Big-O enlazada desde la página. Si quiere ejecutar su propio código paso a paso, también encontrará allí un enlace al ejecutor de código.</p>
+  <h3>¿Cómo comparo dos ordenamientos?</h3>
+  <p>Ejecute el mismo arreglo una vez con un ordenamiento y otra vez con otro, y revise los contadores de comparaciones e intercambios al final de cada ejecución. La diferencia se nota sobre todo cuando el arreglo es más grande.</p>
+  <p>Pruébelo ahora: <a class="gold" href="/kelim/tichnut/miunim/">Ejecute un ordenamiento y obsérvelo</a>.</p>
+</section>

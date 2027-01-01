@@ -1,0 +1,46 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "watch_cuda_occupancy_sm_block_size_calculator_en",
+ "title": "CUDA Occupancy Calculator: Choose a Block Size",
+ "description": "CUDA occupancy calculator: enter threads, registers and shared memory to see what limits your kernel. Please watch the video and try it.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\">",
+ "og_title": "Watch: Calculate CUDA occupancy and choose a block size",
+ "priority": "0.5",
+ "crumbs": [
+  [
+   "Video guides",
+   "/kelim/madrichim/en/"
+  ],
+  [
+   "Watch: Calculate CUDA occupancy and choose a block size",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>How much of the SM does your kernel really fill?</h1>
+  <p class="sub">The video shows an occupancy calculator: three inputs go in, and you find out what's holding back the kernel.</p>
+</header>
+<!--watch-demo:tichnut_occupancy-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">The three steps in the video</h2>
+  <p>At second 10.5 of the video, three steps appear. Choose the card's generation, meaning its Compute Capability. Enter the number of threads in a block, registers per thread and shared memory per block, in bytes. The result is the occupancy percentage, the limiting factor and the block size that gives the highest value.</p>
+  <h2>Where the numbers come from</h2>
+  <p>No need to guess. You can read the register and shared memory figures in the output of the nvcc --resource-usage command, or in Nsight Compute. The calculation is based on the tables in the CUDA Programming Guide and replaces NVIDIA's old Excel spreadsheet. It runs in the browser, so you can check from your phone too, with no installation.</p>
+  <p>If you've changed values and want to start over, the button to return to the example restores the initial data.</p>
+  <h2>How to read the result</h2>
+  <p>Each SM can hold a limited number of warps at once, and occupancy is the ratio of active warps to the maximum. With many warps, memory latency is hidden. Even so, a common mistake is chasing 100 percent: sometimes 50 percent with more registers gives a faster kernel. That's why it's worth confirming your choice with a real measurement.</p>
+  <h2>Who the calculator helps</h2>
+  <p>If you write CUDA kernels, whether as a student in a GPU course or a developer tuning performance, you get a quick answer here to the question of what to change first. If registers are the limit, there's no point fiddling with the shared memory size. If shared memory is the bottleneck, however, check how much each block requires. This saves unnecessary experiments and gets you to measuring in Nsight Compute with a clear hypothesis. The video itself is 36 seconds long and presents the whole idea in one go.</p>
+  <h2>Questions and answers</h2>
+  <h3>What can limit occupancy?</h3>
+  <p>One of three things: the number of threads in a block, the number of registers per thread or the shared memory per block. The calculator marks which one is the bottleneck, so you know what to change in your code.</p>
+  <h3>Which block size should I choose?</h3>
+  <p>Usually a multiple of 32, such as 128 or 256. The page has a graph of all the sizes, with the best one for your inputs marked. You should still measure, because it isn't always the fastest choice.</p>
+  <h3>Does the calculator cost money?</h3>
+  <p>No. There's no subscription, no premium version and no ads, and it works in the browser on your phone or computer.</p>
+  <p>Try it now: <a class="gold" href="/kelim/tichnut/occupancy/">Calculate your kernel's occupancy now</a>.</p>
+</section>

@@ -1,0 +1,46 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "watch_bubble_sort_animation_miunim_fr",
+ "title": "Tri à bulles étape par étape : regardez le tri",
+ "description": "Comprendre le tri à bulles, pas seulement le mémoriser ? Regardez les tris se déplacer et échanger des éléments, puis lancez-les vous-même.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\">",
+ "og_title": "Vidéo : comment fonctionne le tri à bulles, étape par étape",
+ "priority": "0.5",
+ "crumbs": [
+  [
+   "Guides vidéo",
+   "/kelim/madrichim/fr/"
+  ],
+  [
+   "Le tri en mouvement",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Comment le tri à bulles et d'autres tris fonctionnent</h1>
+  <p class="sub">La vidéo montre cinq algorithmes de tri en action</p>
+</header>
+<!--watch-demo:tichnut_miunim-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Ce qu'il y a dans la vidéo</h2>
+  <p>La vidéo affiche le titre Tri à bulles et autres tris en mouvement, et à partir de la 4e seconde la démonstration : ce que compare chaque tri et ce qu'il échange. À partir de la 10,5e seconde, quatre points apparaissent : comprendre la différence, le tri à bulles en code Python, le nombre réel de comparaisons, et ce que les langages de programmation utilisent réellement.</p>
+  <h2>Une expérience à essayer</h2>
+  <p>D'abord, choisissez un tri : bulles, insertion, sélection, fusion ou rapide. Ensuite, choisissez un tableau aléatoire, presque trié, inversé ou déjà trié, et un nombre d'éléments entre 5 et 60. Enfin, appuyez sur démarrer, ou avancez pas à pas en suivant les compteurs de comparaisons et d'échanges.</p>
+  <p>Lancez le tri par insertion sur un tableau presque trié, puis sur un tableau inversé. Le même algorithme effectue un travail très différent, et ainsi la complexité cesse d'être une chose mémorisée pour devenir une chose que l'on voit.</p>
+  <h2>Fonctionnement du tri à bulles</h2>
+  <p>L'algorithme parcourt le tableau encore et encore, compare chaque paire d'éléments adjacents et les échange si l'ordre est incorrect. Après un passage, le plus grand se trouve à la fin, si bien que la boucle interne se raccourcit à chaque fois. Une amélioration importante dans le code : un drapeau qui indique s'il y a eu un échange. S'il n'y en a pas, l'algorithme s'arrête, et sur un tableau trié un seul passage suffit, soit O(n). Dans le pire des cas, il y a n(n-1)/2 comparaisons.</p>
+  <p>Il est pratique pour expliquer, mais lent, et aucun langage ne l'utilise réellement. L'outil convient à un cours sur les structures de données et à la préparation aux entretiens.</p>
+  <p>Une erreur courante consiste à croire que le nombre d'échanges et le nombre de comparaisons sont la même chose. L'outil possède deux compteurs distincts, il vaut donc la peine de suivre les deux. Vous pouvez aussi changer la vitesse : ralentir pour comprendre chaque étape, ou accélérer pour comparer l'allure générale entre deux tris.</p>
+  <h2>Questions et réponses</h2>
+  <h3>Quel est le tri le plus facile à comprendre ?</h3>
+  <p>Le tri à bulles. Il ne compare que les voisins et les échange, mais il est lent. Le tri par insertion ressemble à l'action de ranger ses cartes en main.</p>
+  <h3>Où puis-je voir toutes les complexités dans un tableau ?</h3>
+  <p>Dans l'outil calculateur Big-O relié depuis la page. Si vous voulez exécuter votre propre code pas à pas, vous y trouverez aussi un lien vers l'exécuteur de code.</p>
+  <h3>Comment comparer deux tris ?</h3>
+  <p>Lancez le même tableau une fois avec un tri, puis une fois avec un autre, et vérifiez les compteurs de comparaisons et d'échanges à la fin de chaque exécution. La différence apparaît surtout lorsque le tableau est plus grand.</p>
+  <p>Essayez maintenant : <a class="gold" href="/kelim/tichnut/miunim/">Lancer un tri et le suivre</a>.</p>
+</section>

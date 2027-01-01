@@ -1,0 +1,53 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "watch_hesber_shgiot_python_cuda_traceback_fr",
+ "title": "Erreur Python ou CUDA en hébreu : décodez-la",
+ "description": "Erreur Python ou CUDA : collez le message d'erreur complet, cliquez sur Expliquer et découvrez en hébreu ce qui s'est passé et quoi vérifier. Essayez.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\">",
+ "og_title": "Regarder : comprendre les erreurs Python ou CUDA en hébreu",
+ "priority": "0.5",
+ "crumbs": [
+  [
+   "Guides vidéo",
+   "/kelim/madrichim/fr/"
+  ],
+  [
+   "Explicateur d'erreurs",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Décoder une erreur Python ou CUDA en hébreu simple</h1>
+  <p class="sub">La vidéo montre comment coller une erreur, obtenir une explication et savoir quoi vérifier.</p>
+</header>
+<!--watch-demo:tichnut_shgiot-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Trois étapes</h2>
+  <p>La vidéo montre la solution à ce mur de texte rouge en anglais. Copiez le message d'erreur entier, y compris les lignes au-dessus, collez-le et cliquez sur « Expliquer ». Vous obtiendrez, en hébreu simple, ce qui s'est passé, le fichier et la ligne concernés dans votre code, ce qu'il faut vérifier et un exemple de correction.</p>
+  <h2>Comment lire l'erreur vous-même</h2>
+  <p>En Python, on lit de bas en haut. La dernière ligne indique ce qui s'est passé, et les lignes au-dessus montrent le chemin dans le code. Le fichier important est généralement le dernier de la liste qui vous appartient et non à une bibliothèque, et l'outil met cette ligne en évidence.</p>
+  <p>C'est pourquoi une erreur courante consiste à ne coller que la dernière ligne. Collez la traceback complète, depuis la première ligne.</p>
+  <h2>Erreurs reconnues par l'outil</h2>
+  <p>Entre autres : CUDA out of memory, mélange de cuda et cpu dans la même opération, NoneType, No module named et index out of range. Par exemple, si un paquet est introuvable, il se peut que vous l'ayez installé dans un autre Python ; installez-le alors avec python -m pip install.</p>
+  <p>Autre piège : a = a.sort laisse a vide, car le tri se fait sur place et renvoie None. Lorsque la carte graphique manque de mémoire, un lien vers un calculateur de VRAM est proposé.</p>
+  <h2>Confidentialité et deux autres erreurs courantes</h2>
+  <p>Les explications proviennent d'un dictionnaire fixe dans votre navigateur. Votre code et votre erreur ne sont envoyés nulle part, pas même à une IA. Lorsque l'outil ne reconnaît pas une erreur, il le signale et n'invente pas d'explication.</p>
+  <p>Lorsque IndexError apparaît, vous avez demandé un élément qui n'existe pas : dans une liste de 5 éléments, le dernier index est 4, et non 5. Lorsqu'une TypeError sur l'addition de str et int apparaît, vous avez joint du texte à un nombre ; vous pouvez alors convertir le nombre avec str ou utiliser une f-string.</p>
+  <p>Après la correction, relancez le code. Si une autre erreur apparaît, collez-la en entier, car parfois une correction révèle le problème suivant. Un bouton qui vide la zone vous permet de recommencer.</p>
+  <p>Si vous travaillez avec une carte graphique, vous trouverez aussi sur la page un lien vers un générateur de commandes GPU.</p>
+  <p>Vous apprenez ainsi à lire les erreurs vous-même la prochaine fois, sans les recopier.</p>
+  <h2>Questions et réponses</h2>
+  <h3>Y a-t-il des exemples à essayer ?</h3>
+  <p>Oui, cliquez sur l'une des erreurs courantes sous la zone pour voir un exemple.</p>
+  <h3>Puis-je envoyer l'explication ?</h3>
+  <p>Oui, il existe un bouton pour envoyer l'explication, à un coéquipier par exemple.</p>
+  <h3>Est-ce payant ?</h3>
+  <p>Non. Il n'y a ni abonnement, ni offre premium, ni publicité.</p>
+  <h3>Que coller si l'erreur est très longue ?</h3>
+  <p>Tout, de la première ligne à la dernière. L'outil y trouve votre fichier et votre ligne.</p>
+  <p>Essayez maintenant : <a class="gold" href="/kelim/tichnut/shgiot/">Expliquer mon erreur</a>.</p>
+</section>
