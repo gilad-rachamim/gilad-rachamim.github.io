@@ -1,0 +1,198 @@
+<!--meta {
+ "site": "limudim",
+ "nav": "machshevon",
+ "lang": "ru",
+ "crumb_root": "Бесплатные инструменты",
+ "tool": "machberet_ru",
+ "title": "Тетрадь по математике онлайн: проверка шагов",
+ "description": "Тетрадь по математике онлайн: решайте примеры строка за строкой, каждый шаг проверяется сразу. Подсказки и формулы бесплатно – попробуйте.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/vendor/katex/katex.min.css\"><link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Тетрадь решает пример за меня?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Нет. Решаете вы, а она сверяет каждую строку с предыдущей и даёт подсказку, когда вы застряли. Кому нужен полный ход решения, есть решатель.\"}}, {\"@type\": \"Question\", \"name\": \"Как писать формулы на телефоне?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Набирайте как на калькуляторе, нажимайте клавиши с символами на экране или диктуйте строку голосом.\"}}, {\"@type\": \"Question\", \"name\": \"Можно ли писать доказательства по геометрии?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да. На вкладке доказательства в каждой строке пишут утверждение и обоснование, как на багруте, а в конце проверяют доказательство.\"}}, {\"@type\": \"Question\", \"name\": \"Тетрадь бесплатная?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да. Бесплатно и без регистрации.\"}}, {\"@type\": \"Question\", \"name\": \"Можно ли решать в тетради уравнения?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да. Пишите строку за строкой, и тетрадь проверит, верен ли каждый переход, в том числе в уравнениях, дробях и степенях.\"}}]}</script>",
+ "foot": "<script src=\"/assets/vendor/katex/katex.min.js\"></script><script src=\"/assets/limudim-dibur-ru.js\"></script><script src=\"/assets/limudim-machberet-math-ru.js\"></script><script src=\"/assets/limudim-machberet-ru.js\"></script>",
+ "og_title": "Тетрадь по математике онлайн: решаешь сам с проверкой",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Калькулятор для багрута",
+   "/limudim/machshevon/ru/"
+  ],
+  [
+   "Тетрадь",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Тетрадь по математике онлайн: решаешь сам, проверка рядом</h1>
+  <p class="sub">Записывай решение строка за строкой, как в тетради. Каждая строка сразу сверяется с предыдущей. Застрял? Есть подсказка к следующему шагу и формулы, которые появляются по теме.</p>
+</header>
+
+<div class="tool" id="mb-app">
+  <div class="mb-tabs" role="tablist" aria-label="Вид работы">
+    <button type="button" role="tab" id="mb-t-alg" aria-selected="true" aria-controls="mb-alg">✏️ Пример</button>
+    <button type="button" role="tab" id="mb-t-prf" aria-selected="false" aria-controls="mb-prf">📐 Доказательство</button>
+    <button type="button" role="tab" id="mb-t-hw" aria-selected="false" aria-controls="mb-hw" hidden>📚 Домашнее задание</button>
+  </div>
+
+  <div class="mb-shared no-print" id="mb-shared" hidden role="status">
+    <b>📤 Тетрадь, которую вам прислали.</b> <span id="mb-shared-t">Решение показано так, как его записал ученик, с проверкой каждой строки. Изменения здесь не сохраняются.</span>
+    <div class="btns"><button type="button" class="btn btn-sm" id="mb-keep">Сохранить себе</button><a class="btn btn-sm" href="/limudim/machberet/ru/" id="mb-mine">В мою тетрадь</a></div>
+  </div>
+
+  <!-- ===================== תרגיל ===================== -->
+  <section id="mb-alg" role="tabpanel" aria-labelledby="mb-t-alg">
+    <div class="cx-exam mb-how" role="note">
+      <b>Как это работает:</b> в первой строке запиши пример, а в каждой следующей – по одному шагу. Набирай как на калькуляторе (<bdi dir="ltr">2x^2-3</bdi>, <bdi dir="ltr">sqrt(x)</bdi>), нажимай клавиши внизу или диктуй голосом.       Неравенство записывай со знаком <bdi dir="ltr">&lt;</bdi> или <bdi dir="ltr">≤</bdi>, а систему двух уравнений – в одной строке со знаком <bdi dir="ltr">;</bdi> между ними.       Верная строка получает <b class="mb-okc">✓</b>, а строка, которая не сходится с предыдущей, – мягкую пометку <b class="mb-wc">стоит проверить здесь</b>.
+    </div>
+
+    <div class="mb-ex" role="group" aria-label="Примеры для пробы">
+      <button type="button" class="mb-cam" id="mb-cam" hidden>📷 Сфотографировать пример с листа</button><input type="file" id="mb-camf" accept="image/*" hidden>
+      <button type="button" class="mb-cam" id="mb-bag">🎓 Пример из багрута</button><a hidden id="mb-mxsrc" href="/assets/limudim-math-ru.js"></a>
+      <span>Попробуй на:</span>
+      <button type="button" data-ex="lin">Уравнение</button><button type="button" data-ex="quad">Квадратное</button><button type="button" data-ex="simp">Упрощение</button><button type="button" data-ex="der">Производная</button><button type="button" data-ex="trig">Тригонометрия</button><button type="button" data-ex="sqrt">Корень</button><button type="button" data-ex="exp">Показательное</button><button type="button" data-ex="ineq">Неравенство</button><button type="button" data-ex="sys">Система уравнений</button>
+    </div>
+
+    <div class="mb-top">
+      <button type="button" class="cx-ang" id="mb-deg" aria-label="Градусы или радианы"><span class="on">Градусы</span><span>Радианы</span></button>
+      <label class="mb-kbonly"><input type="checkbox" id="mb-kbonly"> Только клавиатура символов (без клавиатуры телефона)</label>
+      <span class="mb-saved" id="mb-saved" aria-live="polite"></span>
+    </div>
+
+    <div class="mb-hwbar no-print" id="mb-hwbar" hidden>
+      <div class="mb-hwtop"><b id="mb-hwtitle"></b><span><a class="linkish" href="/limudim/kita/talmidim/">↩ На портал класса (на иврите)</a> · <button type="button" class="linkish" id="mb-hwexit">Назад в мою тетрадь</button></span></div>
+      <div class="mb-hwex" id="mb-hwex" role="group" aria-label="Примеры в задании"></div>
+      <div class="mb-hwmsgs" id="mb-hwmsgs" aria-live="polite"></div>
+      <div class="btns"><button type="button" class="btn btn-sm mb-stuck" id="mb-stuck" aria-pressed="false">🙋 Не получается, нужна помощь</button><span class="mb-saved" id="mb-hwsaved"></span></div>
+    </div>
+
+    <article class="cx-sheet mb-sheet" id="mb-sheet" aria-label="Тетрадь">
+      <p class="mb-ask" id="mb-ask" hidden></p>
+      <ol class="mb-rows" id="mb-rows"></ol>
+      <button type="button" class="mb-add no-print" id="mb-add">+ Новая строка</button>
+    </article>
+
+    <div class="mb-hint" id="mb-hint" hidden aria-live="polite"></div>
+
+    <div class="mb-acts no-print">
+      <button type="button" class="btn btn-gold" id="mb-hintb">💡 Подсказка к следующему шагу</button>
+      <button type="button" class="btn" id="mb-formb">📐 Формулы</button>
+      <button type="button" class="btn" id="mb-print">🖨 Распечатать</button>
+      <button type="button" class="btn" id="mb-share">📤 Отправить учителю</button>
+      <button type="button" class="btn" id="mb-new">Новый лист</button>
+    </div>
+
+    <details class="panel mb-old no-print" id="mb-old" hidden>
+      <summary><b>Мои прошлые листы</b></summary>
+      <ul id="mb-oldl"></ul>
+    </details>
+  </section>
+
+  <!-- ===================== שיעורי בית מהמורה ===================== -->
+  <section id="mb-hw" role="tabpanel" aria-labelledby="mb-t-hw" hidden>
+    <div class="panel" id="mb-hwjoin" hidden>
+      <h2>Присоединяемся к классу</h2>
+      <p>Учитель прислал тебе ссылку на домашнее задание в тетради. Выбери никнейм и начинай.</p>
+      <label class="pt-lbl" for="mb-jcode">Код класса</label><input class="kh-in" id="mb-jcode" inputmode="numeric" maxlength="6" dir="ltr" placeholder="000000">
+      <label class="pt-lbl" for="mb-jnick">Мой никнейм <small>(лучше не полное имя)</small></label><input class="kh-in" id="mb-jnick" maxlength="16" placeholder="Например: Ноа Б.">
+      <button type="button" class="btn btn-gold" id="mb-join">Присоединиться</button>
+      <p class="pt-err" id="mb-jerr" hidden></p>
+    </div>
+    <div class="panel" id="mb-hwlist" hidden>
+      <div class="kh-row"><h2 id="mb-hwcls"></h2><span class="mb-saved" id="mb-hwme"></span></div>
+      <ul class="kh-list" id="mb-hwul"></ul>
+      <p class="note">Каждая строка, которую ты пишешь, проверяется отдельно, а учитель видит твои успехи. Верно решённый пример добавляет 20 очков на табло игры <a class="gold" href="/kelim/chashiva/kita/ru/">«Класс играет»</a>.</p>
+    </div>
+  </section>
+
+  <!-- ===================== הוכחה ===================== -->
+  <section id="mb-prf" role="tabpanel" aria-labelledby="mb-t-prf" hidden>
+    <div class="cx-exam mb-how" role="note">
+      <b>Доказательство как на багруте:</b> в каждой строке – <b>утверждение</b>, а рядом с ним – <b>обоснование</b>: дано, теорема или вывод из предыдущих строк. Обоснование выбирается из списка, а в конце нажми «Проверить доказательство».       Утверждение с числами (например, <bdi dir="ltr">BC^2=8^2+5^2-2*8*5*cos(60°)</bdi>) проверяется ещё и вычислением.
+    </div>
+    <div class="mb-ex" role="group" aria-label="Примеры доказательств">
+      <span>Попробуй на:</span>
+      <button type="button" data-px="shok">Равнобедренный треугольник</button><button type="button" data-px="kos">Теорема косинусов</button><button type="button" data-px="makbilit">Параллелограмм</button><button type="button" data-px="maagal">Окружность</button>
+    </div>
+    <div class="panel mb-pin">
+      <label for="mb-given" class="pt-lbl">Дано</label>
+      <textarea id="mb-given" rows="3" placeholder="Например: в треугольнике ABC дано AB=AC. AD – биссектриса угла BAC."></textarea>
+      <label for="mb-prove" class="pt-lbl">Нужно доказать</label>
+      <input id="mb-prove" class="mb-pinp" placeholder="Например: BD=DC">
+    </div>
+
+    <details class="panel mb-draw" id="mb-draw">
+      <summary><b>✏️ Чертёж</b> <small>Нарисуй треугольник и отметь буквы. Чертёж сохраняется в телефоне и печатается вместе с доказательством.</small></summary>
+      <div class="mb-dtools no-print" role="toolbar" aria-label="Инструменты для чертежа">
+        <button type="button" data-tool="line" aria-pressed="true">📏 Прямая линия</button>
+        <button type="button" data-tool="pen" aria-pressed="false">✏️ От руки</button>
+        <button type="button" data-tool="txt" aria-pressed="false">🔤 Буква <b id="mb-dlet">A</b></button>
+        <button type="button" id="mb-dtri">△ Готовый треугольник</button>
+        <button type="button" id="mb-dundo" aria-label="Отменить последнее действие">↶ Отменить</button>
+        <button type="button" id="mb-dclr">🗑 Очистить</button>
+      </div>
+      <canvas class="mb-dcv" id="mb-dcv" aria-label="Чертёж к доказательству" role="img"></canvas>
+      <p class="note no-print">Прямая линия «прилипает» к точкам, которые уже есть на чертеже. Чтобы поставить букву, выбери «Буква» и нажми на нужное место (повторное нажатие на кнопку меняет букву).</p>
+    </details>
+
+    <article class="cx-sheet mb-sheet" aria-label="Доказательство">
+      <div class="mb-ptable">
+        <div class="mb-phead" aria-hidden="true"><span>#</span><span>Утверждение</span><span>Обоснование</span></div>
+        <ol class="mb-prows" id="mb-prows"></ol>
+      </div>
+      <button type="button" class="mb-add no-print" id="mb-padd">+ Строка доказательства</button>
+    </article>
+
+    <div class="mb-hint" id="mb-presult" hidden aria-live="polite"></div>
+
+    <div class="mb-acts no-print">
+      <button type="button" class="btn btn-gold" id="mb-pcheck">✔ Проверить доказательство</button>
+      <button type="button" class="btn" id="mb-phint">💡 Подсказка к следующей строке</button>
+      <button type="button" class="btn" id="mb-pform">📐 Теоремы и формулы</button>
+      <button type="button" class="btn" id="mb-pprint">🖨 Распечатать</button>
+      <button type="button" class="btn" id="mb-pshare">📤 Отправить учителю</button>
+      <button type="button" class="btn" id="mb-pnew">Новое доказательство</button>
+    </div>
+  </section>
+
+<div class="mx-support no-print" id="mb-support" hidden><p>💛 Тетрадь бесплатна, а на её создание ушло много часов работы. Если она вам помогает, можно поддержать проект, даже небольшой суммой.</p><a class="btn btn-line btn-sm" href="/kelim/#litmoch" data-support="1">Поддержать проект</a></div>
+
+  <div id="mx-data" hidden></div><!-- המחוללים של "המסלול שלי" נטענים רק כשלוחצים "תרגיל מהבגרות" -->
+
+  <!-- מקלדת סימנים: נצמדת לתחתית המסך כשכותבים בשורה -->
+  <div class="mb-kb no-print" id="mb-kb" hidden>
+    <div class="mb-keys" id="mb-keys" dir="ltr"></div>
+  </div>
+
+  <dialog class="mb-dlg" id="mb-dlg" aria-labelledby="mb-dlg-h">
+    <div class="mb-dlg-in">
+      <div class="mb-dlg-top"><h2 id="mb-dlg-h">Формулы и теоремы</h2><button type="button" class="linkish" id="mb-dlg-x" aria-label="Закрыть">✕ Закрыть</button></div>
+      <div class="mb-ftabs" id="mb-ftabs" role="tablist"></div>
+      <div class="mb-fbody" id="mb-fbody"></div>
+      <p class="note">Здесь собраны формулы из листа формул багрута и ещё несколько полезных. На самом экзамене выдают официальный лист.</p>
+    </div>
+  </dialog>
+
+  <p class="note pt-priv">Тетрадь сохраняется только в вашем телефоне или компьютере. Каждая строка проверяется на самом устройстве, без искусственного интеллекта и без отправки каких-либо данных. Фото примера отправляется искусственному интеллекту только для того, чтобы переписать пример в строку, и не сохраняется. «Умная подсказка» и «Умная проверка» доказательства отправляют то, что вы написали (без каких-либо сведений о вас), искусственному интеллекту; есть дневной лимит, чтобы сервис оставался бесплатным для всех.   👩‍🏫 Учителя? <a class="gold" href="/limudim/machberet/kita/ru/">Домашнее задание в тетради</a>: дайте классу примеры и смотрите в реальном времени, кто решил, а кто застрял. Хотите увидеть полное решение? <a class="gold" href="/limudim/poter/ru/">Решатель</a> показывает полный путь решения задачи из багрута. <a class="gold" href="/limudim/machshevon/ru/">Калькулятор для багрута</a> помогает с вычислениями.</p>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Тетрадь, которая проверяет ход решения, а не только ответ</h2>
+  <p>В математике ошибка случается по дороге, а не в ответе. Тетрадь подходит ученикам средней и старшей школы, которые сами делают домашние задания, тем, кто готовится к багруту, а также родителям и учителям, которые хотят, чтобы ученик решал сам и при этом сразу получал обратную связь.</p>
+  <h3>Как решать пример</h3>
+  <p>В первой строке запишите пример, а в каждой следующей – по одному шагу. Набирайте как на калькуляторе, нажимайте клавиши с символами или диктуйте строку голосом. Пример с листа можно и сфотографировать. Верная строка получает галочку. Строка, которая не сходится с предыдущей, получает мягкую пометку: стоит проверить здесь. Застряли? Есть подсказка к следующему шагу и формулы, которые появляются по теме. Тетрадь знает уравнения, упрощение выражений, производные, тригонометрию, корни, неравенства и системы двух уравнений.</p>
+  <h3>Доказательства как на багруте</h3>
+  <p>На вкладке доказательства в каждой строке пишут утверждение, а рядом – обоснование: дано, теорема или вывод из предыдущих строк. Обоснование выбирают из списка, а в конце нажимают «Проверить доказательство». Есть и чертёж: нарисуйте треугольник, отметьте буквы, и он напечатается вместе с доказательством.</p>
+  <h3>Учителям и родителям</h3>
+  <p>Ученик может отправить тетрадь учителю, и учитель увидит решение так, как оно записано, с проверкой каждой строки. Учитель также может задать всему классу домашнее задание в тетради и следить за успехами. Тетрадь бесплатна, без регистрации, а на её создание ушло много часов работы.</p>
+  <h3>Чем она отличается от обычного решателя</h3>
+  <p>Обычный решатель примеров выдаёт ответ, и ученик его списывает. В тетради ученик сам пишет каждую строку, а проверка сразу отмечает, верна ли строка и где ошибка, – как репетитор, сидящий рядом. Так осваивают ход решения, а не только результат, и именно это проверяют на багруте. Если совсем не получается, есть <a class="gold" href="/limudim/poter/ru/">решатель вопросов багрута</a> с полным ходом решения.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Вопросы и ответы</h2>
+  <details><summary>Тетрадь решает пример за меня?</summary><p>Нет. Решаете вы, а она сверяет каждую строку с предыдущей и даёт подсказку, когда вы застряли. Кому нужен полный ход решения, есть решатель.</p></details>
+  <details><summary>Как писать формулы на телефоне?</summary><p>Набирайте как на калькуляторе, нажимайте клавиши с символами на экране или диктуйте строку голосом.</p></details>
+  <details><summary>Можно ли писать доказательства по геометрии?</summary><p>Да. На вкладке доказательства в каждой строке пишут утверждение и обоснование, как на багруте, а в конце проверяют доказательство.</p></details>
+  <details><summary>Тетрадь бесплатная?</summary><p>Да. Бесплатно и без регистрации.</p></details>
+  <details><summary>Можно ли решать в тетради уравнения?</summary><p>Да. Пишите строку за строкой, и тетрадь проверит, верен ли каждый переход, в том числе в уравнениях, дробях и степенях.</p></details>
+</section>
+<!--/seo-txt-->

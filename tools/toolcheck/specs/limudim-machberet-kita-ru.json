@@ -1,0 +1,41 @@
+{
+ "page": "/limudim/machberet/kita/ru/",
+ "inherit": false,
+ "timeout": 30,
+ "steps": [
+  {
+   "fill": "#kh-cname",
+   "value": "8-2, математика"
+  },
+  {
+   "click": "#kh-create"
+  },
+  {
+   "fill": "#kh-ex",
+   "value": "x^2-5x+6=0"
+  }
+ ],
+ "expect": {
+  "selector": "#kh-main",
+  "matches": "(?s)(?=.*123456)(?=.*Учеников пока нет)"
+ },
+ "mock": [
+  {
+   "url": "http://127.0.0.1:87*/create",
+   "json": {
+    "ok": true,
+    "code": "123456",
+    "key": "testkey"
+   }
+  },
+  {
+   "url": "http://127.0.0.1:87*/c/123456/admin",
+   "json": {
+    "ok": true,
+    "name": "8-2, математика",
+    "students": 0,
+    "hw": []
+   }
+  }
+ ]
+}
