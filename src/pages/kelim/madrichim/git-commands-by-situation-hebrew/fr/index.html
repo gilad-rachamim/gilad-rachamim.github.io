@@ -1,0 +1,48 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "watch_git_commands_by_situation_hebrew_fr",
+ "title": "Annuler un commit Git sans perdre son travail : essayez",
+ "description": "Annuler un commit Git : choisissez votre situation et obtenez les commandes avec une explication et un avertissement. Essayez-le.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\">",
+ "og_title": "Vidéo : annuler un commit Git sans perdre son travail",
+ "priority": "0.5",
+ "crumbs": [
+  [
+   "Guides vidéo",
+   "/kelim/madrichim/fr/"
+  ],
+  [
+   "Que faire dans Git",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Trouver la commande Git pour ce qui vient de se passer</h1>
+  <p class="sub">La vidéo montre comment choisir une situation et obtenir des commandes avec une explication en hébreu.</p>
+</header>
+<!--watch-demo:tichnut_git-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Des situations plutôt qu'une liste de commandes</h2>
+  <p>À la seconde 4, la vidéo évoque trois incidents familiers : un fichier oublié, un conflit et un commit parti sur la mauvaise branche. C'est aussi l'idée de la page. Vous n'apprenez pas Git à partir de zéro : vous choisissez ce qui s'est passé, ou tapez dans la recherche un mot comme « <span lang="he" dir="rtl">ענף</span> » (branche, en hébreu), et accédez directement à la solution. Le bouton de copie copie les commandes telles quelles.</p>
+  <h2>Trois commandes pour vérifier l'état</h2>
+  <p>Avant de corriger quoi que ce soit, observez. git status montre ce qui a changé et ce qui est prêt à être validé. git log --oneline affiche l'historique en bref. git reflog conserve chaque position de HEAD, ce qui permet de revenir en arrière même après un reset qui semble catastrophique.</p>
+  <p>Et avant une étape risquée, vous pouvez toujours créer une branche de sauvegarde avec la commande git branch backup.</p>
+  <h2>Tous les reset ne se valent pas</h2>
+  <p>L'option soft annule le commit et laisse les modifications indexées, prêtes à être validées. Par défaut, mixed, elles restent dans les fichiers sans add. hard, en revanche, supprime aussi les modifications elles-mêmes : ce qui n'a pas été validé est perdu.</p>
+  <p>L'erreur grave est de réécrire l'historique après un push, car cela touche tous ceux qui travaillent avec vous. Dans ce cas, revert est préférable, car il corrige par un nouveau commit.</p>
+  <h2>Le cycle de travail quotidien</h2>
+  <p>La plupart de votre temps avec Git suit le même ordre. git pull récupère ce que les autres ont fait. Après avoir travaillé sur les fichiers, vous vérifiez avec git status, utilisez git add pour marquer ce que vous voulez enregistrer, sauvegardez avec git commit et un message court, et envoyez-le avec git push. Une fois le cycle compris, il est plus facile de repérer à quelle étape quelque chose a mal tourné, puis de choisir la situation correspondante sur la page. La vidéo de 28 secondes montre l'écran d'accueil. À côté de chaque commande figure une explication en hébreu, pour que vous compreniez ce que vous tapez.</p>
+  <p>La règle à retenir : tant que vous n'avez pas envoyé vos modifications sur le serveur partagé, presque tout peut être corrigé. Cela enlève beaucoup de stress quand quelque chose tourne mal tard le soir, à l'approche d'une échéance.</p>
+  <h2>Questions et réponses</h2>
+  <h3>Que signifie HEAD~1 ?</h3>
+  <p>Un commit en arrière. De même, HEAD~3 signifie trois commits en arrière.</p>
+  <h3>À qui s'adresse la page ?</h3>
+  <p>Pour les étudiants, les personnes en début de carrière et les autodidactes. C'est gratuit, sans inscription, et un avertissement figure à côté de chaque commande qui ne peut pas être annulée.</p>
+  <h3>Un commit supprimé peut-il être récupéré ?</h3>
+  <p>Dans la plupart des cas, git reflog sauve la mise, car il montre chaque position de HEAD. Les modifications jamais validées et supprimées avec reset hard sont perdues.</p>
+  <p>Essayez maintenant : <a class="gold" href="/kelim/tichnut/git/fr/">Trouvez la commande pour votre situation</a>.</p>
+</section>

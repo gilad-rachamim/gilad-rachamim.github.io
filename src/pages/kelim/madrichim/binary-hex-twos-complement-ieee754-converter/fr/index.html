@@ -1,0 +1,49 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "watch_binary_hex_twos_complement_ieee754_converter_fr",
+ "title": "Convertir un nombre en binaire : essayez-le",
+ "description": "Convertir un nombre en binaire, hexadécimal et complément à deux, avec dépassement et IEEE-754. Essayez-le gratuitement dans votre navigateur.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\">",
+ "og_title": "Regarder : convertir un nombre en binaire, hexadécimal et complément à deux",
+ "priority": "0.5",
+ "crumbs": [
+  [
+   "Guides vidéo",
+   "/kelim/madrichim/fr/"
+  ],
+  [
+   "Bases et bits",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Convertir un nombre en binaire et hexadécimal</h1>
+  <p class="sub">La vidéo montre le même nombre dans plusieurs bases, ainsi que les bits d'un flottant.</p>
+</header>
+<!--watch-demo:tichnut_bits-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Ce que vous saisissez et ce que vous voyez</h2>
+  <p>La vidéo montre comment saisir un nombre en décimal, binaire, hexadécimal ou octal et obtenir toutes les bases d'un coup. Choisissez une largeur de 8, 16, 32 ou 64 bits et voyez la représentation en complément à deux, avec un avertissement en cas de dépassement.</p>
+  <h2>Trois notions en bref</h2>
+  <p>Les explications apparaissent vers la onzième seconde. En binaire, chaque chiffre est une puissance de 2 : 1011 vaut 8+2+1, soit 11. Chaque chiffre hexadécimal équivaut à quatre bits, il est donc facile de passer de l'un à l'autre.</p>
+  <p>En complément à deux, un nombre négatif se stocke ainsi : on inverse tous les bits et on ajoute 1. Sur 8 bits, moins 1 donne 11111111, et la plage va de moins 128 à 127.</p>
+  <h2>Pourquoi 0,1 n'est pas exact</h2>
+  <p>Un flottant de 32 bits se divise en un bit de signe, un exposant et une fraction. 0,1 est une fraction infinie en binaire, et seuls 23 bits de la fraction sont stockés. C'est pourquoi comparer deux flottants peut échouer, une erreur fréquente dans le code.</p>
+  <p>C'est utile pour un cours d'architecture des ordinateurs, des exercices et un bug dont la cause n'est pas claire. L'affichage concerne le flottant simple précision. En double précision, la méthode est la même, avec 11 bits pour l'exposant et 52 pour la fraction.</p>
+  <h2>Un petit exercice à essayer</h2>
+  <p>Choisissez une largeur de 8 bits, saisissez 127 et observez les bits. Saisissez ensuite 200 pour voir l'avertissement de dépassement et ce qui sera réellement stocké. Une expérience de ce type apprend plus vite qu'une définition de manuel, et explique les bugs où un nombre positif devient soudain négatif.</p>
+  <p>Le convertisseur est utile aux étudiants, mais aussi aux programmeurs qui cherchent à comprendre une valeur étrange apparue pendant le débogage. La page renvoie aussi vers un calculateur de complexité, une animation de tri et une table de vérité pour un cours de logique. Vous pouvez envoyer le lien à un camarade de classe.</p>
+  <p>La vidéo énonce l'objectif en une phrase : comprendre comment un nombre est réellement stocké en mémoire, et pas seulement obtenir un résultat de conversion. Il vaut la peine de comparer les bases côte à côte, car on voit tout de suite quel chiffre hexadécimal correspond à quels bits.</p>
+  <h2>Questions et réponses</h2>
+  <h3>Qu'est-ce que le dépassement ?</h3>
+  <p>Lorsque le nombre est trop grand pour la largeur choisie, par exemple 200 dans un char signé sur 8 bits. L'outil affiche un avertissement et montre ce qui sera réellement stocké.</p>
+  <h3>Dois-je installer quoi que ce soit ?</h3>
+  <p>Non. L'outil fonctionne dans votre navigateur, gratuitement et sans inscription.</p>
+  <h3>Comment convertir du binaire en décimal ?</h3>
+  <p>Additionnez les puissances de 2 correspondant aux positions où se trouve un 1, ou saisissez le nombre dans l'outil pour voir le résultat immédiatement.</p>
+  <p>Essayez maintenant : <a class="gold" href="/kelim/tichnut/bits/fr/">Convertir un nombre et vérifier les bits</a>.</p>
+</section>

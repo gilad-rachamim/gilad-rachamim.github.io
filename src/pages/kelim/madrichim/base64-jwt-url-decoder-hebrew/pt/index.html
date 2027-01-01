@@ -1,0 +1,47 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "pt",
+ "crumb_root": "Ferramentas grátis",
+ "tool": "watch_base64_jwt_url_decoder_hebrew_pt",
+ "title": "Decodificar Base64 em hebraico e JWT: experimente",
+ "description": "Como decodificar Base64 com hebraico? Escolha uma ação, cole o texto e o resultado aparece na hora, incluindo a decodificação de JWT. Assista e experimente.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\">",
+ "og_title": "Veja: decodifique Base64 em hebraico e JWT sem caracteres embaralhados",
+ "priority": "0.5",
+ "crumbs": [
+  [
+   "Guias em vídeo",
+   "/kelim/madrichim/pt/"
+  ],
+  [
+   "Base64 e JWT",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Codifique e decodifique Base64, URLs e tokens JWT</h1>
+  <p class="sub">O vídeo mostra um conversor que trata corretamente o hebraico e os emojis.</p>
+</header>
+<!--watch-demo:tichnut_base64-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Apenas dois passos</h2>
+  <p>A partir de 10,5 segundos, o vídeo mostra como usar. Escolha uma de cinco ações: codificar Base64, decodificar Base64, codificar URL, decodificar URL ou decodificar JWT. Cole o texto, e o resultado aparece logo em seu próprio campo, sem clicar em nenhum botão de calcular. Você pode copiar, limpar ou inverter o sentido e conferir se o original volta exatamente igual.</p>
+  <h2>Por que o hebraico quebra em outros conversores</h2>
+  <p>O Base64 trabalha com bytes, não com letras. Em UTF-8, uma letra hebraica ocupa dois bytes e um emoji ocupa quatro, e um conversor que pula essa etapa devolve caracteres estranhos. Aqui essa conversão é feita primeiro. Por exemplo, a palavra hebraica shalom tem oito bytes, e o resultado é 16nXnNeV150=, exatamente como nas linguagens de programação.</p>
+  <h2>URLs e tokens</h2>
+  <p>A codificação de URL é necessária quando você coloca espaços, hebraico ou caracteres como &amp; e ? em um link. Um token JWT tem três partes separadas por pontos, e a ferramenta mostra o cabeçalho e o conteúdo (payload) organizados, com a data de expiração em hebraico.</p>
+  <p>Um erro comum é achar que o Base64 esconde alguma coisa. Ele é uma codificação, não uma criptografia, e qualquer pessoa pode decodificá-lo. Decodificar um JWT também não verifica se a assinatura é genuína.</p>
+  <h2>Base64 padrão x Base64URL</h2>
+  <p>A codificação pega a cada três bytes, que são 24 bits, e os divide em quatro grupos de seis. Cada grupo vira um dos 64 caracteres: letras maiúsculas e minúsculas, dígitos, mais e barra. É assim que a palavra Man vira TWFu. Os dois últimos caracteres da lista causam problemas dentro de endereços da web, por isso existe uma versão chamada Base64URL, que usa outros caracteres. Quem monta links com parâmetros ou lê tokens vai encontrá-la com frequência. O mesmo conversor também faz a codificação de URL, que transforma uma letra hebraica em uma sequência de sinais de porcentagem e dígitos.</p>
+  <p>Isso é especialmente útil para desenvolvedores que conferem a resposta de um servidor, estudantes que aprendem como o texto é armazenado na memória e qualquer pessoa que recebeu uma string longa que não entende e precisa saber o que ela diz.</p>
+  <h2>Perguntas e respostas</h2>
+  <h3>Meu token é enviado a algum servidor?</h3>
+  <p>Segundo a página da ferramenta, tudo roda no seu navegador, e nada é enviado nem salvo, incluindo o token.</p>
+  <h3>Por que o resultado é mais longo que o original?</h3>
+  <p>A cada três bytes viram quatro caracteres, então o texto codificado fica cerca de um terço maior. Os sinais de = no final são de preenchimento.</p>
+  <h3>Como conferir se a codificação foi feita corretamente?</h3>
+  <p>Clique para inverter o sentido: o resultado passa para o campo de entrada e a ação muda. Se você receber exatamente o texto original de volta, está tudo certo.</p>
+  <p>Experimente agora: <a class="gold" href="/kelim/tichnut/base64/pt/">Codifique e decodifique o texto agora</a>.</p>
+</section>

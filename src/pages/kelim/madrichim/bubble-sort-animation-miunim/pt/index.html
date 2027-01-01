@@ -1,0 +1,46 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "pt",
+ "crumb_root": "Ferramentas grátis",
+ "tool": "watch_bubble_sort_animation_miunim_pt",
+ "title": "Bubble sort passo a passo: veja como funciona",
+ "description": "Bubble sort passo a passo, e não apenas decorado. Assista aos algoritmos de ordenação se moverem e trocarem elementos na tela. Execute você mesmo.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\">",
+ "og_title": "Assista: como funciona o bubble sort, passo a passo",
+ "priority": "0.5",
+ "crumbs": [
+  [
+   "Guias em vídeo",
+   "/kelim/madrichim/pt/"
+  ],
+  [
+   "Ordenação em movimento",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Bubble sort e outros algoritmos de ordenação em movimento</h1>
+  <p class="sub">O vídeo mostra cinco algoritmos de ordenação em ação</p>
+</header>
+<!--watch-demo:tichnut_miunim-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">O que tem no vídeo</h2>
+  <p>O vídeo mostra o título Bubble sort e outras ordenações em movimento, e a partir do segundo 4, a demonstração: o que cada ordenação compara e o que troca. A partir do segundo 10,5, aparecem quatro pontos: entender a diferença, o bubble sort em código Python, quantas comparações existem de fato e o que as linguagens de programação realmente usam.</p>
+  <h2>Um experimento que vale a pena fazer</h2>
+  <p>Primeiro, escolha uma ordenação: bolha, inserção, seleção, merge ou quick. Segundo, escolha um vetor aleatório, quase ordenado, invertido ou já ordenado, e um número de elementos entre 5 e 60. Terceiro, clique em iniciar, ou avance um passo de cada vez e acompanhe os contadores de comparações e trocas.</p>
+  <p>Execute a ordenação por inserção em um vetor quase ordenado e depois em um invertido. O mesmo algoritmo faz uma quantidade de trabalho muito diferente, e assim a complexidade deixa de ser algo decorado e passa a ser algo que você consegue ver.</p>
+  <h2>Como funciona o bubble sort</h2>
+  <p>O algoritmo percorre o vetor repetidas vezes, compara cada dois elementos adjacentes e os troca se a ordem estiver errada. Depois de uma passagem, o maior fica no fim, por isso o laço interno fica mais curto a cada vez. Uma melhoria importante no código: uma flag que marca se houve alguma troca. Se não houve, ele para, e em um vetor já ordenado uma passagem basta, ou seja, O(n). No pior caso há n(n-1)/2 comparações.</p>
+  <p>É útil para explicar, mas lento, e nenhuma linguagem o usa de fato. A ferramenta é adequada para uma disciplina de estruturas de dados e para preparação para entrevistas.</p>
+  <p>Um erro comum é pensar que o número de trocas e o número de comparações são a mesma coisa. A ferramenta tem dois contadores separados, então vale acompanhar os dois. Você também pode mudar a velocidade: desacelere para entender cada passo, ou acelere para comparar o quadro geral entre dois algoritmos.</p>
+  <h2>Perguntas e respostas</h2>
+  <h3>Qual ordenação é a mais fácil de entender?</h3>
+  <p>O bubble sort. Ele só compara vizinhos e os troca, mas é lento. A ordenação por inserção é como organizar as cartas na mão.</p>
+  <h3>Onde posso ver todas as complexidades em uma tabela?</h3>
+  <p>Na ferramenta calculadora de Big-O, com link na página. Se você quiser executar o seu próprio código passo a passo, também encontrará lá um link para o executor de código.</p>
+  <h3>Como comparo duas ordenações?</h3>
+  <p>Execute o mesmo vetor uma vez com uma ordenação e outra vez com outra, e confira os contadores de comparações e trocas no fim de cada execução. A diferença fica especialmente clara quando o vetor é maior.</p>
+  <p>Experimente agora: <a class="gold" href="/kelim/tichnut/miunim/pt/">Execute uma ordenação e acompanhe</a>.</p>
+</section>

@@ -1,0 +1,48 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "watch_ai_model_training_time_cost_lora_gpu_fr",
+ "title": "Coût d'entraînement d'un modèle d'IA : estimez-le",
+ "description": "Coût d'entraînement d'un modèle d'IA : saisissez paramètres, tokens, type de GPU et prix horaire pour une estimation. Essayez le calculateur.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\">",
+ "og_title": "Regarder : estimer la durée et le coût d'entraînement d'un modèle d'IA",
+ "priority": "0.5",
+ "crumbs": [
+  [
+   "Guides vidéo",
+   "/kelim/madrichim/fr/"
+  ],
+  [
+   "Coût d'entraînement d'un modèle",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Combien d'heures et d'argent demande l'entraînement d'un modèle</h1>
+  <p class="sub">La vidéo présente un calculateur qui estime la durée d'entraînement sur un GPU NVIDIA et son coût dans le cloud.</p>
+</header>
+<!--watch-demo:tichnut_imun-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Ce que vous saisissez</h2>
+  <p>La vidéo pose la question : combien d'heures faut-il pour entraîner le modèle, et sur quel GPU ? Vous saisissez le nombre de paramètres en milliards, choisissez LoRA, QLoRA ou un entraînement complet, et précisez les données en exemples ou en tokens, avec le nombre d'époques. Puis vous choisissez un GPU, le nombre de GPU et le pourcentage d'utilisation réel.</p>
+  <h2>Comment l'estimation est calculée</h2>
+  <p>Un entraînement complet demande environ 6 × paramètres × tokens opérations, et LoRA environ les deux tiers de cette valeur. On divise par la puissance du GPU et par le taux d'utilisation, généralement compris entre 30 et 50 %. Sur les GPU grand public et avec QLoRA, il est en général plus bas.</p>
+  <p>Le prix horaire en dollars est celui affiché par votre fournisseur. Zéro signifie votre propre GPU, sans aucun coût.</p>
+  <h2>Ne choisissez pas uniquement sur le prix horaire</h2>
+  <p>Vers la seconde 11, la vidéo explique qu'un GPU cher peut revenir moins cher : le bas de la page montre le même travail sur 14 GPU, et parfois un GPU plus coûteux à l'heure termine si vite que le total est plus bas. Comparer seulement les prix horaires est une erreur courante.</p>
+  <p>Le calculateur est utile avant de louer un serveur cloud, lors de la planification d'un projet final ou d'une recherche, et pour choisir entre LoRA et un entraînement complet. L'estimation donne un ordre de grandeur, et non un devis.</p>
+  <h2>Comment l'utiliser pour planifier</h2>
+  <p>Il est pratique de partir de l'exemple déjà présent dans le calculateur et de modifier une valeur à la fois. Vous voyez ainsi ce qui a le plus d'impact : la taille du modèle, le nombre de tokens ou le type d'entraînement. Si l'estimation sort en jours plutôt qu'en heures, vous pouvez envisager LoRA au lieu d'un entraînement complet, ou davantage de GPU.</p>
+  <p>Avant de lancer l'entraînement, il est aussi important de vérifier que le modèle tient en mémoire, et la page renvoie vers un calculateur de VRAM distinct. Vous pouvez envoyer l'estimation à un collègue et comparer les fournisseurs cloud selon le prix affiché ce jour-là, car les prix changent.</p>
+  <h2>Questions et réponses</h2>
+  <h3>Quelle est la différence entre LoRA et QLoRA ?</h3>
+  <p>LoRA n'entraîne que de petites couches ajoutées au modèle. QLoRA fait de même sur un modèle compressé en 4 bits, ce qui permet d'entraîner un grand modèle sur un seul GPU.</p>
+  <h3>Quelle est la précision de l'estimation ?</h3>
+  <p>Elle sert uniquement à la planification. La longueur des séquences, la bibliothèque utilisée, la communication entre GPU et la sauvegarde des points de contrôle modifient tous le résultat.</p>
+  <h3>Comment saisir la quantité de données ?</h3>
+  <p>Par nombre d'exemples, tokens par exemple et époques, ou directement en tokens en milliards, en incluant toutes les époques.</p>
+  <p>Essayez maintenant : <a class="gold" href="/kelim/tichnut/imun/fr/">Calculer la durée d'entraînement</a>.</p>
+</section>
