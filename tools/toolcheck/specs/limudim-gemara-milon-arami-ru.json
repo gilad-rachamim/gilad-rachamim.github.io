@@ -1,0 +1,18 @@
+{
+ "allow_console": [
+  "INFO: Created TensorFlow Lite"
+ ],
+ "page": "/limudim/gemara/milon-arami/ru/",
+ "steps": [
+  {
+   "fill": "#ar-q",
+   "value": "מאי"
+  }
+ ],
+ "expect": {
+  "selector": "[data-count]",
+  "contains": "Найдено"
+ },
+ "inherit": false,
+ "timeout": 20
+}
