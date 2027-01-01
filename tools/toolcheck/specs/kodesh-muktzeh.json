@@ -10,5 +10,12 @@
   "selector": "[data-pk=\"res\"]",
   "contains": "הרב"
  },
- "inherit": false
+ "inherit": false,
+ "mock": [
+  {
+   "url": "*i.ytimg.com/*",
+   "body": "",
+   "content_type": "image/jpeg"
+  }
+ ]
 }
