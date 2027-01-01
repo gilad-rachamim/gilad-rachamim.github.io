@@ -1,0 +1,14 @@
+{
+ "page": "/kodesh/hagalat-kelim/",
+ "steps": [
+  {
+   "fill": "[data-hk=\"q\"]",
+   "value": "מיקרוגל"
+  }
+ ],
+ "expect": {
+  "selector": "[data-hk=\"res\"]",
+  "contains": "הרב"
+ },
+ "inherit": false
+}

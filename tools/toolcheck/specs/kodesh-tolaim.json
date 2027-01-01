@@ -1,0 +1,14 @@
+{
+ "page": "/kodesh/tolaim/",
+ "steps": [
+  {
+   "fill": "[data-to=\"q\"]",
+   "value": "חסה"
+  }
+ ],
+ "expect": {
+  "selector": "[data-to=\"res\"]",
+  "contains": "הרב"
+ },
+ "inherit": false
+}

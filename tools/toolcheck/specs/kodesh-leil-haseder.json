@@ -1,0 +1,14 @@
+{
+ "page": "/kodesh/leil-haseder/",
+ "steps": [
+  {
+   "fill": "[data-pk=\"q\"]",
+   "value": "קערה"
+  }
+ ],
+ "expect": {
+  "selector": "[data-pk=\"res\"]",
+  "contains": "הרב"
+ },
+ "inherit": false
+}

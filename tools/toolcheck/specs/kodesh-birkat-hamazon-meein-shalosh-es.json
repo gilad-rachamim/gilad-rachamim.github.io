@@ -1,0 +1,14 @@
+{
+ "page": "/kodesh/birkat-hamazon/meein-shalosh/es/",
+ "steps": [
+  {
+   "fill": "[data-pk=\"q\"]",
+   "value": "שכחתי על העץ"
+  }
+ ],
+ "expect": {
+  "selector": "[data-pk=\"res\"]",
+  "contains": "הרב"
+ },
+ "inherit": false
+}

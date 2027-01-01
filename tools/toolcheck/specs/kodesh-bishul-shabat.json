@@ -1,0 +1,14 @@
+{
+ "page": "/kodesh/bishul-shabat/",
+ "steps": [
+  {
+   "fill": "[data-pk=\"q\"]",
+   "value": "קפה"
+  }
+ ],
+ "expect": {
+  "selector": "[data-pk=\"res\"]",
+  "contains": "הרב"
+ },
+ "inherit": false
+}

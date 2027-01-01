@@ -1,0 +1,14 @@
+{
+ "page": "/kodesh/brachot/tvilat-kelim/es/",
+ "steps": [
+  {
+   "fill": "[data-tv=\"q\"]",
+   "value": "קומקום"
+  }
+ ],
+ "expect": {
+  "selector": "[data-tv=\"res\"]",
+  "matches": "\\S{3}"
+ },
+ "inherit": false
+}

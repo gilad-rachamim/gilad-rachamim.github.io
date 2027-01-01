@@ -1,0 +1,14 @@
+{
+ "page": "/kodesh/beit-kevarot/",
+ "steps": [
+  {
+   "fill": "[data-pk=\"q\"]",
+   "value": "מתי מקימים מצבה"
+  }
+ ],
+ "expect": {
+  "selector": "[data-pk=\"res\"]",
+  "contains": "הרב"
+ },
+ "inherit": false
+}

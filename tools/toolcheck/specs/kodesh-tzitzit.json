@@ -1,0 +1,14 @@
+{
+ "page": "/kodesh/tzitzit/",
+ "steps": [
+  {
+   "fill": "[data-pk=\"q\"]",
+   "value": "ברכה על ציצית"
+  }
+ ],
+ "expect": {
+  "selector": "[data-pk=\"res\"]",
+  "contains": "הרב"
+ },
+ "inherit": false
+}

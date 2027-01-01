@@ -1,0 +1,14 @@
+{
+ "page": "/kodesh/shiva/",
+ "steps": [
+  {
+   "fill": "[data-pk=\"q\"]",
+   "value": "מקלחת"
+  }
+ ],
+ "expect": {
+  "selector": "[data-pk=\"res\"]",
+  "contains": "הרב"
+ },
+ "inherit": false
+}

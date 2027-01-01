@@ -1,0 +1,14 @@
+{
+ "page": "/kodesh/tefilot/shehecheyanu/es/",
+ "steps": [
+  {
+   "fill": "[data-pk=\"q\"]",
+   "value": "פרי חדש"
+  }
+ ],
+ "expect": {
+  "selector": "[data-pk=\"res\"]",
+  "contains": "הרב"
+ },
+ "inherit": false
+}

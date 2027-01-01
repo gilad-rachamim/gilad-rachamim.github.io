@@ -1,0 +1,14 @@
+{
+ "page": "/kodesh/tefilot/birkat-kohanim/",
+ "steps": [
+  {
+   "fill": "[data-pk=\"q\"]",
+   "value": "חזן כהן"
+  }
+ ],
+ "expect": {
+  "selector": "[data-pk=\"res\"]",
+  "contains": "הרב"
+ },
+ "inherit": false
+}

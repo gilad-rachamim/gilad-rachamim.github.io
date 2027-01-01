@@ -1,0 +1,14 @@
+{
+ "page": "/kodesh/leida/",
+ "steps": [
+  {
+   "fill": "[data-pk=\"q\"]",
+   "value": "ברכת הגומל"
+  }
+ ],
+ "expect": {
+  "selector": "[data-pk=\"res\"]",
+  "contains": "הרב"
+ },
+ "inherit": false
+}

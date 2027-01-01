@@ -1,0 +1,14 @@
+{
+ "page": "/kodesh/chanuka/",
+ "steps": [
+  {
+   "fill": "[data-pk=\"q\"]",
+   "value": "הנר כבה ברוח"
+  }
+ ],
+ "expect": {
+  "selector": "[data-pk=\"res\"]",
+  "contains": "הרב"
+ },
+ "inherit": false
+}

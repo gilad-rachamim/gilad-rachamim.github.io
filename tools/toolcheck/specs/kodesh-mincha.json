@@ -1,0 +1,14 @@
+{
+ "page": "/kodesh/mincha/",
+ "steps": [
+  {
+   "fill": "[data-pk=\"q\"]",
+   "value": "עד מתי אפשר להתפלל מנחה"
+  }
+ ],
+ "expect": {
+  "selector": "[data-pk=\"res\"]",
+  "contains": "הרב"
+ },
+ "inherit": false
+}

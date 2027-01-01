@@ -1,0 +1,14 @@
+{
+ "page": "/kodesh/shmita/",
+ "steps": [
+  {
+   "fill": "[data-pk=\"q\"]",
+   "value": "היתר מכירה"
+  }
+ ],
+ "expect": {
+  "selector": "[data-pk=\"res\"]",
+  "contains": "הרב"
+ },
+ "inherit": false
+}

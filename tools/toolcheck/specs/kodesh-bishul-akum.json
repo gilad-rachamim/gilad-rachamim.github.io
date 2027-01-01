@@ -1,0 +1,14 @@
+{
+ "page": "/kodesh/bishul-akum/",
+ "steps": [
+  {
+   "fill": "[data-pk=\"q\"]",
+   "value": "ביצה קשה"
+  }
+ ],
+ "expect": {
+  "selector": "[data-pk=\"res\"]",
+  "contains": "הרב"
+ },
+ "inherit": false
+}
