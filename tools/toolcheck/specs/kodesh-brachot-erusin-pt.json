@@ -1,0 +1,17 @@
+{
+ "page": "/kodesh/brachot/erusin/pt/",
+ "steps": [
+  {
+   "select": "body > main:nth-child(7) > section:nth-child(2) > div:nth-child(1) > div:nth-child(1) > label:nth-child(1) > select:nth-child(1)",
+   "value": "chatan"
+  },
+  {
+   "click": "body > main:nth-child(7) > section:nth-child(2) > div:nth-child(1) > div:nth-child(3) > button:nth-child(1)"
+  }
+ ],
+ "expect": {
+  "selector": "body > main:nth-child(7) > section:nth-child(2) > div:nth-child(1) > p:nth-child(2)",
+  "contains": "Vimos você procurando, e agora vemos você sorrindo. Em uma b"
+ },
+ "inherit": false
+}

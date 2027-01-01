@@ -1,0 +1,18 @@
+{
+ "page": "/kodesh/hafrashat-challah/matkon/en/",
+ "steps": [
+  {
+   "fill": "#g71-kg",
+   "value": "2"
+  },
+  {
+   "select": "#g71-fl",
+   "value": "full"
+  }
+ ],
+ "expect": {
+  "selector": "body > main:nth-child(7) > section:nth-child(2) > div:nth-child(1) > p:nth-child(6)",
+  "contains": "Hafrashat challah: yes, with a berachah."
+ },
+ "inherit": false
+}

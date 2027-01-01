@@ -1,0 +1,17 @@
+{
+ "page": "/kodesh/brachot/hachlama-mehira/pt/",
+ "steps": [
+  {
+   "fill": "body > main:nth-child(7) > section:nth-child(2) > div:nth-child(1) > div:nth-child(1) > label:nth-child(2) > input:nth-child(1)",
+   "value": "Ana"
+  },
+  {
+   "click": "body > main:nth-child(7) > section:nth-child(2) > div:nth-child(1) > div:nth-child(2) > button:nth-child(1)"
+  }
+ ],
+ "expect": {
+  "selector": "body > main:nth-child(7) > section:nth-child(2) > div:nth-child(1) > div:nth-child(4)",
+  "contains": "Com amor, Ana"
+ },
+ "inherit": false
+}

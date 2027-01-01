@@ -1,0 +1,121 @@
+<!--meta {
+ "site": "kodesh",
+ "nav": "rabanim",
+ "lang": "es",
+ "crumb_root": "Herramientas judías",
+ "tool": "tefillin_ir_es",
+ "title": "Horario de tefilín en Kiryat Shmona: consulte hoy",
+ "description": "Horario de tefilín en Kiryat Shmona: misheyakir y puesta del sol de hoy, tabla anual y recordatorio. Gratis, sin registro. Consulte ahora.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/kodesh-shabat.css\"><link rel=\"stylesheet\" href=\"/assets/boker.css\"><link rel=\"stylesheet\" href=\"/assets/kodesh-tefillin.css\"><style>.tf-tbl-wrap{overflow-x:auto}.tf-tbl{width:100%;border-collapse:collapse;font-size:.88rem;text-align:center}.tf-tbl th,.tf-tbl td{padding:.35rem .2rem;border-bottom:1px solid rgba(212,176,98,.25)}.tf-tbl th{color:var(--gold)}.tf-tbl caption{caption-side:bottom;padding-top:.5rem;font-size:.85rem}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿Desde qué hora se pueden poner los tefilín en Kiryat Shmona hoy?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"El 26 de noviembre de 2026, en Kiryat Shmona se pueden poner desde el misheyakir a las 05:23, y según algunas autoridades halájicas contemporáneas desde las 05:22. Para cualquier otro día en Kiryat Shmona, hay una tabla en la página.\"}}, {\"@type\": \"Question\", \"name\": \"¿Hasta cuándo se pueden poner los tefilín en Kiryat Shmona?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Hasta la puesta del sol en Kiryat Shmona: el 26 de noviembre de 2026, a las 16:31, y a lo largo del año entre las 16:30 y las 19:50.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cuándo es el misheyakir más temprano y más tarde en Kiryat Shmona?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"El más temprano en Kiryat Shmona es el 14 de junio de 2027, a las 04:27. El más tarde es el 30 de octubre de 2027, a las 06:01.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cuánto tiempo hay para poner los tefilín en Kiryat Shmona en un día corto de invierno?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Entre el misheyakir y la puesta del sol en Kiryat Shmona, el día más corto del año tiene 10 horas y 53 minutos (21 de diciembre de 2026, de 05:41 a 16:34), y el día más largo tiene 15 horas y 22 minutos (21 de junio de 2027, de 04:27 a 19:49).\"}}, {\"@type\": \"Question\", \"name\": \"¿En qué se diferencian los horarios de los tefilín en Kiryat Shmona respecto de Jerusalén?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"A finales de junio, el misheyakir en Kiryat Shmona ocurre 7 minutos antes que en Jerusalén, y la puesta del sol en Kiryat Shmona es dos minutos después que en Jerusalén. A finales de diciembre, el misheyakir en Kiryat Shmona ocurre un minuto después que en Jerusalén, y la puesta del sol en Kiryat Shmona es 5 minutos antes que en Jerusalén.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cómo obtengo un recordatorio de tefilín basado en Kiryat Shmona?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"En la herramienta, toque \\\"Calendario de seis meses para Kiryat Shmona\\\" y abra el archivo en su celular. Cada recordatorio se calcula a partir de la puesta del sol de ese día en Kiryat Shmona, gratis y sin registro.\"}}]}</script>",
+ "foot": "<script src=\"/assets/vendor/hebcal-bundle/hebcal-core-6.14.7.min.js\" data-hebcal defer></script><script src=\"/assets/kodesh-tefillin-es.js\" defer></script>",
+ "og_title": "Horario de tefilín en Kiryat Shmona",
+ "priority": "0.6",
+ "crumbs": [
+  [
+   "Cómo ponerse los tefilín",
+   "/kodesh/tefillin/es/"
+  ],
+  [
+   "Kiryat Shmona",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Horario de tefilín en Kiryat Shmona</h1>
+  <p class="sub">El misheyakir y la puesta del sol de hoy en Kiryat Shmona, el tiempo restante, un recordatorio y una tabla del año completo. Gratis, sin registro y sin anuncios.</p>
+</header>
+<div class="tool tf-card" id="tf" data-place="33.2,35.57" data-name="Kiryat Shmona">
+  <div class="tf-status" id="tf-status" aria-live="polite"><b>Consultando la puesta del sol en Kiryat Shmona…</b></div>
+  <div class="tf-times" id="tf-times"></div>
+  <button type="button" class="tf-done" id="tf-done">Me puse los tefilín ✓</button>
+  <button type="button" class="tf-ptur" id="tf-ptur">Hoy estuve exento</button>
+  <p class="tf-toast" id="tf-toast" aria-live="polite" hidden></p>
+  <div class="tf-week" id="tf-week" aria-label="La semana pasada. Toque un día anterior: me puse los tefilín / estuve exento"></div>
+  <p class="tf-streak" id="tf-streak"></p>
+  <div class="tf-game" id="tf-game">
+    <div class="tf-lvl"><span class="tf-pts" id="tf-pts">0</span><span>Puntos</span><b id="tf-lvl">Primer paso</b></div>
+    <div class="tf-bar" aria-hidden="true"><i id="tf-bar"></i></div>
+    <p class="tf-next" id="tf-next"></p>
+    <p class="tf-cheer" id="tf-cheer"></p>
+  </div>
+  <div class="tf-place">
+    <label for="tf-city">El lugar:</label>
+    <select id="tf-city"></select>
+    <button type="button" class="btn btn-sm btn-line" id="tf-gps">📍 Mi ubicación</button>
+  </div>
+  <p class="tf-msg" id="tf-gps-msg"></p>
+  <div class="tf-row"><label for="tf-before">Recordatorio antes de la puesta del sol en Kiryat Shmona</label>
+    <select id="tf-before"><option value="15">15 minutos</option><option value="30">30 minutos</option><option value="45">45 minutos</option><option value="60">Hora</option><option value="90">Una hora y media</option></select></div>
+  <div class="tf-btns">
+    <button type="button" class="btn btn-gold" id="tf-ics">📅 Calendario de seis meses para Kiryat Shmona</button>
+    <button type="button" class="btn btn-line" id="tf-notif">🔔 Activar notificaciones en el teléfono</button>
+  </div>
+  <p class="tf-msg" id="tf-ics-msg"></p>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Horarios de tefilín en Kiryat Shmona hoy, 26 de noviembre de 2026</h2>
+  <p>En Kiryat Shmona hoy, los tefilín se pueden poner desde <bdi>05:23</bdi> (misheyakir) hasta <bdi>16:31</bdi> (puesta del sol), y el orto (netz) en Kiryat Shmona es a las <bdi>06:18</bdi>. Según algunas autoridades halájicas contemporáneas (66 minutos proporcionales antes del orto), el horario en Kiryat Shmona comienza a las <bdi>05:22</bdi>, y quien desee basarse en esto debe consultar a su rabino.</p>
+  <h3>Horarios de tefilín en Kiryat Shmona para el año</h3>
+  <div class="tf-tbl-wrap" tabindex="0" role="region" aria-label="Tabla de horarios de tefilín en Kiryat Shmona"><table class="tf-tbl">
+  <caption>Horarios de tefilín en Kiryat Shmona, de diciembre de 2026 a noviembre de 2027, en hora de Israel (incluido el horario de verano).</caption>
+  <thead><tr><th scope="col">Fecha</th><th scope="col">Temprano*</th><th scope="col">Misheyakir</th><th scope="col">Amanecer</th><th scope="col">Puesta del sol</th><th scope="col">Estrellas</th></tr></thead>
+  <tbody>
+<tr><th scope="row">1 de diciembre</th><td>05:27</td><td>05:27</td><td>06:22</td><td>16:30</td><td>17:10</td></tr>
+<tr><th scope="row">15 de diciembre</th><td>05:38</td><td>05:37</td><td>06:33</td><td>16:31</td><td>17:12</td></tr>
+<tr><th scope="row">1 de enero</th><td>05:46</td><td>05:45</td><td>06:41</td><td>16:41</td><td>17:21</td></tr>
+<tr><th scope="row">15 de enero</th><td>05:45</td><td>05:46</td><td>06:41</td><td>16:53</td><td>17:32</td></tr>
+<tr><th scope="row">1 de febrero</th><td>05:35</td><td>05:40</td><td>06:33</td><td>17:09</td><td>17:47</td></tr>
+<tr><th scope="row">15 de febrero</th><td>05:21</td><td>05:29</td><td>06:21</td><td>17:22</td><td>17:59</td></tr>
+<tr><th scope="row">1 de marzo</th><td>05:03</td><td>05:15</td><td>06:06</td><td>17:34</td><td>18:11</td></tr>
+<tr><th scope="row">15 de marzo</th><td>04:42</td><td>04:57</td><td>05:48</td><td>17:45</td><td>18:21</td></tr>
+<tr><th scope="row">1 de abril</th><td>05:17</td><td>05:34</td><td>06:26</td><td>18:57</td><td>19:34</td></tr>
+<tr><th scope="row">15 de abril</th><td>04:56</td><td>05:15</td><td>06:08</td><td>19:07</td><td>19:45</td></tr>
+<tr><th scope="row">1 de mayo</th><td>04:36</td><td>04:55</td><td>05:50</td><td>19:19</td><td>19:59</td></tr>
+<tr><th scope="row">15 de mayo</th><td>04:22</td><td>04:40</td><td>05:38</td><td>19:30</td><td>20:11</td></tr>
+<tr><th scope="row">1 de junio</th><td>04:11</td><td>04:29</td><td>05:29</td><td>19:41</td><td>20:24</td></tr>
+<tr><th scope="row">15 de junio</th><td>04:09</td><td>04:27</td><td>05:28</td><td>19:48</td><td>20:31</td></tr>
+<tr><th scope="row">1 de julio</th><td>04:13</td><td>04:31</td><td>05:32</td><td>19:50</td><td>20:34</td></tr>
+<tr><th scope="row">15 de julio</th><td>04:21</td><td>04:39</td><td>05:39</td><td>19:47</td><td>20:30</td></tr>
+<tr><th scope="row">1 de agosto</th><td>04:34</td><td>04:53</td><td>05:50</td><td>19:37</td><td>20:17</td></tr>
+<tr><th scope="row">15 de agosto</th><td>04:46</td><td>05:05</td><td>06:00</td><td>19:23</td><td>20:02</td></tr>
+<tr><th scope="row">1 de septiembre</th><td>05:00</td><td>05:19</td><td>06:11</td><td>19:03</td><td>19:41</td></tr>
+<tr><th scope="row">15 de septiembre</th><td>05:12</td><td>05:29</td><td>06:20</td><td>18:44</td><td>19:21</td></tr>
+<tr><th scope="row">1 de octubre</th><td>05:26</td><td>05:40</td><td>06:31</td><td>18:22</td><td>18:59</td></tr>
+<tr><th scope="row">15 de octubre</th><td>05:39</td><td>05:50</td><td>06:41</td><td>18:04</td><td>18:41</td></tr>
+<tr><th scope="row">1 de noviembre</th><td>04:55</td><td>05:03</td><td>05:55</td><td>16:46</td><td>17:24</td></tr>
+<tr><th scope="row">15 de noviembre</th><td>05:10</td><td>05:14</td><td>06:08</td><td>16:35</td><td>17:14</td></tr>
+  </tbody></table></div>
+  <p class="note">* Temprano: según algunas autoridades halájicas contemporáneas. La tabla de Kiryat Shmona se calcula al nivel del mar.</p>
+  <h3>Cómo cambian los horarios en Kiryat Shmona durante el año</h3>
+  <p>El misheyakir en Kiryat Shmona varía entre <bdi>04:27</bdi> (14 de junio de 2027) y <bdi>06:01</bdi> (30 de octubre de 2027). La puesta del sol más temprana en Kiryat Shmona es a las <bdi>16:30</bdi> (4 de diciembre de 2026), y la más tardía a las <bdi>19:50</bdi> (29 de junio de 2027). El día más corto, en Kiryat Shmona, tiene 10 horas y 53 minutos (21 de diciembre de 2026, de 05:41 a 16:34), y el día más largo, 15 horas y 22 minutos (21 de junio de 2027, de 04:27 a 19:49).</p>
+  <p>El orto en Kiryat Shmona también cambia: el más temprano es a las <bdi>05:28</bdi> (4 de junio de 2027) y el más tarde a las <bdi>06:53</bdi> (29 de octubre de 2027). Quienes recen vatikín (al salir el sol) en Kiryat Shmona se ponen los tefilín antes de la salida del sol, desde el misheyakir, y pueden consultar ambos horarios de cada período en la tabla de Kiryat Shmona.</p>
+  <p>El anochecer (tzeit hakojavim) en Kiryat Shmona hoy, 26 de noviembre de 2026, es a las <bdi>17:10</bdi>. Los horarios de Kiryat Shmona se actualizan cada día en la herramienta de la parte superior de la página, donde también puede elegir otro lugar o su propia ubicación.</p>
+  <h3>Kiryat Shmona: ubicación y puesta del sol</h3>
+  <p>Kiryat Shmona se encuentra en el valle de Hula, al pie de los montes de Naftali, que están a su oeste. Es la ciudad más septentrional de esta página, y los montes al oeste ocultan el sol antes de la puesta calculada, así que en la ciudad oscurece más temprano.</p>
+  <h3>Kiryat Shmona comparado con Jerusalén</h3>
+  <p>En verano, el 21 de junio de 2027, el misheyakir en Kiryat Shmona ocurre 7 minutos antes que en Jerusalén, y la puesta del sol en Kiryat Shmona es dos minutos después que en Jerusalén. En invierno, el 21 de diciembre de 2026, el misheyakir en Kiryat Shmona ocurre un minuto después que en Jerusalén, y la puesta del sol en Kiryat Shmona es 5 minutos antes que en Jerusalén.</p>
+  <h3>Ciudades cercanas a Kiryat Shmona</h3>
+  <ul>
+    <li><a href="/kodesh/tefillin/tzfat/">Horarios de tefilín en Safed</a>: a unos 27 km de Kiryat Shmona, misheyakir <bdi>05:23</bdi> y puesta del sol <bdi>16:32</bdi></li>
+    <li><a href="/kodesh/tefillin/karmiel/es/">Horarios de tefilín en Karmiel</a>: a unos 40 km de Kiryat Shmona, misheyakir <bdi>05:24</bdi> y puesta del sol <bdi>16:32</bdi></li>
+    <li><a href="/kodesh/tefillin/tveria/es/">Horarios de tefilín en Tiberíades</a>: a unos 46 km de Kiryat Shmona, misheyakir <bdi>05:23</bdi> y puesta del sol <bdi>16:32</bdi></li>
+    <li><a href="/kodesh/tefillin/nahariya/">Horarios de tefilín en Nahariya</a>: a unos 49 km de Kiryat Shmona, misheyakir <bdi>05:25</bdi> y puesta del sol <bdi>16:33</bdi></li>
+  </ul>
+  <p><a href="/kodesh/tefillin/es/">El orden completo para colocarse los tefilín</a> · <a href="/kodesh/zmanim/kiryat-shmona/es/">Zmanim de hoy en Kiryat Shmona</a> · <a href="/kodesh/shabat/kiryat-shmona/es/">Encendido de velas de Shabat en Kiryat Shmona</a></p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Preguntas y respuestas</h2>
+  <details><summary>¿Desde qué hora se pueden poner los tefilín en Kiryat Shmona hoy?</summary><p>El 26 de noviembre de 2026, en Kiryat Shmona se pueden poner desde el misheyakir a las 05:23, y según algunas autoridades halájicas contemporáneas desde las 05:22. Para cualquier otro día en Kiryat Shmona, hay una tabla en la página.</p></details>
+  <details><summary>¿Hasta cuándo se pueden poner los tefilín en Kiryat Shmona?</summary><p>Hasta la puesta del sol en Kiryat Shmona: el 26 de noviembre de 2026, a las 16:31, y a lo largo del año entre las 16:30 y las 19:50.</p></details>
+  <details><summary>¿Cuándo es el misheyakir más temprano y más tarde en Kiryat Shmona?</summary><p>El más temprano en Kiryat Shmona es el 14 de junio de 2027, a las 04:27. El más tarde es el 30 de octubre de 2027, a las 06:01.</p></details>
+  <details><summary>¿Cuánto tiempo hay para poner los tefilín en Kiryat Shmona en un día corto de invierno?</summary><p>Entre el misheyakir y la puesta del sol en Kiryat Shmona, el día más corto del año tiene 10 horas y 53 minutos (21 de diciembre de 2026, de 05:41 a 16:34), y el día más largo tiene 15 horas y 22 minutos (21 de junio de 2027, de 04:27 a 19:49).</p></details>
+  <details><summary>¿En qué se diferencian los horarios de los tefilín en Kiryat Shmona respecto de Jerusalén?</summary><p>A finales de junio, el misheyakir en Kiryat Shmona ocurre 7 minutos antes que en Jerusalén, y la puesta del sol en Kiryat Shmona es dos minutos después que en Jerusalén. A finales de diciembre, el misheyakir en Kiryat Shmona ocurre un minuto después que en Jerusalén, y la puesta del sol en Kiryat Shmona es 5 minutos antes que en Jerusalén.</p></details>
+  <details><summary>¿Cómo obtengo un recordatorio de tefilín basado en Kiryat Shmona?</summary><p>En la herramienta, toque "Calendario de seis meses para Kiryat Shmona" y abra el archivo en su celular. Cada recordatorio se calcula a partir de la puesta del sol de ese día en Kiryat Shmona, gratis y sin registro.</p></details>
+</section>
+<!--/seo-txt-->
+<section class="k-sec" aria-labelledby="tf-other-h">
+  <h2 id="tf-other-h">Horarios de tefilín en más ciudades</h2>
+  <nav class="sb-chips" aria-label="Horarios de tefilín en más ciudades"><a href="/kodesh/tefillin/yerushalaim/es/">Jerusalén</a><a href="/kodesh/tefillin/tel-aviv/">Tel Aviv</a><a href="/kodesh/tefillin/haifa/es/">Haifa</a><a href="/kodesh/tefillin/beer-sheva/es/">Beerseba</a><a href="/kodesh/tefillin/petah-tikva/">Petaj Tikva</a><a href="/kodesh/tefillin/rishon-lezion/">Rishon LeZion</a><a href="/kodesh/tefillin/netanya/">Netanya</a><a href="/kodesh/tefillin/ashdod/">Ashdod</a><a href="/kodesh/tefillin/bnei-brak/">Bnei Brak</a><a href="/kodesh/tefillin/holon/">Holon</a><a href="/kodesh/tefillin/ramat-gan/">Ramat Gan</a><a href="/kodesh/tefillin/bat-yam/">Bat Yam</a><a href="/kodesh/tefillin/rehovot/">Rehovot</a><a href="/kodesh/tefillin/ashkelon/es/">Ashkelón</a><a href="/kodesh/tefillin/beit-shemesh/">Bet Shemesh</a><a href="/kodesh/tefillin/modiin/">Modiín</a><a href="/kodesh/tefillin/herzliya/">Herzliya</a><a href="/kodesh/tefillin/kfar-saba/">Kfar Saba</a><a href="/kodesh/tefillin/raanana/">Ra'anana</a><a href="/kodesh/tefillin/hadera/es/">Hadera</a><a href="/kodesh/tefillin/lod/">Lod</a><a href="/kodesh/tefillin/ramla/">Ramla</a><a href="/kodesh/tefillin/kiryat-gat/">Kiryat Gat</a><a href="/kodesh/tefillin/dimona/es/">Dimona</a><a href="/kodesh/tefillin/eilat/es/">Eilat</a><a href="/kodesh/tefillin/hevron/es/">Hebrón y Kiryat Arba</a><a href="/kodesh/tefillin/tveria/es/">Tiberíades</a><a href="/kodesh/tefillin/tzfat/">Safed</a><a href="/kodesh/tefillin/afula/es/">Afula</a><a href="/kodesh/tefillin/akko/">Acre</a><a href="/kodesh/tefillin/nahariya/">Nahariya</a><a href="/kodesh/tefillin/karmiel/es/">Karmiel</a><a href="/kodesh/tefillin/kiryat-shmona/es/" aria-current="page">Kiryat Shmona</a></nav>
+</section>

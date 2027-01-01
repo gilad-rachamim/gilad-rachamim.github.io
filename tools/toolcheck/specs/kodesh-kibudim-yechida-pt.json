@@ -1,0 +1,33 @@
+{
+ "page": "/kodesh/kibudim-yechida/pt/",
+ "steps": [
+  {
+   "select": "#ky-type",
+   "value": "azkara"
+  },
+  {
+   "fill": "#ky-when",
+   "value": "12"
+  },
+  {
+   "fill": "#ky-for",
+   "value": "Ana"
+  },
+  {
+   "fill": "#ky-sig",
+   "value": "Ana"
+  },
+  {
+   "select": "#ky-theme",
+   "value": "kachol"
+  },
+  {
+   "click": "#kb-reset"
+  }
+ ],
+ "expect": {
+  "selector": "#dp-sheet",
+  "contains": "6\tKadish\t[nome]"
+ },
+ "inherit": false
+}

@@ -1,0 +1,25 @@
+{
+ "page": "/kodesh/hilulot/en/",
+ "steps": [
+  {
+   "select": "#g109b-day",
+   "value": "2"
+  },
+  {
+   "select": "#g109b-month",
+   "value": "cheshvan"
+  },
+  {
+   "fill": "#g109b-q",
+   "value": "Ana"
+  },
+  {
+   "click": "#g109b-today"
+  }
+ ],
+ "expect": {
+  "selector": "#g109b-found",
+  "contains": "No such name was found in the calendar."
+ },
+ "inherit": false
+}
