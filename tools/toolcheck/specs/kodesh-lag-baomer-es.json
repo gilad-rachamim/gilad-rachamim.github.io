@@ -1,0 +1,13 @@
+{
+ "page": "/kodesh/lag-baomer/es/",
+ "steps": [
+  {
+   "click": "[data-g110a] button:not(.g110a-next) >> visible=true >> nth=0"
+  }
+ ],
+ "expect": {
+  "selector": ".g110a-next",
+  "contains": "Siguiente pregunta"
+ },
+ "timeout": 30
+}

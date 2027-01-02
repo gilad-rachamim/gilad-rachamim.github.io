@@ -9,6 +9,7 @@ on:
 permissions:
   contents: write  # לענף site בלבד (2.1.2027, פיצול האתר)
   issues: write
+  pages: write  # לבקש בניית Pages אחרי הדחיפה לענף site
 concurrency:
   group: mirror-hakelim
   cancel-in-progress: false  # ריצה אחת מסתיימת ורק האחרונה ממתינה; רצף מיזוגים לא מבטל פריסה באמצע
@@ -61,11 +62,19 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          set -e
+          # בלי CNAME עד העברת הדומיין: ענף מפורסם עם CNAME היה מתנגש עם מאגר hakelim שמחזיק את hakelim.com
+          git rm -q CNAME
+          git commit -q --amend --no-edit
           for i in 1 2 3 4; do
             git push -f "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY.git" site && break
             [ "$i" = 4 ] && exit 1
             sleep $((i*5))
           done
+          # דחיפה עם GITHUB_TOKEN לא מפעילה בניית Pages לבד: מבקשים, רק אם הפרסום כבר מהענף site
+          if [ "$(gh api "repos/$GITHUB_REPOSITORY/pages" -q .source.branch)" = site ]; then
+            gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" >/dev/null
+          fi
       # כישלון בבנייה או בדחיפה משאיר את hakelim.com על גרסה ישנה: פותחים משימה (מגיע למייל) במקום לשתוק
       - name: alert on failure
         if: failure()

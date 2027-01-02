@@ -10,7 +10,7 @@
  ],
  "expect": {
   "selector": "#tr-app h3",
-  "matches": "להוסיף סיכום רפואי|Добавить медицинскую выписку"
+  "matches": "להוסיף סיכום רפואי|Добавить медицинскую выписку|Add a medical summary|Agregar un resumen médico|Ajouter un résumé médical|Adicionar um resumo médico"
  },
  "timeout": 30,
  "unused_vendor": [

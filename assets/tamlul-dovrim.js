@@ -5,6 +5,12 @@
 
 const MODEL_URL = 'https://gilad-rachamim.github.io/hakelim-media-c/assets/vendor/speaker/eres2net-sv-16k.onnx';
 const WASM_URL = 'https://gilad-rachamim.github.io/hakelim-media-c/assets/vendor/onnxruntime-web/ort-wasm-simd-threaded.wasm';
+// לקראת העברת הפרסום (2.1.2027): קודם github.io כמו היום; אם נכשל (אחרי ההעברה ההפניה חוסמת fetch) – אותה כתובת באתר.
+function fetchMedia(u, o) {
+  var s = u.replace('https://gilad-rachamim.github.io', self.location.origin);
+  if (s === u) return fetch(u, o);
+  return fetch(u, o).catch(function (e) { if (e && e.name === 'AbortError') throw e; return fetch(s, o); });
+}
 const MODEL_CACHE = 'tamlul-speaker-v1';
 const ORT_DIR = '/assets/vendor/onnxruntime-web/';
 const SR = 16000, FRAME = 400, SHIFT = 160, NFFT = 512, BINS = 80;
@@ -263,7 +269,7 @@ if (typeof WorkerGlobalScope !== 'undefined' && self instanceof WorkerGlobalScop
     };
     try {
       kick();
-      const r = await fetch(url, { signal: ac.signal });
+      const r = await fetchMedia(url, { signal: ac.signal });
       // דף חסימה של סינון חוזר כ-200 עם HTML: לא לשמור אותו במטמון כאילו הוא המודל
       if (!r.ok || /text\/html/.test(r.headers.get('content-type') || '')) throw new Error('download ' + r.status);
       const reader = r.body.getReader(), chunks = [];

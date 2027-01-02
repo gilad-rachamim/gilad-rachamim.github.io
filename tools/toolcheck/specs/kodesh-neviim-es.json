@@ -1,0 +1,13 @@
+{
+ "page": "/kodesh/neviim/es/",
+ "steps": [
+  {
+   "click": "button[data-per=\"a\"]"
+  }
+ ],
+ "expect": {
+  "selector": ".g109f-count",
+  "contains": "Mostrando 5 nombres."
+ },
+ "timeout": 30
+}

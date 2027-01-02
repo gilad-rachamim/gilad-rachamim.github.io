@@ -1,0 +1,12 @@
+{
+ "page": "/kelim/tochen/hakraa/avot-perek-a/fr/",
+ "steps": [
+  {
+   "click": "#hd-all"
+  }
+ ],
+ "expect": {
+  "selector": "#hd-now",
+  "contains": "En cours de lecture"
+ }
+}

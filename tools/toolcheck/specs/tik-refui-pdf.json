@@ -26,7 +26,11 @@
    "error": {
     "selector": ".tr-warn",
     "matches": "לא הצלחנו לטעון את רכיב הקריאה",
-    "matches_ru": "Не удалось загрузить модуль чтения"
+    "matches_ru": "Не удалось загрузить модуль чтения",
+    "matches_en": "We couldn't load the reading component",
+    "matches_es": "No pudimos cargar el componente de lectura",
+    "matches_fr": "Impossible de charger le composant de lecture",
+    "matches_pt": "Não foi possível carregar o componente de leitura"
    },
    "within": 80
   },
@@ -35,7 +39,11 @@
    "error": {
     "selector": ".tr-warn",
     "matches": "לא הצלחנו לטעון את רכיב הקריאה",
-    "matches_ru": "Не удалось загрузить модуль чтения"
+    "matches_ru": "Не удалось загрузить модуль чтения",
+    "matches_en": "We couldn't load the reading component",
+    "matches_es": "No pudimos cargar el componente de lectura",
+    "matches_fr": "Impossible de charger le composant de lecture",
+    "matches_pt": "Não foi possível carregar o componente de leitura"
    },
    "within": 100
   }

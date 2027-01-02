@@ -605,7 +605,7 @@ def lazy_posters(html):
 def media_pages(html):
     """כתובות מדיה שהועברה -> מאגר המדיה; ודף שמוריד ממנה (או מרכיב כתובת בדפדפן) מקבל את assets/media-split.js."""
     new = media.rewrite(html)
-    js = re.search(r'<script src="/assets/(?:sipurim|promo-video)(?:-[a-z]{2})?\.js', new)
+    js = re.search(r'<script src="/assets/(?:sipurim|promo-video|chaye)(?:-[a-z]{2})?\.js', new)
     if not js and (new == html or not re.search(r"<a [^>]*\sdownload\b", new)):
         return new
     tag = version_assets('<script src="/assets/media-split.js" defer></script>')

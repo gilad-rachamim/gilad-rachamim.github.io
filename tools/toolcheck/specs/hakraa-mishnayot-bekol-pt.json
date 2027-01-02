@@ -1,0 +1,12 @@
+{
+ "page": "/kelim/tochen/hakraa/mishnayot-bekol/pt/",
+ "steps": [
+  {
+   "click": "#hd-all"
+  }
+ ],
+ "expect": {
+  "selector": "#hd-now",
+  "contains": "Tocando agora"
+ }
+}
