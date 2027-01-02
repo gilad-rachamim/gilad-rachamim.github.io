@@ -2,7 +2,7 @@
  "allow_console": [
   "INFO: Created TensorFlow Lite"
  ],
- "page": "/mohel/moed/en/",
+ "page": "/mohel/en/moed/",
  "steps": [
   {
    "select": "#m-place",

@@ -2,7 +2,7 @@
  "allow_console": [
   "INFO: Created TensorFlow Lite"
  ],
- "page": "/mohel/checklist/fr/",
+ "page": "/mohel/fr/checklist/",
  "steps": [
   {
    "click": "#ck-form > div:nth-child(2) > ul:nth-child(2) > li:nth-child(1) > label:nth-child(1) > input:nth-child(1)"

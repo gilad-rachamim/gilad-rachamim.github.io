@@ -2,7 +2,7 @@
  "allow_console": [
   "INFO: Created TensorFlow Lite"
  ],
- "page": "/mohel/hachana/achrei/maakav/en/",
+ "page": "/mohel/en/hachana/achrei/maakav/",
  "steps": [
   {
    "click": "#mk-go"
