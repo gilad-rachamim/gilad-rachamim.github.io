@@ -7,11 +7,11 @@ import * as ort from '/assets/vendor/onnxruntime-web/ort.wasm.min.mjs';
 // המנוע והמודל במאגר המדיה (tools/MEDIA.md)
 const MODEL = 'https://gilad-rachamim.github.io/hakelim-media-c/assets/vendor/isnet/isnet-general-use-q8.onnx';
 const WASM = 'https://gilad-rachamim.github.io/hakelim-media-c/assets/vendor/onnxruntime-web/ort-wasm-simd-threaded.wasm';
-// לקראת העברת הפרסום (2.1.2027): קודם אותה כתובת באתר עצמו, ואם אין – github.io. הפניה בין כתובות חוסמת fetch.
+// לקראת העברת הפרסום (2.1.2027): קודם github.io כמו היום; אם נכשל (אחרי ההעברה ההפניה חוסמת fetch) – אותה כתובת באתר.
 function fetchMedia(u, o) {
-  var s = u.replace('https://gilad-rachamim.github.io', self.location.origin), f = function () { return fetch(u, o); };
-  if (s === u) return f();
-  return fetch(s, o).then(function (r) { return r.ok && !/text\/html/i.test(r.headers.get('content-type') || '') ? r : f(); }, f);
+  var s = u.replace('https://gilad-rachamim.github.io', self.location.origin);
+  if (s === u) return fetch(u, o);
+  return fetch(u, o).catch(function (e) { if (e && e.name === 'AbortError') throw e; return fetch(s, o); });
 }
 const CACHE = 'kelim-studio-model-v1';
 ort.env.wasm.wasmPaths = '/assets/vendor/onnxruntime-web/'; // קובצי ה-mjs נשארים באתר

@@ -81,15 +81,15 @@ JS = """// נוצר על ידי build.py מתוך data/media-moved.json. לא ל
   if (window.mediaUrl) return;
   var B = __BASES__, F = __FILES__;
   window.mediaUrl = function (p) { var r = p.replace(/^\\//, '').split('?')[0], k = F[r]; return k ? B[k] + '/' + p.replace(/^\\//, '') : p; };
-  // לקראת העברת הפרסום (2.1.2027): מדיה מ-github.io נטענת קודם מאותה כתובת באתר עצמו, ואם אין – מ-github.io.
-  // (אחרי ההעברה github.io מפנה לכאן, והפניה בין כתובות חוסמת fetch.)
+  // לקראת העברת הפרסום (2.1.2027): מדיה מ-github.io נטענת משם כמו היום; אם ה-fetch נכשל (אחרי ההעברה github.io
+  // מפנה לכאן, והפניה בין כתובות חוסמת fetch) – אותה כתובת באתר עצמו.
   var GH = 'https://gilad-rachamim.github.io', realFetch = window.fetch;
   if (realFetch && location.origin !== GH) window.fetch = function (u, o) {
     if (typeof u !== 'string' || u.indexOf(GH + '/') !== 0) return realFetch.apply(window, arguments);
-    var back = function () { return realFetch.call(window, u, o); };
-    return realFetch.call(window, location.origin + u.slice(GH.length), o).then(function (r) {
-      return r.ok && !/text\\/html/i.test(r.headers.get('content-type') || '') ? r : back();
-    }, back);
+    return realFetch.call(window, u, o).catch(function (e) {
+      if (e && e.name === 'AbortError') throw e;
+      return realFetch.call(window, location.origin + u.slice(GH.length), o);
+    });
   };
   // download לא עובד בין דומיינים: מורידים את הקובץ ונותנים אותו כקישור זמני מאותו מקור
   var hosts = Object.keys(B).map(function (k) { return B[k] + '/'; });
