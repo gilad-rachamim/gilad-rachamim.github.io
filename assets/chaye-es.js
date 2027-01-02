@@ -13,6 +13,12 @@
   // המנוע והמודל במאגר המדיה (tools/MEDIA.md)
   var MODEL = 'https://gilad-rachamim.github.io/hakelim-media-c/assets/vendor/depth-anything/depth-anything-v2-small-q8.onnx';
   var WASM = 'https://gilad-rachamim.github.io/hakelim-media-c/assets/vendor/onnxruntime-web/ort-wasm-simd-threaded.wasm';
+  // לקראת העברת הפרסום (2.1.2027): קודם אותה כתובת באתר עצמו, ואם אין – github.io. הפניה בין כתובות חוסמת fetch.
+  function fetchMedia(u, o) {
+    var s = u.replace('https://gilad-rachamim.github.io', self.location.origin), f = function () { return fetch(u, o); };
+    if (s === u) return f();
+    return fetch(s, o).then(function (r) { return r.ok && !/text\/html/i.test(r.headers.get('content-type') || '') ? r : f(); }, f);
+  }
   var CACHE = 'chaye-v1', KEY = 'chaye-v1';
   var SERIF = '"Frank Ruhl Libre", "David Libre", David, serif';
   var MAX_IMG = 1600;
@@ -59,7 +65,7 @@
     return openCache().then(function (c) {
       return (c ? c.match(url).catch(function () { return null; }) : Promise.resolve(null)).then(function (hit) {
         if (hit) return hit.arrayBuffer();
-        return fetch(url).then(function (r) {
+        return fetchMedia(url).then(function (r) {
           if (!r.ok) throw new Error('http ' + r.status);
           var total = +r.headers.get('content-length') || 0;
           if (!r.body || !r.body.getReader || !total) return r.arrayBuffer();

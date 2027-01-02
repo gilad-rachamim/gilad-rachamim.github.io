@@ -7,6 +7,12 @@ import * as ort from '/assets/vendor/onnxruntime-web/ort.wasm.min.mjs';
 // המנוע והמודל במאגר המדיה (tools/MEDIA.md)
 const MODEL = 'https://gilad-rachamim.github.io/hakelim-media-c/assets/vendor/isnet/isnet-general-use-q8.onnx';
 const WASM = 'https://gilad-rachamim.github.io/hakelim-media-c/assets/vendor/onnxruntime-web/ort-wasm-simd-threaded.wasm';
+// לקראת העברת הפרסום (2.1.2027): קודם אותה כתובת באתר עצמו, ואם אין – github.io. הפניה בין כתובות חוסמת fetch.
+function fetchMedia(u, o) {
+  var s = u.replace('https://gilad-rachamim.github.io', self.location.origin), f = function () { return fetch(u, o); };
+  if (s === u) return f();
+  return fetch(s, o).then(function (r) { return r.ok && !/text\/html/i.test(r.headers.get('content-type') || '') ? r : f(); }, f);
+}
 const CACHE = 'kelim-studio-model-v1';
 ort.env.wasm.wasmPaths = '/assets/vendor/onnxruntime-web/'; // קובצי ה-mjs נשארים באתר
 ort.env.wasm.numThreads = 1;
@@ -25,7 +31,7 @@ const cached = async (c, url) => await c.match(url) || await c.match(url.slice(u
 async function wasmBytes() {
   let c = null;
   try { c = await caches.open(CACHE); const hit = await cached(c, WASM); if (hit) return await hit.arrayBuffer(); } catch (e) { c = null; }
-  const r = await fetch(WASM);
+  const r = await fetchMedia(WASM);
   if (!r.ok) throw new Error('wasm ' + r.status);
   const chunks = [], rd = r.body.getReader();
   for (;;) {
@@ -43,7 +49,7 @@ async function wasmBytes() {
 async function modelBytes() {
   let c = null;
   try { c = await caches.open(CACHE); const hit = await cached(c, MODEL); if (hit) { postMessage({ type: 'progress', p: 1, cached: true }); return new Uint8Array(await hit.arrayBuffer()); } } catch (e) { c = null; }
-  const r = await fetch(MODEL, { cache: 'no-store' });
+  const r = await fetchMedia(MODEL, { cache: 'no-store' });
   if (!r.ok) throw new Error('model ' + r.status);
   if (/text\/html/i.test(r.headers.get('content-type') || '')) throw new Error('model blocked'); // דף חסימה של סינון
   const total = +r.headers.get('content-length') || 46360867;
