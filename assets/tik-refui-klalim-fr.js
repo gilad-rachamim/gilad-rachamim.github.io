@@ -146,7 +146,7 @@
       found.push({ n: m[2].replace(/^ד.*ר$|^דר'$/, 'Dr.') + ' ' + name, s: s, at: at });
     }
     // בלי תואר: "רופא מטפל: ...", "מטפלת: ...", "פסיכולוג קליני: ..."
-    re = new RegExp('(?:^|\\n| )(?:Nom (?:du|de la) (?:médecin|thérapeute|psychologue)|(?:(?:Médecin (?:traitant|examinateur|rédacteur)|Médecin)|Thérapeute|(?:(?:Clinicien|Réadaptation|Traitant) )?Psychologue|Assistant social|Examiné par|Prestataire de service) *[:\\-] *(' + WORD + '(?: +' + WORD + '){0,2})', 'g');
+    re = new RegExp('(?:^|\\n| )(?:Nom (?:du|de la) (?:médecin|thérapeute|psychologue)|(?:(?:Médecin (?:traitant|examinateur|rédacteur)|Médecin)|Thérapeute|(?:(?:Clinicien|Réadaptation|Traitant) )?Psychologue|Assistant social|Examiné par|Prestataire de service)) *[:\\-] *(' + WORD + '(?: +' + WORD + '){0,2})', 'g');
     while ((m = re.exec(text))) {
       var nm = cleanName(m[1]); if (!nm) continue;
       found.push({ n: nm, s: 7, at: m.index });
