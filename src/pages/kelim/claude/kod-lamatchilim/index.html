@@ -26,7 +26,7 @@
 <div class="tool">
   <p><b id="ms-prog">0 מתוך 10 שלבים</b> · ההתקדמות נשמרת בדפדפן שלכם בלבד</p>
   <div class="ms-barw"><div id="ms-bar"></div></div>
-    <div class="ms-step"><label for="s1"><input type="checkbox" id="s1"> <span>מכינים חשבון מתאים</span></label><p>Claude Code לא כלול בחשבון החינמי של claude.ai. צריך מנוי בתשלום (Pro, Max, Team או Enterprise), חשבון Console, או חיבור לספק ענן נתמך. בודקים באתר של Anthropic מה כולל התוכנית שלכם. הכלי הזה עצמו בחינם, אבל קלוד קוד עצמו דורש גישה.</p></div>
+    <div class="ms-step"><label for="s1"><input type="checkbox" id="s1"> <span>מכינים חשבון מתאים</span></label><p>Claude Code לא כלול בחשבון החינמי של claude.ai. צריך מנוי בתשלום (Pro, Max, Team או Enterprise), חשבון Console, או חיבור לספק ענן נתמך. בודקים באתר של Anthropic מה כוללת התוכנית שלכם. הכלי הזה בחינם, אבל קלוד קוד עצמו דורש גישה.</p></div>
     <div class="ms-step"><label for="s2"><input type="checkbox" id="s2"> <span>פותחים מסוף</span></label><p>ב-Windows: מקלידים PowerShell בתפריט התחל ופותחים. ב-Mac: Cmd+רווח ואז Terminal. ב-Linux: Ctrl+Alt+T. המסוף הוא חלון שבו מקלידים פקודות במקום ללחוץ על כפתורים.</p></div>
     <div class="ms-step"><label for="s3"><input type="checkbox" id="s3"> <span>מתקינים את קלוד קוד</span></label><p>בוחרים מערכת הפעלה למעלה, מעתיקים את הפקודה ומדביקים במסוף. ההתקנה לוקחת פחות מדקה. ב-Windows צריך גם Git for Windows מותקן.</p><div class="ms-oss" role="group" aria-label="מערכת הפעלה"><button class="ms-os" type="button" data-os="win">Windows</button><button class="ms-os" type="button" data-os="mac">Mac</button><button class="ms-os" type="button" data-os="linux">Linux / WSL</button></div><p>מערכת: <b id="ms-osname"></b></p><pre class="ms-cmd" id="ms-cmd"></pre><button class="btn btn-gold btn-sm" type="button" data-copy="install">להעתיק את הפקודה</button><p id="ms-winnote" hidden>ב-Windows אפשר גם דרך WSL, ואז משתמשים בפקודת ה-Linux.</p></div>
     <div class="ms-step"><label for="s4"><input type="checkbox" id="s4"> <span>בודקים שההתקנה הצליחה</span></label><p>מקלידים claude --version ורואים מספר גרסה. אם מקבלים "לא מזוהה", סוגרים את המסוף, פותחים חדש ומנסים שוב. claude doctor בודק בעיות נפוצות.</p><pre class="ms-cmd">claude --version</pre><button class="btn btn-line btn-sm" type="button" data-copy="claude --version">להעתיק</button></div>
@@ -55,7 +55,7 @@ claude</pre><button class="btn btn-line btn-sm" type="button" data-copy="claude"
   <ul>
   <li><code dir="ltr">/help</code> מציג את כל הפקודות.</li>
   <li><code dir="ltr">/init</code> יוצר קובץ CLAUDE.md לפרויקט.</li>
-  <li><code dir="ltr">/clear</code> מנקה את השיחה ומתחיל נושא חדש, וחוסך מגבלת שימוש.</li>
+  <li><code dir="ltr">/clear</code> מנקה את השיחה ומתחיל נושא חדש, וכך חוסך במכסת השימוש.</li>
   <li><code dir="ltr">/model</code> מחליף מודל.</li>
   <li><code dir="ltr">claude -c</code> ממשיך את השיחה האחרונה.</li>
   <li><code dir="ltr">claude doctor</code> בודק את ההתקנה.</li>
