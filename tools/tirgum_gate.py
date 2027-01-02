@@ -14,6 +14,9 @@ import re
 import subprocess
 import sys
 
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import dup_pages  # noqa: E402
+
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 PAGES = ROOT / "src" / "pages"
 LANGS = ("en", "fr", "ru", "es", "pt")
@@ -48,7 +51,8 @@ def version_exists(url, lang):
     base = [s for s in segs if s not in LANGS]
     for i in range(len(base) + 1):
         cand = base[:i] + [lang] + base[i:]
-        if (PAGES.joinpath(*cand) / "index.html").is_file():
+        f = PAGES.joinpath(*cand) / "index.html"
+        if f.is_file() and not dup_pages.is_redirect(dup_pages.meta_of(f.read_text(encoding="utf-8"))):
             return "/" + "/".join(cand) + "/"
     return None
 
@@ -152,6 +156,8 @@ def main():
     rels = sorted(x for x in rels if x.endswith("/index.html") and lang_of(x))
     bad, kinds = {}, collections.Counter()
     for rel in rels:
+        if dup_pages.is_redirect(dup_pages.meta_of((ROOT / rel).read_text(encoding="utf-8"))):
+            continue  # a moved address: nothing to proofread
         he_file = ROOT / hebrew_of(rel)
         he = he_file.read_text(encoding="utf-8") if he_file.is_file() else None
         found = problems(rel, (ROOT / rel).read_text(encoding="utf-8"), he)
@@ -171,7 +177,9 @@ def main():
     if not a.all:
         warnings(rels, a.base or "origin/main")
     print(f"tirgum gate: {len(rels)} translated pages, {len(bad)} fail {dict(kinds)}")
-    return 1 if bad else 0
+    dups = dup_pages.report()  # always the whole site: a new page can duplicate an untouched one
+    print(f"duplicate addresses: {dups}")
+    return 1 if bad or dups else 0
 
 
 if __name__ == "__main__":

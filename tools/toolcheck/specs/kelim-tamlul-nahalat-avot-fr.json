@@ -2,7 +2,7 @@
  "allow_console": [
   "INFO: Created TensorFlow Lite"
  ],
- "page": "/kelim/tamlul/nahalat-avot/fr/",
+ "page": "/kelim/tamlul/fr/nahalat-avot/",
  "steps": [
   {
    "click": "#yt-go"

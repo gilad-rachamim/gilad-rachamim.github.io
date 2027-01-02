@@ -1,5 +1,5 @@
 {
- "page": "/kodesh/giur/mitzvot/en/",
+ "page": "/kodesh/giur/en/mitzvot/",
  "steps": [
   {
    "click": "input[data-k=\"shabat0\"]"
