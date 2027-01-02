@@ -9,7 +9,8 @@ usage (אחרי python build.py):
   --shard 2/6   רק המנה ה-2 מתוך 6 (ב-CI: כמה ריצות מקבילות)
   --base REF   --base-url https://hakelim.com  (בדיקה על האתר החי)
 """
-import argparse, concurrent.futures, contextlib, functools, http.server, json, os, pathlib, re, subprocess, sys, threading, time, urllib.parse
+import argparse
+import datetime, concurrent.futures, contextlib, functools, http.server, json, os, pathlib, re, subprocess, sys, threading, time, urllib.parse
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 SPECS = pathlib.Path(__file__).resolve().parent / "specs"
@@ -212,6 +213,8 @@ class Run:
         if block:
             self.ctx.route(glob_rx(block), functools.partial(self.blocked, mode=mode))
         self.page = self.ctx.new_page()
+        if spec.get("date"):     # כלי שתלוי ביום (בשבת אין תפילין): הדף רואה תאריך קבוע, השעון ממשיך לרוץ
+            self.page.clock.set_system_time(datetime.datetime.fromisoformat(spec["date"]))
         self.page.on("pageerror", lambda e: self.errors.append(f"שגיאת JavaScript: {e}"))
         self.page.on("console", self.console)
         self.ctx.on("response", self.response)
