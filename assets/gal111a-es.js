@@ -21,7 +21,7 @@
     if (has(data.ac, w)) return { w: w, g: data.ac[w][0], note: data.ac[w][1], ex: data.ac[w][2], src: 'Según la Academia de la Lengua Hebrea' };
     var z = data.z.indexOf(w) > -1;
     if (!z && data.n.indexOf(w) < 0) return null;
-    return { w: w, g: z ? 'recordado' : 'Hembra', ex: ['ה' + w + (z ? ' esta' : ' esta')], src: 'Comparado con el Wiktionary en hebreo' };
+    return { w: w, g: z ? 'Masculino' : 'Femenino', ex: ['ה' + w + (z ? ' הזה' : ' הזאת')], src: 'Comparado con el Wiktionary en hebreo' };
   }
   function gender(w) {
     var r = genderOf(w) || (w.charAt(0) === 'ה' ? genderOf(w.slice(1)) : null);

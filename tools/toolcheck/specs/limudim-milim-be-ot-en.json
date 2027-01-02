@@ -1,0 +1,14 @@
+{
+ "page": "/limudim/milim-be-ot/en/",
+ "steps": [
+  {
+   "click": "[data-gal92b-letter=\"ב\"]"
+  }
+ ],
+ "expect": {
+  "selector": "[data-gal92b-list]",
+  "contains": "בית – home"
+ },
+ "timeout": 30,
+ "inherit": false
+}
