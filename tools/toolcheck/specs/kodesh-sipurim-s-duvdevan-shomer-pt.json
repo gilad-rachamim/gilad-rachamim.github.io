@@ -2,16 +2,12 @@
  "page": "/kodesh/sipurim/s/duvdevan-shomer/pt/",
  "steps": [
   {
-   "select": "#st-sleep",
-   "value": "5"
-  },
-  {
-   "click": "#st-say"
+   "click": "#st-size"
   }
  ],
  "expect": {
-  "selector": "#st-say",
-  "contains": "⏹ Parar"
+  "selector": "#st-size[aria-pressed=\"true\"]",
+  "contains": "Texto grande"
  },
  "inherit": false
 }

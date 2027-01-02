@@ -2,16 +2,12 @@
  "page": "/kodesh/sipurim/s/meatim-mul-rabim/en/",
  "steps": [
   {
-   "select": "#st-sleep",
-   "value": "5"
-  },
-  {
-   "click": "#st-say"
+   "click": "#st-size"
   }
  ],
  "expect": {
-  "selector": "#st-say",
-  "contains": "⏹ Stop"
+  "selector": "#st-size[aria-pressed=\"true\"]",
+  "contains": "Large text"
  },
  "inherit": false
 }

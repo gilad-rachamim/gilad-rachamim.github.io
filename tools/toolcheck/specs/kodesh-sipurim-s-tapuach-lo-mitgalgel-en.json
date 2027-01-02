@@ -2,16 +2,12 @@
  "page": "/kodesh/sipurim/s/tapuach-lo-mitgalgel/en/",
  "steps": [
   {
-   "select": "#st-sleep",
-   "value": "5"
-  },
-  {
-   "click": "#st-say"
+   "click": "#st-size"
   }
  ],
  "expect": {
-  "selector": "#st-say",
-  "contains": "⏹ Stop"
+  "selector": "#st-size[aria-pressed=\"true\"]",
+  "contains": "Large text"
  },
  "inherit": false
 }

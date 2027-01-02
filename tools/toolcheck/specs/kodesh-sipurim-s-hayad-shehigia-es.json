@@ -2,16 +2,12 @@
  "page": "/kodesh/sipurim/s/hayad-shehigia/es/",
  "steps": [
   {
-   "select": "#st-sleep",
-   "value": "5"
-  },
-  {
-   "click": "#st-say"
+   "click": "#st-size"
   }
  ],
  "expect": {
-  "selector": "#st-say",
-  "contains": "⏹ Detener"
+  "selector": "#st-size[aria-pressed=\"true\"]",
+  "contains": "Texto grande"
  },
  "inherit": false
 }
