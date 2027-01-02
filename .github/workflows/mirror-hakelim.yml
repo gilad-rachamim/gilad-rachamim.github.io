@@ -7,7 +7,7 @@ on:
     branches: [main]
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write  # לענף site בלבד (2.1.2027, פיצול האתר)
   issues: write
 concurrency:
   group: mirror-hakelim
@@ -55,6 +55,17 @@ jobs:
             sleep $((i*5))
           done
           rm -f ~/.ssh/hakelim
+      # פיצול האתר, שלב א' (2.1.2027): אותו עותק בדיוק גם לענף site של המאגר הזה, כהכנה להעברת הפרסום לכאן.
+      # עדיין לא מוגש משם שום דבר; hakelim.com ממשיך להיות מוגש ממאגר hakelim.
+      - name: push same copy to this repo's site branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for i in 1 2 3 4; do
+            git push -f "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY.git" site && break
+            [ "$i" = 4 ] && exit 1
+            sleep $((i*5))
+          done
       # כישלון בבנייה או בדחיפה משאיר את hakelim.com על גרסה ישנה: פותחים משימה (מגיע למייל) במקום לשתוק
       - name: alert on failure
         if: failure()
