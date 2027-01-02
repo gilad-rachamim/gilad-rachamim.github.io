@@ -1,0 +1,13 @@
+{
+ "page": "/kodesh/sipurim/s/chaver-chadash-bagan/fr/",
+ "steps": [
+  {
+   "click": "#st-size"
+  }
+ ],
+ "expect": {
+  "selector": "#st-size[aria-pressed=\"true\"]",
+  "contains": "Texte agrandi"
+ },
+ "inherit": false
+}

@@ -1,0 +1,13 @@
+{
+ "page": "/kodesh/sipurim/s/chidat-sheva-parot/es/",
+ "steps": [
+  {
+   "click": "#st-size"
+  }
+ ],
+ "expect": {
+  "selector": "#st-size[aria-pressed=\"true\"]",
+  "contains": "Texto grande"
+ },
+ "inherit": false
+}

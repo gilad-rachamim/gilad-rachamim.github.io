@@ -1,0 +1,13 @@
+{
+ "page": "/kodesh/sipurim/s/pach-hashemen/pt/",
+ "steps": [
+  {
+   "click": "#st-size"
+  }
+ ],
+ "expect": {
+  "selector": "#st-size[aria-pressed=\"true\"]",
+  "contains": "Texto grande"
+ },
+ "inherit": false
+}
