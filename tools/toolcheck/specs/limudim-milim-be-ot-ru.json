@@ -1,0 +1,14 @@
+{
+ "page": "/limudim/milim-be-ot/ru/",
+ "steps": [
+  {
+   "click": "[data-gal92b-letter=\"ב\"]"
+  }
+ ],
+ "expect": {
+  "selector": "[data-gal92b-list]",
+  "contains": "בננה"
+ },
+ "timeout": 30,
+ "inherit": false
+}

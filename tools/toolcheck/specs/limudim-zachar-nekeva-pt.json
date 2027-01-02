@@ -12,7 +12,7 @@
  "page": "/limudim/zachar-nekeva/pt/",
  "expect": {
   "selector": ".g111a-res",
-  "contains": "Esta palavra não está no nosso"
+  "contains": "Masculino e feminino"
  },
  "inherit": false
 }
