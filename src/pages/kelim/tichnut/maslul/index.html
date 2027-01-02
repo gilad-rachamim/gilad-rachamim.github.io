@@ -92,7 +92,7 @@
 
     <div class="ms-step"><label class="ms-done"><input type="checkbox" data-step="en3"> סיימתי</label>
       <h3>Occupancy והסתרת השהיה</h3>
-      <p>גישה לזיכרון לוקחת מאות מחזורי שעון. בזמן שwarp אחד מחכה, ה-SM עובר ל-warp אחר. כמה שיותר warps פעילים – יותר קל להסתיר את ההמתנה.</p>
+      <p>גישה לזיכרון לוקחת מאות מחזורי שעון. בזמן ש-warp אחד מחכה, ה-SM עובר ל-warp אחר. ככל שיש יותר warps פעילים, קל יותר להסתיר את ההמתנה.</p>
       <p class="ms-con"><b>occupancy</b> – כמה warps פעילים על SM מתוך המקסימום. מוגבל על ידי רגיסטרים, shared memory וגודל הבלוק.</p>
       <div class="ms-ex"><b>תרגיל:</b> במחשבון, הגדירו CC 8.9, בלוק של 256, 64 רגיסטרים ו-0 shared memory. מה מגביל? מה קורה ב-32 רגיסטרים?
         <details class="ms-ans"><summary>תשובה</summary>ב-64 רגיסטרים: הרגיסטרים מגבילים ל-4 בלוקים = 32 מתוך 48 warps (67%). ב-32 רגיסטרים: 6 בלוקים = 48 warps (100%).</details></div>
