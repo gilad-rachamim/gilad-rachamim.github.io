@@ -1,0 +1,18 @@
+{
+ "allow_console": [
+  "INFO: Created TensorFlow Lite"
+ ],
+ "page": "/limudim/havanat-hanikra/fr/",
+ "steps": [
+  {
+   "select": "#g89-story",
+   "value": "g3b"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "Comment les abeilles fabriquent le miel (CE2)"
+ },
+ "inherit": false,
+ "timeout": 20
+}

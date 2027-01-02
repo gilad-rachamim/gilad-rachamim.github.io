@@ -1,0 +1,18 @@
+{
+ "page": "/kodesh/hodaot/pt/",
+ "steps": [
+  {
+   "fill": "#hd-unit",
+   "value": "51"
+  },
+  {
+   "fill": "#hd-sig",
+   "value": "Ana"
+  }
+ ],
+ "expect": {
+  "selector": "#chag-4",
+  "contains": "Gmar chatimah tová para 51. Obrigado a cada um de vocês por"
+ },
+ "inherit": false
+}

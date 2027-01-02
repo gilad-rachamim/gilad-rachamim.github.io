@@ -1,0 +1,124 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "es",
+ "crumb_root": "Herramientas gratis",
+ "tool": "machshev_kitzur_bitly_es",
+ "title": "Bitly gratis: alternativa sin registro, pruébela",
+ "description": "Bitly gratis: qué es un acortador de enlaces y una alternativa en hebreo sin registro, anuncios ni pagos. Nombre propio, QR y clics. Pruébela.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/machshev-kitzur.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿Bitly en hebreo y Bitly son lo mismo?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Es la forma de escribir en hebreo el nombre Bitly, un conocido servicio de acortar enlaces. Esta página no está relacionada con él ni es suya.\"}}, {\"@type\": \"Question\", \"name\": \"¿Esta herramienta es de Bitly?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. Es una herramienta aparte del sitio de herramientas, con su propio servidor, y los enlaces empiezan con s.hakelim.com.\"}}, {\"@type\": \"Question\", \"name\": \"¿Se puede acortar un enlace sin cuenta?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Aquí no hay registro alguno: pegue una dirección y obtenga un enlace corto. Su navegador guarda una lista de los enlaces que creó.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cuánto cuesta?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Nada. No hay plan de pago ni anuncios y todo está abierto para todos. Lo que ofrezcan otros servicios, revíselo en sus sitios.\"}}, {\"@type\": \"Question\", \"name\": \"¿Puedo elegir un nombre propio para el enlace, también en hebreo?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Puede elegir la terminación de su enlace, también en letras hebreas, y si el nombre está ocupado recibirá un aviso.\"}}, {\"@type\": \"Question\", \"name\": \"¿Se puede ver cuántos hicieron clic en el enlace?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Hay conteo de clics por día y un gráfico de treinta días en la página de gestión del enlace.\"}}, {\"@type\": \"Question\", \"name\": \"¿El enlace corto vence con el tiempo?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. Los enlaces no vencen y no hay límite de clics. Puede editar el destino o borrar con el enlace de gestión.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cuándo conviene de todos modos un servicio de pago como Bitly?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Cuando necesite un dominio propio, gestión de equipo, conexiones con herramientas de marketing o informes avanzados. Para el uso diario en grupos, tarjetas y un pequeño negocio, esta herramienta basta.\"}}]}</script>",
+ "foot": "<script src=\"/assets/vendor/qrcodejs/qrcode-1.0.0.min.js\" integrity=\"sha512-CNgIRecGo7nphbeZ04Sc13ka07paqdeTu0WR1IM4kNcpmBAUSHSQX0FslNhTDadL4O5SAGapGt4FodqL8My0mA==\" crossorigin=\"anonymous\" referrerpolicy=\"no-referrer\" defer></script><script src=\"/assets/machshev-kitzur-es.js\" defer></script>",
+ "og_title": "Bitly gratis: alternativa sin registro, pruébela",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Computadora y celular",
+   "/kelim/machshev/es/"
+  ],
+  [
+   "Acortar enlaces",
+   "/kelim/machshev/kitzur-kishurim/es/"
+  ],
+  [
+   "Bitly en hebreo",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Bitly gratis: qué es y la alternativa sin registro</h1>
+  <p class="sub">¿Busca Bitly? Aquí tiene un acortador de enlaces en hebreo, sin cuenta, sin anuncios y sin plan de pago.</p>
+</header>
+<div class="tool" id="kz-app" data-mode="one">
+  <p class="kz-safe">🔗 Gratis, sin registro, sin anuncios y sin límite. El enlace corto no caduca, y puede ver cuántos hicieron clic.</p>
+  <div class="tabs" id="kz-tabs" role="tablist">
+    <button type="button" role="tab" data-mode="one" aria-selected="true">Un enlace</button>
+    <button type="button" role="tab" data-mode="many" aria-selected="false">Varios enlaces</button>
+    <button type="button" role="tab" data-mode="wa" aria-selected="false">WhatsApp</button>
+  </div>
+  <p id="kz-live" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)"></p>
+
+  <div class="kz-pane" data-pane="one">
+    <form id="kz-form" novalidate>
+      <label for="kz-url">Pegue aquí el enlace largo</label>
+      <div class="kz-row"><input id="kz-url" type="url" dir="ltr" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://..."><button type="button" class="btn btn-line btn-sm" id="kz-paste">Pegar</button></div>
+      <label for="kz-alias">Nombre propio para el enlace (opcional)</label>
+      <div class="kz-row"><span>s.hakelim.com/</span><input id="kz-alias" type="text" dir="ltr" maxlength="30" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Ej.: menu"></div>
+      <p class="kz-hint" id="kz-alias-msg" aria-live="polite"></p>
+      <button type="submit" class="btn btn-gold kz-go" id="kz-go">Acortar el enlace</button>
+    </form>
+  </div>
+
+  <div class="kz-pane" data-pane="many" hidden>
+    <form id="kz-many-form" novalidate>
+      <label for="kz-many-in">Un enlace por línea (hasta 20)</label>
+      <textarea id="kz-many-in" dir="ltr" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://...&#10;https://..."></textarea>
+      <button type="submit" class="btn btn-gold kz-go" id="kz-many-go">Acortar todos</button>
+    </form>
+  </div>
+
+  <div class="kz-pane" data-pane="wa" hidden>
+    <form id="kz-wa-form" novalidate>
+      <label for="kz-wa-phone">Número de teléfono de WhatsApp</label>
+      <input id="kz-wa-phone" type="tel" dir="ltr" inputmode="tel" autocomplete="off" placeholder="050-1234567">
+      <label for="kz-wa-msg">Mensaje preparado (opcional)</label>
+      <textarea id="kz-wa-msg" autocomplete="off" placeholder="Hola, quisiera más información sobre..."></textarea>
+      <label for="kz-wa-alias">Nombre propio para el enlace (opcional)</label>
+      <input id="kz-wa-alias" type="text" dir="ltr" maxlength="30" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Ej.: whatsapp-ron">
+      <button type="submit" class="btn btn-gold kz-go" id="kz-wa-go">Crear enlace corto de WhatsApp</button>
+    </form>
+  </div>
+
+  <p class="kz-err" id="kz-err" role="alert" hidden></p>
+  <div id="kz-out"></div>
+
+  <section id="kz-mine" hidden>
+    <h2 class="kz-h2">Mis enlaces</h2>
+    <p class="kz-hint">La lista se guarda solo en este navegador. Para administrar desde otro dispositivo use el «enlace de administración» de cada tarjeta.</p>
+    <div id="kz-list"></div>
+  </section>
+
+  <details class="kz-rep">
+    <summary>Denunciar un enlace corto peligroso o engañoso</summary>
+    <form id="kz-rep-form" novalidate>
+      <label for="kz-rep-code">El enlace corto que quiere denunciar</label>
+      <input id="kz-rep-code" type="text" dir="ltr" autocomplete="off" placeholder="s.hakelim.com/...">
+      <button type="submit" class="btn btn-line btn-sm" style="margin-top:.6rem">Enviar denuncia</button>
+      <p class="kz-hint" id="kz-rep-msg" aria-live="polite"></p>
+    </form>
+  </details>
+  <p class="note"><a href="/esek/qr/es/">¿Necesita un código QR con colores y logo? →</a></p>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Bitly en hebreo: qué es y cuándo hace falta una alternativa</h2>
+  <p>Bitly es uno de los servicios de acortar enlaces más conocidos del mundo: se pega una dirección larga y se obtiene una corta, cómoda para enviar, imprimir y escribir. Esta página no está relacionada con Bitly ni es de la empresa. Es para quien buscó el nombre, quiere entender qué es y saber que también hay una forma de acortar un enlace en hebreo, gratis y sin abrir una cuenta.</p>
+  <h3>Qué hace un servicio como Bitly</h3>
+  <p>Acorta una dirección, permite elegir su terminación, crea un código QR y muestra cuántas personas hicieron clic. Estos servicios suelen basarse en una cuenta y tienen un plan gratuito y planes de pago. Qué incluye exactamente cada plan y qué límites tiene el gratuito cambia de vez en cuando, así que conviene revisar los datos actuales en el propio sitio de Bitly y no confiar en una página de terceros, ni siquiera en esta.</p>
+  <h3>Qué obtiene aquí en su lugar</h3>
+  <p>La herramienta de arriba es una alternativa en hebreo y realmente gratis. Pegue una dirección y obtenga un enlace corto en s.hakelim.com, con código automático o con un nombre propio, también en letras hebreas. No hay registro, correo, anuncios ni página intermedia: quien hace clic llega directo al destino. Todas las funciones están abiertas para todos y no hay plan de pago, porque es parte de un proyecto de jésed del sitio de herramientas.</p>
+  <h3>Qué incluye</h3>
+  <p>Código QR para descargar de cada enlace. Conteo de clics por día, con gráfico de treinta días. Edición del destino y borrado en cualquier momento, con un enlace de gestión privado que puede guardar y abrir en cualquier dispositivo. Vista previa: agregue un signo más al final del enlace corto y vea adónde lleva antes de entrar. Acortado de hasta veinte enlaces a la vez. Y un modo especial para enlaces de WhatsApp.</p>
+  <h3>Cómo acortar un enlace, en breve</h3>
+  <p>Pegue la dirección en el campo, elija si quiere un nombre propio, haga clic en el botón y copie el resultado. El enlace no vence y no hay límite de clics. Si solo quiere un código QR, también hay un <a href="/esek/qr/es/">generador de códigos QR</a>, y para un enlace que inicia una conversación de WhatsApp está <a href="/kelim/tochen/kishur-wa/es/">Enlace de WhatsApp</a>.</p>
+  <h3>Cuándo conviene Bitly</h3>
+  <p>Con honestidad: quien necesite un dominio propio en la dirección corta, gestión de un equipo con varios usuarios, conexiones con herramientas de marketing o informes avanzados a lo largo del tiempo, lo encontrará en servicios de pago, y Bitly es uno de ellos. La dirección aquí siempre es s.hakelim.com y no hay cuenta compartida. Para quien envía enlaces en un grupo, imprime una tarjeta de presentación, dirige una asociación o un pequeño negocio y quiere que simplemente funcione, esta herramienta suele bastar.</p>
+  <h3>Cuál es la única limitación</h3>
+  <p>Para proteger a todos: hasta veinte enlaces nuevos por hora y cien al día desde cada conexión. Quien envía más ve un aviso y lo intenta más tarde. Los enlaces existentes no se ven afectados.</p>
+  <h3>Seguridad</h3>
+  <p>Un enlace corto puede ocultar el destino, por eso hay controles: los sitios maliciosos se bloquean, cada enlace se vuelve a revisar una vez al día y un enlace reportado varias veces se desactiva. Se recomienda revisar con el signo más cualquier enlace corto desconocido antes de entrar, en cualquier servicio.</p>
+  <p>Para la herramienta completa vaya a <a href="/kelim/machshev/kitzur-kishurim/es/">Acortador de enlaces</a>. También: <a href="/kelim/machshev/kitzur-kishurim/link/es/">acortar enlace</a>, <a href="/kelim/machshev/kitzur-kishurim/url/es/">acortar dirección</a>  y <a href="/kelim/machshev/kitzur-kishurim/bechinam/es/">Acortar un enlace gratis</a>. Sobre lo que se guarda, en <a href="/kelim/pratiut/es/">la página de privacidad</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Preguntas y respuestas</h2>
+  <details><summary>¿Bitly en hebreo y Bitly son lo mismo?</summary><p>Sí. Es la forma de escribir en hebreo el nombre Bitly, un conocido servicio de acortar enlaces. Esta página no está relacionada con él ni es suya.</p></details>
+  <details><summary>¿Esta herramienta es de Bitly?</summary><p>No. Es una herramienta aparte del sitio de herramientas, con su propio servidor, y los enlaces empiezan con s.hakelim.com.</p></details>
+  <details><summary>¿Se puede acortar un enlace sin cuenta?</summary><p>Sí. Aquí no hay registro alguno: pegue una dirección y obtenga un enlace corto. Su navegador guarda una lista de los enlaces que creó.</p></details>
+  <details><summary>¿Cuánto cuesta?</summary><p>Nada. No hay plan de pago ni anuncios y todo está abierto para todos. Lo que ofrezcan otros servicios, revíselo en sus sitios.</p></details>
+  <details><summary>¿Puedo elegir un nombre propio para el enlace, también en hebreo?</summary><p>Sí. Puede elegir la terminación de su enlace, también en letras hebreas, y si el nombre está ocupado recibirá un aviso.</p></details>
+  <details><summary>¿Se puede ver cuántos hicieron clic en el enlace?</summary><p>Sí. Hay conteo de clics por día y un gráfico de treinta días en la página de gestión del enlace.</p></details>
+  <details><summary>¿El enlace corto vence con el tiempo?</summary><p>No. Los enlaces no vencen y no hay límite de clics. Puede editar el destino o borrar con el enlace de gestión.</p></details>
+  <details><summary>¿Cuándo conviene de todos modos un servicio de pago como Bitly?</summary><p>Cuando necesite un dominio propio, gestión de equipo, conexiones con herramientas de marketing o informes avanzados. Para el uso diario en grupos, tarjetas y un pequeño negocio, esta herramienta basta.</p></details>
+</section>
+<!--/seo-txt-->

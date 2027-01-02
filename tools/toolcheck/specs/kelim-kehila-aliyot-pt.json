@@ -1,0 +1,38 @@
+{
+ "allow_console": [
+  "INFO: Created TensorFlow Lite"
+ ],
+ "page": "/kelim/kehila/aliyot/pt/",
+ "steps": [
+  {
+   "select": "#al-n",
+   "value": "6"
+  },
+  {
+   "select": "#al-0-0",
+   "value": "Shimon Azoulay (K)"
+  },
+  {
+   "select": "#al-0-1",
+   "value": "Shimon Azoulay (K)"
+  },
+  {
+   "select": "#al-0-2",
+   "value": "Shimon Azoulay (K)"
+  },
+  {
+   "select": "#al-0-3",
+   "value": "Shimon Azoulay (K)"
+  },
+  {
+   "select": "#al-0-4",
+   "value": "Shimon Azoulay (K)"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "Shabat 30.1"
+ },
+ "inherit": false,
+ "timeout": 20
+}

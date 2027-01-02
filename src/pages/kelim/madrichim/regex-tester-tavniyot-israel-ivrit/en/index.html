@@ -1,0 +1,52 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "watch_regex_tester_tavniyot_israel_ivrit_en",
+ "title": "Test a Regex Online: Match Patterns, Then Copy Code",
+ "description": "Test a regex online: write a pattern or pick a preset, see the matches in your text and copy the code. Watch the demo and try it free.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\">",
+ "og_title": "Watch: Test a Regex and Find Phone Numbers and Hebrew",
+ "priority": "0.5",
+ "crumbs": [
+  [
+   "Video guides",
+   "/kelim/madrichim/en/"
+  ],
+  [
+   "Regex tester",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>How to Test a Regex and See What It Matches</h1>
+  <p class="sub">The video shows a pattern and its matches highlighted in color in the text.</p>
+</header>
+<!--watch-demo:tichnut_regex-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">What you see in the demo</h2>
+  <p>The video shows the Regex tester in Hebrew: you write a pattern and immediately see what it matches, with a color for each match. There are ready-made patterns for Israel: mobile phone, email, date and Hebrew words. Pick one, see how it's built and change it as needed.</p>
+  <h2>Groups, flags and replacement</h2>
+  <p>For each match, the groups in parentheses are shown. The g flag finds all matches, i ignores uppercase and lowercase, m applies to each line, s lets the dot match a line break, and u is for Unicode.</p>
+  <p>Check "Replace too", type replacement text with $1 and $2 for the groups, and see the result. At the end you can copy it all as JavaScript code, ready to paste.</p>
+  <h2>The Hebrew pitfall</h2>
+  <p>The shorthand for an English letter or digit won't match a Hebrew word, and the word boundary also works less well. For Hebrew letters, use a range from alef to tav inside square brackets. This is a common mistake when copying a pattern written for English.</p>
+  <p>Also worth remembering: a plus means one or more times, an asterisk zero or more times, and a question mark makes a part optional.</p>
+  <h2>Differences between languages and examples to test</h2>
+  <p>The test runs on the JavaScript engine. Most patterns are identical in Python and C++, with small differences, for example in named groups. Everything runs in your browser, so you can even test text containing personal information.</p>
+  <p>For an Israeli mobile phone, start with the prefix 05 followed by a digit, an optional hyphen and seven more digits; for a postal code, check for seven digits in a row. The ready-made patterns save you from writing from scratch, and you can adjust them as needed, for example to allow a space.</p>
+  <p>It's a good idea to paste into the box both examples that should match and ones that shouldn't, and make sure the pattern catches only what you want. The button to go back to the example helps you start over after experimenting. This is useful for anyone testing forms, searching a document or replacing text in bulk.</p>
+  <p>Once the pattern works in the test, copy it into your code and test it again in the environment where it will run.</p>
+  <h2>Questions and answers</h2>
+  <h3>What is Regex, anyway?</h3>
+  <p>A pattern that describes the text you're looking for, used for searching, form validation and replacing.</p>
+  <h3>Are there more tools for programmers?</h3>
+  <p>Yes, a JSON formatter and a Base64 converter are linked from the page.</p>
+  <h3>Do I need to sign up?</h3>
+  <p>No. It's free, with no sign-up and no ads.</p>
+  <h3>Why doesn't the pattern find anything?</h3>
+  <p>Check that the flags are right, that there's no extra space, and that Hebrew letters are covered by their own range rather than by the shorthand for English.</p>
+  <p>Try it now: <a class="gold" href="/kelim/tichnut/regex/en/">Test your expression</a>.</p>
+</section>

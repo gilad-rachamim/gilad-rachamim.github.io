@@ -1,0 +1,14 @@
+{
+ "page": "/kodesh/kivun-yerushalayim/fr/",
+ "inherit": false,
+ "steps": [
+  {
+   "select": "#kv-city",
+   "value": "2"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "matches": "\\d+\\s*°"
+ }
+}

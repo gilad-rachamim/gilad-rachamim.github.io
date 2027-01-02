@@ -1,0 +1,15 @@
+{
+ "page": "/kodesh/zmanim/akko/pt/",
+ "steps": [
+  {
+   "fill": "#zm-date",
+   "value": "2027-03-12"
+  }
+ ],
+ "expect": {
+  "selector": "#zm-res",
+  "matches": "(?s)^(?=.*sexta-feira, ג׳ אדר ב׳ תשפ״ז)(?=.*Alvorada \\(alot hashachar\\)\\s+(?:04:41|04:42))(?=.*Nascer do sol \\(netz\\)\\s+05:54)(?=.*Último Shemá\\s+Magen Avraham: (?:08:15|08:16)\\s+(?:08:51|08:52))(?=.*Meio-dia \\(chatzot\\)\\s+11:49)(?=.*Pôr do sol\\s+(?:17:44|17:45))(?=.*Anoitecer\\s+18:21)(?=.*Shabat Parashat Pekudei)(?=.*(?:17:24|17:25)\\s+Acendimento das velas, sexta-feira\\s+\\(20 min antes)(?=.*18:23\\s+Fim do Shabat)"
+ },
+ "timeout": 30,
+ "inherit": false
+}

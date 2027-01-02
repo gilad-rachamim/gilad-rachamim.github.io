@@ -1,0 +1,18 @@
+.rb{display:grid;gap:1rem;margin-top:1rem}
+.rb fieldset{border:1px solid var(--line);border-radius:14px;padding:.9rem;display:grid;gap:.8rem;min-width:0}
+.rb legend{font-family:var(--serif);color:var(--gold);font-size:1.15rem;padding:0 .4rem}
+.rb label.f{display:grid;gap:.25rem;color:var(--parchment);min-width:0}
+.rb input[type=text],.rb select,.rb textarea{width:100%;font:inherit;font-size:1rem}
+.rb .opts{display:flex;flex-wrap:wrap;gap:.4rem}
+.rb .opts label{display:flex;gap:.4rem;align-items:center;border:1px solid var(--line);border-radius:999px;padding:.35rem .8rem;color:var(--parchment);cursor:pointer}
+.rb-out{white-space:pre-wrap;overflow-wrap:anywhere;background:#fff;color:#111;border-radius:12px;padding:1rem;margin-top:1.2rem;font-size:.98rem;line-height:1.6}
+.rb-tools{display:flex;gap:.6rem;flex-wrap:wrap;justify-content:center;margin-top:1rem}
+.rb-msg{text-align:center;color:var(--gold);min-height:1.4em}
+.bl li{list-style:none;margin:.3rem 0}
+.bl label{display:grid;grid-template-columns:1.6rem 1fr;gap:.7rem;padding:.5rem;color:var(--parchment);cursor:pointer}
+.bl input{width:1.3rem;height:1.3rem;margin-top:.25rem;accent-color:var(--gold)}
+.bl small{display:block;color:var(--muted)}
+.bl-q{display:flex;gap:.5rem;flex-wrap:wrap;margin:.4rem 0 1rem}
+.bl-q button[aria-pressed=true]{background:var(--gold);color:#fff}
+html[data-theme="dark"] .bl-q button[aria-pressed=true]{color:#0b1f4a}
+@media print{.topbar,.site-foot,.crumbs,.no-print,.skip,.seo-txt,.share-row,.k-hero .sub,.rb{display:none!important}body{background:#fff!important;color:#000!important}.rb-out{border:1px solid #999;padding:.6rem}}

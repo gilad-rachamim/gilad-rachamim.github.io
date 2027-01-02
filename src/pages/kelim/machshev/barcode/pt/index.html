@@ -1,0 +1,66 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "pt",
+ "crumb_root": "Ferramentas grátis",
+ "tool": "barcode_pt",
+ "title": "Gerador de código de barras grátis: imprima Code 128 ou EAN-13",
+ "description": "Gerador de código de barras online: digite texto ou número e obtenha Code 128 ou EAN-13 para imprimir. Gerado no navegador, com dígito verificador e PNG.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/gal73h.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"O código de barras também é grátis para uso comercial?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim, a imagem é sua. Apenas um número para um produto de loja precisa vir da GS1.\"}}, {\"@type\": \"Question\", \"name\": \"Posso digitar em hebraico?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Não. Códigos de barras lineares desses tipos não codificam letras hebraicas. Para texto em hebraico, use um QR code.\"}}, {\"@type\": \"Question\", \"name\": \"Como baixo a imagem?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Clique em \\\"Baixar imagem\\\" e você receberá um arquivo PNG.\"}}, {\"@type\": \"Question\", \"name\": \"Por que o leitor não consegue ler?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Geralmente a impressão está pequena demais, borrada ou sem margens. Escolha o tamanho grande e imprima em 100%.\"}}, {\"@type\": \"Question\", \"name\": \"Qual é o dígito verificador de 400638133393?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"É 1, então o número completo é 4006381333931.\"}}, {\"@type\": \"Question\", \"name\": \"É mesmo grátis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. Projeto de chéssed (bondade): grátis, ilimitado, sem cadastro e sem anúncios.\"}}]}</script>",
+ "foot": "<script src=\"/assets/gal73h-pt.js\" defer></script><script src=\"/assets/gal93-pt.js\" defer></script><link rel=\"stylesheet\" href=\"/assets/gal93.css\">",
+ "og_title": "Gerador de código de barras grátis: imprima Code 128 ou EAN-13",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Computador e celular",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Gerador de código de barras</h1>
+  <p class="chesed-line" style="background:#0a5cff;color:#fff;font-weight:700;border-radius:12px;padding:10px 14px;margin:10px 0;text-align:center">Projeto de chéssed (bondade): grátis, ilimitado, sem cadastro e sem anúncios. E mais centenas de ferramentas de presente.</p>
+  <p class="sub">Digite, veja as barras e imprima.</p>
+</header>
+
+<section class="k-sec g73" data-g73="gal93">
+<div class="g73-card"><div class="g73-card" data-gal93="barcode"><label class="g73-l" for="g93-type">Tipo de código de barras</label><select id="g93-type" class="g73-in" data-gal93-type><option value="128">Code 128: texto em inglês e números</option><option value="13">EAN-13: número de produto de 13 dígitos</option></select><label class="g73-l" for="g93-text">O texto ou número</label><input id="g93-text" class="g73-in" data-gal93-text type="text" value="HAKELIM-2026" maxlength="40" autocomplete="off" dir="ltr"><label class="g73-l" for="g93-size">Tamanho de impressão</label><select id="g93-size" class="g73-in" data-gal93-size><option value="2">Pequeno</option><option value="3" selected>Intermediário</option><option value="4">Grande</option></select><p class="g73-status" data-gal93-msg aria-live="polite"></p><div class="g93-scroll"><canvas data-gal93-canvas role="img" aria-label="O código de barras gerado"></canvas></div><div class="g73-btns"><button type="button" class="g73-b g73-main" data-gal93-png>Baixar imagem</button><button type="button" class="g73-b" data-gal93-print>Imprimir</button></div></div></div>
+</section>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt">
+<h2>Qual tipo escolher</h2>
+  <p>Para uso interno, como numeração de prateleiras, equipamentos, livros de biblioteca ou ingressos de entrada, a escolha certa é <a class="gold" href="https://en.wikipedia.org/wiki/Code_128" rel="noopener" target="_blank">Code 128</a>. Ele codifica letras inglesas, dígitos e símbolos. <a class="gold" href="https://en.wikipedia.org/wiki/International_Article_Number" rel="noopener" target="_blank">EAN</a>-13 é o código de barras que aparece em produtos nas lojas, e ele comporta apenas 13 dígitos.</p>
+<h2>O dígito verificador</h2>
+  <p>Os dois tipos têm um dígito ou símbolo que permite ao leitor confirmar que a leitura está correta. No EAN-13, os primeiros 12 dígitos são multiplicados alternadamente por 1 e por 3 e somados, e o dígito verificador completa o total até um múltiplo de 10. Se você digitar 12 dígitos, a ferramenta calcula o 13º. Se você digitar 13 e o último estiver errado, aparece uma mensagem. No Code 128, o cálculo é automático, usando uma soma ponderada módulo 103.</p>
+<h2>Um produto vendido em lojas</h2>
+  <p>Gerar um código de barras não registra um produto. O prefixo do fabricante vem da organização GS1, e o número completo deve ser único. Não invente um número para um produto que vai passar por um caixa. A ferramenta apenas desenha as barras de um número que você já tem.</p>
+<h2>Impressão que pode ser lida pelo leitor</h2>
+  <ul><li>Deixe margens brancas dos dois lados. No Code 128, pelo menos dez vezes a largura da barra fina, e a ferramenta as acrescenta.</li><li>Imprima em preto sobre branco, sem fundo colorido.</li><li>Não estique a imagem na horizontal depois de baixá-la.</li><li>Teste com um leitor ou um aplicativo antes de imprimir uma grande quantidade.</li></ul>
+<h2>Código de barras ou QR code</h2>
+  <p>O código de barras linear é curto e serve para um número de identificação. Quando você quer incluir um link, dados de Wi-Fi ou um texto longo, um QR code é mais prático, e até a câmera comum de um celular consegue lê-lo.</p>
+<h2>Privacidade</h2>
+  <p>O desenho é feito no seu navegador. O texto que você digitou não é enviado a nenhum servidor e não é salvo.</p>
+<h2>Usos em casa e em pequenos negócios</h2>
+  <p>Você pode marcar caixas de armazenamento com um número e manter uma planilha com o conteúdo de cada uma. Uma pequena sinagoga ou biblioteca de sala de aula pode colar um número em cada livro e registrar os empréstimos. Em uma pequena loja que vende produtos artesanais, você pode dar a cada produto um código interno e vinculá-lo a um preço no seu sistema de vendas. Em todos esses casos, o número é interno e seu, e nenhum cadastro é necessário.</p>
+<h2>Como montar um bom sistema de numeração</h2>
+  <p>Escolha um padrão fixo antes de imprimir o primeiro: uma letra para o tipo de item, seguida de um número de tamanho fixo, por exemplo BK-0001 para um livro e BX-0001 para uma caixa. Um tamanho fixo gera códigos de barras com a mesma largura e facilita a ordenação. Nunca use o mesmo número duas vezes, mesmo que um item seja descartado. Mantenha a lista em um único arquivo, com cópia de segurança, e atualize-a sempre que adicionar um item.</p>
+<h2>Impressão de etiquetas</h2>
+  <p>Baixe a imagem, cole-a em um documento e copie-a para caber no layout da folha de etiquetas que você comprou. Na janela de impressão, escolha "Tamanho real" em vez de "Ajustar à página", ou as barras vão encolher. Uma impressora a laser dá bordas mais nítidas, e etiquetas foscas refletem menos luz para o leitor. Sempre mantenha o número impresso abaixo das barras, para que ele possa ser digitado à mão caso a leitura falhe.</p>
+<h2>Como verificar se o código de barras é lido</h2>
+  <p>Abra um aplicativo de leitura no seu celular ou a ferramenta de leitura deste site, e aponte-o para a página impressa ou para a tela. Se o número exibido corresponder ao que você digitou, está tudo certo. Se não for lido, aumente o tamanho, afaste-se um pouco e verifique se não há reflexo no papel. Testar um item antes de imprimir cem economiza uma folha inteira de etiquetas.</p>
+<h2>O que há nas barras</h2>
+  <p>Um código de barras é uma sequência de barras pretas e espaços brancos de larguras diferentes, e o leitor mede a proporção entre eles. Por isso a cor e o fundo importam, e um estiramento irregular prejudica a leitura. O EAN-13 tem marcadores de início, meio e fim que ajudam o leitor a se orientar, e o Code 128 tem um símbolo de início que indica qual conjunto de caracteres deve ser lido, além de um símbolo de parada fixo.</p>
+<h2>Mais ferramentas</h2>
+  <p><a class="gold" href="/kelim/machshev/sorek-qr/">Leitor de código de barras e QR code</a> · <a class="gold" href="/kelim/machshev/kod-mors/pt/">Código Morse</a> · <a class="gold" href="/kelim/machshev/pdf/pt/">Ferramentas de PDF</a> · <a class="gold" href="/kelim/machshev/pt/">Todas as ferramentas de computador</a></p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Perguntas e respostas</h2>
+  <details><summary>O código de barras também é grátis para uso comercial?</summary><p>Sim, a imagem é sua. Apenas um número para um produto de loja precisa vir da GS1.</p></details>
+  <details><summary>Posso digitar em hebraico?</summary><p>Não. Códigos de barras lineares desses tipos não codificam letras hebraicas. Para texto em hebraico, use um QR code.</p></details>
+  <details><summary>Como baixo a imagem?</summary><p>Clique em "Baixar imagem" e você receberá um arquivo PNG.</p></details>
+  <details><summary>Por que o leitor não consegue ler?</summary><p>Geralmente a impressão está pequena demais, borrada ou sem margens. Escolha o tamanho grande e imprima em 100%.</p></details>
+  <details><summary>Qual é o dígito verificador de 400638133393?</summary><p>É 1, então o número completo é 4006381333931.</p></details>
+  <details><summary>É mesmo grátis?</summary><p>Sim. Projeto de chéssed (bondade): grátis, ilimitado, sem cadastro e sem anúncios.</p></details>
+</section>
+<!--/seo-txt-->

@@ -1,0 +1,19 @@
+{
+ "page": "/kelim/briut/cholesterol-gavoha/pt/",
+ "steps": [
+  {
+   "select": "#g100i-who",
+   "value": "w"
+  },
+  {
+   "select": "#g100i-risk",
+   "value": "low"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "HDL desejado: acima de"
+ },
+ "inherit": false,
+ "timeout": 20
+}

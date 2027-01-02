@@ -1,0 +1,72 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "ru",
+ "crumb_root": "Бесплатные инструменты",
+ "tool": "tichnut_bits_ru",
+ "title": "Перевод систем счисления онлайн: hex, двоичная, float",
+ "description": "Перевод систем счисления онлайн: двоичная, hex и восьмеричная, дополнительный код и разбор float по IEEE-754. Введите число бесплатно.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><style>.tn-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:.5rem}.tn-ltr{direction:ltr;text-align:left;font-family:ui-monospace,Consolas,monospace}.bt-bits{display:flex;flex-wrap:wrap;gap:2px;margin-top:.9rem;justify-content:center}.bt-bits i{font-style:normal;width:1.35rem;height:1.8rem;display:grid;place-items:center;border:1px solid var(--line);border-radius:4px;font-family:ui-monospace,Consolas,monospace;color:var(--muted);font-size:.9rem}.bt-bits i.on{background:rgba(216,179,95,.18);color:var(--cream);border-color:var(--gold-soft)}.bt-bits i.sg{border-color:#f0a39b}.bt-bits i:nth-child(8n){margin-left:.35rem}.bt-bits.fl i:nth-child(8n){margin-left:0}.bt-bits.fl i.s{background:rgba(240,163,155,.25);color:#f8d4cf}.bt-bits.fl i.e{background:rgba(120,180,240,.18);color:#cfe3fa}.bt-bits.fl i.m{background:rgba(160,210,150,.14);color:#d6efd1}.bt-leg{text-align:center;margin-top:.4rem;font-size:.85rem}.bt-leg span{padding:.1rem .45rem;border-radius:4px;margin:0 .2rem}.bt-leg .s{background:rgba(240,163,155,.25)}.bt-leg .e{background:rgba(120,180,240,.18)}.bt-leg .m{background:rgba(160,210,150,.14)}.bt-row{display:flex;justify-content:space-between;gap:.6rem;flex-wrap:wrap;padding:.5rem .1rem;border-bottom:1px solid var(--line);color:var(--body)}.bt-row code{color:var(--cream);word-break:break-all}.bt-warn{margin-top:.6rem;padding:.55rem .75rem;border-radius:10px;background:rgba(240,163,155,.1);color:#f0c2bb}.note.bad{color:#f0a39b}.tn-h{margin-top:1.6rem;color:var(--cream);font-size:1.2rem}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Как перевести десятичное число в двоичное?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Введите число и выберите «Десятичная». Представление в двоичной, шестнадцатеричной и восьмеричной системах появится сразу.\"}}, {\"@type\": \"Question\", \"name\": \"Что такое дополнительный код?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Способ, которым компьютеры хранят отрицательные числа. Левый бит обозначает знак. В инструменте это видно для любой разрядности – от 8 до 64 бит.\"}}, {\"@type\": \"Question\", \"name\": \"Что такое переполнение (overflow)?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Это когда число слишком велико для выбранной разрядности, например 200 в 8-битном char со знаком. Инструмент предупреждает и показывает, что сохранится на самом деле.\"}}, {\"@type\": \"Question\", \"name\": \"Инструмент показывает и double?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Инструмент показывает 32-битный float. double устроен так же, но порядок в нём занимает 11 бит, а мантисса – 52.\"}}, {\"@type\": \"Question\", \"name\": \"Как перевести двоичное число в десятичное?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Сложите степени двойки на тех позициях, где стоит 1. Например, 1011 – это 8+2+1, то есть 11. Или введите число в инструмент и сразу увидите результат.\"}}, {\"@type\": \"Question\", \"name\": \"Эта страница бесплатная?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да. Здесь всё бесплатно, без регистрации и без рекламы.\"}}]}</script>",
+ "foot": "<script src=\"/assets/tichnut-data-ru.js\" defer></script><script src=\"/assets/tichnut-bits-ru.js\" defer></script>",
+ "og_title": "Перевод систем счисления онлайн: hex, двоичная, float",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Инструменты для программистов",
+   "/kelim/tichnut/ru/"
+  ],
+  [
+   "Системы счисления и биты",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Перевод систем счисления онлайн: hex, двоичная и IEEE-754</h1>
+  <p class="sub">Посмотрите, как число на самом деле хранится в памяти: двоичная и шестнадцатеричная системы, дополнительный код, переполнение и float по IEEE-754. Для курса по архитектуре компьютера и для бага, причина которого непонятна.</p>
+</header>
+<div class="tool">
+  <form class="k-form" id="bt-form" novalidate>
+    <h2 class="tn-h" style="margin-top:0">Целое число</h2>
+    <div class="field"><label for="bt-v">Число</label><input id="bt-v" type="text" class="tn-ltr" spellcheck="false" autocomplete="off"></div>
+    <div class="tn-row">
+      <div class="field"><label for="bt-base">Система счисления</label><select id="bt-base"><option value="10">Десятичная</option><option value="2">Двоичная</option><option value="16">Шестнадцатеричная</option><option value="8">Восьмеричная</option></select></div>
+      <div class="field" style="grid-column:span 2"><label for="bt-w">Разрядность</label><select id="bt-w"><option value="8">8 бит (char)</option><option value="16">16 бит (short)</option><option value="32">32 бита (int)</option><option value="64">64 бита (long)</option></select></div>
+    </div>
+    <div id="bt-out" aria-live="polite"></div>
+    <h2 class="tn-h">Дробное число (float, IEEE-754)</h2>
+    <div class="field"><label for="bt-f">Число</label><input id="bt-f" type="text" class="tn-ltr" spellcheck="false" autocomplete="off"></div>
+    <div id="bt-fout" aria-live="polite"></div>
+  </form>
+  <p class="disclaimer">float показан в 32 битах (single precision). double устроен так же, но порядок в нём занимает 11 бит, а мантисса – 52.</p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Конвертер систем счисления и битов: двоичная, hex, дополнительный код и float, виден каждый бит. Для студентов, бесплатно:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Отправить однокурснику</a></div>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Конвертер: двоичная, hex, дополнительный код и float</h2>
+  <p>Введите число в десятичной, двоичной, шестнадцатеричной или восьмеричной системе и увидите его сразу во всех. Выберите разрядность 8, 16, 32 или 64 бита и посмотрите представление в дополнительном коде, с предупреждением, когда число не помещается и происходит переполнение.</p>
+  <h3>float по IEEE-754</h3>
+  <p>Дробное число раскладывается на три части: бит знака, порядок (экспоненту) и мантиссу, всего 32 бита. Так становится понятно, почему 0.1 не хранится точно и почему сравнение двух float может не сработать.</p>
+  <p>Для курса по архитектуре компьютера, домашних заданий и непонятного бага. Бесплатно, прямо в браузере. Ещё для студентов: <a class="gold" href="/kelim/tichnut/sibuchiyut/ru/">Калькулятор сложности Big-O</a> и <a class="gold" href="/kelim/tichnut/miunim/ru/">Сортировки в движении</a>.</p>
+  <h3>Из двоичной в десятичную</h3>
+  <p>Каждый разряд двоичного числа – это степень двойки, справа налево: 1, 2, 4, 8 и так далее. 1011 в двоичной системе – это 8+0+2+1, то есть 11. В шестнадцатеричной каждая цифра равна четырём битам, поэтому переходить между двоичной и hex легко.</p>
+  <h3>Коротко о дополнительном коде</h3>
+  <p>Так компьютеры хранят отрицательные числа: инвертируют все биты и прибавляют 1. В 8 битах ‎-1 – это 11111111, а диапазон – от ‎-128 до 127. Когда число выходит за диапазон, происходит переполнение, и инструмент об этом предупреждает.</p>
+  <h3>IEEE-754: почему 0.1 не хранится точно</h3>
+  <p>0.1 в двоичной системе – это бесконечная дробь, как одна треть в десятичной. В 32-битном float для мантиссы есть только 23 бита, поэтому сохраняется число, очень близкое к 0.1, но не в точности оно. В инструменте видны все три части: знак, порядок и мантисса.</p>
+  <h3>Бесплатно и без регистрации</h3>
+  <p>Здесь нет подписки, премиум-версии и рекламы. Инструмент сделан как доброе дело (хесед) для всех, кому он нужен, и работает в вашем браузере. Лучший способ помочь – отправить ссылку тому, кому она сэкономит время, или <a class="gold" href="/kelim/bakasha/ru/">написать нам, чего ещё не хватает</a>.</p>
+  <p>А для курса логики: <a class="gold" href="/kelim/tichnut/emet/ru/">таблица истинности онлайн</a>.</p>
+</section>
+<section class="k-sec"><h2>Один набор битов – два разных числа</h2><p>Возьмём восемь единиц: 11111111. Если читать их как число без знака (unsigned), это 255, или FF в шестнадцатеричной системе и 377 в восьмеричной. Если читать как число со знаком (signed) в дополнительном коде, это −1. Сами биты не меняются: меняется только то, как программа их понимает.</p><p>То же самое происходит с числом 200. В 8 битах без знака оно помещается, а в 8-битном char со знаком диапазон заканчивается на 127, поэтому те же биты 11001000 читаются как −56. Введите 200, выберите разрядность 8 бит и сравните строки unsigned и signed.</p></section>
+
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Вопросы и ответы</h2>
+  <details><summary>Как перевести десятичное число в двоичное?</summary><p>Введите число и выберите «Десятичная». Представление в двоичной, шестнадцатеричной и восьмеричной системах появится сразу.</p></details>
+  <details><summary>Что такое дополнительный код?</summary><p>Способ, которым компьютеры хранят отрицательные числа. Левый бит обозначает знак. В инструменте это видно для любой разрядности – от 8 до 64 бит.</p></details>
+  <details><summary>Что такое переполнение (overflow)?</summary><p>Это когда число слишком велико для выбранной разрядности, например 200 в 8-битном char со знаком. Инструмент предупреждает и показывает, что сохранится на самом деле.</p></details>
+  <details><summary>Инструмент показывает и double?</summary><p>Инструмент показывает 32-битный float. double устроен так же, но порядок в нём занимает 11 бит, а мантисса – 52.</p></details>
+  <details><summary>Как перевести двоичное число в десятичное?</summary><p>Сложите степени двойки на тех позициях, где стоит 1. Например, 1011 – это 8+2+1, то есть 11. Или введите число в инструмент и сразу увидите результат.</p></details>
+  <details><summary>Эта страница бесплатная?</summary><p>Да. Здесь всё бесплатно, без регистрации и без рекламы.</p></details>
+</section>
+<!--/seo-txt-->

@@ -1,0 +1,47 @@
+{
+ "page": "/kelim/shir/ulpan/",
+ "steps": [
+  {
+   "fill": "#ul-findq",
+   "value": "שיר לדוגמה"
+  },
+  {
+   "click": "#ul-find button[type=submit]"
+  }
+ ],
+ "expect": {
+  "selector": "#ul-findmsg",
+  "matches": "עוד לא אצלנו"
+ },
+ "timeout": 90,
+ "heavy": [
+  {
+   "block": "*workers.dev/kf/web/find*",
+   "error": {
+    "selector": "#ul-findmsg",
+    "matches": "החיפוש לא הצליח"
+   },
+   "within": 120
+  }
+ ],
+ "mock": [
+  {
+   "url": "*workers.dev/kf/web/find*",
+   "json": {
+    "found": false
+   }
+  },
+  {
+   "url": "https://i.ytimg.com/*",
+   "body": "",
+   "content_type": "image/jpeg"
+  }
+ ],
+ "unused_vendor": [
+  "assets/vendor/frequencywords-he/",
+  "assets/vendor/frequencywords-en/",
+  "assets/vendor/frequencywords-es/",
+  "assets/vendor/frequencywords-fr/",
+  "assets/vendor/frequencywords-pt/"
+ ]
+}

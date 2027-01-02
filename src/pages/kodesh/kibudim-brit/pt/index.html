@@ -1,0 +1,234 @@
+<!--meta {
+ "site": "kodesh",
+ "nav": "mohalim",
+ "lang": "pt",
+ "crumb_root": "Ferramentas judaicas",
+ "tool": "kibudim_brit_pt",
+ "title": "Honras do brit milá: gere seu cartão grátis",
+ "description": "Honras do brit milá: informe o homenageado e baixe um cartão para WhatsApp e PDF, com lista do que levar e cronograma. Grátis, sem cadastro.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/kibudim-brit.css\"><link rel=\"stylesheet\" href=\"/assets/mohel-hodaot.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Quais são as honras na brit milá?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"As honras costumeiras: kvater, colocar o bebê na cadeira de Elias, retirá-lo da cadeira de Elias e entregá-lo ao pai, sandek, a bênção sobre o cálice (Kidush) e o nome. Os asquenazitas também costumam homenagear alguém para ficar em pé durante as bênçãos (sandek em pé), e as comunidades sefaraditas e iemenitas incluem ainda a bênção sobre especiarias aromáticas.\"}}, {\"@type\": \"Question\", \"name\": \"O que levar para uma brit milá?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Uma almofada para a brit, vinho tinto e um cálice de Kidush, dois talitot para o pai e o sandek, especiarias aromáticas ou mirto conforme o costume, uma bolsa de fraldas com fraldas de pano e uma troca de roupa, e uma roupinha confortável em duas peças para o bebê. O Klei Kodesh tem uma lista completa de verificação salva no seu celular.\"}}, {\"@type\": \"Question\", \"name\": \"O que é preciso preparar para um brit milá?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Combine um horário e local com o mohel, escolha o sandek e o kvater e defina as demais honras, envie um convite, peça a comida para a seudat mitzvá e deixe prontos os itens da lista na véspera.\"}}, {\"@type\": \"Question\", \"name\": \"Como cuidar do bebê depois da brit milá?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Siga as instruções do mohel: geralmente você retira o curativo depois de algumas horas ou no dia seguinte, passa pomada duas vezes ao dia por três dias e troca a fralda com frequência. Em caso de sangramento, febre ou inquietação incomum, ligue imediatamente para o mohel.\"}}, {\"@type\": \"Question\", \"name\": \"Quanto dinheiro devo levar a uma brit milá?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Convidados que levam presente costumam dar um valor menor do que em um casamento, e parentes próximos dão mais. Não há valor fixo, e um presente para o bebê também é bem-vindo.\"}}, {\"@type\": \"Question\", \"name\": \"Como o mohel coloca seu nome no cartão de honrarias?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Escolha \\\"Sou mohel\\\", digite seu nome e telefone, e eles aparecem na parte de baixo do cartão. \\\"Enviar aos pais\\\" cria um link, e os pais abrem o cartão com seu nome e preenchem os nomes das pessoas homenageadas.\"}}, {\"@type\": \"Question\", \"name\": \"Os dados são guardados?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim, apenas no seu celular ou computador. O link de compartilhamento leva o cartão dentro dele, e, com um link curto, só fica guardada no servidor uma cópia criptografada, que não pode ser lida sem o link. O texto da mensagem só é enviado para tradução quando você toca em “Traduzir”.\"}}, {\"@type\": \"Question\", \"name\": \"A ferramenta é grátis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. Grátis, sem limites, sem cadastro e sem anúncios. Um projeto de chéssed, sem fins lucrativos.\"}}]}</script>",
+ "foot": "<script src=\"/assets/kibudim-brit-pt.js\" defer></script><script src=\"/assets/mohel-hodaot-pt.js\" defer></script>",
+ "og_title": "Honras do brit milá – cartão de honras, lista e ordem do brit",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Ferramentas para mohelim",
+   "/kodesh/mohalim/pt/"
+  ],
+  [
+   "Honras do brit milá",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Honras do brit milá – planeje tudo em uma página</h1>
+  <p class="sub">Um gerador de cartão de honras segundo o costume, com 8 modelos e controle sobre cada detalhe, uma lista do que levar, um cronograma para o dia do brit e o texto para o nome e para o Mi Shebeirach. Para pais e mohelim, grátis e sem cadastro.</p>
+  <span class="bt-from" id="bt-from" hidden></span>
+</header>
+
+<div class="tool bt-tool">
+  <div class="bt-mode" role="tablist" aria-label="Para quem é a ferramenta">
+    <button type="button" role="tab" data-mode="parent" aria-selected="true">Somos os pais</button>
+    <button type="button" role="tab" data-mode="mohel" aria-selected="false">Sou mohel</button>
+  </div>
+
+  <nav class="bt-jump" aria-label="Partes da ferramenta">
+    <a href="#bt-kib">Cartão de honras</a><a href="#bt-list">O que levar</a><a href="#bt-time">Cronograma</a><a href="#bt-nusach">Nusachot (ritos de oração)</a><a href="#bt-more">Mais ferramentas</a>
+  </nav>
+
+  <section class="bt-sec" id="bt-kib" aria-labelledby="bt-kib-h">
+    <h2 id="bt-kib-h"><span class="bt-num">1</span>O cartão de honras</h2>
+    <form class="k-form" id="bt-form" novalidate autocomplete="off">
+      <div class="bt-mohel-only" hidden>
+        <p class="bt-hint">Seu nome e número de telefone aparecerão na parte de baixo do cartão. Depois, envie aos pais um link, e eles preenchem os nomes dos homenageados.</p>
+        <div class="bt-row">
+          <div class="field"><label for="bt-mname">Nome do mohel</label><input id="bt-mname" name="mname" type="text" maxlength="40" placeholder="Rabino Yisrael Yisraeli"></div>
+          <div class="field"><label for="bt-mphone">Telefone</label><input id="bt-mphone" name="mphone" type="tel" inputmode="tel" maxlength="20" placeholder="050-0000000" dir="ltr"></div>
+        </div>
+      </div>
+      <div class="bt-row">
+        <div class="field"><label for="bt-nusach">Costume</label>
+          <select id="bt-nusach" name="nusach"><option value="sfarad">Sefaradi e Edot HaMizrach</option><option value="ashkenaz">Asquenazi</option><option value="teiman">Iemenita</option><option value="chabad">Chabad</option></select></div>
+        <div class="field"><label for="bt-family">Nome da família <span class="opt">(opcional)</span></label><input id="bt-family" name="family" type="text" maxlength="40" placeholder="Família Cohen"></div>
+      </div>
+      <div class="field"><label for="bt-when">Quando e onde <span class="opt">(opcional)</span></label><input id="bt-when" name="when" type="text" maxlength="70" placeholder="Segunda-feira, 9 de Kislev, 9:00 · Sinagoga Ohel Moshe"></div>
+      <fieldset class="bt-kibs">
+        <legend>As honras <span class="opt">(Marque o que se aplica e escreva quem é homenageado)</span></legend>
+        <ol id="bt-kib-list"></ol>
+        <div class="bt-add"><input id="bt-new" type="text" maxlength="40" placeholder="Outra honra, por exemplo: cantar e piyutim" aria-label="Outra honra"><button class="btn btn-line btn-sm" type="button" id="bt-add">Adicionar</button></div>
+        <p class="bt-hint">Deixe um nome em branco, e o cartão mostrará uma linha para escrevê-lo à mão.</p>
+      </fieldset>
+      <div class="field"><label for="bt-note">Nota no rodapé <span class="opt">(opcional)</span></label><input id="bt-note" name="note" type="text" maxlength="120"></div>
+      <fieldset class="bt-design">
+        <legend>Modelo do cartão <span class="opt">(Cada mohel monta o seu próprio cartão)</span></legend>
+        <div class="bt-swatches" id="bt-themes" role="radiogroup" aria-label="Cores"></div>
+        <div class="bt-row">
+          <div class="field"><label for="bt-title">Título</label><input id="bt-title" type="text" maxlength="40"></div>
+          <div class="field"><label for="bt-sub">Linha abaixo do título <span class="opt">(Em branco = um versículo)</span></label><input id="bt-sub" type="text" maxlength="80" placeholder="זה אֵלִי וְאַנְוֵהוּ"></div>
+        </div>
+        <div class="bt-row bt-row3">
+          <div class="field"><label for="bt-font">Fonte</label><select id="bt-font"><option value="frank">Clássica (Frank Ruhl)</option><option value="assistant">Moderna (Assistant)</option><option value="mix">Título clássico, texto moderno</option></select></div>
+          <div class="field"><label for="bt-frame">Moldura</label><select id="bt-frame"><option value="double">Dupla com cantos</option><option value="single">Linha simples</option><option value="round">Arredondada</option><option value="none">Sem moldura</option></select></div>
+          <div class="field"><label for="bt-orn">Ornamento</label><select id="bt-orn"><option value="✡">Estrela de Davi ✡</option><option value="❖">Losango ❖</option><option value="✿">Flor ✿</option><option value="☙">Folha ☙</option><option value="">Sem ornamento</option></select></div>
+          <div class="field"><label for="bt-size">Tamanho do texto</label><select id="bt-size"><option value="auto">Automático</option><option value="big">Grande</option><option value="small">Pequeno</option></select></div>
+          <div class="field"><label for="bt-num">Numeração</label><select id="bt-num"><option value="circle">Círculos 1 2 3</option><option value="heb">Letras hebraicas (alef, bet, gimel)</option><option value="none">Sem numeração</option></select></div>
+          <div class="field"><label for="bt-hlabel">Acima do nome do homenageado</label><input id="bt-hlabel" type="text" maxlength="14"></div>
+        </div>
+        <div class="bt-checks">
+          <label><input type="checkbox" id="bt-showd"> Breve explicação de cada honra</label>
+          <label><input type="checkbox" id="bt-showbsd"> BS"D no canto</label>
+          <label><input type="checkbox" id="bt-showcr"> Pequena linha de crédito no rodapé</label>
+        </div>
+        <p class="bt-hint">Quer mudar o nome de uma honra ou a sua explicação? Toque em ✎ ao lado da honra.</p>
+      </fieldset>
+    </form>
+
+    <div class="bt-preview-wrap"><div class="bt-preview" id="bt-preview">
+      <div class="bt-card" id="bt-card" dir="rtl">
+        <div class="bt-frame"><i class="c1">❖</i><i class="c2">❖</i><i class="c3">❖</i><i class="c4">❖</i></div>
+        <div class="bt-bsd" id="bt-bsd">BS"D</div>
+        <div class="bt-ch"><div class="bt-ct" id="bt-ct">Honras no brit milá</div><div class="bt-cs" id="bt-cs"></div></div>
+        <div class="bt-orn" id="bt-orn-c">✡</div>
+        <ol class="bt-cl" id="bt-cl"></ol>
+        <div class="bt-cn" id="bt-cn"></div>
+        <div class="bt-cf" id="bt-cf"></div>
+      </div>
+    </div></div>
+
+    <div class="share-row">
+      <button class="btn btn-gold btn-sm" type="button" id="bt-png">Imagem para WhatsApp (PNG)</button>
+      <button class="btn btn-line btn-sm" type="button" id="bt-pdf">PDF A5 para impressão</button>
+      <button class="btn btn-line btn-sm" type="button" id="bt-txt">Copiar como texto</button>
+    </div>
+    <div class="share-row">
+      <button class="btn btn-line btn-sm bt-mohel-only" type="button" id="bt-send-parents" hidden><svg class="ic"><use href="#wa"/></svg> Envie aos pais um link para o cartão</button>
+      <button class="btn btn-line btn-sm bt-parent-only" type="button" id="bt-send-mohel" hidden><svg class="ic"><use href="#wa"/></svg> Envie ao mohel a lista de honras</button>
+      <button class="btn btn-line btn-sm" type="button" id="bt-link">Copie o link do cartão</button>
+    </div>
+    <p class="bt-msg" id="bt-msg" role="status" aria-live="polite"></p>
+    <div class="bt-mohel-only bt-lashon" id="bt-lashon" hidden>
+      <h3>Envie aos pais no idioma deles</h3>
+      <p class="bt-hint">Família que fala russo, inglês ou outro idioma? Escreva ou edite a mensagem em hebraico, escolha um idioma e confira a retrotradução antes de enviar. O link do cartão abre para os pais no idioma deles (em russo e em inglês).</p>
+      <div class="ho-note"><b>Tradução automática; pode haver erros.</b> Esta nota é acrescentada a cada mensagem, no idioma dos pais e em hebraico. Quando você toca em “Traduzir”, o texto da mensagem é enviado ao servidor de tradução (e, se ele estiver indisponível, ao serviço MyMemory) somente para tradução.</div>
+      <div class="field"><label for="ho-src">A mensagem em hebraico</label>
+        <textarea id="ho-src" class="ho-ta" dir="rtl" maxlength="4000" data-tool="kibudim_brit_lashon"></textarea>
+      </div>
+      <div class="ho-row">
+        <div class="field"><label for="ho-lang">Para o idioma</label><select id="ho-lang"></select></div>
+        <button type="button" class="btn btn-gold" id="ho-go">Traduzir</button>
+      </div>
+      <p id="ho-status" aria-live="polite"></p>
+      <div id="ho-res" hidden>
+        <div class="field"><label for="ho-out">A mensagem no idioma dos pais <span class="opt">(você pode corrigi-la manualmente)</span></label><textarea id="ho-out" class="ho-ta" maxlength="6000"></textarea></div>
+        <p class="bt-hint">A retrotradução para o hebraico, para conferir o resultado:</p>
+        <div class="ho-back" id="ho-back"></div>
+        <label class="check" style="margin-top:.9rem"><input type="checkbox" id="ho-ok"> <span>Li a retrotradução e a mensagem diz o que eu quis dizer</span></label>
+        <div class="share-row">
+          <a class="btn btn-gold btn-sm" id="ho-wa" target="_blank" rel="noopener" aria-disabled="true"><svg class="ic"><use href="#wa"/></svg> Enviar aos pais pelo WhatsApp</a>
+          <button class="btn btn-line btn-sm" type="button" id="ho-copy" disabled>Copiar</button>
+        </div>
+        <p class="bt-hint">O link do cartão e a nota de tradução automática são acrescentados automaticamente ao final da mensagem.</p>
+      </div>
+      <p class="bt-hint">Mais mensagens aos pais no idioma deles (instruções após a brit milá, lembrete): <a class="gold" href="/kodesh/mohalim/hodaot/">Mensagens para os pais no idioma deles</a>.</p>
+    </div>
+  </section>
+
+  <section class="bt-sec" id="bt-list" aria-labelledby="bt-list-h">
+    <h2 id="bt-list-h"><span class="bt-num">2</span>O que levar para a brit milá</h2>
+    <p class="bt-hint">Marque o que já está pronto. A lista fica salva no seu celular. <b id="bt-count"></b></p>
+    <div id="bt-check"></div>
+    <div class="bt-add"><input id="bt-newc" type="text" maxlength="60" placeholder="Outro item para levar" aria-label="Outro item para a lista"><button class="btn btn-line btn-sm" type="button" id="bt-addc">Adicionar</button></div>
+    <div class="share-row"><button class="btn btn-line btn-sm" type="button" id="bt-check-wa"><svg class="ic"><use href="#wa"/></svg> Envie o que falta</button><button class="btn btn-line btn-sm" type="button" id="bt-check-reset">Desmarcar tudo</button></div>
+  </section>
+
+  <section class="bt-sec" id="bt-time" aria-labelledby="bt-time-h">
+    <h2 id="bt-time-h"><span class="bt-num">3</span>Cronograma do dia da brit milá</h2>
+    <div class="bt-row bt-row-time">
+      <div class="field"><label for="bt-hour">Horário da brit milá</label><input id="bt-hour" type="time" value="09:00"></div>
+      <div class="field"><label for="bt-after">Antes da brit milá</label><select id="bt-after"><option value="shacharit">Orações de Shacharit no local</option><option value="none">Sem orações antes</option></select></div>
+    </div>
+    <ol class="bt-times" id="bt-times"></ol>
+    <p class="bt-hint">Os horários são uma sugestão. Consulte o mohel sobre o horário da última mamada e as instruções para depois da brit milá.</p>
+    <div class="share-row"><button class="btn btn-line btn-sm" type="button" id="bt-time-copy">Copiar o cronograma</button></div>
+  </section>
+
+  <section class="bt-sec" id="bt-nusach" aria-labelledby="bt-nusach-h">
+    <h2 id="bt-nusach-h"><span class="bt-num">4</span>Texto do nome e Mi Shebeirach para o bebê circuncidado</h2>
+    <div class="bt-row">
+      <div class="field"><label for="bt-baby">Nome do bebê</label><input id="bt-baby" type="text" maxlength="30" placeholder="Avraham"></div>
+      <div class="field"><label for="bt-father">Nome do pai</label><input id="bt-father" type="text" maxlength="30" placeholder="Yitzchak"></div>
+    </div>
+    <div class="field bt-mother-f"><label for="bt-mother">Nome da mãe <span class="opt">(para o Mi Shebeirach)</span></label><input id="bt-mother" type="text" maxlength="30" placeholder="Sarah"></div>
+    <article class="bt-text">
+      <h3>O nome</h3>
+      <p class="bt-say">Recitado após a bênção sobre o cálice:</p>
+      <p class="bt-heb" id="bt-kria"></p>
+    </article>
+    <article class="bt-text">
+      <h3>Mi Shebeirach para o bebê circuncidado</h3>
+      <p class="bt-say">Recitado após a brit milá, geralmente pelo mohel ou pelo gabai:</p>
+      <p class="bt-heb" id="bt-msb"></p>
+    </article>
+    <p class="bt-hint">O texto completo do serviço da brit milá para todas as comunidades, para impressão: <a class="gold" href="/mohel/dapim/pt/">Serviço da brit milá e cancioneiro (em hebraico)</a>. Há pequenas diferenças entre as comunidades, e o mohel recita o texto de acordo com o seu costume.</p>
+    <div class="share-row"><button class="btn btn-line btn-sm" type="button" id="bt-nusach-copy">Copiar os textos</button></div>
+  </section>
+
+  <section class="bt-sec" id="bt-more" aria-labelledby="bt-more-h">
+    <h2 id="bt-more-h"><span class="bt-num">5</span>Mais ferramentas para a brit milá</h2>
+    <div class="bt-links">
+      <a href="/kodesh/tofes-brit/pt/"><b>Formulário de dados do brit</b><span>Os pais preenchem os dados do nascimento, o peso e a icterícia, e o mohel recebe tudo pelo WhatsApp.</span></a>
+      <a href="/mohel/hazmana/pt/"><b>Convite para o brit</b><span>Um convite com design para WhatsApp, com confirmação de presença e lista de convidados.</span></a>
+      <a href="/mohel/moed/pt/"><b>Quando é a brit milá?</b><span>Calculadora da data da brit milá: nascido antes ou depois do pôr do sol, Shabat e feriados.</span></a>
+      <a href="/kodesh/britot/pt/"><b>Agenda de britot para mohels</b><span>Todas as suas britot em um só lugar, com lembretes e o que ainda falta fazer.</span></a>
+      <a href="/kodesh/kartis-mohel/pt/"><b>Cartão de visita para mohel</b><span>Um cartão digital com QR code, salvamento nos contatos e envio pelo WhatsApp.</span></a>
+      <a href="/kodesh/mohalim/pt/"><b>Todas as ferramentas para mohels</b><span>Todas as ferramentas grátis para a brit milá em um só lugar.</span></a>
+    </div>
+  </section>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Honras da brit milá: o que é cada honra e quem a recebe</h2>
+  <p>As honras em uma brit milá são a forma de incluir família e amigos na mitsvá. Toda brit tem algumas honras fixas, e cada comunidade tem seus acréscimos. A ferramenta acima as organiza na ordem em que acontecem na cerimônia, para que cada homenageado saiba quando é a sua vez, e o mohel possa chamá-lo pelo nome sem precisar procurar.</p>
+  <h3>Kvater (cheiko)</h3>
+  <p>O kvater traz o bebê da mãe até os convidados e o passa de mão em mão até chegar ao pai. Podem ser várias pessoas homenageadas com isso, e no costume asquenazita é comum homenagear um casal: kvater e kvaterin, geralmente um casal que ainda aguarda filhos, como segulá. É uma boa honra para avós, irmãos e amigos próximos.</p>
+  <h3>Cadeira de Elias</h3>
+  <p>O bebê é colocado por um momento na cadeira de Elias, o profeta, o anjo da aliança, e depois é retirado dela e entregue ao pai. São duas honras separadas, e cada uma pode ir para uma pessoa diferente.</p>
+  <h3>Sandek</h3>
+  <p>O sandek segura o bebê no colo durante a circuncisão, e esta é a honra mais importante da brit. Muitas famílias a dão a um avô, e há costumes sobre quem é sandek do primeiro filho e quem é do segundo. Vale conversar com a família com antecedência, para que ninguém se magoe.</p>
+  <h3>Em pé para as bênçãos (costume asquenazita)</h3>
+  <p>No costume asquenazita e chabad, uma pessoa é homenageada por segurar o bebê em pé durante a bênção sobre o cálice e o nome. Também é chamado de “sandek me'umad” (sandek em pé).</p>
+  <h3>Kidush e nome</h3>
+  <p>Após a circuncisão, diz-se uma bênção sobre um cálice de vinho, seguida da oração em que é dado o nome judaico do bebê. Você pode homenagear uma pessoa com as duas, ou dividi-las: uma recita a bênção sobre o cálice, e outra dá o nome. As comunidades sefaraditas e iemenitas também recitam uma bênção sobre especiarias aromáticas, geralmente mirto, e essa também é uma honra.</p>
+  <h2>O que levar para uma brit milá</h2>
+  <p>A maioria dos materiais é simples, mas é fácil esquecer algo em um dia assim. A lista da ferramenta tem tudo o que você precisa: almofada para a brit, vinho tinto seco e um cálice, dois talitot para o pai e o sandek, especiarias ou mirto, um sidur para as bênçãos, uma bolsa de fraldas com fraldas de pano e uma troca de roupa, e uma roupinha confortável em duas peças para o bebê, para que só a parte de baixo possa ser aberta. Marque tudo o que já está na bolsa e envie ao seu cônjuge o que falta com um toque.</p>
+  <h3>O que preparar com antecedência para uma brit milá</h3>
+  <p>Alguns dias antes: combine o local e o horário com o mohel, calcule o <a class="gold" href="/mohel/moed/pt/">Data do brit</a>, escolha o sandek e o kvater, envie um <a class="gold" href="/mohel/hazmana/pt/">Convite para o brit</a> e peça a comida para a seudat mitzvá (refeição festiva). Na véspera: arrume a bolsa de acordo com a lista, carregue o celular e envie a cada homenageado o cartão de honras, para que todos cheguem a tempo.</p>
+  <h2>Cronograma do dia da brit milá</h2>
+  <p>A brit em si é curta, mas há muita coisa ao redor: orações, deslocamento, preparação, alimentação do bebê e depois a refeição. Digite o horário da brit, e a ferramenta monta um cronograma completo, desde a saída de casa até o Birkat Hamazon. Copie para o grupo da família, e todos saberão a que horas devem estar lá.</p>
+  <h2>Texto do nome e Mi Shebeirach para o bebê circuncidado</h2>
+  <p>Digite o nome do bebê e o nome do pai, e o texto aparece com os nomes, pronto para copiar ou imprimir. No “Mi Shebeirach” para o bebê circuncidado, é costume mencionar o nome do pai, e alguns também mencionam o nome da mãe. Você pode baixar o serviço completo da brit milá para todas as comunidades em <a class="gold" href="/mohel/dapim/pt/">Páginas do brit para imprimir</a>.</p>
+  <h2>Para mohels: um cartão de honras com o seu nome</h2>
+  <p>Escolha “Sou mohel”, digite seu nome e seu telefone, e selecione as honras que costuma incluir. Seu nome e telefone aparecem no rodapé do cartão. “Enviar link aos pais” abre o WhatsApp com um link. Os pais recebem seu cartão, preenchem os nomes dos homenageados e o devolvem a você. Assim, cada família chega à brit organizada, e seu cartão circula entre os convidados. Junto com <a class="gold" href="/kodesh/tofes-brit/pt/">Formulário de dados do brit</a> e um <a class="gold" href="/kodesh/britot/pt/">a agenda de britot</a> você tem um sistema completo e grátis.</p>
+  <h3>Uma família que fala russo ou outro idioma</h3>
+  <p>No modo “Sou mohel” há uma janela “Enviar aos pais no idioma deles”: escreva a mensagem em hebraico, escolha russo, inglês ou outro idioma, e leia uma tradução de volta para o hebraico antes de enviar. O link do cartão abre para os pais em russo ou inglês, e toda mensagem informa que é uma tradução automática e pode conter erros.</p>
+  <h3>Gerador de cartões: cada mohel e seu próprio estilo</h3>
+  <p>Não é um cartão fixo, e sim um gerador. Escolha cores entre 8 designs, uma fonte clássica ou moderna, uma moldura, uma decoração, numeração e letras grandes ou pequenas. Você pode alterar o título e a linha abaixo dele, editar o nome e a descrição de cada honra, acrescentar honras próprias e reordená-las com as setas. Cada mohel monta seu cartão uma vez, e tudo fica salvo para a próxima.</p>
+  <h3>Uma imagem para WhatsApp ou um PDF para impressão</h3>
+  <p>O cartão sai em dois formatos: uma imagem nítida para enviar pelo WhatsApp, e um PDF A5 (meia folha A4) para imprimir e colocar na mesa ou ao lado da cadeira de Elias. Também há um design branco que economiza tinta.</p>
+  <h3>Grátis, sem cadastro e sem anúncios</h3>
+  <p>A ferramenta é totalmente grátis, sem limites, sem cadastro e sem anúncios. Um projeto de chéssed, sem fins lucrativos. O cartão e os nomes ficam salvos no seu celular. Com um link curto de compartilhamento, só uma cópia criptografada é armazenada no servidor, que não pode ser lida sem o link, e o texto das mensagens só é enviado para tradução quando você toca em “Traduzir”. Criado por Gilad Rachamim, mohel, para que cada família chegue à brit com calma e alegria.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Perguntas e respostas</h2>
+  <details><summary>Quais são as honras na brit milá?</summary><p>As honras costumeiras: kvater, colocar o bebê na cadeira de Elias, retirá-lo da cadeira de Elias e entregá-lo ao pai, sandek, a bênção sobre o cálice (Kidush) e o nome. Os asquenazitas também costumam homenagear alguém para ficar em pé durante as bênçãos (sandek em pé), e as comunidades sefaraditas e iemenitas incluem ainda a bênção sobre especiarias aromáticas.</p></details>
+  <details><summary>O que levar para uma brit milá?</summary><p>Uma almofada para a brit, vinho tinto e um cálice de Kidush, dois talitot para o pai e o sandek, especiarias aromáticas ou mirto conforme o costume, uma bolsa de fraldas com fraldas de pano e uma troca de roupa, e uma roupinha confortável em duas peças para o bebê. O Klei Kodesh tem uma lista completa de verificação salva no seu celular.</p></details>
+  <details><summary>O que é preciso preparar para um brit milá?</summary><p>Combine um horário e local com o mohel, escolha o sandek e o kvater e defina as demais honras, envie um convite, peça a comida para a seudat mitzvá e deixe prontos os itens da lista na véspera.</p></details>
+  <details><summary>Como cuidar do bebê depois da brit milá?</summary><p>Siga as instruções do mohel: geralmente você retira o curativo depois de algumas horas ou no dia seguinte, passa pomada duas vezes ao dia por três dias e troca a fralda com frequência. Em caso de sangramento, febre ou inquietação incomum, ligue imediatamente para o mohel.</p></details>
+  <details><summary>Quanto dinheiro devo levar a uma brit milá?</summary><p>Convidados que levam presente costumam dar um valor menor do que em um casamento, e parentes próximos dão mais. Não há valor fixo, e um presente para o bebê também é bem-vindo.</p></details>
+  <details><summary>Como o mohel coloca seu nome no cartão de honrarias?</summary><p>Escolha "Sou mohel", digite seu nome e telefone, e eles aparecem na parte de baixo do cartão. "Enviar aos pais" cria um link, e os pais abrem o cartão com seu nome e preenchem os nomes das pessoas homenageadas.</p></details>
+  <details><summary>Os dados são guardados?</summary><p>Sim, apenas no seu celular ou computador. O link de compartilhamento leva o cartão dentro dele, e, com um link curto, só fica guardada no servidor uma cópia criptografada, que não pode ser lida sem o link. O texto da mensagem só é enviado para tradução quando você toca em “Traduzir”.</p></details>
+  <details><summary>A ferramenta é grátis?</summary><p>Sim. Grátis, sem limites, sem cadastro e sem anúncios. Um projeto de chéssed, sem fins lucrativos.</p></details>
+</section>
+<!--/seo-txt-->

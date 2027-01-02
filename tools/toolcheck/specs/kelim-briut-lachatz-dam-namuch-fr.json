@@ -1,0 +1,15 @@
+{
+ "page": "/kelim/briut/lachatz-dam-namuch/fr/",
+ "steps": [
+  {
+   "select": "#g100i-when",
+   "value": "meal"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "Le NHS conseille des repas pet"
+ },
+ "inherit": false,
+ "timeout": 20
+}

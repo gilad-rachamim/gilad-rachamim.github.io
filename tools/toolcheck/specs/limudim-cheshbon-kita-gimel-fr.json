@@ -1,0 +1,41 @@
+{
+ "allow_console": [
+  "INFO: Created TensorFlow Lite"
+ ],
+ "page": "/limudim/cheshbon-kita-gimel/fr/",
+ "steps": [
+  {
+   "fill": "#main > section:nth-child(2) > div:nth-child(1) > div:nth-child(1) > ol:nth-child(3) > li:nth-child(1) > input:nth-child(3)",
+   "value": "Ana"
+  },
+  {
+   "fill": "#main > section:nth-child(2) > div:nth-child(1) > div:nth-child(1) > ol:nth-child(3) > li:nth-child(2) > input:nth-child(3)",
+   "value": "Ana"
+  },
+  {
+   "fill": "#main > section:nth-child(2) > div:nth-child(1) > div:nth-child(1) > ol:nth-child(3) > li:nth-child(3) > input:nth-child(3)",
+   "value": "Ana"
+  },
+  {
+   "fill": "#main > section:nth-child(2) > div:nth-child(1) > div:nth-child(1) > ol:nth-child(3) > li:nth-child(4) > input:nth-child(3)",
+   "value": "Ana"
+  },
+  {
+   "fill": "#main > section:nth-child(2) > div:nth-child(1) > div:nth-child(1) > ol:nth-child(3) > li:nth-child(5) > input:nth-child(3)",
+   "value": "Ana"
+  },
+  {
+   "fill": "#main > section:nth-child(2) > div:nth-child(1) > div:nth-child(1) > ol:nth-child(3) > li:nth-child(6) > input:nth-child(3)",
+   "value": "Ana"
+  },
+  {
+   "click": "#main > section:nth-child(2) > div:nth-child(1) > div:nth-child(1) > div:nth-child(1) > button:nth-child(2)"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "matches": "\\d+ × \\d+ ="
+ },
+ "inherit": false,
+ "timeout": 20
+}

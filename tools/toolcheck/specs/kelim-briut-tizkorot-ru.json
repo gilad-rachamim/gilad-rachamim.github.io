@@ -1,0 +1,21 @@
+{
+ "page": "/kelim/briut/tizkorot/ru/",
+ "inherit": false,
+ "timeout": 40,
+ "steps": [
+  {
+   "fill": "#tz-name",
+   "value": "Омепразол 20 мг"
+  },
+  {
+   "click": "#tz-presets button[data-hm=\"08:00\"]"
+  },
+  {
+   "click": "#tz-save"
+  }
+ ],
+ "expect": {
+  "selector": "#tz-fmsg",
+  "contains": "Сохранено ✓ Омепразол 20 мг"
+ }
+}

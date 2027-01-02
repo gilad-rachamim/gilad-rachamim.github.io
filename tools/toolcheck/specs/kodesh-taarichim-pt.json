@@ -1,0 +1,16 @@
+{
+ "page": "/kodesh/taarichim/pt/",
+ "steps": [
+  {
+   "fill": "#l-date",
+   "value": "2026-01-01"
+  },
+  {
+   "click": "form[data-pane=lida] [type=submit]"
+  }
+ ],
+ "expect": {
+  "selector": "#t-out",
+  "contains": "12 de Tevet 5786"
+ }
+}

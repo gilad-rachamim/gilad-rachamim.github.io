@@ -1,0 +1,27 @@
+{
+ "page": "/kodesh/giur/shut/es/",
+ "steps": [
+  {
+   "click": ".gr-tabs [data-cat=\"Familia\"]"
+  }
+ ],
+ "expect": {
+  "selector": "#sh-count",
+  "contains": "Mostrando 13 de 85 preguntas"
+ },
+ "mock": [
+  {
+   "url": "*giur-shaal.gilad4049.workers.dev/*",
+   "json": {
+    "name": "giur-shaal"
+   }
+  },
+  {
+   "url": "*giur-shaal.gilad4049.workers.dev/*",
+   "json": {
+    "ok": true
+   }
+  }
+ ],
+ "inherit": false
+}

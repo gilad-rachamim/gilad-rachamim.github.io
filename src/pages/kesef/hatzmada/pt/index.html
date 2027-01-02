@@ -1,0 +1,82 @@
+<!--meta {
+ "site": "kesef",
+ "nav": "tchumim",
+ "lang": "pt",
+ "crumb_root": "Ferramentas grátis",
+ "tool": "kesef_hatzmada_pt",
+ "title": "Calculadora de correção pelo IPC: out 2026 | Gilad Rachamim",
+ "description": "Quanto vale seu valor hoje após a correção pelo IPC? Escolha um valor e dois meses e veja o resultado.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/nosim.css\"><link rel=\"stylesheet\" href=\"/assets/kesef-hatzmada.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Como se calcula a correção pelo índice de preços ao consumidor?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Divida o índice final pelo índice-base e multiplique pelo valor. Se o índice subiu de 104,1 para 105,2, o valor cresce 1,06%, e 100.000 ₪ passam a valer 101.057 ₪.\"}}, {\"@type\": \"Question\", \"name\": \"Qual é a diferença entre o índice conhecido e o índice do mês?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"O índice de um mês é o índice do mês a que ele se refere, e costuma ser publicado no dia 15 do mês seguinte. O índice conhecido é o último índice já publicado no dia do cálculo. O contrato define qual deles se aplica.\"}}, {\"@type\": \"Question\", \"name\": \"Qual índice você deve escolher para reajustar o aluguel?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"O índice escrito no contrato. Normalmente, o índice-base é o do mês da assinatura ou o do mês anterior, e o índice final é o do mês em que o aluguel é reajustado.\"}}, {\"@type\": \"Question\", \"name\": \"O que acontece se o índice tiver caído?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Se o contrato disser que o valor não pode ficar abaixo do principal, ele permanece como estava. Se não disser isso, o valor cai na mesma porcentagem. Na calculadora, marque \\\"Sem redução\\\" para ver as duas opções.\"}}, {\"@type\": \"Question\", \"name\": \"Qual índice a calculadora usa?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"O índice geral de preços ao consumidor do Escritório Central de Estatísticas, na base média de 2024 = 100. O índice de outubro de 2026 é 105,2. Os índices de meses anteriores a 2025 foram convertidos para a base de 2024, e pode haver diferença de até 0,5%.\"}}, {\"@type\": \"Question\", \"name\": \"Quando o novo índice é publicado?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Normalmente no dia 15 do mês, referente ao mês anterior. Se o dia da publicação cair em Shabat ou feriado, a publicação acontece antes. A calculadora é atualizada depois da publicação e, até lá, mostra o último índice que tem.\"}}, {\"@type\": \"Question\", \"name\": \"A calculadora é grátis e meus valores são salvos?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"É grátis, sem limite, sem cadastro e sem anúncios. O cálculo é feito no seu navegador, e o valor não é enviado a nenhum servidor. Ele fica salvo apenas no seu dispositivo, então você não precisa digitá-lo de novo.\"}}]}</script>",
+ "foot": "<script src=\"/assets/kesef-hatzmada-data-pt.js\" defer></script><script src=\"/assets/kesef-hatzmada-pt.js\" defer></script>",
+ "og_title": "Quanto vale seu valor após a correção pelo IPC?",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Ferramentas financeiras – Orçamento | Gilad Rachamim",
+   "/kesef/"
+  ],
+  [
+   "Calculadora de correção pelo IPC",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Calculadora de correção pelo índice de preços ao consumidor</h1>
+  <p class="sub">Informe um valor, escolha um mês-base e um mês final e veja quanto ele vale após a correção. Último índice no site: outubro de 2026.</p>
+</header>
+
+<div class="tool" id="hz-tool">
+  <div class="field"><label for="hz-amount">Valor a corrigir (₪): aluguel, empréstimo, pensão alimentícia ou principal</label><input id="hz-amount" type="text" inputmode="decimal" autocomplete="off" value="100000" dir="ltr"></div>
+  <div class="ns-chips" id="hz-quick" role="group" aria-label="Valores de exemplo"><button type="button" data-v="3000">3,000</button><button type="button" data-v="5000">5,000</button><button type="button" data-v="100000">100,000</button><button type="button" data-v="1000000">1,000,000</button></div>
+  <div class="ns-grid2">
+    <div class="field"><label for="hz-fy">Índice-base: ano</label><select id="hz-fy"></select></div>
+    <div class="field"><label for="hz-fm">Índice-base: índice do mês</label><select id="hz-fm"></select></div>
+    <div class="field"><label for="hz-ty">Índice final: ano</label><select id="hz-ty"></select></div>
+    <div class="field"><label for="hz-tm">Índice final: índice do mês</label><select id="hz-tm"></select></div>
+  </div>
+  <label class="hz-check"><input id="hz-floor" type="checkbox"> Sem redução: se o índice caiu, o valor não fica abaixo do principal</label>
+  <p id="hz-err" class="ma-note" role="alert"></p>
+  <div id="hz-out" hidden>
+    <div class="ns-res" aria-live="polite"><span>Valor após a correção:</span><br><b class="ns-big" id="hz-res"></b><br><span id="hz-sub"></span></div>
+    <div class="hz-kpi"><div><span>Índice-base</span><b id="hz-s"></b></div><div><span>Índice final</span><b id="hz-e"></b></div><div><span>Variação do índice</span><b id="hz-r"></b></div></div>
+    <p class="hz-note" id="hz-note"></p>
+    <p class="hz-actions"><button type="button" class="btn btn-line btn-sm" id="hz-copy">Copiar o resultado</button> <span id="hz-copied" role="status"></span></p>
+  </div>
+  <p class="disclaimer">Apenas uma estimativa, com base no índice geral de preços ao consumidor do Escritório Central de Estatísticas. O que vale para o seu caso é determinado pelo contrato. Isto não é aconselhamento jurídico.</p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Calculadora de correção pelo índice de preços ao consumidor:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envie a ferramenta para um amigo</a></div>
+  <nav class="gr-links" aria-label="Ferramentas relacionadas"><a href="/kesef/ribit-dribit/">📈 Juros compostos</a> · <a href="/kesef/achuzim/pt/">Porcentagens</a> · <a href="/kesef/maam/pt/">Calculadora de IVA</a> · <a href="/kesef/halvaa/pt/">Amortização de empréstimo</a> · <a href="/kesef/mas-rechisha/pt/">Imposto de compra</a> · <a href="/kesef/">Todas as ferramentas financeiras</a></nav>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+<h2 id="seo-h">Calculadora de correção pelo IPC: como é calculada</h2>
+  <p>Atrelar a correção a um índice é uma forma de preservar o valor do dinheiro ao longo do tempo. Aluguel, empréstimo entre particulares, pensão alimentícia ou um valor definido em contrato são corrigidos para subir exatamente como os preços da economia. A calculadora acima recebe o valor, o índice-base e o índice final, e mostra quanto o valor vale hoje.</p>
+  <p>A fórmula é simples: valor × (índice final ÷ índice-base). Se o índice subiu de 104,1 para 105,2, ele aumentou 1,06%, e 100.000 ₪ passam a valer 101.057 ₪. Os dados vêm do índice geral, com base média de 2024=100, e cobrem todos os meses de janeiro de 1999 a outubro de 2026.</p>
+  <h2>Índice conhecido e índice do mês: a diferença que todo mundo confunde</h2>
+  <p>O índice de cada mês costuma ser publicado pelo Escritório Central de Estatísticas no dia 15 do mês seguinte. Por isso, há duas formas de se referir a ele. <b>Índice do mês</b> é o índice do mês a que se refere, por exemplo o índice de outubro, publicado em meados de novembro. <b>Índice conhecido</b> é o último índice já publicado no dia do cálculo. Assim, em meados de novembro, antes da publicação, o índice conhecido é o de setembro.</p>
+  <p>As seleções acima dizem "índice do mês". Para calcular pelo índice conhecido, escolha o último mês já publicado na data do cálculo. O que vale para você está escrito no seu contrato ou acordo e, se não estiver, vale a pena descobrir antes de calcular.</p>
+  <h3>Exemplos de correção por período</h3>
+  <table class="ns-tbl"><thead><tr><th scope="col">Valor</th><th scope="col">Do mês</th><th scope="col">Até</th><th scope="col">Variação do índice</th><th scope="col">Após a correção</th></tr></thead><tbody><tr><td>5,000 ₪</td><td>janeiro de 2021</td><td>outubro de 2026</td><td>20.01%</td><td>6,001 ₪</td></tr><tr><td>3,000 ₪</td><td>janeiro de 2022</td><td>outubro de 2026</td><td>16.39%</td><td>3,492 ₪</td></tr><tr><td>250,000 ₪</td><td>janeiro de 2023</td><td>outubro de 2026</td><td>10.45%</td><td>276,113 ₪</td></tr><tr><td>1,000,000 ₪</td><td>janeiro de 2016</td><td>outubro de 2026</td><td>21.58%</td><td>1,215,791 ₪</td></tr></tbody></table>
+  <h2>Correção do aluguel pelo índice</h2>
+  <p>Muitos contratos de aluguel determinam que o valor será corrigido pelo índice de preços ao consumidor uma vez por ano. Para recalcular, escolha como índice-base o definido no contrato (geralmente o do mês da assinatura) e como índice final o que o contrato especifica para o mês do reajuste. Se o aluguel era de 5.000 ₪ e passou um ano em que o índice subiu 2,6%, o novo aluguel é de 5.130 ₪. Um cálculo de juros e principal de um empréstimo está disponível na <a href="/kesef/ribit-dribit/">calculadora de juros compostos</a>.</p>
+  <h3>O que acontece quando o índice cai</h3>
+  <p>Às vezes o índice cai de um mês para o outro: em 2026, o índice de outubro foi 0,1% menor que o de setembro. Muitos contratos determinam que o valor não cai abaixo do principal, ou seja, a correção funciona apenas para cima. Marque a caixa "Sem redução" e a calculadora mostrará o principal quando o índice tiver caído. Sem a marcação, o valor cai junto com o índice.</p>
+  <h2>Correção pelo índice para empréstimos, pensão alimentícia e benefícios</h2>
+  <p>Um empréstimo firmado entre familiares, um salário fixado em acordo, a pensão alimentícia determinada por decisão judicial e o principal também às vezes são corrigidos pelo índice. O cálculo é o mesmo para todos, e a questão principal é qual índice e qual mês foram definidos. O percentual de correção aparece na calculadora, para que você possa compará-lo com a conta que recebeu.</p>
+  <h2>Fontes dos dados</h2>
+  <p>Os dados do índice foram obtidos no site do Escritório Central de Estatísticas (índice de preços ao consumidor, geral, base média de 2024=100), e o índice mais recente no site é o de outubro de 2026. Os valores de meses anteriores a 2025 foram convertidos para a base de 2024 usando os coeficientes oficiais de encadeamento, então podem existir pequenas diferenças de até 0,5% em relação a tabelas publicadas na base antiga. Para um cálculo jurídico exato, use o índice citado no contrato e a tabela oficial do <a href="https://www.cbs.gov.il/he/Pages/%D7%9E%D7%93%D7%93-%D7%94%D7%9E%D7%97%D7%99%D7%A8%D7%99%D7%9D-%D7%9C%D7%A6%D7%A8%D7%9B%D7%9F.aspx" rel="noopener" target="_blank">Escritório Central de Estatísticas</a>.</p>
+  <p>A calculadora é gratuita, sem limites, sem cadastro e sem anúncios, e o cálculo é feito no seu navegador. Ela faz parte do projeto de ferramentas de Gilad Rachamim, uma iniciativa filantrópica sem fins lucrativos de chéssed (bondade). Mais ferramentas financeiras estão na página <a href="/kesef/">Meu Dinheiro</a>, e você também pode consultar o <a href="/kesef/achuzim/pt/">Porcentagens</a>, <a href="/kesef/maam/pt/">IVA</a> e <a href="/kesef/halvaa/pt/">Amortização de empréstimo</a>.</p>
+<p>Veja também: <a class="gold" href="/kesef/ribit-vehatzmada/pt/">Cálculo de juros e correção monetária</a></p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Perguntas e respostas</h2>
+  <details><summary>Como se calcula a correção pelo índice de preços ao consumidor?</summary><p>Divida o índice final pelo índice-base e multiplique pelo valor. Se o índice subiu de 104,1 para 105,2, o valor cresce 1,06%, e 100.000 ₪ passam a valer 101.057 ₪.</p></details>
+  <details><summary>Qual é a diferença entre o índice conhecido e o índice do mês?</summary><p>O índice de um mês é o índice do mês a que ele se refere, e costuma ser publicado no dia 15 do mês seguinte. O índice conhecido é o último índice já publicado no dia do cálculo. O contrato define qual deles se aplica.</p></details>
+  <details><summary>Qual índice você deve escolher para reajustar o aluguel?</summary><p>O índice escrito no contrato. Normalmente, o índice-base é o do mês da assinatura ou o do mês anterior, e o índice final é o do mês em que o aluguel é reajustado.</p></details>
+  <details><summary>O que acontece se o índice tiver caído?</summary><p>Se o contrato disser que o valor não pode ficar abaixo do principal, ele permanece como estava. Se não disser isso, o valor cai na mesma porcentagem. Na calculadora, marque "Sem redução" para ver as duas opções.</p></details>
+  <details><summary>Qual índice a calculadora usa?</summary><p>O índice geral de preços ao consumidor do Escritório Central de Estatísticas, na base média de 2024 = 100. O índice de outubro de 2026 é 105,2. Os índices de meses anteriores a 2025 foram convertidos para a base de 2024, e pode haver diferença de até 0,5%.</p></details>
+  <details><summary>Quando o novo índice é publicado?</summary><p>Normalmente no dia 15 do mês, referente ao mês anterior. Se o dia da publicação cair em Shabat ou feriado, a publicação acontece antes. A calculadora é atualizada depois da publicação e, até lá, mostra o último índice que tem.</p></details>
+  <details><summary>A calculadora é grátis e meus valores são salvos?</summary><p>É grátis, sem limite, sem cadastro e sem anúncios. O cálculo é feito no seu navegador, e o valor não é enviado a nenhum servidor. Ele fica salvo apenas no seu dispositivo, então você não precisa digitá-lo de novo.</p></details>
+</section>
+<!--/seo-txt-->

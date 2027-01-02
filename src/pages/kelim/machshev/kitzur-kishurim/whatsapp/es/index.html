@@ -1,0 +1,128 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "es",
+ "crumb_root": "Herramientas gratis",
+ "tool": "machshev_kitzur_wa_es",
+ "title": "Acortar enlace de WhatsApp gratis: créelo ya",
+ "description": "Acortar enlace de WhatsApp gratis: número y mensaje listo, enlace corto al chat o grupo, con QR y conteo de clics. Sin registro. Créelo.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/machshev-kitzur.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿Cómo acortar un enlace de WhatsApp?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"En la pestaña \\\"WhatsApp\\\" escriba un número de teléfono y un mensaje listo, y haga clic en crear enlace corto. Recibirá una dirección corta que abre un chat.\"}}, {\"@type\": \"Question\", \"name\": \"¿Qué formato de número hay que escribir?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Un número israelí normal, con o sin guion o cero al principio. La página agrega el código 972 y quita el cero sola.\"}}, {\"@type\": \"Question\", \"name\": \"¿Se puede acortar un enlace de invitación a un grupo de WhatsApp?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Pegue el enlace de invitación en la pestaña \\\"Un enlace\\\" y reciba un enlace corto, incluso con nombre propio.\"}}, {\"@type\": \"Question\", \"name\": \"¿El enlace corto muestra vista previa en WhatsApp?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. La redirección se hace en el servidor, por eso WhatsApp muestra la vista previa del destino como siempre.\"}}, {\"@type\": \"Question\", \"name\": \"¿Hay costo o registro?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. Todo es gratis, sin registro, sin anuncios y el enlace no vence.\"}}, {\"@type\": \"Question\", \"name\": \"¿Se puede ver cuántos hicieron clic en el enlace?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. En la tarjeta del enlace haga clic en \\\"Clics\\\" y verá el conteo por día y un gráfico de 30 días.\"}}, {\"@type\": \"Question\", \"name\": \"¿Se puede cambiar el número o el mensaje después de crearlo?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí, con \\\"Editar destino\\\" en la tarjeta del enlace. Hay que pegar un destino nuevo, por ejemplo un enlace wa.me nuevo.\"}}, {\"@type\": \"Question\", \"name\": \"¿El enlace funciona también en la computadora?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. En la computadora abre WhatsApp Web o la aplicación, y en el celular la aplicación.\"}}]}</script>",
+ "foot": "<script src=\"/assets/vendor/qrcodejs/qrcode-1.0.0.min.js\" integrity=\"sha512-CNgIRecGo7nphbeZ04Sc13ka07paqdeTu0WR1IM4kNcpmBAUSHSQX0FslNhTDadL4O5SAGapGt4FodqL8My0mA==\" crossorigin=\"anonymous\" referrerpolicy=\"no-referrer\" defer></script><script src=\"/assets/machshev-kitzur-es.js\" defer></script>",
+ "og_title": "Acortar enlace de WhatsApp gratis: créelo ya",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Computadora y celular",
+   "/kelim/machshev/es/"
+  ],
+  [
+   "Acortar enlaces",
+   "/kelim/machshev/kitzur-kishurim/es/"
+  ],
+  [
+   "Acortar enlace para WhatsApp",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Acortar enlace de WhatsApp gratis</h1>
+  <p class="sub">Escriba un número de teléfono y un mensaje listo, y reciba un enlace corto que abre un chat de WhatsApp con un clic. Sirve para negocios, tarjetas y grupos.</p>
+</header>
+<div class="tool" id="kz-app" data-mode="wa">
+  <p class="kz-safe">🔗 Gratis, sin registro, sin anuncios y sin límite. El enlace corto no caduca, y puede ver cuántos hicieron clic.</p>
+  <div class="tabs" id="kz-tabs" role="tablist">
+    <button type="button" role="tab" data-mode="one" aria-selected="true">Un enlace</button>
+    <button type="button" role="tab" data-mode="many" aria-selected="false">Varios enlaces</button>
+    <button type="button" role="tab" data-mode="wa" aria-selected="false">WhatsApp</button>
+  </div>
+  <p id="kz-live" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)"></p>
+
+  <div class="kz-pane" data-pane="one">
+    <form id="kz-form" novalidate>
+      <label for="kz-url">Pegue aquí el enlace largo</label>
+      <div class="kz-row"><input id="kz-url" type="url" dir="ltr" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://..."><button type="button" class="btn btn-line btn-sm" id="kz-paste">Pegar</button></div>
+      <label for="kz-alias">Nombre propio para el enlace (opcional)</label>
+      <div class="kz-row"><span>s.hakelim.com/</span><input id="kz-alias" type="text" dir="ltr" maxlength="30" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Ej.: menu"></div>
+      <p class="kz-hint" id="kz-alias-msg" aria-live="polite"></p>
+      <button type="submit" class="btn btn-gold kz-go" id="kz-go">Acortar el enlace</button>
+    </form>
+  </div>
+
+  <div class="kz-pane" data-pane="many" hidden>
+    <form id="kz-many-form" novalidate>
+      <label for="kz-many-in">Un enlace por línea (hasta 20)</label>
+      <textarea id="kz-many-in" dir="ltr" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://...&#10;https://..."></textarea>
+      <button type="submit" class="btn btn-gold kz-go" id="kz-many-go">Acortar todos</button>
+    </form>
+  </div>
+
+  <div class="kz-pane" data-pane="wa" hidden>
+    <form id="kz-wa-form" novalidate>
+      <label for="kz-wa-phone">Número de teléfono de WhatsApp</label>
+      <input id="kz-wa-phone" type="tel" dir="ltr" inputmode="tel" autocomplete="off" placeholder="050-1234567">
+      <label for="kz-wa-msg">Mensaje preparado (opcional)</label>
+      <textarea id="kz-wa-msg" autocomplete="off" placeholder="Hola, quisiera más información sobre..."></textarea>
+      <label for="kz-wa-alias">Nombre propio para el enlace (opcional)</label>
+      <input id="kz-wa-alias" type="text" dir="ltr" maxlength="30" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Ej.: whatsapp-ron">
+      <button type="submit" class="btn btn-gold kz-go" id="kz-wa-go">Crear enlace corto de WhatsApp</button>
+    </form>
+  </div>
+
+  <p class="kz-err" id="kz-err" role="alert" hidden></p>
+  <div id="kz-out"></div>
+
+  <section id="kz-mine" hidden>
+    <h2 class="kz-h2">Mis enlaces</h2>
+    <p class="kz-hint">La lista se guarda solo en este navegador. Para administrar desde otro dispositivo use el «enlace de administración» de cada tarjeta.</p>
+    <div id="kz-list"></div>
+  </section>
+
+  <details class="kz-rep">
+    <summary>Denunciar un enlace corto peligroso o engañoso</summary>
+    <form id="kz-rep-form" novalidate>
+      <label for="kz-rep-code">El enlace corto que quiere denunciar</label>
+      <input id="kz-rep-code" type="text" dir="ltr" autocomplete="off" placeholder="s.hakelim.com/...">
+      <button type="submit" class="btn btn-line btn-sm" style="margin-top:.6rem">Enviar denuncia</button>
+      <p class="kz-hint" id="kz-rep-msg" aria-live="polite"></p>
+    </form>
+  </details>
+  <p class="note"><a href="/esek/qr/es/">¿Necesita un código QR con colores y logo? →</a></p>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Acortar enlace para WhatsApp: qué es y por qué conviene</h2>
+  <p>Un enlace de WhatsApp es una dirección que abre un chat con un número determinado, y se le puede agregar un mensaje ya escrito en el cuadro. Esa dirección se ve así: wa.me, seguido del número en formato internacional, un signo de interrogación y el mensaje codificado. Si el mensaje está en hebreo, el enlace se alarga y queda una secuencia de porcentajes y números difícil de enviar e imprimir. Acortar enlace para WhatsApp lo resuelve: en vez de un enlace de doscientos caracteres recibe uno corto que puede poner en una tarjeta, una publicación o la bio. La herramienta es gratis, sin registro y sin anuncios, y se abre en modo WhatsApp.</p>
+  <h3>Cómo crear un enlace corto a un chat de WhatsApp</h3>
+  <p>En la pestaña "WhatsApp" escriba un número de teléfono israelí, por ejemplo 050-1234567, y si quiere un mensaje listo, como "Hola, me gustaría información sobre el taller". La página agrega sola el código de país 972 y quita el cero inicial, crea el enlace y lo acorta. Quien haga clic llegará directo al chat con usted, con el mensaje ya escrito, y solo tendrá que enviarlo.</p>
+  <h3>Por qué importa un mensaje listo</h3>
+  <p>Los clientes que empiezan un chat con el cuadro vacío no siempre saben qué escribir, y muchos desisten. Un mensaje listo como "Hola, vi el anuncio y quiero coordinar" quita la barrera y le permite saber de dónde vino la consulta. Conviene crear un enlace para cada lugar, por ejemplo uno para Instagram y otro para volantes, y ver dónde hicieron más clic.</p>
+  <h3>Enlace corto a un grupo de WhatsApp</h3>
+  <p>También se pueden acortar los enlaces de invitación a grupos, que se ven como chat.whatsapp.com seguido de un código largo. Pegue el enlace de invitación en la pestaña "Un enlace" y elija un nombre en hebreo o en inglés para el grupo. Si más adelante crea una nueva invitación, edite el destino y el enlace corto que ya imprimió seguirá funcionando.</p>
+  <h3>Código QR para el chat</h3>
+  <p>Cada enlace tiene un botón "QR" que descarga un código para imprimir. Los negocios lo ponen en la vidriera, el menú o la factura: el cliente escanea y el chat se abre. Un código basado en un enlace corto es más simple y por eso se escanea bien incluso en impresiones pequeñas. Para un código en colores y con logo hay una <a href="/esek/qr/es/">herramienta de QR aparte</a>.</p>
+  <h3>Cómo ver cuántas personas hicieron clic</h3>
+  <p>Cada enlace corto tiene conteo de clics por día, sin cuenta: total, últimos 7 días y un gráfico de 30 días. Los bots de vistas previas, como el de WhatsApp que toma la imagen al pegar el enlace, no se cuentan. Así el número refleja personas que realmente hicieron clic.</p>
+  <h3>¿Acortar enlace para WhatsApp o un generador de enlaces?</h3>
+  <p>Si solo necesita crear un enlace largo con número y mensaje, sin acortar, hay un <a href="/kelim/tochen/kishur-wa/es/">generador de enlaces de WhatsApp</a> creado justo para eso. Esta página hace los dos pasos juntos: crea y acorta, así que recibe una dirección corta con nombre, QR y conteo de clics.</p>
+  <h3>Algunas reglas para usarlo bien</h3>
+  <p>Envíe el enlace al chat solo a quien pidió recibir un mensaje o lo ve como alguien que le conviene, y así evitará que lo reporten como spam. No ponga en el mensaje listo datos personales de otros. Y prefiera un número comercial dedicado: todo el que haga clic verá el número. Si el número cambia, puede actualizar el enlace con "Editar destino", pero un enlace impreso con el número viejo seguirá llevando al número con el que se creó hasta que lo reemplace.</p>
+  <h3>En qué se diferencia de otros enlaces</h3>
+  <p>En otros servicios hay cupos de enlaces, bloqueos tras algunos usos o anuncios antes de que se abra el chat. Aquí todo es directo: la redirección se hace en el servidor, sin página intermedia, y la vista previa en WhatsApp llega tal cual. La página es parte de <a href="/kelim/machshev/kitzur-kishurim/es/">las herramientas para acortar enlaces</a> del proyecto, y los detalles de privacidad se pueden leer en <a href="/kelim/pratiut/es/">la página de privacidad</a>. Y quien busque acortar un enlace para redes encontrará <a href="/kelim/machshev/kitzur-kishurim/link/es/">acortar enlaces para Instagram y TikTok</a>.</p>
+  <h3>Qué hacer si el número o el mensaje están mal</h3>
+  <p>El enlace original queda dentro del enlace corto, así que para corregirlo use "Editar destino", o cree un enlace nuevo con el número y el mensaje correctos y borre el viejo. Si perdió la lista, use el "enlace de gestión" que guardó al crear el enlace. Sin ese enlace no se puede editar, para que nadie más pueda cambiar su enlace.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Preguntas y respuestas</h2>
+  <details><summary>¿Cómo acortar un enlace de WhatsApp?</summary><p>En la pestaña "WhatsApp" escriba un número de teléfono y un mensaje listo, y haga clic en crear enlace corto. Recibirá una dirección corta que abre un chat.</p></details>
+  <details><summary>¿Qué formato de número hay que escribir?</summary><p>Un número israelí normal, con o sin guion o cero al principio. La página agrega el código 972 y quita el cero sola.</p></details>
+  <details><summary>¿Se puede acortar un enlace de invitación a un grupo de WhatsApp?</summary><p>Sí. Pegue el enlace de invitación en la pestaña "Un enlace" y reciba un enlace corto, incluso con nombre propio.</p></details>
+  <details><summary>¿El enlace corto muestra vista previa en WhatsApp?</summary><p>Sí. La redirección se hace en el servidor, por eso WhatsApp muestra la vista previa del destino como siempre.</p></details>
+  <details><summary>¿Hay costo o registro?</summary><p>No. Todo es gratis, sin registro, sin anuncios y el enlace no vence.</p></details>
+  <details><summary>¿Se puede ver cuántos hicieron clic en el enlace?</summary><p>Sí. En la tarjeta del enlace haga clic en "Clics" y verá el conteo por día y un gráfico de 30 días.</p></details>
+  <details><summary>¿Se puede cambiar el número o el mensaje después de crearlo?</summary><p>Sí, con "Editar destino" en la tarjeta del enlace. Hay que pegar un destino nuevo, por ejemplo un enlace wa.me nuevo.</p></details>
+  <details><summary>¿El enlace funciona también en la computadora?</summary><p>Sí. En la computadora abre WhatsApp Web o la aplicación, y en el celular la aplicación.</p></details>
+  <details><summary>¿Cómo crear un enlace de WhatsApp sin guardar el número?</summary><p>Escriba el número de teléfono y un mensaje listo y reciba un enlace. Quien haga clic llega directo al chat, sin agregar un contacto.</p></details>
+</section>
+<!--/seo-txt-->

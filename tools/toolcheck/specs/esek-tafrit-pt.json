@@ -1,0 +1,38 @@
+{
+ "allow_console": [
+  "INFO: Created TensorFlow Lite"
+ ],
+ "page": "/esek/tafrit/pt/",
+ "steps": [
+  {
+   "fill": "#tf-name",
+   "value": "Ana"
+  },
+  {
+   "fill": "#tf-sub",
+   "value": "Ana"
+  },
+  {
+   "fill": "#tf-items",
+   "value": "Ana\nBruno\nCarla\nDavid"
+  },
+  {
+   "fill": "#tf-addr",
+   "value": "Ana"
+  },
+  {
+   "fill": "#tf-hours",
+   "value": "Ana"
+  },
+  {
+   "fill": "#tf-note",
+   "value": "Ana"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "Ana"
+ },
+ "inherit": false,
+ "timeout": 20
+}

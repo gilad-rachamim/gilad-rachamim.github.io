@@ -1,0 +1,70 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "es",
+ "crumb_root": "Herramientas gratis",
+ "tool": "tochen_ktav_starim_es",
+ "title": "Escritura secreta: generador de cifrados, cifre ya",
+ "description": "Escritura secreta en hebreo: atbash, cifrado César, números y texto al revés. Proyecto de jésed: gratis, sin registro y sin anuncios. Cifre ahora.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/gal17.css\"><link rel=\"stylesheet\" href=\"/assets/gal25.css\"><link rel=\"stylesheet\" href=\"/assets/gal28.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿Cómo se escribe en escritura secreta?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Escriba el mensaje en la casilla, elija un cifrado y copie el resultado.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cómo se descifra un mensaje?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Péguelo, elija el mismo cifrado y, en César y en números, pulse \\\"Descifrar\\\".\"}}, {\"@type\": \"Question\", \"name\": \"¿Qué es atbash?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Un cifrado que cambia la letra álef por la tav, la bet por la shin y así sucesivamente.\"}}, {\"@type\": \"Question\", \"name\": \"¿Es seguro?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. Son cifrados para jugar y es fácil romperlos.\"}}, {\"@type\": \"Question\", \"name\": \"¿El mensaje se envía a un servidor?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. El cifrado se hace en su equipo.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cuánto cuesta?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Nada. Sin límite, sin registro y sin anuncios.\"}}]}</script>",
+ "foot": "<script src=\"/assets/gal28-es.js\" defer></script>",
+ "og_title": "Escritura secreta: generador de cifrados, cifre ya",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Crear contenido",
+   "/kelim/tochen/es/"
+  ],
+  [
+   "Escritura secreta",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Escritura secreta: cifrar y descifrar en hebreo</h1>
+  <p class="chesed-line" style="background:#0a5cff;color:#fff;font-weight:700;border-radius:12px;padding:10px 14px;margin:10px 0;text-align:center">Un proyecto de jésed: gratis, sin límites, sin registro y sin anuncios. Y cientos de herramientas más de regalo.</p>
+  <p class="sub">Escriba un mensaje, elija un cifrado y obtenga la escritura secreta para enviar. También puede descifrar un mensaje que haya recibido.</p>
+</header>
+
+<section class="k-sec g17" data-g28="starim">
+  <label for="ks-q"><b>Su texto</b></label>
+  <textarea id="ks-q" class="g25-in" data-q rows="3" autocomplete="off">נפגשים אחרי בית הספר</textarea>
+  <div class="g25-chips" role="group" aria-label="Tipo de cifrado"><button type="button" data-m="atbash" aria-pressed="true">Atbash</button><button type="button" data-m="caesar" aria-pressed="false">Cifrado César</button><button type="button" data-m="nums" aria-pressed="false">Letras a números</button><button type="button" data-m="mirror" aria-pressed="false">Texto al revés</button></div>
+  <div data-dirs hidden><div class="g25-chips" role="group" aria-label="Dirección"><button type="button" data-dir="enc" aria-pressed="true">Cifrar</button><button type="button" data-dir="dec" aria-pressed="false">Descifrar</button></div></div>
+  <p data-shift hidden><label>Desplazamiento: <output>3</output> letras <input type="range" min="1" max="21" value="3" aria-label="Cuántas letras desplazar"></label></p>
+  <p><b>Resultado:</b></p>
+  <div class="g25-res g28-out" data-res role="status"></div>
+  <div class="g25-chips no-print"><button type="button" data-copy>Copiar</button><button type="button" data-wa>Enviar por WhatsApp</button></div>
+</section>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt">
+<h2>Clave del cifrado atbash</h2>
+  <div class="g25-res g28-key"><p><b><span lang="he" dir="rtl">א</span></b> ← <span lang="he" dir="rtl">ת</span></p><p><b>En</b> ← <span lang="he" dir="rtl">ש</span></p><p><b><span lang="he" dir="rtl">ג</span></b> ← <span lang="he" dir="rtl">ר</span></p><p><b>S</b> ← <span lang="he" dir="rtl">ק</span></p><p><b><span lang="he" dir="rtl">ה</span></b> ← <span lang="he" dir="rtl">צ</span></p><p><b>y</b> ← <span lang="he" dir="rtl">פ</span></p><p><b><span lang="he" dir="rtl">ז</span></b> ← <span lang="he" dir="rtl">ע</span></p><p><b><span lang="he" dir="rtl">ח</span></b> ← <span lang="he" dir="rtl">ס</span></p><p><b><span lang="he" dir="rtl">ט</span></b> ← <span lang="he" dir="rtl">נ</span></p><p><b><span lang="he" dir="rtl">י</span></b> ← <span lang="he" dir="rtl">מ</span></p><p><b><span lang="he" dir="rtl">כ</span></b> ← <span lang="he" dir="rtl">ל</span></p></div>
+  <p>La tabla funciona en las dos direcciones: <span lang="he" dir="rtl">א</span> se convierte en <span lang="he" dir="rtl">ת</span>, y <span lang="he" dir="rtl">ת</span> se convierte en <span lang="he" dir="rtl">א.</span></p>
+<h2>Qué es la escritura secreta</h2>
+  <p>La escritura secreta es una forma de escribir un mensaje de modo que solo quien conozca la regla pueda leerlo. La regla se llama clave. Los niños la usan en juegos de detectives, los guías en acertijos y juegos al aire libre, y los maestros para enseñar el orden del alef-bet.</p>
+<h2>Cifrado atbash</h2>
+  <p>En atbash la primera letra se cambia por la última, la segunda por la penúltima, y así sucesivamente: <span lang="he" dir="rtl">א-ת, ב-ש, ג-ר, ד-ק.</span> El cifrado ya aparece en el Tanaj, por ejemplo "<span lang="he" dir="rtl">ששך"</span> (Sheshaj) en el libro de Jeremías, que se interpreta como "Babel". La misma operación cifra y también descifra.</p>
+<h2>Cifrado César</h2>
+  <p>En el cifrado César cada letra avanza una cantidad fija de lugares en el alef-bet. Con un desplazamiento de 3, <span lang="he" dir="rtl">א</span> se convierte en <span lang="he" dir="rtl">ד</span> y <span lang="he" dir="rtl">ת</span> vuelve a <span lang="he" dir="rtl">ג.</span> Quien recibe el mensaje necesita saber el número, elige "Descifrar" y mueve la barra al mismo valor.</p>
+<h2>Letras a números</h2>
+  <p>Cada letra recibe su posición en el alef-bet: <span lang="he" dir="rtl">א</span>=1, <span lang="he" dir="rtl">ב</span>=2, hasta <span lang="he" dir="rtl">ת</span>=22. Las letras se separan con guion y las palabras con doble espacio. Esto es distinto de la <a class="gold" href="/kodesh/gimatria/">guematría</a>, en la que <span lang="he" dir="rtl">י</span> vale 10 y <span lang="he" dir="rtl">ק</span> vale 100.</p>
+<h2>Texto al revés</h2>
+  <p>Escriba cada línea del final al principio. Es el cifrado más fácil, adecuado para niños pequeños que apenas aprendieron a leer. Si escribe a mano, también se puede leer frente a un espejo. Y si la palabra sale igual, ha encontrado un <a class="gold" href="/kelim/tochen/palindrom/es/">palíndromo</a>.</p>
+<h2>Ideas para jugar</h2>
+  <p>Divida al grupo en dos: un equipo cifra una pista sobre el lugar donde se escondió un tesoro y el otro la descifra contra reloj. Puede enviar el mensaje cifrado por WhatsApp y revelar el tipo de cifrado solo después de unos minutos. Es un cifrado para jugar, no para proteger información delicada.</p>
+<h2>Más herramientas</h2>
+  <p><a class="gold" href="/kelim/tochen/palindrom/es/">palíndromo</a> · <a class="gold" href="/kodesh/gimatria/">guematría</a> · <a class="gold" href="/limudim/sulam-nechashim/es/">Serpientes y escaleras</a> · <a class="gold" href="/kelim/tochen/akrostichon/es/">Acróstico</a> · <a class="gold" href="/kelim/tochen/rashei-tevot/es/">Siglas</a> · <a class="gold" href="/kelim/tochen/es/">Herramientas de contenido</a></p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Preguntas y respuestas</h2>
+  <details><summary>¿Cómo se escribe en escritura secreta?</summary><p>Escriba el mensaje en la casilla, elija un cifrado y copie el resultado.</p></details>
+  <details><summary>¿Cómo se descifra un mensaje?</summary><p>Péguelo, elija el mismo cifrado y, en César y en números, pulse "Descifrar".</p></details>
+  <details><summary>¿Qué es atbash?</summary><p>Un cifrado que cambia la letra álef por la tav, la bet por la shin y así sucesivamente.</p></details>
+  <details><summary>¿Es seguro?</summary><p>No. Son cifrados para jugar y es fácil romperlos.</p></details>
+  <details><summary>¿El mensaje se envía a un servidor?</summary><p>No. El cifrado se hace en su equipo.</p></details>
+  <details><summary>¿Cuánto cuesta?</summary><p>Nada. Sin límite, sin registro y sin anuncios.</p></details>
+</section>
+<!--/seo-txt-->

@@ -1,0 +1,65 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "es",
+ "crumb_root": "Herramientas gratis",
+ "tool": "chashiva_kakuro_es",
+ "title": "Kakuro: juegue online o imprima tableros gratis",
+ "description": "Kakuro con tableros nuevos de solución única y ayuda de combinaciones para cada suma. Juegue online gratis o imprima su tablero en segundos.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/gal38.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿Cómo se resuelve un kakuro?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Empiece por las sumas con una sola combinación, como 3 o 17 en dos casillas, y crúcelas con el tramo que las atraviesa.\"}}, {\"@type\": \"Question\", \"name\": \"¿Se puede usar el cero?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. Solo los dígitos del 1 al 9.\"}}, {\"@type\": \"Question\", \"name\": \"¿Se puede repetir un dígito?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No en el mismo tramo. En dos tramos distintos, incluso en la misma fila, sí.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cada tablero tiene una sola solución?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Antes de mostrar el tablero, la computadora comprueba que no haya una segunda solución.\"}}, {\"@type\": \"Question\", \"name\": \"¿Qué son los números de las casillas oscuras?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sumas. El de arriba a la izquierda pertenece al tramo horizontal, y el de abajo a la derecha al tramo vertical.\"}}, {\"@type\": \"Question\", \"name\": \"¿El kakuro online cuesta dinero?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. Gratis, sin registro y sin anuncios.\"}}, {\"@type\": \"Question\", \"name\": \"¿Se puede imprimir?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí, con el botón \\\"Imprimir\\\". Solo se imprime el tablero.\"}}, {\"@type\": \"Question\", \"name\": \"¿Desde qué edad conviene?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Los niños que dominan la suma hasta 20 pueden empezar con el tablero pequeño, con un poco de ayuda.\"}}, {\"@type\": \"Question\", \"name\": \"¿Se guarda el tablero?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí, si ya completó algo en él. Lo espera en el mismo navegador.\"}}]}</script>",
+ "foot": "<script src=\"/assets/gal38-kakuro.js\" defer></script><script src=\"/assets/gal38-es.js\" defer></script>",
+ "og_title": "Kakuro: juegue online o imprima tableros gratis",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Juegos mentales",
+   "/kelim/chashiva/es/"
+  ],
+  [
+   "Kakuro",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Kakuro online para jugar e imprimir</h1>
+  <p class="chesed-line" style="background:#0a5cff;color:#fff;font-weight:700;border-radius:12px;padding:10px 14px;margin:10px 0;text-align:center">Proyecto solidario: gratis, sin límites, sin registro y sin anuncios. Y cientos de herramientas más de regalo.</p>
+  <p class="sub">Toque una casilla blanca y elija un dígito. El tablero pequeño ya lo espera.</p>
+</header>
+
+<section class="k-sec g38" data-g38="kakuro">
+<div class="g38-card"><div class="g38-btns" role="group" aria-label="Tamaño del tablero"><button type="button" class="g38-b" data-size="6" aria-pressed="true">Pequeño (fácil)</button><button type="button" class="g38-b" data-size="8" aria-pressed="false">Mediano</button><button type="button" class="g38-b" data-size="10" aria-pressed="false">Grande (difícil)</button></div><div class="g38-stats"><span>Casillas restantes: <b data-left>0</b></span><span>Tiempo: <b data-time>0:00</b></span></div><p class="g38-status" data-status aria-live="polite"></p><div class="g38-kk" role="group" aria-label="Tablero de kakuro"></div><div class="g38-pad" role="group" aria-label="Dígitos"><button type="button" class="g38-b" data-d="1">1</button><button type="button" class="g38-b" data-d="2">2</button><button type="button" class="g38-b" data-d="3">3</button><button type="button" class="g38-b" data-d="4">4</button><button type="button" class="g38-b" data-d="5">5</button><button type="button" class="g38-b" data-d="6">6</button><button type="button" class="g38-b" data-d="7">7</button><button type="button" class="g38-b" data-d="8">8</button><button type="button" class="g38-b" data-d="9">9</button><button type="button" class="g38-b" data-d="0" aria-label="Borrar"><span lang="he" dir="rtl">⌫</span></button></div><div class="g38-btns" role="group" aria-label="Acciones"><button type="button" class="g38-b" data-pencil aria-pressed="false"><span lang="he" dir="rtl">✏</span>️ Lápiz</button><button type="button" class="g38-b" data-check><span lang="he" dir="rtl">✔</span> Revisar</button><button type="button" class="g38-b" data-reveal>💡 Revelar casilla</button><button type="button" class="g38-b g38-main" data-new>Tablero nuevo</button><button type="button" class="g38-b" data-kkprint>🖨️ Imprimir</button></div><div class="g38-help"><p><b>Ayuda de combinaciones:</b> ¿Qué dígitos dan la suma?</p><div class="g38-btns"><label class="g38-f row">Suma <input class="g38-in" data-csum type="number" min="3" max="45" value="17" inputmode="numeric"></label><label class="g38-f row">Casillas <select class="g38-in" data-clen><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option></select></label></div><output data-combos></output></div></div>
+</section>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt">
+<h2>Qué es el kakuro</h2>
+  <p>El kakuro es un crucigrama de números. En lugar de definiciones con palabras hay sumas, y en lugar de letras se ponen dígitos del 1 al 9. Quien ama el sudoku se sentirá en casa, pero aquí además hay que calcular un poco de cabeza, por eso es un buen ejercicio de suma para niños y adultos.</p><p>Puede jugar kakuro online en tres tamaños, recibir cada vez un tablero nuevo e imprimirlo para resolver a lápiz en Shabat o de viaje. Cada tablero se comprueba por computadora y tiene una sola solución, así que no hay que adivinar.</p>
+<h2>Reglas del juego</h2>
+  <ol><li>Complete en cada casilla blanca un dígito del 1 al 9.</li><li>El número de la parte superior izquierda de una casilla oscura es la suma de la fila que está a su izquierda.</li><li>El número de la parte inferior derecha es la suma de la columna que está debajo.</li><li>En un mismo tramo no se puede repetir un dígito. La suma 4 en dos casillas es 1+3, no 2+2.</li><li>Se resuelve cuando todas las casillas están llenas y todas las sumas son correctas.</li></ol><p>El tablero aquí se lee de derecha a izquierda, como un crucigrama en hebreo. Un tramo horizontal empieza a la izquierda de su número.</p>
+<h2>Combinaciones que conviene conocer</h2>
+  <p>Hay sumas a las que les corresponde un único conjunto de dígitos. Empiece por ellas:</p><table class="g36-table"><tr><th scope="col">Casillas</th><th scope="col">Suma</th><th scope="col">Los dígitos</th></tr><tr><td>2</td><td>3</td><td>1, 2</td></tr><tr><td>2</td><td>4</td><td>1, 3</td></tr><tr><td>2</td><td>16</td><td>7, 9</td></tr><tr><td>2</td><td>17</td><td>8, 9</td></tr><tr><td>3</td><td>6</td><td>1, 2, 3</td></tr><tr><td>3</td><td>7</td><td>1, 2, 4</td></tr><tr><td>3</td><td>23</td><td>6, 8, 9</td></tr><tr><td>3</td><td>24</td><td>7, 8, 9</td></tr><tr><td>4</td><td>10</td><td>1, 2, 3, 4</td></tr><tr><td>4</td><td>30</td><td>6, 7, 8, 9</td></tr><tr><td>5</td><td>15</td><td>1, 2, 3, 4, 5</td></tr><tr><td>5</td><td>35</td><td>5, 6, 7, 8, 9</td></tr></table><p>Para cualquier otra suma está la ayuda de combinaciones debajo del tablero: escriba la suma y la cantidad de casillas y verá todas las posibilidades.</p>
+<h2>Método de resolución para principiantes</h2>
+  <ul><li>Busque un lugar donde una fila con combinación única se cruce con una columna con combinación única. El dígito común es la respuesta.</li><li>Anote a lápiz las posibilidades en las casillas de las que aún no está seguro.</li><li>En un tramo al que le falta una casilla, reste de la suma lo que ya está completado.</li><li>Con cada dígito nuevo, vuelva al tramo que lo cruza y reduzca las posibilidades.</li><li>No adivine. Si se trabó, probablemente haya un tramo menos largo que todavía no revisó.</li></ul>
+<h2>Lápiz, revisión y pista</h2>
+  <p>En modo lápiz, tocar un dígito agrega o quita una nota pequeña. "Revisar" pinta de rojo solo los dígitos que no están en la solución, sin mostrar los correctos. "Revelar casilla" completa la casilla que marcó. Un dígito repetido en un tramo, o un tramo completo con suma incorrecta, se pintan solos.</p><p>En la computadora puede escribir los dígitos con el teclado y borrar con Backspace.</p>
+<h2>Para imprimir</h2>
+  <p>El botón "Imprimir" saca solo el tablero, en un tamaño cómodo, sin el resto de la página. Puede imprimir varios tableros para una clase o para la familia: toque "Tablero nuevo" e imprima otra vez. Lo que ya completó aparecerá en la impresión, por eso imprima un tablero nuevo antes de empezar.</p>
+<h2>Kakuro y sudoku: la diferencia</h2>
+  <p>En el sudoku no hay cálculo, solo orden: cada dígito una vez en la fila, la columna y el cuadrado. En el kakuro las sumas son las pistas, y los tramos tienen distintos largos. Quien quiera calentar la mente antes encontrará aquí también <a class="gold" href="/kelim/chashiva/sudoku/es/">sudoku en cuatro niveles</a>.</p>
+<h2>Más juegos de ingenio</h2>
+  <p><a class="gold" href="/kelim/chashiva/sudoku/es/">Sudoku</a> · <a class="gold" href="/kelim/chashiva/spider/es/">Solitario araña</a> · <a class="gold" href="/kelim/chashiva/freecell/es/">FreeCell</a> · <a class="gold" href="/kelim/chashiva/tashbetz/es/">Crucigrama</a> · <a class="gold" href="/kelim/chashiva/mokshim/es/">Buscaminas</a> · <a class="gold" href="/kelim/chashiva/tifzoret/es/">Sopa de letras</a> · <a class="gold" href="/kelim/chashiva/es/">Todos los juegos de ingenio</a></p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Preguntas y respuestas</h2>
+  <details><summary>¿Cómo se resuelve un kakuro?</summary><p>Empiece por las sumas con una sola combinación, como 3 o 17 en dos casillas, y crúcelas con el tramo que las atraviesa.</p></details>
+  <details><summary>¿Se puede usar el cero?</summary><p>No. Solo los dígitos del 1 al 9.</p></details>
+  <details><summary>¿Se puede repetir un dígito?</summary><p>No en el mismo tramo. En dos tramos distintos, incluso en la misma fila, sí.</p></details>
+  <details><summary>¿Cada tablero tiene una sola solución?</summary><p>Sí. Antes de mostrar el tablero, la computadora comprueba que no haya una segunda solución.</p></details>
+  <details><summary>¿Qué son los números de las casillas oscuras?</summary><p>Sumas. El de arriba a la izquierda pertenece al tramo horizontal, y el de abajo a la derecha al tramo vertical.</p></details>
+  <details><summary>¿El kakuro online cuesta dinero?</summary><p>No. Gratis, sin registro y sin anuncios.</p></details>
+  <details><summary>¿Se puede imprimir?</summary><p>Sí, con el botón "Imprimir". Solo se imprime el tablero.</p></details>
+  <details><summary>¿Desde qué edad conviene?</summary><p>Los niños que dominan la suma hasta 20 pueden empezar con el tablero pequeño, con un poco de ayuda.</p></details>
+  <details><summary>¿Se guarda el tablero?</summary><p>Sí, si ya completó algo en él. Lo espera en el mismo navegador.</p></details>
+</section>
+<!--/seo-txt-->

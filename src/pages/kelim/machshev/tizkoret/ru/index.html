@@ -1,0 +1,121 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "ru",
+ "crumb_root": "Бесплатные инструменты",
+ "tool": "tizkoret_ru",
+ "title": "Напоминание в телефоне: ежедневное и ежемесячное",
+ "description": "Напоминание в телефоне: оплата, день рождения, звонок, вода. Выберите время и повтор и добавьте в календарь – прозвенит даже при закрытой странице.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/tizkorot.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Как сделать напоминание в телефоне?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Напишите, о чём напомнить, выберите время и периодичность: каждый день, в определённые дни, каждый месяц, каждый год или один раз. Нажмите «Добавить в календарь телефона» на iPhone и Samsung или «В Google Календарь», и календарь прозвенит вовремя. Без скачивания приложения и без регистрации.\"}}, {\"@type\": \"Question\", \"name\": \"Как сделать ежедневное напоминание?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Выберите «Каждый день» и время (одно или несколько). Напоминание попадёт в календарь как повторяющееся событие и будет звенеть каждый день в это время, пока вы его не удалите, или до выбранной даты окончания.\"}}, {\"@type\": \"Question\", \"name\": \"Можно ли сделать ежемесячное напоминание об оплате или ежегодное о дне рождения?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да. «Каждый месяц» повторяется в ту же дату каждого месяца (например, домком 10-го числа), а «Каждый год» – в ту же дату каждый год (день рождения, годовщина свадьбы, продление страховки). Можно добавить предупреждение заранее: за 15 минут, час, день или неделю.\"}}, {\"@type\": \"Question\", \"name\": \"Напоминание звенит при закрытой странице?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да, после добавления в календарь. Уведомление отправляет календарь телефона, даже когда страница и браузер закрыты. Уведомления и озвучка самой страницы работают, только пока она открыта.\"}}, {\"@type\": \"Question\", \"name\": \"Есть голосовое напоминание?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да. Кнопка «Читать вслух» озвучивает напоминание в его время, пока страница открыта. В календаре телефона можно выбрать звук уведомления, а также сделать так, чтобы напоминание повторилось через 10 минут.\"}}, {\"@type\": \"Question\", \"name\": \"Это работает на iPhone, Samsung и в Google Календаре?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да. На iPhone и Samsung кнопка открывает добавление в календарь телефона, а для Google есть отдельная кнопка. В Google Календаре время уведомления задаётся настройкой календаря (иногда за 30 минут), и его можно изменить на «во время мероприятия», отредактировав событие.\"}}]}</script>",
+ "foot": "<script src=\"/assets/tizkorot-ru.js\" defer></script>",
+ "og_title": "Напоминание в телефоне о чём угодно – бесплатно, без приложения",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Компьютер и телефон",
+   "/kelim/machshev/ru/"
+  ],
+  [
+   "Напоминание на телефоне",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Напоминание в телефоне – обо всём, что нельзя забыть</h1>
+  <p class="sub">Оплата, день рождения, звонок, вынести мусор. Выберите время и периодичность и добавьте в календарь одним нажатием. Напоминание прозвенит вовремя, даже когда страница закрыта. Бесплатно, без регистрации и без приложения.</p>
+</header>
+<div class="tool" data-tz-mode="klali">
+  <div class="res tz-today" id="tz-today" aria-live="polite"></div>
+  <div class="share-row">
+    <button class="btn btn-line btn-sm" type="button" id="tz-notif" aria-pressed="false">🔔 Включить уведомления, пока страница открыта</button>
+    <button class="btn btn-line btn-sm" type="button" id="tz-voice" aria-pressed="false">🔊 Читать вслух</button>
+    <button class="btn btn-line btn-sm" type="button" id="tz-big" aria-pressed="false">🔠 Крупный шрифт</button>
+    <a class="btn btn-line btn-sm tz-hide" href="#" id="tz-fam" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Сообщить семье, что принято</a>
+  </div>
+  <p class="note tz-msg" id="tz-nmsg" aria-live="polite"></p>
+  <p class="note tz-msg" id="tz-vmsg" aria-live="polite"></p>
+
+
+  <form class="k-form" id="tz-form" novalidate style="margin-top:1.4rem">
+    <h2 style="font-family:var(--serif);color:var(--cream);font-size:1.35rem">Новое напоминание</h2>
+    <div class="field"><span class="label" id="tz-kinds-l">Какой вид напоминания?</span><div class="tz-chips" id="tz-kinds" role="group" aria-labelledby="tz-kinds-l"></div></div>
+    <div class="field"><label for="tz-name">О чём напомнить?</label><input id="tz-name" type="text" maxlength="60" required placeholder="Оплатить арнону / позвонить бабушке / день рождения Ноа"></div>
+    <div class="field"><label for="tz-who">Для кого? <span class="opt">(необязательно)</span></label><input id="tz-who" type="text" maxlength="30" placeholder="Мама / дедушка / я"></div>
+    <div class="field"><span class="label" id="tz-presets-l">В какое время? <span class="opt">(можно несколько)</span></span>
+      <div class="tz-chips" id="tz-presets" role="group" aria-labelledby="tz-presets-l"></div>
+      <div class="tz-row"><input id="tz-time" type="time" aria-label="Другое время"><button class="btn btn-line btn-sm" type="button" id="tz-addtime">+ Ещё время</button></div>
+      <div class="tz-picked" id="tz-picked" aria-live="polite"></div>
+    </div>
+    <div class="field"><label for="tz-rep">Как часто?</label>
+      <select id="tz-rep"><option value="d">Каждый день</option><option value="w">Только в определённые дни недели</option><option value="n">Раз в несколько дней</option><option value="o">Один раз</option><option value="m">Каждый месяц</option><option value="y">Каждый год</option></select>
+    </div>
+    <div class="field tz-hide" id="tz-days-f"><span class="label" id="tz-days-l">В какие дни?</span><div class="tz-chips" id="tz-days" role="group" aria-labelledby="tz-days-l"></div></div>
+    <div class="field tz-hide" id="tz-every-f"><label for="tz-every">Раз в сколько дней?</label><input id="tz-every" type="number" min="2" max="60" value="2" inputmode="numeric"></div>
+    <div class="field"><label for="tz-start" id="tz-start-l">Начиная с даты</label><input id="tz-start" type="date"></div>
+    <div class="field" id="tz-end-f"><label for="tz-end">До даты <span class="opt">(необязательно – например, конец лечения)</span></label><input id="tz-end" type="date"></div>
+    <div class="field"><label for="tz-note">Примечание <span class="opt">(необязательно)</span></label><input id="tz-note" type="text" maxlength="80" placeholder="Номер телефона / что взять с собой"></div>
+    <details class="tz-more" id="tz-more"><summary>Ещё параметры: напомнить заранее, второе напоминание</summary>
+      <input id="tz-stock" type="hidden">
+      <input id="tz-refill" type="hidden">
+      <div class="field"><label for="tz-pre">Напомнить и заранее? <span class="opt">(в календаре)</span></label><select id="tz-pre"><option value="">Нет, только вовремя</option><option value="PT15M">За 15 минут</option><option value="PT1H">За час</option><option value="P1D">За день</option><option value="P7D">За неделю</option></select></div>
+      <label class="check"><input type="checkbox" id="tz-again"> <span>Напомнить ещё раз через 10 минут (в календаре)</span></label>
+    </details>
+    <button class="btn btn-gold btn-block" type="submit" id="tz-save">Сохранить напоминание</button>
+    <button class="btn btn-line btn-block tz-hide" type="button" id="tz-cancel" style="margin-top:.5rem">Отменить редактирование</button>
+    <p class="note tz-msg" id="tz-fmsg" aria-live="polite"></p>
+  </form>
+
+  <section class="tz-sec" style="margin-top:1.6rem" aria-labelledby="tz-list-h">
+    <h3 id="tz-list-h">Мои напоминания</h3>
+    <p class="note">Чтобы напоминание звенело и при закрытой странице, нажмите «Добавить в календарь телефона» (iPhone и Samsung) или «В Google Календарь».</p>
+    <ul class="tz-items" id="tz-items"></ul>
+    <div class="share-row">
+      <button class="btn btn-gold btn-sm tz-hide" type="button" id="tz-all">📲 Все напоминания в календарь разом</button>
+      <button class="btn btn-line btn-sm" type="button" id="tz-print">🖨️ Распечатать недельный график на холодильник</button>
+      <a class="btn btn-line btn-sm" href="#" id="tz-wa" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Отправить список семье</a>
+    </div>
+    <div class="tz-banner tz-hide" id="tz-after" role="status">
+      <b>Файл скачан. Что дальше?</b>
+      <ul class="tz-how">
+        <li><b>iPhone:</b> откроется окно – нажмите «Добавить все» и выберите календарь.</li>
+        <li><b>Samsung:</b> откройте скачанный файл (в уведомлении сверху или в «Моих файлах») → «Календарь Samsung» → «Сохранить».</li>
+        <li><b>Google Календарь на Android:</b> приложение не открывает файлы – используйте кнопку «В Google Календарь».</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="tz-sec" style="margin-top:1.6rem" aria-labelledby="tz-hist-h">
+    <h3 id="tz-hist-h">Что отмечено за последние дни</h3>
+    <div id="tz-hist"></div>
+  </section>
+
+  <p class="disclaimer">Всё хранится только на этом телефоне, без регистрации. Напоминания попадают только в ваш календарь.</p>
+  <p class="k-next">💊 Напоминания о лекарствах, с подсчётом таблеток и продлением рецепта: <a class="gold" href="/kelim/briut/tizkorot/ru/">напоминания о лекарствах</a> (тот же список). 🛂 Срок действия паспорта, прав и страховки: <a class="gold" href="/bait/mismachim/ru/">документы дома</a>.</p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Напоминание в телефоне о чём угодно – ежедневное, еженедельное, ежемесячное или разовое. Попадает в календарь и звенит вовремя, даже при закрытой странице. Бесплатно и без приложения:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Отправить инструмент другу</a></div>
+</div>
+<div id="tz-sheet" class="tz-sheet" aria-hidden="true"></div>
+<p class="k-next no-print">🏢 Напоминание повесить объявление в подъезде? <a href="/bait/hodaa-ladayarim/ru/">готовим красивое объявление для жильцов, с самым важным, выделенным красным</a>.</p>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Напоминание в телефоне, которое звенит вовремя, без приложения</h2>
+  <p>Мы все что-то забываем: взнос в домком, день рождения друга, обещанный звонок маме, мусор накануне вывоза. Телефон умеет напоминать, но не всегда понятно, как сделать напоминание, которое повторяется само, на iPhone или Samsung. Здесь это просто: напишите, о чём напомнить, на одной странице и нажмите «добавить в календарь», который уже есть в телефоне. Календарь прозвенит вовремя, даже когда страница закрыта, и будет повторять столько, сколько нужно.</p>
+  <h3>Ежедневное, еженедельное, ежемесячное или ежегодное напоминание</h3>
+  <p>Выберите время (одно или несколько) и периодичность: каждый день (пить воду, прогуляться), только в определённые дни недели (мусор в воскресенье и среду, кружок во вторник), раз в несколько дней, каждый месяц в ту же дату (аренда, домком, счёт за электричество), каждый год (дни рождения, годовщина свадьбы, продление страховки) или только один раз (приём, встреча, доставка). Можно задать и дату окончания.</p>
+  <h3>Напомнить заранее и напомнить ещё раз</h3>
+  <p>О дне рождения лучше узнать за день, чтобы успеть купить подарок, а об оплате – за неделю. К любому напоминанию можно добавить предупреждение заранее: за 15 минут, час, день или неделю. А тому, кто не услышал с первого раза, напоминание в календаре повторится через десять минут.</p>
+  <h3>Голосовое напоминание и крупный шрифт</h3>
+  <p>Кнопка «Читать вслух» озвучивает напоминание в его время, пока страница открыта, – как говорящий будильник. Кнопка «Крупный шрифт» увеличивает инструмент, что особенно помогает родителям и пожилым. Вверху страницы есть список того, что нужно сегодня, и на каждом сделанном деле отмечают «Выполнено».</p>
+  <h3>Для всей семьи и без передачи данных</h3>
+  <p>Отправьте список в WhatsApp домашним, распечатайте недельный график на холодильник и пришлите отчёт о том, что уже сделано сегодня. Ни регистрации, ни сервера: напоминания хранятся только в вашем телефоне и попадают только в ваш календарь. Для лекарств есть <a class="gold" href="/kelim/briut/tizkorot/ru/">напоминания о лекарствах</a> с подсчётом таблеток и продлением рецепта, в том же списке. Для сроков действия паспорта, прав и страховки: <a class="gold" href="/bait/mismachim/ru/">документы дома</a>. И ещё <a class="gold" href="/kelim/machshev/ru/">Инструменты для компьютера и телефона</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Вопросы и ответы</h2>
+  <details><summary>Как сделать напоминание в телефоне?</summary><p>Напишите, о чём напомнить, выберите время и периодичность: каждый день, в определённые дни, каждый месяц, каждый год или один раз. Нажмите «Добавить в календарь телефона» на iPhone и Samsung или «В Google Календарь», и календарь прозвенит вовремя. Без скачивания приложения и без регистрации.</p></details>
+  <details><summary>Как сделать ежедневное напоминание?</summary><p>Выберите «Каждый день» и время (одно или несколько). Напоминание попадёт в календарь как повторяющееся событие и будет звенеть каждый день в это время, пока вы его не удалите, или до выбранной даты окончания.</p></details>
+  <details><summary>Можно ли сделать ежемесячное напоминание об оплате или ежегодное о дне рождения?</summary><p>Да. «Каждый месяц» повторяется в ту же дату каждого месяца (например, домком 10-го числа), а «Каждый год» – в ту же дату каждый год (день рождения, годовщина свадьбы, продление страховки). Можно добавить предупреждение заранее: за 15 минут, час, день или неделю.</p></details>
+  <details><summary>Напоминание звенит при закрытой странице?</summary><p>Да, после добавления в календарь. Уведомление отправляет календарь телефона, даже когда страница и браузер закрыты. Уведомления и озвучка самой страницы работают, только пока она открыта.</p></details>
+  <details><summary>Есть голосовое напоминание?</summary><p>Да. Кнопка «Читать вслух» озвучивает напоминание в его время, пока страница открыта. В календаре телефона можно выбрать звук уведомления, а также сделать так, чтобы напоминание повторилось через 10 минут.</p></details>
+  <details><summary>Это работает на iPhone, Samsung и в Google Календаре?</summary><p>Да. На iPhone и Samsung кнопка открывает добавление в календарь телефона, а для Google есть отдельная кнопка. В Google Календаре время уведомления задаётся настройкой календаря (иногда за 30 минут), и его можно изменить на «во время мероприятия», отредактировав событие.</p></details>
+</section>
+<!--/seo-txt-->

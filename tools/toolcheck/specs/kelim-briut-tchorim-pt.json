@@ -1,0 +1,13 @@
+{
+ "page": "/kelim/briut/tchorim/pt/",
+ "steps": [
+  {
+   "click": "body > main:nth-child(7) > section:nth-child(2) > div:nth-child(1) > div:nth-child(1) > div:nth-child(13) > button:nth-child(1)"
+  }
+ ],
+ "expect": {
+  "selector": "body > main:nth-child(7) > section:nth-child(2) > div:nth-child(1) > div:nth-child(1) > p:nth-child(14)",
+  "contains": "A planilha foi atualizada."
+ },
+ "inherit": false
+}

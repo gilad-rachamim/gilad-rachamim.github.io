@@ -1,0 +1,1 @@
+{"page": "/kelim/chashiva/eretz-ir/", "steps": [{"click": "[data-g5=eretz] [data-go]"}, {"click": "[data-g5=eretz] [data-ans]"}], "expect": {"selector": "[data-g5=eretz] [data-ansbox]", "contains": "ארץ עיר באות"}, "timeout": 30, "inherit": false}

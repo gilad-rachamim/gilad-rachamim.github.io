@@ -1,0 +1,17 @@
+.g72-card{display:flex;flex-direction:column;gap:12px}
+.g72-btns{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.g72-b{font:inherit;cursor:pointer;min-height:44px;padding:8px 16px;border-radius:12px;border:2px solid #0a5cff;background:transparent;color:inherit}
+.g72-main,.g72-b[aria-pressed=true]{background:#0a5cff;color:#fff;font-weight:700}
+.g72-b:disabled{opacity:.5;cursor:default}
+.g72-in{font:inherit;min-height:44px;padding:8px 12px;border-radius:12px;border:2px solid #8888;width:100%;box-sizing:border-box;background:transparent;color:inherit}
+.g72-in option{color:#000}
+.g72-l{font-weight:700}
+.g72-status{text-align:center;margin:0}
+.g72-big{font-size:1.5em;text-align:center;font-weight:700;margin:0;overflow-wrap:anywhere}
+.g72-scroll{overflow-x:auto}
+.g72-t{width:100%;border-collapse:collapse;font-size:.95em}
+.g72-t th,.g72-t td{padding:8px 4px;border-bottom:1px solid #8884;text-align:center}
+.g72-math{direction:ltr;unicode-bidi:isolate;text-align:center;font-size:1.3em;overflow-wrap:anywhere}
+.g72-steps{direction:rtl}
+.g72-item{border:1px solid #8885;border-radius:12px;padding:10px 12px;margin:0}
+.g72-list{display:flex;flex-direction:column;gap:8px}

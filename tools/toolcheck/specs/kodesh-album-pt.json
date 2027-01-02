@@ -1,0 +1,15 @@
+{
+ "page": "/kodesh/album/pt/",
+ "inherit": false,
+ "steps": [
+  {
+   "upload": "#al-files",
+   "file": "fixtures/digits.png"
+  }
+ ],
+ "expect": {
+  "selector": "#al-status",
+  "contains": "Fotos no álbum: 1"
+ },
+ "timeout": 60
+}

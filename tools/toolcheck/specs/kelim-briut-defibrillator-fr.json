@@ -1,0 +1,15 @@
+{
+ "page": "/kelim/briut/defibrillator/fr/",
+ "steps": [
+  {
+   "select": "#g101j-who",
+   "value": "child"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "Compressions à une ou deux mai"
+ },
+ "inherit": false,
+ "timeout": 20
+}

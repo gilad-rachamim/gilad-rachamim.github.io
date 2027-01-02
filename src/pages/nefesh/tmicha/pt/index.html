@@ -1,0 +1,89 @@
+<!--meta {
+ "site": "nefesh",
+ "lang": "pt",
+ "crumb_root": "Ferramentas grátis",
+ "tool": "tmicha_pt",
+ "title": "Mapa de apoio: quem ajuda com o quê | Mente e vida diária",
+ "description": "Mapeie quem ajuda você: família, amigos, médico, terapeuta, assistente social, Departamento de Reabilitação e linhas de apoio, o que cada um faz, e um botão para ligar.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Por que fazer um mapa de apoio?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Para que, em um momento difícil, você não precise pensar em a quem recorrer. Está tudo escrito, com um botão para ligar.\"}}, {\"@type\": \"Question\", \"name\": \"Quais números devem estar no mapa?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Nefesh Achat *8944, ERAN 1201, NATAL *3362 e o Departamento de Reabilitação *8150. Você pode adicioná-los com um toque.\"}}, {\"@type\": \"Question\", \"name\": \"O mapa é enviado para alguém?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Não. Ele é salvo somente no seu celular.\"}}, {\"@type\": \"Question\", \"name\": \"O que posso fazer quando não há ninguém a quem recorrer agora?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Ligue para uma linha de apoio, como a ERAN 1201, ou procure um profissional.\"}}, {\"@type\": \"Question\", \"name\": \"O que é um mapa de apoio?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Uma lista das pessoas que ajudam você, mostrando com o que cada uma ajuda, com um botão para ligar. Assim, em um momento difícil, você não precisa pensar em a quem recorrer.\"}}, {\"@type\": \"Question\", \"name\": \"Qual a diferença entre Nefesh Achat, ERAN e NATAL?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Nefesh Achat (*8944) é voltada principalmente para soldados e reservistas, ERAN (1201) é uma linha de primeiros socorros emocionais para todos, e NATAL (*3362) é especializada em trauma relacionado a guerra e terrorismo.\"}}]}</script>",
+ "og_title": "Mapa de apoio: quem me ajuda com o quê",
+ "priority": "0.6",
+ "crumbs": [
+  [
+   "Mapa de apoio",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Mapa de apoio</h1>
+  <p class="sub">Quando as coisas estão difíceis, também é difícil lembrar a quem recorrer. Um mapa: quem me ajuda com o quê, e um botão para ligar.</p>
+</header>
+
+<div class="tool" id="tmicha">
+  <div id="t-list"></div>
+  <p class="saved" id="t-saved" role="status"></p>
+
+  <details class="edit-box" id="t-add" open style="margin-top:1.2rem">
+    <summary>Adicionar uma pessoa ao mapa</summary>
+    <form id="t-form" class="lead-form">
+      <input type="hidden" id="t-id">
+      <div class="field"><label for="t-n">Quem?</label><input id="t-n" type="text" maxlength="40" required placeholder="Nome ou função (por exemplo: meu médico)"></div>
+      <div class="field"><label for="t-p">Telefone <span class="opt">(opcional)</span></label><input id="t-p" type="tel" maxlength="20" dir="ltr" style="text-align:right" placeholder="050-0000000"></div>
+      <div class="field"><label for="t-g">De onde?</label>
+        <select id="t-g"><option>Família</option><option>Amigos</option><option>Médico e saúde</option><option>Terapia (terapeuta, assistente social)</option><option>Departamento de Reabilitação e direitos</option><option>Linhas de apoio</option><option>Outro</option></select></div>
+      <div class="field"><span class="label">Com o que ele ou ela me ajuda?</span>
+        <div class="chips" id="t-how">
+          <label><input type="checkbox" value="להקשיב"> Escutar</label>
+          <label><input type="checkbox" value="להיות איתי"> Ficar comigo</label>
+          <label><input type="checkbox" value="להסיע"> Dar carona</label>
+          <label><input type="checkbox" value="ניירת ובירוקרטיה"> Papelada e burocracia</label>
+          <label><input type="checkbox" value="תרופות ובריאות"> Medicação e saúde</label>
+          <label><input type="checkbox" value="ילדים ובית"> Filhos e casa</label>
+          <label><input type="checkbox" value="לצאת לאוויר"> Sair um pouco de casa</label>
+          <label><input type="checkbox" value="לצחוק"> Rir</label>
+          <label><input type="checkbox" value="כסף וזכויות"> Dinheiro e direitos</label>
+        </div></div>
+      <div class="field"><label for="t-how-other">Mais alguma coisa? <span class="opt">(opcional)</span></label><input id="t-how-other" type="text" maxlength="60"></div>
+      <button class="big-btn" type="submit">Adicionar ao mapa</button>
+      <button class="linkish" type="button" id="t-del" hidden>Remover do mapa</button>
+    </form>
+  </details>
+
+  <section class="edit-box" style="margin-top:1rem">
+    <p style="font-weight:700;color:var(--cream)">Adicionar com um toque</p>
+    <p class="note">Números que vale ter no mapa de todo mundo.</p>
+    <div class="btn-row two">
+      <button class="btn btn-line btn-sm" type="button" data-preset='{&quot;n&quot;:&quot;Nefesh Achat – linha de apoio para veteranos com deficiência das FDI&quot;,&quot;p&quot;:&quot;*8944&quot;,&quot;g&quot;:&quot;Linhas de apoio&quot;,&quot;h&quot;:&quot;Alguém para ouvir, a qualquer hora&quot;}'>+ Nefesh Achat <span dir="ltr">*8944</span></button>
+      <button class="btn btn-line btn-sm" type="button" data-preset='{&quot;n&quot;:&quot;ERAN – primeiros socorros emocionais&quot;,&quot;p&quot;:&quot;1201&quot;,&quot;g&quot;:&quot;Linhas de apoio&quot;,&quot;h&quot;:&quot;Alguém para ouvir, a qualquer hora&quot;}'>+ ERAN <span dir="ltr">1201</span></button>
+      <button class="btn btn-line btn-sm" type="button" data-preset='{&quot;n&quot;:&quot;NATAL – apoio emocional&quot;,&quot;p&quot;:&quot;*3362&quot;,&quot;g&quot;:&quot;Linhas de apoio&quot;,&quot;h&quot;:&quot;Alguém para ouvir, também para a família&quot;}'>+ NATAL <span dir="ltr">*3362</span></button>
+      <button class="btn btn-line btn-sm" type="button" data-preset='{&quot;n&quot;:&quot;Departamento de Reabilitação, linha direta do Ministério da Defesa&quot;,&quot;p&quot;:&quot;*8150&quot;,&quot;g&quot;:&quot;Departamento de Reabilitação e direitos&quot;,&quot;h&quot;:&quot;Papelada e burocracia, dinheiro e direitos&quot;}'>+ Departamento de Reabilitação <span dir="ltr">*8150</span></button>
+    </div>
+  </section>
+
+  <div class="local-note"><span class="ic2">🔒</span><span>O mapa é salvo somente no seu celular. Você pode copiar os três primeiros com um toque para <a class="gold" href="/nefesh/rega/pt/">tela de Momento Difícil</a>.</span></div>
+  <div class="data-acts"><button class="linkish" type="button" data-export="map" data-name="Mapa de apoio">Salvar uma cópia em um arquivo</button><button class="linkish" type="button" data-wipe="map">Apagar do celular</button></div>
+</div>
+
+{{N:help}}
+<p class="shutaf no-print" style="margin:1.4rem auto 0;text-align:center;font-size:.95rem;color:var(--muted)">Direitos de veteranos com deficiência das FDI – <a class="gold" href="https://shikum.app/nechei-tzahal" target="_blank" rel="noopener">no Shikum App</a>, o site do nosso parceiro.</p>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Um mapa das pessoas que me ajudam</h2>
+  <p>Quando as coisas estão difíceis, também é difícil lembrar a quem recorrer. Adicione família, amigos, um médico, um terapeuta, o Departamento de Reabilitação e linhas de apoio ao mapa, e anote ao lado de cada um com o que ele ajuda: ficar comigo, papelada, medicação, filhos e casa, sair de casa, dinheiro e direitos.</p>
+  <h3>Ligação com um toque</h3>
+  <p>Cada um tem um botão para ligar. Com um toque você pode adicionar números que todo mundo deveria ter: Nefesh Achat *8944, ERAN 1201, NATAL *3362 e o Departamento de Reabilitação *8150.</p>
+  <p>O mapa é salvo somente no seu celular. Você pode copiar os três primeiros para <a class="gold" href="/nefesh/rega/pt/">tela de Momento Difícil</a>. Mais: <a class="gold" href="/nefesh/michtav/pt/">Uma carta para mim mesmo</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Perguntas e respostas</h2>
+  <details><summary>Por que fazer um mapa de apoio?</summary><p>Para que, em um momento difícil, você não precise pensar em a quem recorrer. Está tudo escrito, com um botão para ligar.</p></details>
+  <details><summary>Quais números devem estar no mapa?</summary><p>Nefesh Achat *8944, ERAN 1201, NATAL *3362 e o Departamento de Reabilitação *8150. Você pode adicioná-los com um toque.</p></details>
+  <details><summary>O mapa é enviado para alguém?</summary><p>Não. Ele é salvo somente no seu celular.</p></details>
+  <details><summary>O que posso fazer quando não há ninguém a quem recorrer agora?</summary><p>Ligue para uma linha de apoio, como a ERAN 1201, ou procure um profissional.</p></details>
+  <details><summary>O que é um mapa de apoio?</summary><p>Uma lista das pessoas que ajudam você, mostrando com o que cada uma ajuda, com um botão para ligar. Assim, em um momento difícil, você não precisa pensar em a quem recorrer.</p></details>
+  <details><summary>Qual a diferença entre Nefesh Achat, ERAN e NATAL?</summary><p>Nefesh Achat (*8944) é voltada principalmente para soldados e reservistas, ERAN (1201) é uma linha de primeiros socorros emocionais para todos, e NATAL (*3362) é especializada em trauma relacionado a guerra e terrorismo.</p></details>
+</section>
+<!--/seo-txt-->
+{{N:foot:Mapa de apoio: quem me ajuda com o quê, com um botão para ligar ao lado de cada um. Uma ferramenta grátis}}
+{{N:join}}

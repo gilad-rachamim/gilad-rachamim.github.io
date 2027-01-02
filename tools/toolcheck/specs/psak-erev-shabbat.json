@@ -1,0 +1,14 @@
+{
+ "page": "/kodesh/erev-shabbat/",
+ "steps": [
+  {
+   "fill": "input[data-pk=q]",
+   "value": "כביסה"
+  }
+ ],
+ "expect": {
+  "selector": "[data-pk=res]",
+  "contains": "שישי"
+ },
+ "timeout": 30
+}

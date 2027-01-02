@@ -1,0 +1,64 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "pt",
+ "crumb_root": "Ferramentas grátis",
+ "tool": "machshev_ichud_pdf_pt",
+ "title": "Juntar arquivos PDF grátis, sem envio | Gilad Rachamim",
+ "description": "Junte PDFs grátis, sem limites e sem cadastro: escolha arquivos PDF ou imagens, organize a ordem e receba um único PDF. Tudo no seu aparelho, nada é enviado.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><style>.ip-drop{display:block;text-align:center;border:2px dashed var(--gold);border-radius:16px;padding:1.4rem 1rem;cursor:pointer;color:var(--parchment)}.ip-drop.on{background:rgba(216,178,90,.12)}.ip-drop b{display:block;font-size:1.2rem;margin-bottom:.2rem}.ip-list{list-style:none;padding:0;margin:1rem 0 .4rem}.ip-list li{display:flex;align-items:center;gap:.45rem;border:1px solid var(--line);border-radius:12px;padding:.5rem .6rem;margin-bottom:.45rem}.ip-n{font-weight:800;color:var(--gold);min-width:1.4rem;text-align:center}.ip-name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ip-name small{display:block;color:var(--muted);font-size:.82rem}.ip-list button{border:1px solid var(--line);background:transparent;color:var(--cream);border-radius:8px;width:2.2rem;height:2.2rem;cursor:pointer}.ip-list button:disabled{opacity:.3}.ip-count{color:var(--muted);font-size:.9rem;margin:.2rem 0}.ip-box{margin-top:1rem;border:1px solid var(--line);border-radius:14px;padding:1rem;text-align:center}.ip-big{font-size:1.4rem;font-weight:800;color:var(--gold)}.ip-box .ok{color:#6fd28a}.ip-box .warn{color:#f0a868}.ip-safe{font-size:.92rem;color:var(--muted)}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Como juntar vários arquivos PDF em um só?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Escolha os arquivos (você pode selecionar vários de uma vez), organize-os com as setas para cima e para baixo e clique em \\\"Juntar em um arquivo\\\". Após alguns segundos, aparece um botão para baixar o arquivo unido, e no celular há também um botão de compartilhar.\"}}, {\"@type\": \"Question\", \"name\": \"Meus arquivos são enviados para a internet?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Não. A junção acontece dentro do navegador, no seu celular ou computador. Os arquivos não são enviados para nenhum servidor, então você pode juntar também documentos médicos, contracheques e documentos pessoais.\"}}, {\"@type\": \"Question\", \"name\": \"Posso juntar PDFs com imagens?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. Uma imagem JPG ou PNG entra como uma página A4 própria, onde você a posicionou na lista. Assim você pode combinar um formulário em PDF com a foto de uma carteira de identidade ou de um recibo.\"}}, {\"@type\": \"Question\", \"name\": \"Há limite de quantidade de arquivos ou de tamanho?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"O site não tem limite. O único limite é a memória do seu dispositivo: dezenas de arquivos comuns passam sem problema. Se o arquivo unido for grande demais para enviar, você pode reduzi-lo com Compressão de PDF .\"}}, {\"@type\": \"Question\", \"name\": \"O que faço com um arquivo PDF protegido por senha?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Arquivos que precisam de senha para abrir nem sempre podem ser lidos. A ferramenta vai pulá-los e informar qual arquivo foi ignorado. Então você pode abri-lo, salvar uma cópia sem senha e tentar de novo.\"}}, {\"@type\": \"Question\", \"name\": \"Esta página é grátis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. Tudo aqui é grátis, sem cadastro e sem anúncios.\"}}, {\"@type\": \"Question\", \"name\": \"Funciona também no celular?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. A página abre no navegador, tanto em celulares quanto em computadores, e não há nada para instalar.\"}}]}</script>",
+ "foot": "<script src=\"/assets/machshev-ichud-pdf-pt.js\" defer></script>",
+ "og_title": "Juntar arquivos PDF em um só, grátis",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Computador e celular",
+   "/kelim/machshev/pt/"
+  ],
+  [
+   "Juntar arquivos PDF",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Juntar arquivos PDF</h1>
+  <p class="sub">Vários arquivos PDF, e também imagens, em um PDF organizado. Escolha, organize e baixe, sem enviar para nenhum site.</p>
+</header>
+<p class="pdf-ed-link" style="text-align:center;font-weight:700;margin:10px 0">Precisa escrever no arquivo ou assiná-lo? <a href="/kelim/machshev/chatima/pt/">Editor de PDF em hebraico – grátis e ilimitado</a></p>
+<div class="tool">
+  <p class="ip-safe">🔒 Seus arquivos não são enviados para lugar nenhum: a junção acontece dentro do seu celular ou computador.</p>
+  <label class="ip-drop" id="ip-drop" for="ip-file"><b>📄 Escolher arquivos PDF</b>Você pode selecionar vários de uma vez, inclusive imagens JPG ou PNG. No computador, você pode arrastá-los para cá.<input id="ip-file" type="file" accept="application/pdf,.pdf,image/jpeg,image/png" multiple hidden></label>
+  <p class="ip-count" id="ip-count" aria-live="polite"></p>
+  <ul class="ip-list" id="ip-list"></ul>
+  <div class="field"><label for="ip-name">Nome do arquivo juntado</label><input id="ip-name" type="text" placeholder="Documentos para o formulário" maxlength="80"></div>
+  <div class="actions"><button class="btn btn-gold" type="button" id="ip-go" disabled>Juntar em um arquivo</button></div>
+  <div class="ip-box" id="ip-box" hidden aria-live="polite">
+    <div class="ip-big" id="ip-size"></div>
+    <p id="ip-msg"></p>
+    <div class="share-row"><a class="btn btn-gold" id="ip-dl" href="#" hidden>⬇️ Baixar o arquivo</a> <button type="button" class="btn btn-line" id="ip-share" hidden>Compartilhar</button></div>
+  </div>
+</div>
+<p class="sub" style="text-align:center">Precisa do contrário – separar páginas? <a href="/kelim/machshev/pitzul-pdf/pt/">Dividir PDF</a></p>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Como juntar arquivos PDF em um só</h2>
+  <p>Muitos formulários online pedem "um arquivo": Bituach Leumi, sua caixa de saúde, o banco, um pedido de bolsa ou a entrega de um trabalho. Quando você tem vários arquivos PDF separados – um formulário, um certificado e um contracheque –, esta ferramenta os une em um só PDF, na ordem que você escolher. Selecione os arquivos, mova cada um para cima ou para baixo com as setas, dê um nome ao arquivo e clique em "Juntar". Após alguns segundos, o arquivo unido está pronto para baixar, e no celular você pode compartilhá-lo direto pelo WhatsApp ou por e-mail.</p>
+  <h3>Sem enviar seus arquivos para nenhum site</h3>
+  <p>A maioria dos sites de junção de PDF envia seus arquivos para o servidor deles, processa ali e, às vezes, limita o número de arquivos ou coloca uma marca d'água. Aqui a junção acontece dentro do próprio navegador: os arquivos não saem do seu dispositivo, então você pode juntar com segurança documentos médicos, contracheques e documentos com seu número de identidade. O site não tem limite de quantidade de arquivos, nem marca d'água, nem cadastro.</p>
+  <h3>Imagens também, na ordem que você definir</h3>
+  <p>Você também pode adicionar à lista uma foto em JPG ou PNG, como a foto de uma carteira de identidade ou de um recibo, e ela entrará como uma página A4 própria, onde você a posicionou. Todas as páginas de cada arquivo PDF entram como estão, na mesma qualidade. Só fotos, sem PDF? Há uma ferramenta específica: <a class="gold" href="/kelim/machshev/tzilumim/pt/">Converter imagem em PDF</a>.</p>
+  <h3>O arquivo ficou grande demais?</h3>
+  <p>Quando você junta várias digitalizações, o arquivo pode ultrapassar o limite do formulário (geralmente 2 ou 5 MB). Nesse caso, passe-o por <a class="gold" href="/kelim/machshev/pdf/pt/">Compressão de PDF</a>, que reduz o tamanho sem enviar para nenhum site. E precisa assinar ou preencher também um formulário? <a class="gold" href="/kelim/machshev/chatima/pt/">Edição e assinatura de PDF</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Perguntas e respostas</h2>
+  <details><summary>Como juntar vários arquivos PDF em um só?</summary><p>Escolha os arquivos (você pode selecionar vários de uma vez), organize-os com as setas para cima e para baixo e clique em "Juntar em um arquivo". Após alguns segundos, aparece um botão para baixar o arquivo unido, e no celular há também um botão de compartilhar.</p></details>
+  <details><summary>Meus arquivos são enviados para a internet?</summary><p>Não. A junção acontece dentro do navegador, no seu celular ou computador. Os arquivos não são enviados para nenhum servidor, então você pode juntar também documentos médicos, contracheques e documentos pessoais.</p></details>
+  <details><summary>Posso juntar PDFs com imagens?</summary><p>Sim. Uma imagem JPG ou PNG entra como uma página A4 própria, onde você a posicionou na lista. Assim você pode combinar um formulário em PDF com a foto de uma carteira de identidade ou de um recibo.</p></details>
+  <details><summary>Há limite de quantidade de arquivos ou de tamanho?</summary><p>O site não tem limite. O único limite é a memória do seu dispositivo: dezenas de arquivos comuns passam sem problema. Se o arquivo unido for grande demais para enviar, você pode reduzi-lo com <a class="gold" href="/kelim/machshev/pdf/pt/">Compressão de PDF</a>.</p></details>
+  <details><summary>O que faço com um arquivo PDF protegido por senha?</summary><p>Arquivos que precisam de senha para abrir nem sempre podem ser lidos. A ferramenta vai pulá-los e informar qual arquivo foi ignorado. Então você pode abri-lo, salvar uma cópia sem senha e tentar de novo.</p></details>
+  <details><summary>Esta página é grátis?</summary><p>Sim. Tudo aqui é grátis, sem cadastro e sem anúncios.</p></details>
+  <details><summary>Funciona também no celular?</summary><p>Sim. A página abre no navegador, tanto em celulares quanto em computadores, e não há nada para instalar.</p></details>
+</section>
+<!--/seo-txt-->

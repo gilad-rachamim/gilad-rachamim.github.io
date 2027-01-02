@@ -1,0 +1,14 @@
+{
+ "page": "/kelim/cheshbon/mandat/fr/",
+ "inherit": false,
+ "steps": [
+  {
+   "click": "[data-g46-demo]"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "matches": "Parti A|Liste A"
+ },
+ "timeout": 30
+}

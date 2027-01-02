@@ -1,0 +1,14 @@
+{
+ "page": "/kodesh/melicha-kaved/",
+ "steps": [
+  {
+   "fill": "input[data-pk=q]",
+   "value": "כבד בתנור"
+  }
+ ],
+ "expect": {
+  "selector": "[data-pk=res]",
+  "contains": "הרב"
+ },
+ "timeout": 30
+}

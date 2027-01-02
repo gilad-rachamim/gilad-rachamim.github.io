@@ -1,0 +1,81 @@
+<!--meta {
+ "site": "kesef",
+ "nav": "tchumim",
+ "lang": "es",
+ "crumb_root": "Herramientas gratis",
+ "tool": "kesef_hatzmada_es",
+ "title": "Calculadora de indexación al IPC de Israel: calcule",
+ "description": "Calculadora de indexación al IPC de Israel (madad): elija el monto y dos meses y vea cuánto vale hoy, al instante. Calcule gratis y sin registro.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/nosim.css\"><link rel=\"stylesheet\" href=\"/assets/kesef-hatzmada.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿Cómo se calcula la indexación al índice de precios al consumidor?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Se divide el índice final entre el índice base y se multiplica por el monto. Si el índice subió de 104.1 a 105.2, el monto crece un 1.06%, y 100,000 ₪ pasan a ser 101,057 ₪.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cuál es la diferencia entre el índice conocido y el índice correspondiente?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"El índice correspondiente es el del mes al que pertenece y por lo general se publica el día 15 del mes siguiente. El índice conocido es el último ya publicado el día del cálculo. El contrato indica cuál de los dos se aplica.\"}}, {\"@type\": \"Question\", \"name\": \"¿Qué índice elegir para indexar el alquiler?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"El que figura en el contrato. Por lo general, el índice base es el del mes de la firma o el del mes anterior, y el índice final es el del mes en que se actualiza el alquiler.\"}}, {\"@type\": \"Question\", \"name\": \"¿Qué pasa si el índice bajó?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Si el contrato dice que el monto no baja por debajo del capital, el monto queda como estaba. Si no lo dice, el monto baja en el mismo porcentaje. En la calculadora marque \\\"Sin bajada\\\" para ver las dos posibilidades.\"}}, {\"@type\": \"Question\", \"name\": \"¿Qué índice usa la calculadora?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"El índice de precios al consumidor general de la Oficina Central de Estadística, con base promedio 2024=100. El índice de octubre de 2026 es 105.2. Los índices de meses anteriores a 2025 se trasladaron a la base 2024 y puede haber una diferencia de hasta 0.5%.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cuándo se publica el nuevo índice?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Por lo general el día 15 del mes, sobre el mes anterior. Si el día de publicación cae en Shabat o en una festividad, la publicación se adelanta. La calculadora se actualiza después de la publicación y, mientras tanto, muestra el último índice que tiene.\"}}, {\"@type\": \"Question\", \"name\": \"¿La calculadora es gratis y se guardan mis montos?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Gratis, sin límites, sin registro y sin anuncios. El cálculo se hace en su navegador y el monto no se envía a ningún servidor. Se guarda solo en su dispositivo, para que no tenga que volver a escribirlo.\"}}]}</script>",
+ "foot": "<script src=\"/assets/kesef-hatzmada-data.js\" defer></script><script src=\"/assets/kesef-hatzmada.js\" defer></script>",
+ "og_title": "Calculadora de indexación al IPC de Israel: calcule",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Calculadora financiera: calcule al instante",
+   "/kesef/es/"
+  ],
+  [
+   "Calculadora de indexación al IPC",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Calculadora de indexación al índice de precios al consumidor</h1>
+  <p class="sub">Escriba un monto, elija el mes base y el mes final, y vea cuánto vale después de la indexación. Último índice en el sitio: octubre 2026.</p>
+</header>
+
+<div class="tool" id="hz-tool">
+  <div class="field"><label for="hz-amount">Monto que desea indexar (₪): alquiler, préstamo, pensión alimenticia o capital</label><input id="hz-amount" type="text" inputmode="decimal" autocomplete="off" value="100000" dir="ltr"></div>
+  <div class="ns-chips" id="hz-quick" role="group" aria-label="Montos de ejemplo"><button type="button" data-v="3000">3,000</button><button type="button" data-v="5000">5,000</button><button type="button" data-v="100000">100,000</button><button type="button" data-v="1000000">1,000,000</button></div>
+  <div class="ns-grid2">
+    <div class="field"><label for="hz-fy">Índice base: año</label><select id="hz-fy"></select></div>
+    <div class="field"><label for="hz-fm">Índice base: índice correspondiente al mes</label><select id="hz-fm"></select></div>
+    <div class="field"><label for="hz-ty">Índice final: año</label><select id="hz-ty"></select></div>
+    <div class="field"><label for="hz-tm">Índice final: índice correspondiente al mes</label><select id="hz-tm"></select></div>
+  </div>
+  <label class="hz-check"><input id="hz-floor" type="checkbox"> Sin bajada: si el índice bajó, el monto no baja por debajo del capital</label>
+  <p id="hz-err" class="ma-note" role="alert"></p>
+  <div id="hz-out" hidden>
+    <div class="ns-res" aria-live="polite"><span>Monto después de la indexación:</span><br><b class="ns-big" id="hz-res"></b><br><span id="hz-sub"></span></div>
+    <div class="hz-kpi"><div><span>Índice base</span><b id="hz-s"></b></div><div><span>Índice final</span><b id="hz-e"></b></div><div><span>Variación del índice</span><b id="hz-r"></b></div></div>
+    <p class="hz-note" id="hz-note"></p>
+    <p class="hz-actions"><button type="button" class="btn btn-line btn-sm" id="hz-copy">Copiar el resultado</button> <span id="hz-copied" role="status"></span></p>
+  </div>
+  <p class="disclaimer">Solo una estimación, según el índice de precios al consumidor general de la Oficina Central de Estadística de Israel. Lo que rige en su contrato lo determina el contrato. Esto no es asesoría legal.</p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Calculadora de indexación al índice de precios al consumidor:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar la herramienta a un amigo</a></div>
+  <nav class="gr-links" aria-label="Herramientas relacionadas"><a href="/kesef/ribit-dribit/es/">📈 Interés compuesto</a> · <a href="/kesef/achuzim/es/">Porcentajes</a> · <a href="/kesef/maam/es/">Calculadora de IVA</a> · <a href="/kesef/halvaa/es/">Pago de préstamo</a> · <a href="/kesef/mas-rechisha/es/">Impuesto de compra</a> · <a href="/kesef/es/">Todas las herramientas de dinero</a></nav>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+<h2 id="seo-h">Calculadora de indexación al índice de precios al consumidor: cómo se calcula</h2>
+  <p>La indexación al índice es una forma de conservar el valor del dinero con el tiempo. El alquiler, un préstamo entre particulares, la pensión alimenticia o un monto que figura en un contrato se indexan para que suban exactamente como los precios de la economía. La calculadora de arriba toma el monto, el índice base y el índice final, y muestra cuánto vale el monto hoy.</p>
+  <p>La fórmula es sencilla: monto × (índice final ÷ índice base). Si el índice subió de 104.1 a 105.2, subió un 1.06%, y 100,000 ₪ pasan a ser 101,057 ₪. Los datos son del índice general, con base promedio 2024=100, e incluyen todos los meses desde enero de 1999 hasta octubre de 2026.</p>
+  <h2>Índice conocido e índice correspondiente: la diferencia que confunde a todos</h2>
+  <p>La Oficina Central de Estadística publica el índice de cada mes, por lo general, el día 15 del mes siguiente. Por eso hay dos maneras de referirse a él. <b>El índice correspondiente (madad be-guin)</b> es el índice del mes al que pertenece; por ejemplo, el índice correspondiente a octubre, que se publica a mediados de noviembre. <b>El índice conocido (madad yadúa)</b> es el último índice ya publicado el día en que se hace el cálculo, de modo que a mediados de noviembre, antes de la publicación, el índice conocido es el de septiembre.</p>
+  <p>En las opciones de arriba dice "índice correspondiente al mes". Para calcular según el índice conocido, elija el mes anterior al día del cálculo. Lo que se aplica en su caso está escrito en el contrato o el acuerdo, y si no está escrito, conviene aclararlo antes de calcular.</p>
+  <h3>Ejemplos de indexación según el período</h3>
+  <table class="ns-tbl"><thead><tr><th scope="col">Monto</th><th scope="col">Desde el mes</th><th scope="col">Hasta</th><th scope="col">Variación del índice</th><th scope="col">Monto indexado</th></tr></thead><tbody><tr><td>5,000 ₪</td><td>Enero 2021</td><td>Octubre 2026</td><td>20.01%</td><td>6,001 ₪</td></tr><tr><td>3,000 ₪</td><td>Enero 2022</td><td>Octubre 2026</td><td>16.39%</td><td>3,492 ₪</td></tr><tr><td>250,000 ₪</td><td>Enero 2023</td><td>Octubre 2026</td><td>10.45%</td><td>276,113 ₪</td></tr><tr><td>1,000,000 ₪</td><td>Enero 2016</td><td>Octubre 2026</td><td>21.58%</td><td>1,215,791 ₪</td></tr></tbody></table>
+  <h2>Indexar el alquiler al índice</h2>
+  <p>Muchos contratos de alquiler establecen que el alquiler se indexará al índice de precios al consumidor una vez al año. Para recalcularlo, elija como índice base el que fija el contrato (por lo general, el del mes de la firma) y como índice final el que el contrato indica para el mes de actualización. Si el alquiler era de 5,000 ₪ y pasó un año en el que el índice subió un 2.6%, el nuevo alquiler es de 5,130 ₪. El cálculo de interés y capital de un préstamo está en la <a href="/kesef/ribit-dribit/es/">calculadora de interés compuesto</a>.</p>
+  <h3>Qué pasa cuando el índice baja</h3>
+  <p>A veces el índice baja de un mes a otro: en 2026 el índice de octubre fue un 0.1% menor que el de septiembre. Muchos contratos establecen que el monto no baja por debajo del capital, es decir, la indexación es solo hacia arriba. Marque la casilla "Sin bajada" y la calculadora mostrará el capital cuando el índice haya bajado. Sin la marca, el monto baja junto con el índice.</p>
+  <h2>Indexación al índice en préstamos, pensiones alimenticias y prestaciones</h2>
+  <p>También un préstamo firmado entre familiares, un sueldo fijado en un acuerdo, una pensión alimenticia por sentencia y el capital a veces se indexan al índice. En todos los casos el cálculo es idéntico, y la pregunta principal es qué índice y qué mes se fijaron. El porcentaje de indexación aparece en la calculadora, así que puede compararlo con la cuenta que usted recibió.</p>
+  <h2>Fuentes de los datos</h2>
+  <p>Los datos del índice provienen del sitio de la Oficina Central de Estadística (índice de precios al consumidor, general, base promedio 2024=100), y el último índice del sitio es el de octubre de 2026. Los valores de los meses anteriores a 2025 se trasladaron a la base 2024 con los coeficientes de enlace oficiales, por lo que puede haber pequeñas diferencias de hasta 0.5% frente a las tablas publicadas con la base anterior. Para un cálculo legal exacto, use el índice del contrato y la tabla oficial de la <a href="https://www.cbs.gov.il/he/Pages/%D7%9E%D7%93%D7%93-%D7%94%D7%9E%D7%97%D7%99%D7%A8%D7%99%D7%9D-%D7%9C%D7%A6%D7%A8%D7%9B%D7%9F.aspx" rel="noopener" target="_blank">Oficina Central de Estadística</a>.</p>
+  <p>La calculadora es gratis, sin límites, sin registro y sin anuncios, y el cálculo se hace en su navegador. Forma parte del proyecto de herramientas de Gilad Rachamim, un proyecto de jésed sin fines de lucro. Hay más herramientas sobre dinero en la página <a href="/kesef/es/">Mi dinero</a>, y también puede consultar <a href="/kesef/achuzim/es/">porcentajes</a>, <a href="/kesef/maam/es/">IVA</a> y <a href="/kesef/halvaa/es/">pago de préstamo</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Preguntas y respuestas</h2>
+  <details><summary>¿Cómo se calcula la indexación al índice de precios al consumidor?</summary><p>Se divide el índice final entre el índice base y se multiplica por el monto. Si el índice subió de 104.1 a 105.2, el monto crece un 1.06%, y 100,000 ₪ pasan a ser 101,057 ₪.</p></details>
+  <details><summary>¿Cuál es la diferencia entre el índice conocido y el índice correspondiente?</summary><p>El índice correspondiente es el del mes al que pertenece y por lo general se publica el día 15 del mes siguiente. El índice conocido es el último ya publicado el día del cálculo. El contrato indica cuál de los dos se aplica.</p></details>
+  <details><summary>¿Qué índice elegir para indexar el alquiler?</summary><p>El que figura en el contrato. Por lo general, el índice base es el del mes de la firma o el del mes anterior, y el índice final es el del mes en que se actualiza el alquiler.</p></details>
+  <details><summary>¿Qué pasa si el índice bajó?</summary><p>Si el contrato dice que el monto no baja por debajo del capital, el monto queda como estaba. Si no lo dice, el monto baja en el mismo porcentaje. En la calculadora marque "Sin bajada" para ver las dos posibilidades.</p></details>
+  <details><summary>¿Qué índice usa la calculadora?</summary><p>El índice de precios al consumidor general de la Oficina Central de Estadística, con base promedio 2024=100. El índice de octubre de 2026 es 105.2. Los índices de meses anteriores a 2025 se trasladaron a la base 2024 y puede haber una diferencia de hasta 0.5%.</p></details>
+  <details><summary>¿Cuándo se publica el nuevo índice?</summary><p>Por lo general el día 15 del mes, sobre el mes anterior. Si el día de publicación cae en Shabat o en una festividad, la publicación se adelanta. La calculadora se actualiza después de la publicación y, mientras tanto, muestra el último índice que tiene.</p></details>
+  <details><summary>¿La calculadora es gratis y se guardan mis montos?</summary><p>Gratis, sin límites, sin registro y sin anuncios. El cálculo se hace en su navegador y el monto no se envía a ningún servidor. Se guarda solo en su dispositivo, para que no tenga que volver a escribirlo.</p></details>
+</section>
+<!--/seo-txt-->

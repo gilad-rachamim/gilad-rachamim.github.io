@@ -1,0 +1,34 @@
+{
+ "page": "/kelim/machshev/kitzur-kishurim/whatsapp/pt/",
+ "steps": [
+  {
+   "click": "#kz-tabs button[data-mode=\"wa\"]"
+  },
+  {
+   "fill": "#kz-wa-phone",
+   "value": "050-123-4567"
+  },
+  {
+   "fill": "#kz-wa-msg",
+   "value": "Hola"
+  },
+  {
+   "click": "#kz-wa-go"
+  }
+ ],
+ "expect": {
+  "selector": "#kz-out .kz-dest",
+  "contains": "wa.me"
+ },
+ "mock": [
+  {
+   "url": "*s.hakelim.com/*",
+   "json": {
+    "code": "wa-hola",
+    "short": "https://s.hakelim.com/wa-hola",
+    "key": "k"
+   }
+  }
+ ],
+ "inherit": false
+}

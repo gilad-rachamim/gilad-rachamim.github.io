@@ -1,0 +1,13 @@
+{
+ "page": "/kodesh/giur/ru/musagim/",
+ "steps": [
+  {
+   "fill": "#ms-q",
+   "value": "шаббат"
+  }
+ ],
+ "expect": {
+  "selector": "#ms-c",
+  "matches": "^Найдено терминов: 5$"
+ }
+}

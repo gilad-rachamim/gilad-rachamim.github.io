@@ -1,0 +1,118 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "es",
+ "crumb_root": "Herramientas gratis",
+ "tool": "herayon_tizmun_tzirim_es",
+ "title": "Cronómetro de contracciones: pruébelo ahora",
+ "description": "Temporizador de contracciones de un toque: duración, intervalo y alerta. Pruébelo ahora. Gratis, sin registro. Resumen para su acompañante de parto.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/tizmun-tzirim.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿Qué es una buena aplicación para medir contracciones?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Una que se pueda iniciar con un solo toque, que muestre la duración y el intervalo sin cálculos, y que no moleste con anuncios ni registros en un momento de estrés. Esta página lo hace en su navegador, gratis, sin tener que descargar nada.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cómo se miden correctamente las contracciones?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Toque cuando empiece la contracción y otra vez cuando termine. La duración de la contracción es el tiempo entre los dos toques. El intervalo se mide desde el inicio de una contracción hasta el inicio de la siguiente, no desde el fin de una hasta el inicio de la otra.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cómo saber que las contracciones están comenzando?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Dolor o presión que llega en oleadas: comienza, aumenta y luego disminuye, y durante ese tiempo el vientre se endurece. Las contracciones del parto vuelven con un ritmo cada vez más frecuente, se alargan e intensifican, y no desaparecen al cambiar de posición ni al descansar. Ante cualquier duda, llame a la sala de partos.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cuándo se debe salir hacia el hospital?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No existe una regla única. Una regla conocida es la 5-1-1: una contracción cada cinco minutos, que dure cerca de un minuto, y que se mantenga así por cerca de una hora. Algunos hospitales recomiendan esperar a la regla 3-2-1 en un primer parto, y el NHS británico aconseja llamar cuando las contracciones están cada cinco minutos o menos. En un segundo parto o posterior, si vive lejos o si el embarazo es de alto riesgo, salga antes. Cuentan las indicaciones que recibió durante el control prenatal.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cuál es la diferencia entre las contracciones falsas y las del parto?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Las contracciones falsas, también llamadas contracciones de Braxton Hicks, son irregulares, no se intensifican con el tiempo y a veces ceden con el descanso, beber agua o cambiar de posición. Las contracciones del parto se vuelven regulares, más largas y más fuertes. Medir ayuda a ver el patrón, pero no diagnostica.\"}}, {\"@type\": \"Question\", \"name\": \"¿Qué pasa si cierro la página o se bloquea mi teléfono?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Las contracciones registradas se guardan en el navegador del dispositivo, y hasta una contracción en curso sigue midiéndose desde el momento en que comenzó. Abra la página y verá todo. En la navegación privada o después de borrar los datos del navegador, la lista se elimina.\"}}, {\"@type\": \"Question\", \"name\": \"¿Puedo enviar las mediciones a mi pareja o acompañante de parto?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. El botón de WhatsApp abre un mensaje ya preparado con el número de contracciones de la última hora, la duración y el intervalo promedio, y las últimas cinco contracciones. Usted elige a quién enviarlo. También puede copiarlo o imprimirlo antes de salir.\"}}, {\"@type\": \"Question\", \"name\": \"¿De verdad es gratis y sin registro?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Gratis, sin límites, sin registro y sin anuncios. Es un proyecto de chesed (bondad), sin fines de lucro. No hay versión de pago ni funciones bloqueadas, y sus contracciones no se envían a ningún servidor.\"}}]}</script>",
+ "foot": "<script src=\"/assets/tizmun-tzirim-es.js\" defer></script>",
+ "og_title": "Temporizador de contracciones – Gratis, pruébelo ahora",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Embarazo y parto",
+   "/kelim/herayon/es/"
+  ],
+  [
+   "Cronómetro de contracciones",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Temporizador de contracciones en línea: cronómetro de parto gratis</h1>
+  <p class="sub">Toque cuando comience una contracción y otra vez cuando termine, y vea la duración, el intervalo y cuándo llamar a la sala de partos. Sin instalar, sin registro y sin anuncios.</p>
+</header>
+
+<div class="tool" id="tz-app">
+  <p class="tz-med"><strong>No es consejo médico.</strong> El temporizador no diagnostica el parto. Ante cualquier duda, llame a la sala de partos; también puede llamar antes de llegar al umbral.</p>
+  <p id="tz-demo-note" class="tz-demo" hidden>Este es un ejemplo: una hora de contracciones cada cinco minutos aproximadamente. No se guarda.</p>
+  <button type="button" id="tz-go">Comenzó la contracción</button>
+  <p id="tz-clock" aria-hidden="true">0:00</p>
+  <p id="tz-status" role="status" aria-live="polite">Toque en el momento en que comience la contracción.</p>
+  <div class="tz-btns"><button type="button" class="btn btn-line btn-sm" id="tz-cancel" hidden>Cancelar esta contracción</button><button type="button" class="btn btn-line btn-sm" id="tz-example">Mostrar un ejemplo completo</button></div>
+  <p id="tz-alert" class="tz-alert" role="alert" hidden></p>
+  <ul class="tz-stats" aria-label="Resumen de la última hora">
+    <li><b id="tz-n">0</b>Contracciones por hora</li>
+    <li><b id="tz-avgd">–</b>Duración promedio</li>
+    <li><b id="tz-avgg">–</b>Intervalo promedio</li>
+  </ul>
+  <div class="tz-rule">
+    <label>Alertar cuando el intervalo sea de <select id="tz-gap"><option value="3">3 minutos</option><option value="4">4 minutos</option><option value="5">5 minutos</option><option value="7">7 minutos</option><option value="10">10 minutos</option></select></label>
+    <label>y la duración <select id="tz-dur"><option value="30">30 segundos</option><option value="45">45 segundos</option><option value="60">1 minuto</option></select></label>
+  </div>
+  <div class="tz-wrap" id="tz-table" hidden>
+    <table><caption>Sus contracciones, de la más reciente a la más antigua</caption><thead><tr><th scope="col">Inicio</th><th scope="col">Duración</th><th scope="col">Intervalo</th><th scope="col">Intensidad</th><th scope="col">Eliminar</th></tr></thead><tbody id="tz-rows"></tbody></table>
+  </div>
+  <div class="tz-btns" id="tz-tools" hidden>
+    <a class="btn btn-gold btn-sm" id="tz-wa" href="https://wa.me/" target="_blank" rel="noopener">Enviar por WhatsApp</a>
+    <button type="button" class="btn btn-line btn-sm" id="tz-copy">Copiar resumen</button>
+    <button type="button" class="btn btn-line btn-sm" id="tz-print">Imprimir</button>
+    <button type="button" class="btn btn-line btn-sm" id="tz-clear">Borrar todo</button>
+  </div>
+  <div class="tz-urgent">
+    <strong>No espere al temporizador</strong> y vaya directamente a la sala de partos o llame al <a href="tel:101">101</a> si se le rompe la fuente, tiene sangrado, nota menos movimientos del bebé, fiebre, dolor intenso que no cede entre contracciones, contracciones regulares antes de la semana 37 o cualquier sensación de que algo anda mal.
+  </div>
+  <noscript><p>Para usar el temporizador, active JavaScript en su navegador.</p></noscript>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt">
+<h2>Cómo medir las contracciones con el temporizador</h2>
+<ol>
+<li>En cuanto sienta que empieza la contracción, toque el botón grande "Comenzó la contracción".</li>
+<li>Cuando la ola pase, toque "Terminó la contracción".</li>
+<li>Repita con la siguiente contracción. La tabla calcula la duración y el intervalo por usted.</li>
+<li>Puede marcar la intensidad de cada contracción: leve, moderada o fuerte.</li>
+</ol>
+<p>No necesita recordar números ni hacer cuentas mentalmente. Su acompañante de parto puede sostener el teléfono y tocar mientras usted se concentra en respirar. ¿Tocó por error? Un segundo toque dentro de tres segundos no se registra, y puede borrar cualquier fila de la tabla.</p>
+
+<h2>Duración e intervalo de las contracciones: cuál es la diferencia</h2>
+<p><strong>Duración</strong> es cuánto dura la contracción en sí, desde su inicio hasta que cede. <strong>Intervalo</strong>, también llamado frecuencia, es el tiempo desde el inicio de una contracción hasta el inicio de la siguiente. Un error común es medir solo la pausa, lo que hace que las contracciones parezcan más espaciadas de lo que son.</p>
+<table class="tz-t"><caption>Ejemplo de medición</caption><thead><tr><th scope="col">Inicio</th><th scope="col">Fin</th><th scope="col">Duración</th><th scope="col">Intervalo</th></tr></thead><tbody>
+<tr><td>02:00:00</td><td>02:00:55</td><td>55 segundos</td><td>–</td></tr>
+<tr><td>02:05:10</td><td>02:06:10</td><td>1 minuto</td><td>5 minutos y 10 segundos</td></tr>
+<tr><td>02:09:50</td><td>02:10:55</td><td>1 minuto y 5 segundos</td><td>4 minutos y 40 segundos</td></tr>
+</tbody></table>
+<p>Los promedios en la parte superior de la página se calculan con las contracciones que comenzaron en los últimos 60 minutos, para que las de la mañana no confundan lo que está pasando ahora.</p>
+
+<h2>La regla 5-1-1: cuándo aparece la alerta</h2>
+<p>Una regla conocida es 5-1-1: una contracción cada <strong>5</strong> minutos, que dure alrededor de <strong>1 minuto</strong>, y que se mantenga así durante <strong>casi una hora</strong>. El valor predeterminado del temporizador es exactamente ese. Cuando el intervalo y la duración alcanzan el umbral, aparece un mensaje tranquilo, y cuando el ritmo se mantiene casi una hora, aparece un mensaje en rojo que le indica llamar a la sala de partos.</p>
+<p>La regla no es universal y no les sirve a todas. <a class="gold" href="https://www.scripps.org/sparkle-assets/documents/labor-and-when-to-go-to-the-hospital.pdf" rel="noopener" target="_blank">La guía de la red de hospitales Scripps</a> (en inglés) para un primer parto es contracciones cada 3 minutos, de un minuto de duración, durante unas dos horas; y después de un parto previo, cada 4 o 5 minutos durante una hora. <a class="gold" href="https://www.nhs.uk/pregnancy/labour-and-birth/signs-of-labour/signs-that-labour-has-begun/" rel="noopener" target="_blank">El Servicio Nacional de Salud británico (NHS)</a> (en inglés) recomienda llamar a su partera cuando las contracciones sean regulares, cada 5 minutos o menos. Si le indicaron que salga cuando estén a 7 o 10 minutos de distancia, elíjalo en el menú y la alerta se ajustará. Las instrucciones de su médico o partera tienen prioridad sobre cualquier número escrito aquí.</p>
+<p>Hay dos alertas que no dependen del umbral: una contracción que dura dos minutos o más, y contracciones cada dos minutos o menos. En ambos casos, no espere. Según el NHS, busque atención urgente cuando una contracción dure más de dos minutos o haya 6 o más contracciones en diez minutos, y la alerta aquí aparece un poco antes.</p>
+
+<h2>Las etapas del parto en resumen</h2>
+<h3>Fase temprana</h3>
+<p>Contracciones relativamente cortas, separadas entre sí, a veces irregulares. Puede durar muchas horas, sobre todo en un primer parto. Es momento de descansar, comer poco, beber y bañarse; no hace falta medir cada momento. De vez en cuando, mida algunas contracciones para ver si algo ha cambiado.</p>
+<h3>Fase activa</h3>
+<p>Las contracciones están cerca una de otra, son largas y fuertes, y es difícil hablar durante una. Aquí la medición continua le ayuda a decidir, y suele ser momento de ponerse en camino o ya estar en la sala de partos.</p>
+<h3>Contracciones falsas</h3>
+<p>Aparecen en los últimos meses, son irregulares y no se intensifican. Si el descanso, el agua o un cambio de posición las alivian, probablemente sean estas. Si está antes de la semana 37 y las contracciones siguen con un ritmo constante, llame de inmediato.</p>
+
+<h2>Qué preparar antes del parto</h2>
+<p>Abra la página una vez con antelación y añádala a la pantalla de inicio de su celular, para que se abra con un toque incluso en medio de la noche. Cargue el teléfono, guarde el número de la sala de partos en sus contactos y tenga a mano su documento de identidad, su tarjeta de control prenatal y los resultados de sus análisis. Al llegar, muestre al personal la tabla o la impresión: responde de inmediato a la pregunta "¿Cada cuánto y cuánto duran?"</p>
+
+<h2>En lugar de una aplicación de temporizador de contracciones</h2>
+<p>Las aplicaciones de temporizador de contracciones requieren instalación, y algunas tienen anuncios o funciones de pago. Aquí el temporizador, el historial, la alerta, el envío y la impresión están abiertos a todos. La pantalla permanece encendida mientras mide en los navegadores que lo permiten. Lo que no encontrará aquí: sonido cuando la página está cerrada, una versión para reloj inteligente o sincronización automática entre dos teléfonos. Para compartir con su acompañante de parto, envíe un mensaje de resumen.</p>
+
+<h2>Privacidad</h2>
+<p>No hay cuenta ni servidor para las contracciones. La lista se guarda solo en el navegador de su dispositivo, y "Borrar todo" la elimina. Las estadísticas de visitas del sitio cuentan el uso de la herramienta, sin las horas, duraciones ni intensidades.</p>
+
+<h2>Más herramientas para el embarazo y el parto</h2>
+<ul><li><a class="gold" href="/kelim/herayon/shavua-37/es/">Semana 37 de embarazo</a></li><li><a class="gold" href="/kelim/herayon/shavua-40/es/">Semana 40 de embarazo</a></li><li><a class="gold" href="/kelim/herayon/tziud-latinok/es/">Lista de equipo para bebés</a></li><li><a class="gold" href="/kelim/herayon/machzor/es/">Calculadora de período</a></li><li><a class="gold" href="/kelim/herayon/biyutz/es/">Calculadora de ovulación</a></li><li><a class="gold" href="/bait/matana/la-yoledet/es/">Regalo para una madre primeriza</a></li><li><a class="gold" href="/kelim/herayon/es/">Todas las herramientas del embarazo</a></li></ul>
+<p>La información aquí es general y no constituye consejo médico; el temporizador no diagnostica el parto. Ante cualquier pregunta, comuníquese con la sala de partos, su médico o su partera.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Preguntas y respuestas sobre la medición de contracciones</h2>
+  <details><summary>¿Qué es una buena aplicación para medir contracciones?</summary><p>Una que se pueda iniciar con un solo toque, que muestre la duración y el intervalo sin cálculos, y que no moleste con anuncios ni registros en un momento de estrés. Esta página lo hace en su navegador, gratis, sin tener que descargar nada.</p></details>
+  <details><summary>¿Cómo se miden correctamente las contracciones?</summary><p>Toque cuando empiece la contracción y otra vez cuando termine. La duración de la contracción es el tiempo entre los dos toques. El intervalo se mide desde el inicio de una contracción hasta el inicio de la siguiente, no desde el fin de una hasta el inicio de la otra.</p></details>
+  <details><summary>¿Cómo saber que las contracciones están comenzando?</summary><p>Dolor o presión que llega en oleadas: comienza, aumenta y luego disminuye, y durante ese tiempo el vientre se endurece. Las contracciones del parto vuelven con un ritmo cada vez más frecuente, se alargan e intensifican, y no desaparecen al cambiar de posición ni al descansar. Ante cualquier duda, llame a la sala de partos.</p></details>
+  <details><summary>¿Cuándo se debe salir hacia el hospital?</summary><p>No existe una regla única. Una regla conocida es la 5-1-1: una contracción cada cinco minutos, que dure cerca de un minuto, y que se mantenga así por cerca de una hora. Algunos hospitales recomiendan esperar a la regla 3-2-1 en un primer parto, y el NHS británico aconseja llamar cuando las contracciones están cada cinco minutos o menos. En un segundo parto o posterior, si vive lejos o si el embarazo es de alto riesgo, salga antes. Cuentan las indicaciones que recibió durante el control prenatal.</p></details>
+  <details><summary>¿Cuál es la diferencia entre las contracciones falsas y las del parto?</summary><p>Las contracciones falsas, también llamadas contracciones de Braxton Hicks, son irregulares, no se intensifican con el tiempo y a veces ceden con el descanso, beber agua o cambiar de posición. Las contracciones del parto se vuelven regulares, más largas y más fuertes. Medir ayuda a ver el patrón, pero no diagnostica.</p></details>
+  <details><summary>¿Qué pasa si cierro la página o se bloquea mi teléfono?</summary><p>Las contracciones registradas se guardan en el navegador del dispositivo, y hasta una contracción en curso sigue midiéndose desde el momento en que comenzó. Abra la página y verá todo. En la navegación privada o después de borrar los datos del navegador, la lista se elimina.</p></details>
+  <details><summary>¿Puedo enviar las mediciones a mi pareja o acompañante de parto?</summary><p>Sí. El botón de WhatsApp abre un mensaje ya preparado con el número de contracciones de la última hora, la duración y el intervalo promedio, y las últimas cinco contracciones. Usted elige a quién enviarlo. También puede copiarlo o imprimirlo antes de salir.</p></details>
+  <details><summary>¿De verdad es gratis y sin registro?</summary><p>Sí. Gratis, sin límites, sin registro y sin anuncios. Es un proyecto de chesed (bondad), sin fines de lucro. No hay versión de pago ni funciones bloqueadas, y sus contracciones no se envían a ningún servidor.</p></details>
+</section>
+<!--/seo-txt-->

@@ -1,0 +1,37 @@
+{
+ "page": "/kelim/tochen/shiron/pt/",
+ "steps": [
+  {
+   "fill": "#sh-title",
+   "value": "Ana"
+  },
+  {
+   "fill": "#sh-sub",
+   "value": "5787"
+  },
+  {
+   "fill": "body > main:nth-child(7) > div:nth-child(2) > form:nth-child(1) > div:nth-child(4) > div:nth-child(1) > div:nth-child(1) > input:nth-child(2)",
+   "value": "Ana"
+  },
+  {
+   "fill": "body > main:nth-child(7) > div:nth-child(2) > form:nth-child(1) > div:nth-child(4) > div:nth-child(1) > textarea:nth-child(2)",
+   "value": "Ana 12 34\nBruno 56\nCarla 78"
+  },
+  {
+   "fill": "body > main:nth-child(7) > div:nth-child(2) > form:nth-child(1) > div:nth-child(4) > div:nth-child(2) > div:nth-child(1) > input:nth-child(2)",
+   "value": "Ana"
+  },
+  {
+   "fill": "body > main:nth-child(7) > div:nth-child(2) > form:nth-child(1) > div:nth-child(4) > div:nth-child(2) > textarea:nth-child(2)",
+   "value": "Ana 12 34\nBruno 56\nCarla 78"
+  },
+  {
+   "click": "body > main:nth-child(7) > div:nth-child(2) > form:nth-child(1) > div:nth-child(4) > div:nth-child(1) > div:nth-child(1) > button:nth-child(3)"
+  }
+ ],
+ "expect": {
+  "selector": "#sh-book",
+  "contains": "Carla 78"
+ },
+ "inherit": false
+}

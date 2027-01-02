@@ -1,0 +1,15 @@
+{
+ "page": "/kodesh/tefilot/hatzlacha/pt/",
+ "inherit": false,
+ "steps": [
+  {
+   "fill": "[data-g48-name]",
+   "value": "Ester"
+  }
+ ],
+ "expect": {
+  "selector": "[data-g48-sheet]",
+  "contains": "Ester"
+ },
+ "timeout": 60
+}

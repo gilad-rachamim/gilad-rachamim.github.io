@@ -1,0 +1,14 @@
+{
+ "page": "/kelim/katalog/pt/",
+ "steps": [
+  {
+   "fill": "#kt-q",
+   "value": "pdf"
+  }
+ ],
+ "expect": {
+  "selector": "#kt-st",
+  "matches": "[1-9]"
+ },
+ "inherit": false
+}

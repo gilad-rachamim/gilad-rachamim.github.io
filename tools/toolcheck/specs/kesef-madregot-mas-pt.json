@@ -1,0 +1,30 @@
+{
+ "allow_console": [
+  "INFO: Created TensorFlow Lite"
+ ],
+ "page": "/kesef/madregot-mas/pt/",
+ "steps": [
+  {
+   "fill": "#gal90-inc",
+   "value": "15002"
+  },
+  {
+   "select": "#gal90-per",
+   "value": "y"
+  },
+  {
+   "select": "#gal90-type",
+   "value": "passive"
+  },
+  {
+   "fill": "#gal90-pts",
+   "value": "4"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "Imposto de renda: 0 ₪ Por ano"
+ },
+ "inherit": false,
+ "timeout": 20
+}

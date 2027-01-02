@@ -1,0 +1,83 @@
+<!--meta {
+  "site": "kelim",
+  "nav": "tchumim",
+  "tool": "madadim",
+  "title": "טבלת מעקב לחץ דם, סוכר ומשקל בטלפון: יומן מדדים בחינם | הכלים של גילעד רחמים",
+  "description": "במקום טבלת מעקב לחץ דם על דף: יומן מדדים פשוט בטלפון. רושמים לחץ דם, סוכר, משקל, דופק או חום בשנייה, ושולחים לרופא את כל הרשימה בווטסאפ. נשמר רק בטלפון, בחינם, בלי הרשמה.",
+  "og_title": "יומן מדדים – לשלוח לרופא את כל המדידות",
+  "priority": "0.7",
+  "crumbs": [
+    [
+      "בריאות",
+      "/kelim/briut/"
+    ],
+    [
+      "יומן מדדים",
+      null
+    ]
+  ],
+  "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/mishpacha.css\"><style>.md-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:.5rem}.md-row .field{min-width:0}.md-list{list-style:none;display:grid;gap:.35rem;margin-top:.6rem}.md-list li{display:grid;grid-template-columns:auto 1fr auto;gap:.7rem;align-items:center;padding:.55rem .7rem;border:1px solid var(--line);border-radius:12px;color:var(--parchment)}.md-list .v{font-family:var(--serif);font-size:1.3rem;color:var(--cream);direction:ltr}.md-list small{display:block;color:var(--muted);font-size:.88rem}.md-list .x{background:none;border:0;color:var(--muted);font-size:1.3rem;cursor:pointer}.md-paper{margin-top:1.6rem}.md-paper h2{font-family:var(--serif);color:var(--cream);font-size:1.3rem}.md-paper p{color:var(--parchment)}.md-table{width:100%;border-collapse:collapse;table-layout:fixed;margin:.6rem 0 .8rem;font-size:.85rem;color:var(--parchment)}.md-table th,.md-table td{border:1px solid var(--muted);padding:.3rem .15rem;text-align:center;height:1.9rem;overflow-wrap:anywhere}#md-pr{display:none}@media print{body.md-printing{background:#fff!important}body.md-printing>*{display:none!important}body.md-printing>#md-pr{display:block!important;direction:rtl;color:#000;background:#fff}#md-pr h2{font-size:18pt;margin:0 0 3mm;color:#000}#md-pr p{font-size:11pt;margin:0 0 3mm;color:#000}#md-pr .md-table{color:#000;font-size:11pt;margin:0 0 3mm}#md-pr th,#md-pr td{border:1px solid #000;height:8.4mm;padding:0 1mm}}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"איך מנהלים יומן לחץ דם?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"רושמים כל מדידה עם התאריך והשעה, ומוסיפים הערה כשצריך. בכלי זה לוקח שנייה, ואת כל הרשימה שולחים לרופא.\"}}, {\"@type\": \"Question\", \"name\": \"הכלי אומר אם הלחץ תקין?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"לא. הוא רושם בלבד. מה תקין בשבילכם, שואלים את הרופא.\"}}, {\"@type\": \"Question\", \"name\": \"אפשר לרשום גם סוכר ומשקל?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"כן: לחץ דם, סוכר, משקל, דופק וחום.\"}}, {\"@type\": \"Question\", \"name\": \"הנתונים נשמרים אצלכם?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"לא. הם נשמרים רק בטלפון שלכם.\"}}, {\"@type\": \"Question\", \"name\": \"מתי ביום למדוד לחץ דם?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"באותה שעה בכל יום, לפי מה שהרופא ביקש. הרבה רופאים מבקשים מדידה בבוקר ובערב.\"}}, {\"@type\": \"Question\", \"name\": \"איך שולחים לרופא את כל המדידות?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"לוחצים \\\"לשלוח\\\" וכל הרשימה יוצאת בהודעה אחת בווטסאפ או באימייל, עם תאריך ושעה לכל מדידה.\"}}]}</script>",
+  "foot": "<script src=\"/assets/madadim.js\" defer></script>"
+} -->
+<header class="k-hero">
+  <h1>יומן מדדים: טבלת מעקב לחץ דם, סוכר ומשקל</h1>
+  <p class="sub">רושמים מדידה בשנייה, וכשהרופא שואל – שולחים לו את כל הרשימה. הכול נשמר רק בטלפון שלכם.</p>
+</header>
+<div class="tool">
+  <form class="k-form" id="md-form" novalidate>
+    <div class="tabs" id="md-type" role="tablist"></div>
+    <div class="md-row" id="md-vals"></div>
+    <div class="field"><label for="md-when">מתי?</label><input id="md-when" type="datetime-local"></div>
+    <div class="field"><label for="md-note">הערה <span class="opt">(לא חובה)</span></label><input id="md-note" type="text" maxlength="60" placeholder="בצום / אחרי הליכה / לפני הכדור"></div>
+    <button class="btn btn-gold btn-block" type="submit">לרשום</button>
+    <p class="note" id="md-msg" aria-live="polite"></p>
+  </form>
+  <h2 style="font-family:var(--serif);color:var(--cream);font-size:1.3rem;margin-top:1.4rem" id="md-h">המדידות</h2>
+  <ul class="md-list" id="md-list"></ul>
+  <div class="share-row">
+    <a class="btn btn-gold btn-sm" href="#" id="md-wa" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> לשלוח לרופא</a>
+    <button class="btn btn-line btn-sm" type="button" id="md-copy">להעתיק</button>
+  </div>
+  <p class="disclaimer">הכלי רושם בלבד, ולא מפרש את המספרים. מה תקין בשבילכם – שואלים את הרופא. במצב חירום: מד״א <span dir="ltr">101</span>.</p>
+  <section class="md-paper" id="md-paper" aria-labelledby="md-paper-h">
+    <h2 id="md-paper-h">טבלת מעקב לחץ דם להדפסה</h2>
+    <p>מעדיפים לרשום על דף? מדפיסים טבלה ריקה בעמוד אחד, או שומרים אותה כ־PDF.</p>
+    <table class="md-table" id="md-table">
+      <thead><tr><th scope="col">תאריך</th><th scope="col">שעה</th><th scope="col">עליון</th><th scope="col">תחתון</th><th scope="col">דופק</th><th scope="col">הערה</th></tr></thead>
+      <tbody><tr><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td></tr></tbody>
+    </table>
+    <button class="btn btn-gold btn-block" type="button" id="md-print">להדפיס טבלה ריקה</button>
+  </section>
+  <p class="k-next no-print">🩺 יש תור לרופא? <a class="gold" href="/kelim/briut/rofe/">דף הכנה לביקור</a> · 💊 <a class="gold" href="/kelim/briut/trufot/">רשימת התרופות</a></p>
+  <p class="k-next no-print">🗂 כמה רופאים ומסמכים? <a class="gold" href="/kelim/briut/tik-refui/">תיק רפואי אישי</a> · <a class="gold" href="/kelim/briut/sikum-meida-refui/">איך מוציאים סיכום מידע רפואי</a></p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="יומן מדדים בטלפון: לחץ דם, סוכר, משקל. שולחים לרופא את כל הרשימה. בחינם:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> לשלוח את הכלי לחבר</a></div>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">יומן לחץ דם וסוכר, בלי אפליקציה</h2>
+  <p>הרופא ביקש למדוד לחץ דם כל בוקר במשך שבועיים, או לעקוב אחרי הסוכר? במקום טבלת מעקב לחץ דם על דף, פתקים ותמונות של המכשיר, רושמים כאן כל מדידה בשנייה: לחץ דם, סוכר, משקל, דופק או חום, עם התאריך והשעה.</p>
+  <h3>שולחים לרופא את כל הרשימה</h3>
+  <p>כשהרופא שואל "איך היה השבוע?", שולחים לו בווטסאפ את כל המדידות בבת אחת, או מעתיקים לאימייל. אפשר להוסיף הערה לכל מדידה, למשל "אחרי ארוחה" או "לפני תרופה".</p>
+  <h3>רושם, לא מפרש</h3>
+  <p>הכלי רק רושם, ולא אומר אם המספר תקין. מה תקין בשבילכם, שואלים את הרופא. במצב חירום מתקשרים למד"א 101. הכול נשמר רק בטלפון שלכם. לפני תור: <a class="gold" href="/kelim/briut/rofe/">דף הכנה לביקור אצל רופא</a> ו<a class="gold" href="/kelim/briut/trufot/">רשימת התרופות שלי</a>.</p>
+  <h2>טבלת מעקב לחץ דם: מה רושמים</h2>
+  <p>בכל מדידה רושמים את מה שהמכשיר מראה, עם התאריך והשעה. הערה קצרה עוזרת לרופא להבין את התמונה: אחרי מנוחה, אחרי ארוחה, לפני תרופה או אחרי מאמץ. כמה פעמים למדוד ובאילו שעות, קובע הרופא או האחות. כאן רק רושמים, כך ששום מדידה לא הולכת לאיבוד. אותו דבר לסוכר, למשקל, לדופק ולחום: בוחרים את סוג המדד ורושמים.</p>
+  <h3>טלפון או דף על המקרר</h3>
+  <p>טבלה על דף נשארת בבית כשהולכים לרופא, ולפעמים הולכת לאיבוד. הרשימה בטלפון תמיד איתכם, ואפשר לשלוח אותה לרופא בווטסאפ או להעתיק למייל לפני התור. ומי שנוח לו יותר עם עט, יש כאן גם <a class="gold" href="#md-paper">טבלה ריקה להדפסה</a>. מתאים גם למי שמלווה הורה מבוגר ורושם בשבילו. כך מגיעים לתור עם כל הנתונים.</p>
+  <h3>למה זה בחינם ובלי הרשמה</h3>
+  <p>מדדים רפואיים הם מידע פרטי. לכן אין הרשמה ואין חשבון, והמדידות נשמרות רק בטלפון שלכם ולא נשלחות אלינו. אין פרסומות ואין תשלום. הכלי חלק ממיזם הכלים של גילעד רחמים.</p>
+  <h3>טיפים למדידת לחץ דם בבית</h3>
+  <p>מודדים באותה שעה בכל יום, אחרי חמש דקות של ישיבה רגועה, עם הגב נשען והזרוע על שולחן בגובה הלב. לא מודדים מיד אחרי קפה, עישון או מאמץ. כדאי למדוד פעמיים בהפרש של דקה ולרשום את שתי המדידות. מה המספרים אומרים ומה היעד שלכם, קובע הרופא.</p>
+  <p>ראו גם: <a class="gold" href="/kelim/briut/lachatz-dam-namuch/">לחץ דם נמוך</a> · <a class="gold" href="/kelim/briut/cholesterol-gavoha/">כולסטרול גבוה</a></p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">שאלות ותשובות</h2>
+  <details><summary>איך מנהלים יומן לחץ דם?</summary><p>רושמים כל מדידה עם התאריך והשעה, ומוסיפים הערה כשצריך. בכלי זה לוקח שנייה, ואת כל הרשימה שולחים לרופא.</p></details>
+  <details><summary>הכלי אומר אם הלחץ תקין?</summary><p>לא. הוא רושם בלבד. מה תקין בשבילכם, שואלים את הרופא.</p></details>
+  <details><summary>אפשר לרשום גם סוכר ומשקל?</summary><p>כן: לחץ דם, סוכר, משקל, דופק וחום.</p></details>
+  <details><summary>הנתונים נשמרים אצלכם?</summary><p>לא. הם נשמרים רק בטלפון שלכם.</p></details>
+  <details><summary>מתי ביום למדוד לחץ דם?</summary><p>באותה שעה בכל יום, לפי מה שהרופא ביקש. הרבה רופאים מבקשים מדידה בבוקר ובערב.</p></details>
+  <details><summary>איך שולחים לרופא את כל המדידות?</summary><p>לוחצים "לשלוח" וכל הרשימה יוצאת בהודעה אחת בווטסאפ או באימייל, עם תאריך ושעה לכל מדידה.</p></details>
+</section>
+<!--/seo-txt-->
+<p style="max-width:40rem;margin:1.2rem auto;padding:0 1rem;text-align:center">עוקבים אחרי המשקל? <a href="/kelim/briut/kaloriot/">תקציב שבועי שמשאיר מקום לשבת</a>.</p>

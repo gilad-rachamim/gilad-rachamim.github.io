@@ -1,0 +1,15 @@
+{
+ "page": "/kelim/tochen/moda/pt/",
+ "inherit": false,
+ "timeout": 40,
+ "steps": [
+  {
+   "fill": "#mo-title",
+   "value": "Noite Zq77"
+  }
+ ],
+ "expect": {
+  "selector": "#mo-poster",
+  "contains": "Noite Zq77"
+ }
+}

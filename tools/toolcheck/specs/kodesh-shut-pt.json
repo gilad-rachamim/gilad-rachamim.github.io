@@ -1,0 +1,23 @@
+{
+ "page": "/kodesh/shut/pt/",
+ "inherit": false,
+ "steps": [
+  {
+   "fill": "#sh-q",
+   "value": "Pode-se acender as velas cedo?"
+  },
+  {
+   "fill": "#sh-a",
+   "value": "Sim, a partir de plag haminchá."
+  },
+  {
+   "click": "#sh-dl"
+  }
+ ],
+ "expect": {
+  "download": {
+   "min_bytes": 5000,
+   "starts": "PNG"
+  }
+ }
+}

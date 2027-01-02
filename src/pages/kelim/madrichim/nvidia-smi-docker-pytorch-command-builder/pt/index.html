@@ -1,0 +1,47 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "pt",
+ "crumb_root": "Ferramentas grátis",
+ "tool": "watch_nvidia_smi_docker_pytorch_command_builder_pt",
+ "title": "Comando nvidia-smi para GPU: consulte agora",
+ "description": "Comando nvidia-smi para GPU: escolha uma tarefa, Docker ou PyTorch, e receba o comando explicado em hebraico. Assista e experimente.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\">",
+ "og_title": "Assista: quem está usando a memória da sua GPU? Consulte com nvidia-smi",
+ "priority": "0.5",
+ "crumbs": [
+  [
+   "Guias em vídeo",
+   "/kelim/madrichim/pt/"
+  ],
+  [
+   "Gerador de comandos para GPU",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Comando nvidia-smi para ver a memória da GPU</h1>
+  <p class="sub">O vídeo mostra o gerador de comandos para placas NVIDIA: escolha uma tarefa e receba um comando explicado (em hebraico).</p>
+</header>
+<!--watch-demo:tichnut_pkudot-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">O que aparece na tela</h2>
+  <p>O vídeo tem 28 segundos e é uma demonstração silenciosa, com legendas. Depois do título inicial, aos 4 segundos, você vê a própria ferramenta: escolha o que quer fazer com a sua placa NVIDIA, sem precisar decorar nenhum comando antecipadamente. A partir de 10,5 segundos, mostra o que a ferramenta inclui, como a escolha do seu sistema, comandos básicos e o que fazer quando algo falha.</p>
+  <h2>Como usar a ferramenta</h2>
+  <p>Primeiro escolha o sistema: Linux, WSL, Mac ou Windows no PowerShell, para que a sintaxe saia correta. Depois escolha uma tarefa ou digite uma palavra, como memory ou docker, na busca. Preencha os poucos dados obrigatórios, leia a explicação ao lado de cada parte e toque para copiar.</p>
+  <p>Por exemplo, nvidia-smi mostra a placa, a memória em uso e os processos rodando nela. No PyTorch, a verificação torch.cuda.is_available revela se a biblioteca detecta a placa, e nvcc --version mostra qual versão do CUDA está instalada para compilação.</p>
+  <h2>O erro a evitar</h2>
+  <p>Comandos que alteram algo no computador, como limitar a potência ou encerrar um processo, estão marcados com um sinal de alerta. Não os cole no terminal sem ler antes. E se um comando falhar, geralmente há uma incompatibilidade entre o driver, a versão do CUDA e a versão do PyTorch. Nesse caso, cole o erro no explicador de erros do site e receba uma explicação em hebraico do que verificar.</p>
+  <h2>Três comandos que vale conhecer</h2>
+  <p>Para obter apenas os dados importantes, você pode usar nvidia-smi com query-gpu e format=csv, que gera uma linha por placa com seu nome, memória e utilização. Acrescentar -l 2 atualiza a tela a cada dois segundos. E quando há várias placas, a variável CUDA_VISIBLE_DEVICES=1 executa o script apenas na segunda, porque a contagem começa em zero. No PowerShell, defina a variável em uma linha separada antes de executar.</p>
+  <p>A vantagem em relação a copiar de um fórum é que você entende o que cada opção faz e por que ela está ali, para que, da próxima vez, possa adaptar o comando sozinho. É útil para estudantes, desenvolvedores e qualquer pessoa que recebeu acesso a um servidor com GPU e não lembra a sintaxe.</p>
+  <h2>Perguntas e respostas</h2>
+  <h3>Os comandos são seguros para copiar?</h3>
+  <p>Segundo a página da ferramenta, eles foram verificados com a documentação da NVIDIA, do Docker e do PyTorch, mas as versões mudam. Leia com atenção tudo o que estiver marcado com um alerta antes de executar.</p>
+  <h3>Preciso me cadastrar ou pagar?</h3>
+  <p>Não. A ferramenta é grátis, sem cadastro e sem anúncios, e funciona no navegador, tanto para um computador de casa quanto para um servidor na nuvem.</p>
+  <h3>Como verifico se o Docker enxerga a placa?</h3>
+  <p>Execute um contêiner nvidia/cuda com a opção --gpus all e o comando nvidia-smi. Se aparecer uma tabela, tudo está conectado corretamente.</p>
+  <p>Experimente agora: <a class="gold" href="/kelim/tichnut/pkudot/pt/">Obtenha o comando exato para sua placa</a>.</p>
+</section>

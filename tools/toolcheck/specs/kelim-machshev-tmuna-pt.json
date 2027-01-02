@@ -1,0 +1,15 @@
+{
+ "page": "/kelim/machshev/tmuna/pt/",
+ "steps": [
+  {
+   "upload": "#tm-file",
+   "file": "fixtures/digits.png"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "digits.png"
+ },
+ "inherit": false,
+ "timeout": 20
+}

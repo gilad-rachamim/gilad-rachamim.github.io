@@ -1,0 +1,14 @@
+{
+ "page": "/kodesh/arbaat-haminim/pt/",
+ "inherit": false,
+ "steps": [
+  {
+   "click": "[data-pk-pick=\"Examinar o lulav\"]"
+  }
+ ],
+ "expect": {
+  "selector": "[data-pk=\"res\"]",
+  "matches": "\\S[\\s\\S]{60}"
+ },
+ "timeout": 30
+}

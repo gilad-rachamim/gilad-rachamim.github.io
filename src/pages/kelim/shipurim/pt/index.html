@@ -1,0 +1,42 @@
+<!--meta {
+ "site": "kelim",
+ "lang": "pt",
+ "crumb_root": "Ferramentas grátis",
+ "tool": "kelim_shipurim_pt",
+ "title": "Melhorias feitas graças a você: veja agora",
+ "description": "Melhorado graças a você: cada melhoria feita a partir da sugestão ou do pedido de quem usa, com o que mudou, a ferramenta e a data. Veja agora.",
+ "head": "<style>.shp{list-style:none;padding:0;margin:0;display:grid;gap:.8rem}.shp li{border:1px solid var(--line);border-radius:16px;padding:1rem 1.1rem;background:rgba(255,255,255,.03)}.shp .top{display:flex;flex-wrap:wrap;gap:.4rem .8rem;align-items:baseline;justify-content:space-between}.shp .tool{font-family:var(--serif);font-size:1.18rem;color:var(--cream);text-decoration:none}.shp a.tool:hover{color:var(--gold)}.shp time{color:var(--muted);font-size:.92rem;white-space:nowrap}.shp p{margin:.35rem 0 0;color:var(--body);line-height:1.65}.shp .by{color:var(--gold)}.shp .new{display:inline-block;font-size:.8rem;color:var(--ink);background:var(--cta,var(--gold));border-radius:999px;padding:.05rem .55rem;margin-inline-start:.4rem;vertical-align:middle}</style>",
+ "og_title": "Melhorado graças a você",
+ "priority": "0.5",
+ "crumbs": [
+  [
+   "Melhorado graças a você",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Melhorado graças a você</h1>
+  <p class="sub">No rodapé de cada ferramenta há uma pequena caixa: "Tem uma ideia de melhoria?". Aqui você vê o que já mudou graças a sugestões e pedidos de quem usa as ferramentas. O primeiro nome aparece somente quando a pessoa que sugeriu pediu, e um grande obrigado a todos.</p>
+</header>
+
+<section class="k-sec" aria-labelledby="shp-h">
+  <h2 id="shp-h">O que mudou</h2>
+  <p class="lead2">Do mais recente ao mais antigo. Cada linha é algo que alguém pediu e que agora está na ferramenta para todos.</p>
+  <!-- הרשימה נבנית מ-src/shipurim.json. להוסיף שיפור: שם, לא כאן. -->
+  {{shipurim_list}}
+</section>
+
+<section class="k-sec" aria-labelledby="shp-how">
+  <h2 id="shp-how">Como enviar uma sugestão que ajuda</h2>
+  <p class="lead2">As sugestões mais úteis descrevem um momento real: o que você queria fazer, qual ferramenta abriu, o que aconteceu e o que esperava que acontecesse. Uma frase curta já basta. Se um botão é difícil de achar no celular, se uma palavra não está clara ou se um arquivo não abre, conte com as suas próprias palavras.</p>
+  <p class="lead2">Pedidos de uma nova opção dentro de uma ferramenta que já existe também são bem-vindos, assim como ideias para uma ferramenta que ainda não existe. Não é preciso ter conta nem deixar os seus dados. Se quiser uma resposta, pode escrever pelo WhatsApp.</p>
+  <p class="lead2">As ferramentas são um projeto gratuito, sem cadastro e sem anúncios, por isso cada recado de quem realmente as usou ajuda a decidir o que corrigir primeiro. Cada melhoria publicada aparece nesta página com a data, para que todos vejam o que mudou e quando.</p>
+</section>
+
+<section class="k-sec" aria-labelledby="shp-you">
+  <h2 id="shp-you">Também tem uma ideia?</h2>
+  <p class="lead2">No rodapé de cada ferramenta há "💡 Tem uma ideia de melhoria?". Escreva uma frase, sem precisar de nome. Eu leio cada sugestão, e o que for criado a partir dela aparece aqui.</p>
+  <div class="actions"><a class="btn btn-gold" href="/kelim/#tchumim">Para todas as ferramentas</a><a class="btn btn-line" href="https://wa.me/972584049049" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Ou me envie uma mensagem no WhatsApp</a></div>
+  <p class="no-app"><a class="gold" href="/kelim/claude/kurs/?utm_source=shipurim" data-kurs="shipurim">Quer criar por conta própria? Veja como aprender.</a></p>
+</section>

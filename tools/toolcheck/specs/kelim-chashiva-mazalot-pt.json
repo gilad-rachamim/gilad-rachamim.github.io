@@ -1,0 +1,18 @@
+{
+ "page": "/kelim/chashiva/mazalot/pt/",
+ "inherit": false,
+ "steps": [
+  {
+   "fill": "[data-date]",
+   "value": "1990-03-28"
+  },
+  {
+   "click": "[data-go]"
+  }
+ ],
+ "expect": {
+  "selector": "[data-res]",
+  "matches": "(?i)cordeiro|áries"
+ },
+ "timeout": 30
+}

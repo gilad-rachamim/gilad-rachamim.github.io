@@ -1,0 +1,14 @@
+{
+ "page": "/esek/ru/",
+ "inherit": false,
+ "query": "?utm_campaign=kelim1",
+ "steps": [
+  {
+   "click": ".k-favtop"
+  }
+ ],
+ "expect": {
+  "selector": "#matana",
+  "matches": ".{10,}"
+ }
+}

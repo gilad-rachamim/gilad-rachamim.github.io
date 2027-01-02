@@ -1,0 +1,26 @@
+.h-flags{display:grid;gap:12px;grid-template-columns:1fr}
+.h-flags[data-n="4"]{grid-template-columns:1fr 1fr}
+.h-flag{display:block;width:100%;height:auto;background:#fff}
+.h-steps{list-style:none;margin:0;padding:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
+.h-steps li{border:1px solid #8885;border-radius:12px;padding:8px;min-width:0}
+.h-steps p{margin:4px 0 0;font-size:.95rem}
+.h-fig{display:block;width:100%;height:auto;aspect-ratio:1;background:#fff;border-radius:8px}
+.h-draw *{fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.h-draw .h-old *{stroke:#111}
+.h-draw .h-new *{stroke:#0a5cff;stroke-width:4}
+.h-draw .h-old [data-f]{fill:#111}
+.h-draw .h-new [data-f]{fill:#0a5cff}
+.h-empty{width:100%;aspect-ratio:1;border:2px dashed #888;border-radius:8px;background:#fff}
+.h-sheet{display:flex;flex-direction:column;gap:6px;max-height:60vh;overflow:auto;background:#fff;border-radius:12px;padding:8px}
+.h-row{display:block;width:100%;height:auto;flex:none}
+@media print{
+body *{visibility:hidden}
+.h-print,.h-print *{visibility:visible;color:#000}
+.h-print [hidden],.h-print[hidden]{display:none}
+.h-print{position:absolute;top:0;right:0;left:0;background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.h-sheet{max-height:none;overflow:visible;padding:0}
+.h-row,.h-steps li{break-inside:avoid}
+.h-flags{gap:6mm}
+.h-flags[data-n="2"]{grid-template-columns:1fr 1fr}
+.h-steps{grid-template-columns:repeat(3,1fr)}
+}

@@ -1,0 +1,22 @@
+{
+ "page": "/kelim/cheshbon/midot-naalayim/pt/",
+ "steps": [
+  {
+   "select": "body > main:nth-child(7) > section:nth-child(2) > div:nth-child(1) > label:nth-child(1) > select:nth-child(1)",
+   "value": "women"
+  },
+  {
+   "select": "body > main:nth-child(7) > section:nth-child(2) > div:nth-child(1) > label:nth-child(2) > select:nth-child(1)",
+   "value": "1"
+  },
+  {
+   "fill": "body > main:nth-child(7) > section:nth-child(2) > div:nth-child(1) > label:nth-child(3) > input:nth-child(1)",
+   "value": "27"
+  }
+ ],
+ "expect": {
+  "selector": "body > main:nth-child(7) > section:nth-child(2) > div:nth-child(2)",
+  "contains": "Digite um valor entre 35 e 42."
+ },
+ "inherit": false
+}

@@ -1,0 +1,384 @@
+{
+ "day": "2026-12-14",
+ "editions": [
+  {
+   "name": "בוקר",
+   "time": "07:00",
+   "at": "2026-12-14T05:00:57.224Z",
+   "mode": "summary",
+   "date": {
+    "he": "ד׳ טבת תשפ״ז",
+    "day": "שני"
+   },
+   "sections": {
+    "main": [
+     {
+      "text": "נשיא ארצות הברית דונלד טראמפ אמר כי חידוש התקיפות באיראן תלוי בישראל, והביע תקווה שסעודיה תצטרף להסכמי אברהם בהמשך.",
+      "sources": [
+       {
+        "name": "מעריב",
+        "link": "https://www.maariv.co.il/news/world/article-1398403"
+       },
+       {
+        "name": "כיכר השבת",
+        "link": "https://www.kikar.co.il/political-news/trump-iran-strike-eisenkot-saudi-abraham-accords"
+       },
+       {
+        "name": "ערוץ 7",
+        "link": "https://www.inn.co.il/flashes/1145575"
+       }
+      ]
+     },
+     {
+      "text": "לפי דיווחים, כלי טיס בלתי מאוישים יורטו בכוויית ומכלית נפט נפגעה בשריפה במצר הורמוז.",
+      "sources": [
+       {
+        "name": "ערוץ 7",
+        "link": "https://www.inn.co.il/flashes/1145576"
+       },
+       {
+        "name": "ynet",
+        "link": "https://www.ynet.co.il/news/article/s1p0e0nlxx"
+       }
+      ]
+     },
+     {
+      "text": "כוחות הביטחון פינו מספר נקודות התיישבות ביהודה ושומרון, ובעקבות הריסת המבנים הפגינו תושבים וחסמו צמתים באזור.",
+      "sources": [
+       {
+        "name": "אמס",
+        "link": "https://www.emess.co.il/radio/1980944"
+       },
+       {
+        "name": "בחדרי חרדים",
+        "link": "https://www.bhol.co.il/news/1747343"
+       }
+      ]
+     },
+     {
+      "text": "הממשלה צפויה לאשר בישיבתה הקרובה את הקמת ועדת החקירה הממלכתית לאירועי השבעה באוקטובר.",
+      "sources": [
+       {
+        "name": "מעריב",
+        "link": "https://www.maariv.co.il/news/politics/article-1398345"
+       },
+       {
+        "name": "אמס",
+        "link": "https://www.emess.co.il/radio/1980948"
+       },
+       {
+        "name": "בחדרי חרדים",
+        "link": "https://www.bhol.co.il/news/1747342"
+       }
+      ]
+     },
+     {
+      "text": "מערכת חורפית צפויה ברחבי הארץ, עם ירידה בטמפרטורות, גשמים וסופות רעמים מהצפון ועד הנגב, וחשש משיטפונות בדרום.",
+      "sources": [
+       {
+        "name": "מעריב",
+        "link": "https://www.maariv.co.il/news/weather/article-1398344"
+       },
+       {
+        "name": "ynet",
+        "link": "https://www.ynet.co.il/news/article/bj11flytg7e"
+       },
+       {
+        "name": "כיפה",
+        "link": "https://www.kipa.co.il/%D7%97%D7%93%D7%A9%D7%95%D7%AA/%D7%AA%D7%97%D7%96%D7%99%D7%AA-%D7%9E%D7%96%D7%92-%D7%94%D7%90%D7%95%D7%95%D7%99%D7%A8/1238724-0/"
+       }
+      ]
+     }
+    ],
+    "haredi": [
+     {
+      "text": "ראש הממשלה צפוי לבקש מבג״ץ ארכה בטרם תתקבל הכרעה בנוגע לביטול ההנחות בארנונה ובבתחבורה הציבורית לבני ישיבות.",
+      "sources": [
+       {
+        "name": "אמס",
+        "link": "https://www.emess.co.il/radio/1980951"
+       },
+       {
+        "name": "בחדרי חרדים",
+        "link": "https://www.bhol.co.il/news/1747336"
+       }
+      ]
+     },
+     {
+      "text": "בני ישיבת באר התלמוד באופקים התכנסו לשיחות חיזוק והכנה לקראת ימי החנוכה מפי ראשי ישיבות.",
+      "sources": [
+       {
+        "name": "JDN",
+        "link": "https://www.jdn.co.il/flashes/2783046/"
+       }
+      ]
+     },
+     {
+      "text": "לפי דיווח באתר בחדרי חרדים, חברי הכנסת של יהדות התורה התחייבו בהסכם הקואליציוני לתמוך בחוקים שונים שתוביל הקואליציה.",
+      "sources": [
+       {
+        "name": "בחדרי חרדים",
+        "link": "https://www.bhol.co.il/news/1747328"
+       }
+      ]
+     }
+    ],
+    "economy": [
+     {
+      "text": "שרי הממשלה מתכננים צעדים למאבק ביוקר המחיה מול יצרניות המזון הגדולות, אך טרם ברור אילו מהם יבשילו לחקיקה.",
+      "sources": [
+       {
+        "name": "גלובס",
+        "link": "https://www.globes.co.il/news/article.aspx?did=1001567225"
+       }
+      ]
+     },
+     {
+      "text": "ברשות החשמל מדווחים כי רוב הבקשות לחיבור פאנלים סולאריים נדחו השנה, דבר שעלול להשפיע על מחירי החשמל.",
+      "sources": [
+       {
+        "name": "גלובס",
+        "link": "https://www.globes.co.il/news/article.aspx?did=1001567260"
+       }
+      ]
+     }
+    ],
+    "good": []
+   }
+  },
+  {
+   "name": "צהריים",
+   "time": "13:00",
+   "at": "2026-12-14T11:00:57.200Z",
+   "mode": "summary",
+   "date": {
+    "he": "ד׳ טבת תשפ״ז",
+    "day": "שני"
+   },
+   "sections": {
+    "main": [
+     {
+      "text": "צה״ל ושב״כ חשפו כי שלושה מחבלים שחוסלו בסוף השבוע ברצועת עזה, ובהם ראש חוליית נ״ט של חמאס, פשטו לשטח ישראל בטבח ה-7 באוקטובר.",
+      "sources": [
+       {
+        "name": "סרוגים",
+        "link": "https://www.srugim.co.il/101018805-צהל-מאשר-חוסלו-3-מחבלים-שפשטו-לארץ-ב-7"
+       },
+       {
+        "name": "ynet",
+        "link": "https://www.ynet.co.il/news/article/hkr2vs6xql"
+       },
+       {
+        "name": "ערוץ 7",
+        "link": "https://www.inn.co.il/flashes/1145660"
+       }
+      ]
+     },
+     {
+      "text": "כוחות משטרה, מג״ב ושב״כ עצרו תשעה חשודים תושבי העיר העתיקה בירושלים בחשד להזדהות עם חמאס, ונתפסו ברשותם דגלי הארגון, חומרי הסתה וכסף מזומן.",
+      "sources": [
+       {
+        "name": "JDN",
+        "link": "https://www.jdn.co.il/news/2786038/"
+       },
+       {
+        "name": "כיכר השבת",
+        "link": "https://www.kikar.co.il/police/jerusalem-old-city-hamas-arrests"
+       }
+      ]
+     },
+     {
+      "text": "הממשלה אישרה את מינוים של שבעה סגני שרים חדשים בשישה משרדי ממשלה ובמשרד ראש הממשלה.",
+      "sources": [
+       {
+        "name": "JDN",
+        "link": "https://www.jdn.co.il/news/2785872/"
+       },
+       {
+        "name": "כיפה",
+        "link": "https://www.kipa.co.il/%D7%97%D7%93%D7%A9%D7%95%D7%AA/1238777-0/"
+       }
+      ]
+     }
+    ],
+    "haredi": [
+     {
+      "text": "חברי הכנסת של דגל התורה עלו למעונו של ראש הישיבה הגרמ״ה הירש, שבירך אותם והעניק להם גיבוי מלא לאחר עגירת הישגים בהסכם הקואליציוני בנושאי הגיוס והחינוך.",
+      "sources": [
+       {
+        "name": "JDN",
+        "link": "https://www.jdn.co.il/j_world/2785855/"
+       }
+      ]
+     },
+     {
+      "text": "יו״ר ש״ס אריה דרעי התייחס בדבריו להכרעות גדולי התורה הספרדים, והביע נכונות לסייע ליהדות התורה בהסדרת מעמד בני הישיבות.",
+      "sources": [
+       {
+        "name": "אמס",
+        "link": "https://www.emess.co.il/radio/1981023"
+       }
+      ]
+     }
+    ],
+    "economy": [
+     {
+      "text": "רשות החשמל פרסמה נתונים לפיהם הרוב המוחלט של בקשות החיבור לפאנלים סולאריים בשנת 2026 סורבו, מה שמעכב את ייצור החשמל מאנרגיות מתחדשות.",
+      "sources": [
+       {
+        "name": "גלובס",
+        "link": "https://www.globes.co.il/news/article.aspx?did=1001567260"
+       }
+      ]
+     },
+     {
+      "text": "אפליקציית התשלומים ביט הודיעה על התייקרות נוספת והעלתה את גובה העמלה ל־1.1%, בפעם השנייה תוך שנה.",
+      "sources": [
+       {
+        "name": "גלובס",
+        "link": "https://www.globes.co.il/news/article.aspx?did=1001567246"
+       }
+      ]
+     }
+    ],
+    "good": []
+   }
+  },
+  {
+   "name": "ערב",
+   "time": "20:00",
+   "at": "2026-12-14T18:00:57.213Z",
+   "mode": "summary",
+   "date": {
+    "he": "ד׳ טבת תשפ״ז",
+    "day": "שני"
+   },
+   "sections": {
+    "main": [
+     {
+      "text": "צה״ל ושב״כ חיסלו בחאן יונס את פצ'ל אסמעיל חמדאן, ששימש כשומרו של יחיא סינוואר וכסייען של מוחמד סינוואר, וכן את ראש המכון הימי של חמאס, לצד השמדת סדנת אמצעי לחימה.",
+      "sources": [
+       {
+        "name": "מעריב",
+        "link": "https://www.maariv.co.il/news/military/article-1398697"
+       },
+       {
+        "name": "ynet",
+        "link": "https://www.ynet.co.il/news/article/bjyjmstxmx"
+       },
+       {
+        "name": "כיכר השבת",
+        "link": "https://www.kikar.co.il/security-news/khan-younis-hamas-commanders-killed"
+       }
+      ]
+     },
+     {
+      "text": "הרמטכ״ל אייל זמיר הבהיר למפקדים הבכירים כי צה״ל יישאר לחלוטין מחוץ למחלוקות ולמשחק הפוליטי.",
+      "sources": [
+       {
+        "name": "ערוץ 7",
+        "link": "https://www.inn.co.il/flashes/1145778"
+       }
+      ]
+     },
+     {
+      "text": "במסגרת תרגיל אוגדתי של אוגדה 91 בצפון, תורגל תרחיש מתקפה משולבת של חיזבאללה מהאוויר ומהיבשה על קריית שמונה.",
+      "sources": [
+       {
+        "name": "מעריב",
+        "link": "https://www.maariv.co.il/news/military/article-1398687"
+       },
+       {
+        "name": "בחדרי חרדים",
+        "link": "https://www.bhol.co.il/news/1747453"
+       }
+      ]
+     },
+     {
+      "text": "סעודיה חתמה על מסמך ההסכמה לקראת משא ומתן מול יצרניות אמריקאיות לרכישת עד 48 מטוסי F-35 בעסקת ענק, מה שמעורר בישראל דאגה מפני פגיעה ביתרון האיכותי של צה״ל.",
+      "sources": [
+       {
+        "name": "סרוגים",
+        "link": "https://www.srugim.co.il/101018866-מסתמן-משבר-ראשון-עם-הממשלה-החדשה"
+       },
+       {
+        "name": "כיכר השבת",
+        "link": "https://www.kikar.co.il/security-news/saudi-arabia-f35-deal-lockheed-martin"
+       },
+       {
+        "name": "מעריב",
+        "link": "https://www.maariv.co.il/news/military/article-1398692"
+       }
+      ]
+     },
+     {
+      "text": "ממשלת איזנקוט אישרה את הקמת ועדת החקירה הממלכתית לטבח 7 באוקטובר, ובתגובה שוקל ראש האופוזיציה בנימין נתניהו יחד עם ראשי גוש האופוזיציה להחרים את הוועדה ולא לשתף עמה פעולה.",
+      "sources": [
+       {
+        "name": "כיכר השבת",
+        "link": "https://www.kikar.co.il/ayom-bakikar/netanyahu-october-7-inquiry-committee"
+       },
+       {
+        "name": "כיפה",
+        "link": "https://www.kipa.co.il/%D7%97%D7%93%D7%A9%D7%95%D7%AA/1238833-0/"
+       },
+       {
+        "name": "ynet",
+        "link": "https://www.ynet.co.il/news/article/by6abitlxx"
+       }
+      ]
+     }
+    ],
+    "haredi": [
+     {
+      "text": "מנהיג הזרם הליטאי, הרב דב לנדו, התייחס לראשונה לכניסת יהדות התורה לממשלה ודחה את הביקורת נגדו ונגד דוד שפירא, כשהוא מגדיר את הטענות נגדם כעוולה שקרית וחמורה שנועדה למנוע נזק לכלל הציבור.",
+      "sources": [
+       {
+        "name": "ynet",
+        "link": "https://www.ynet.co.il/news/article/sylhootlqe"
+       },
+       {
+        "name": "ערוץ 7",
+        "link": "https://www.inn.co.il/flashes/1145776"
+       },
+       {
+        "name": "סרוגים",
+        "link": "https://www.srugim.co.il/101018870-אחרי-הכניסה-לממשלת-השמאל-הרב-לנדו-שובר"
+       }
+      ]
+     },
+     {
+      "text": "הרב יגאל כהן יצא במסר נוקב והזהיר מפני זלזול ודיבור סרה ברבנים בעקבות חילוקי הדעות במגזר החרדי סביב הכניסה לקואליציה.",
+      "sources": [
+       {
+        "name": "כיכר השבת",
+        "link": "https://www.kikar.co.il/haredim-news/rabbi-yigal-cohen-warns-rabbis-dispute"
+       }
+      ]
+     }
+    ],
+    "economy": [
+     {
+      "text": "הערכות בשוק מעידות כי מס הרכישה למשקיעי נדל״ן עשוי לרדת חזרה ל־5% בשל הצורך בהליכי חקיקה מהירים.",
+      "sources": [
+       {
+        "name": "גלובס",
+        "link": "https://www.globes.co.il/news/article.aspx?did=1001567414"
+       }
+      ]
+     },
+     {
+      "text": "וול סטריט עברה לירידות בהובלת מניות הטכנולוגיה, כאשר מדד S&P 500 ירד בכ-0.7% ומשקיעים מעבירים כספים ממניות ה-AI למניות הערך.",
+      "sources": [
+       {
+        "name": "גלובס",
+        "link": "https://www.globes.co.il/news/article.aspx?did=1001567281"
+       }
+      ]
+     }
+    ],
+    "good": []
+   }
+  }
+ ]
+}

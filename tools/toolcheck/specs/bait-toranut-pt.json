@@ -1,0 +1,41 @@
+{
+ "allow_console": [
+  "INFO: Created TensorFlow Lite"
+ ],
+ "page": "/bait/toranut/pt/",
+ "steps": [
+  {
+   "fill": "#tr-fam",
+   "value": "Ana"
+  },
+  {
+   "select": "#tr-chores > div:nth-child(1) > div:nth-child(2) > select:nth-child(1)",
+   "value": "w"
+  },
+  {
+   "select": "#tr-chores > div:nth-child(1) > div:nth-child(2) > select:nth-child(2)",
+   "value": "Papai"
+  },
+  {
+   "select": "#tr-chores > div:nth-child(2) > div:nth-child(2) > select:nth-child(1)",
+   "value": "w"
+  },
+  {
+   "select": "#tr-chores > div:nth-child(2) > div:nth-child(2) > select:nth-child(2)",
+   "value": "Papai"
+  },
+  {
+   "select": "#tr-chores > div:nth-child(3) > div:nth-child(2) > select:nth-child(1)",
+   "value": "w"
+  },
+  {
+   "click": "#tr-prev"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "matches": "Semana de \\d{1,2}\\.\\d{1,2}–\\d{1,2}\\.\\d{1,2}"
+ },
+ "inherit": false,
+ "timeout": 20
+}

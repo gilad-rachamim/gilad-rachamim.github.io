@@ -1,0 +1,170 @@
+<!--meta {
+ "site": "bait",
+ "nav": "hodaa-ladayarim",
+ "lang": "pt",
+ "crumb_root": "Ferramentas grátis",
+ "tool": "bait_vaad_pt",
+ "title": "Criador de aviso para moradores: grátis e para imprimir",
+ "description": "Avisos grátis para moradores: corte de água, reuniões, taxas do condomínio e mais. Impressão em uma página e envio por WhatsApp. Sem cadastro.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/vaad-bait.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Como escrever um aviso para os moradores?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Escolha um modelo (por exemplo, corte de água), ajuste a data e a hora e escreva o que é importante em linhas separadas. A página criada se atualiza na sua frente, e você a imprime ou envia pelo WhatsApp.\"}}, {\"@type\": \"Question\", \"name\": \"Como destacar algo em vermelho?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Cada linha que você escrever na caixa \\\"Importante, em vermelho\\\" é impressa em vermelho, dentro de uma moldura vermelha com um sinal de alerta. No texto, você pode destacar palavras colocando asteriscos em volta delas ou clicando no botão \\\"Marcar em vermelho\\\".\"}}, {\"@type\": \"Question\", \"name\": \"Posso imprimir o aviso para afixar perto do elevador?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. Ele é impresso em uma página, em A4 na vertical ou na horizontal, A3 para um cartaz grande, ou duas cópias em uma página (A5). Na impressão em preto e branco, a parte importante continua se destacando graças a uma moldura grossa e a um sinal de alerta.\"}}, {\"@type\": \"Question\", \"name\": \"Como mostrar o aviso na tela da portaria?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Clique em \\\"Tela da portaria\\\" e a página abre em tela cheia, com letras grandes, relógio e data. Se você salvou vários avisos, eles alternam sozinhos. Você também pode baixar uma imagem de 1920 por 1080 e transferi-la para a tela por um pendrive.\"}}, {\"@type\": \"Question\", \"name\": \"Como salvar os dados do prédio?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Preencha o nome, o endereço, os membros da comissão, o telefone e a assinatura uma única vez, e eles aparecem em todo aviso. Você pode salvar vários prédios e alternar entre eles. Tudo fica salvo somente no seu dispositivo, e você pode fazer backup em um arquivo.\"}}, {\"@type\": \"Question\", \"name\": \"Com quanta antecedência deve ser anunciada uma reunião de condôminos?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Pelas regras padrão de condomínio, um convite costuma ser enviado com pelo menos uma semana de antecedência, com data, hora, local e pauta. Se o seu prédio tem convenção própria, ela é que vale. Esta é uma informação geral, não uma consultoria jurídica.\"}}, {\"@type\": \"Question\", \"name\": \"É grátis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim, é grátis, sem limites, sem cadastro e sem anúncios. A ferramenta faz parte do \\\"Projeto de Ferramentas de Gilad Rachamim\\\", um projeto de chessed (bondade) sem fins lucrativos.\"}}]}</script>",
+ "foot": "<script src=\"/assets/vendor/html-to-image/html-to-image-1.11.11.js\" defer></script><script src=\"/assets/vendor/qrcodejs/qrcode-1.0.0.min.js\" defer></script><script src=\"/assets/vaad-bait-pt.js\" defer></script>",
+ "og_title": "Aviso aos moradores – Criador de avisos para a comissão do prédio",
+ "priority": "0.9",
+ "crumbs": [
+  [
+   "Aviso para moradores",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero no-print">
+  <h1>Aviso aos moradores: um criador de avisos para a comissão do prédio</h1>
+  <p class="sub">Escreva um aviso, ajuste a data e o horário, e receba uma página pronta para afixar ao lado do elevador. O que é importante sai em vermelho. Você também pode exibir na tela da portaria e enviar pelo WhatsApp. Grátis, sem cadastro.</p>
+</header>
+<div class="vb-wrap no-print">
+  <form class="k-form vb-form" id="vb-form" novalidate autocomplete="off">
+    <fieldset class="vb-fs">
+      <legend>1. Modelo pronto <span class="opt">(um clique preenche um exemplo que você pode editar)</span></legend>
+      <div class="vb-chips" id="vb-tpls"></div>
+    </fieldset>
+    <fieldset class="vb-fs">
+      <legend>2. Seu prédio</legend>
+      <div class="vb-row">
+        <div class="field"><label for="vb-pick">Prédio</label><select id="vb-pick" name="p-pick"></select></div>
+        <div class="vb-btns"><button type="button" class="btn btn-line btn-sm" id="vb-p-new">+ Novo prédio</button><button type="button" class="btn btn-line btn-sm" id="vb-p-del">Excluir prédio</button></div>
+      </div>
+      <div class="vb-grid">
+        <div class="field"><label for="vb-pname">Nome do prédio ou da rua</label><input id="vb-pname" name="p-name" type="text" maxlength="60" placeholder="Rua Harimon, 12"></div>
+        <div class="field"><label for="vb-paddr">Cidade ou bairro <span class="opt">(opcional)</span></label><input id="vb-paddr" name="p-address" type="text" maxlength="60"></div>
+        <div class="field"><label for="vb-pent">Entrada <span class="opt">(opcional)</span></label><input id="vb-pent" name="p-entrance" type="text" maxlength="20" placeholder="B"></div>
+        <div class="field"><label for="vb-pcom">Membros da comissão <span class="opt">(opcional)</span></label><input id="vb-pcom" name="p-committee" type="text" maxlength="80" placeholder="Dina, Yossi e Avi"></div>
+        <div class="field"><label for="vb-pphone">Telefone de contato</label><input id="vb-pphone" name="p-phone" type="text" inputmode="tel" maxlength="40" placeholder="050-0000000"></div>
+        <div class="field"><label for="vb-psign">Assinatura padrão</label><input id="vb-psign" name="p-sign" type="text" maxlength="60" placeholder="A Comissão do Prédio"></div>
+      </div>
+      <div class="field"><label for="vb-pfix">Linhas fixas em todos os avisos <span class="opt">(uma linha por detalhe, no formato "Rótulo: valor")</span></label><textarea id="vb-pfix" name="p-fixedText" maxlength="400" rows="3" placeholder="Pagamento da taxa: Bit 050-0000000
+Faxineira: segundas e quintas"></textarea></div>
+      <div class="vb-grid">
+        <div class="field"><label for="vb-pstyle">Estilo preferido para o prédio</label><select id="vb-pstyle" name="p-style"><option value="formal">Formal e limpo</option><option value="warm">Caloroso e amigável</option><option value="urgent">Urgente (faixa vermelha)</option><option value="chag">Feriado</option><option value="bw">Preto e branco, economiza tinta</option></select></div>
+        <div class="field"><label for="vb-logo">Logo ou imagem <span class="opt">(fica no seu dispositivo)</span></label><input id="vb-logo" type="file" accept="image/*"><span class="vb-hint"><span id="vb-logo-st">Sem logo</span> <button type="button" class="vb-lnk" id="vb-logo-rm">Remover</button></span></div>
+      </div>
+      <p class="vb-hint" id="vb-p-msg" role="status"></p>
+    </fieldset>
+    <fieldset class="vb-fs">
+      <legend>3. O aviso</legend>
+      <div class="field"><label for="vb-title">Título</label><input id="vb-title" name="m-title" type="text" maxlength="80"></div>
+      <div class="vb-grid">
+        <div class="field"><label for="vb-date">Data</label><input id="vb-date" name="m-date" type="date"></div>
+        <div class="field"><label for="vb-date2">Data final <span class="opt">(para um período, opcional)</span></label><input id="vb-date2" name="m-dateEnd" type="date"></div>
+        <div class="field"><label for="vb-from">Horário inicial</label><input id="vb-from" name="m-from" type="time"></div>
+        <div class="field"><label for="vb-to">Horário final</label><input id="vb-to" name="m-to" type="time"></div>
+      </div>
+      <div class="vb-checks">
+        <label class="vb-chk"><input type="checkbox" name="m-allDay"> <span>Dia inteiro</span></label>
+        <label class="vb-chk"><input type="checkbox" name="m-heb"> <span>Mostrar data hebraica</span></label>
+      </div>
+      <div class="field"><label for="vb-place">Local <span class="opt">(portaria, garagem, apartamento 12...)</span></label><input id="vb-place" name="m-place" type="text" maxlength="60"></div>
+      <div class="field"><label for="vb-body">Texto do aviso <span class="opt">(nova linha = parágrafo; *palavras* em vermelho)</span></label><textarea id="vb-body" name="m-body" maxlength="900" rows="5"></textarea><button type="button" class="btn btn-line btn-sm vb-red-btn" id="vb-red">Marcar o texto selecionado em vermelho</button></div>
+      <div class="field vb-imp-f"><label for="vb-imp"><span class="vb-redt">Importante, em vermelho</span> <span class="opt">(uma linha por item)</span></label><textarea id="vb-imp" name="m-important" maxlength="600" rows="3"></textarea></div>
+      <div class="field"><label for="vb-req">Pedidos e lembretes <span class="opt">(uma linha por item)</span></label><textarea id="vb-req" name="m-requests" maxlength="600" rows="3"></textarea></div>
+      <div class="field"><span class="label">Mais linhas "Rótulo: valor"</span><div id="vb-extras"></div><button type="button" class="btn btn-line btn-sm" id="vb-extra-add">+ Adicionar linha</button></div>
+      <div class="vb-grid">
+        <div class="field"><label for="vb-phone">Telefone para este aviso <span class="opt">(em vez do telefone do prédio)</span></label><input id="vb-phone" name="m-phone" type="text" inputmode="tel" maxlength="40"></div>
+        <div class="field"><label for="vb-qr">Link para o código QR <span class="opt">(pagamento, grupo do WhatsApp)</span></label><input id="vb-qr" name="m-qr" type="url" maxlength="300" placeholder="https://"></div>
+        <div class="field"><label for="vb-qrl">Legenda ao lado do código</label><input id="vb-qrl" name="m-qrLabel" type="text" maxlength="40" placeholder="Escaneie para pagar"></div>
+      </div>
+    </fieldset>
+    <fieldset class="vb-fs">
+      <legend>4. Design e impressão</legend>
+      <div class="field"><span class="label">Estilo</span>
+        <div class="vb-radios" role="radiogroup" aria-label="Estilo">
+          <label><input type="radio" name="m-style" value="formal"> Formal e limpo</label>
+          <label><input type="radio" name="m-style" value="warm"> Caloroso e amigável</label>
+          <label><input type="radio" name="m-style" value="urgent"> Urgente</label>
+          <label><input type="radio" name="m-style" value="chag"> Feriado</label>
+          <label><input type="radio" name="m-style" value="bw"> Preto e branco</label>
+        </div></div>
+      <div class="vb-grid">
+        <div class="field"><label for="vb-fmt">Tamanho de impressão</label><select id="vb-fmt" name="m-fmt"><option value="a4p">A4 retrato</option><option value="a4l">A4 paisagem</option><option value="a5x2">Duas cópias por página (A5)</option><option value="a3p">A3 retrato (cartaz grande)</option></select></div>
+        <div class="field"><label for="vb-size">Tamanho do texto: menor ← maior</label><input id="vb-size" name="m-size" type="range" min="-4" max="3" step="1"></div>
+      </div>
+      <div class="vb-checks"><label class="vb-chk"><input type="checkbox" name="m-credit"> <span>Linha "Feito gratuitamente em hakelim.com" na parte inferior</span></label></div>
+    </fieldset>
+  </form>
+  <h2 class="vb-h">Como a página vai ficar</h2>
+  <div class="vb-view" id="vb-view" role="region" aria-label="Prévia da página com design" aria-live="polite"></div>
+  <div class="vb-outs">
+    <button class="btn btn-gold" type="button" id="vb-print">🖨️ Imprimir (ou salvar como PDF)</button>
+    <button class="btn btn-line" type="button" id="vb-lobby">📺 Tela da portaria</button>
+    <button class="btn btn-line" type="button" id="vb-png">🖼️ Imagem para WhatsApp</button>
+    <button class="btn btn-line" type="button" id="vb-wa-text">💬 Texto para WhatsApp</button>
+    <button class="btn btn-line btn-sm" type="button" id="vb-copy">Copiar texto</button>
+    <button class="btn btn-line btn-sm" type="button" id="vb-png-hd">Imagem de 1920×1080 para uma tela</button>
+    <button class="btn btn-line btn-sm" type="button" id="vb-save">Salvar aviso</button>
+    <button class="btn btn-line btn-sm" type="button" id="vb-link">Link para compartilhar com um membro da comissão</button>
+    <span class="vb-lbs"><label for="vb-secs">Ligar a tela da portaria a cada</label> <input id="vb-secs" name="vb-secs" form="vb-form" type="number" min="5" max="120" value="12"> segundos</span>
+    <button class="vb-wa-hidden" type="button" id="vb-wa-img" hidden></button>
+  </div>
+  <p class="vb-hint" id="vb-out-msg" role="status"></p><p class="vb-hint" id="vb-save-msg" role="status"></p><p class="vb-hint" id="vb-link-msg" role="status"></p>
+  <p class="vb-note">Para imprimir: na janela de impressão, escolha "Salvar como PDF" ou uma impressora, e desative "Cabeçalhos e rodapés". A página sai em uma única folha, e o vermelho continua vermelho.</p>
+  <div id="vb-ctx" class="vb-ctx"></div>
+  <section class="vb-after" id="vb-after" hidden aria-labelledby="vb-after-h">
+    <h2 id="vb-after-h">O que mais você pode fazer aqui, grátis</h2>
+    <p><a href="/kelim/chashiva/hagrala/pt/" data-vb-rel="hagrala" data-vb-from="after">Sorteio justo de vagas de garagem e turnos de serviço</a> · <a href="/kelim/machshev/tizkoret/" data-vb-rel="tizkoret" data-vb-from="after">Lembrete por telefone</a> · <a href="/kelim/tochen/wa/pt/" data-vb-rel="wa" data-vb-from="after">Formatação de texto para WhatsApp</a> · <a href="/kelim/pt/" data-vb-rel="home" data-vb-from="after">Todas as ferramentas ←</a></p>
+  </section>
+  <details class="vb-fs vb-more"><summary>Avisos salvos, backup e restauração</summary>
+    <div id="vb-saved"></div>
+    <div class="vb-btns"><button type="button" class="btn btn-line btn-sm" id="vb-export">Fazer backup em arquivo</button><label class="btn btn-line btn-sm vb-filebtn">Restaurar a partir de arquivo<input type="file" id="vb-import" accept=".json,application/json" hidden></label></div>
+    <p class="vb-hint">Tudo é salvo apenas neste navegador. Para passar para um membro da comissão ou outro computador: "Link para compartilhar" ou faça backup em um arquivo.</p>
+  </details>
+</div>
+<style id="vb-pg"></style>
+<div id="vb-sheet" aria-hidden="true"></div>
+<section class="k-sec vb-rel" id="vb-rel" aria-labelledby="vb-rel-h">
+  <h2 id="vb-rel-h">Mais ferramentas para a comissão e o prédio</h2>
+  <p class="lead2">Todas as ferramentas são grátis, sem cadastro. O que você escreve fica no seu celular.</p>
+  <div class="bcards">
+    <a href="/kelim/chashiva/hagrala/pt/" data-vb-rel="hagrala" data-vb-from="block"><span class="em" aria-hidden="true">🎲</span><b>Sorteio</b><span class="d">Distribuindo vagas de garagem, turnos de serviço ou uma ordem? Um sorteio justo que todos podem ver.</span></a>
+    <a href="/bait/toranut/pt/" data-vb-rel="toranut" data-vb-from="block"><span class="em" aria-hidden="true">🧹</span><b>um quadro de tarefas</b><span class="d">Um rodízio de limpeza da escada que muda sozinho toda semana.</span></a>
+    <a href="/kelim/mismach/yipui-koach/pt/" data-vb-rel="yipui" data-vb-from="block"><span class="em" aria-hidden="true">📝</span><b>procuração</b><span class="d">Um morador que não puder ir à reunião autoriza um vizinho a votar em seu lugar.</span></a>
+    <a href="/kesef/taktziv/pt/" data-vb-rel="taktziv" data-vb-from="block"><span class="em" aria-hidden="true">💰</span><b>Orçamento</b><span class="d">O fundo da comissão: receitas, despesas e o que sobrou.</span></a>
+    <a href="/kelim/machshev/tizkoret/" data-vb-rel="tizkoret" data-vb-from="block"><span class="em" aria-hidden="true">⏰</span><b>Lembretes por telefone</b><span class="d">Não esqueça de enviar ou afixar o aviso na hora certa.</span></a>
+    <a href="/kelim/tochen/wa/pt/" data-vb-rel="wa" data-vb-from="block"><span class="em" aria-hidden="true">💬</span><b>Formatação de texto para WhatsApp</b><span class="d">Destaque palavras e organize uma mensagem para o grupo do prédio.</span></a>
+    <a href="/bait/mevi/pt/" data-vb-rel="mevi" data-vb-from="block"><span class="em" aria-hidden="true">🎉</span><b>Quem traz o quê</b><span class="d">Uma festa dos vizinhos ou um almoço no prédio: cada um se inscreve com o que vai levar.</span></a>
+    <a href="/kelim/machshev/mad-raash/" data-vb-rel="raash" data-vb-from="block"><span class="em" aria-hidden="true">🔊</span><b>Medidor de ruído</b><span class="d">Veja quantos decibéis há antes de falar com um vizinho.</span></a>
+    <a href="/kelim/mismach/schirut/pt/" data-vb-rel="schirut" data-vb-from="block"><span class="em" aria-hidden="true">📄</span><b>Contrato de aluguel</b><span class="d">Há um apartamento alugado no prédio? Um contrato de locação sem proteção legal.</span></a>
+    <a href="/kelim/tochen/moda/" data-vb-rel="moda" data-vb-from="block"><span class="em" aria-hidden="true">🖼️</span><b>Panfleto de evento</b><span class="d">Um evento no prédio? Um panfleto pronto para imprimir e postar no seu status.</span></a>
+  </div>
+  <p class="vb-all"><a href="/kelim/pt/" data-vb-rel="home" data-vb-from="block">Para todas as ferramentas do site ←</a> · <a href="/kelim/bakasha/pt/" data-vb-rel="bakasha" data-vb-from="block">Falta uma ferramenta para a comissão do prédio? Conte para nós</a></p>
+</section>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Aviso para os moradores: o que escrever e como afixar</h2>
+  <p>Um bom aviso para os moradores responde a uma pergunta: o que está acontecendo e o que eu preciso fazer. Quem sai do elevador de manhã, com a sacola na mão, lê em três segundos. Por isso o título é curto, a data e a hora se destacam, e o que realmente importa aparece em vermelho, dentro de uma caixa. O resto fica menor.</p>
+  <h3>Cortes de água e falta de luz</h3>
+  <p>Um aviso sobre corte de água ou de luz deve dizer quando começa, quando termina e o que fazer enquanto isso: encher garrafas, desligar o aquecedor de água, tirar da tomada aparelhos sensíveis. Esses detalhes aparecem nos modelos prontos, e você pode trocá-los em segundos. Acrescente o local (o prédio inteiro, só os andares de cima) e um horário estimado para o fim, porque uma interrupção que se arrasta é a causa mais comum de reclamações.</p>
+  <h3>Convite para reunião de condôminos</h3>
+  <p>Um convite para reunião informa a data, a hora, o local e uma pauta curta. Pelas regras padrão de condomínio, o convite costuma ser enviado com pelo menos uma semana de antecedência; se o seu prédio tem convenção própria, ela é que vale, e esta é uma informação geral, não uma consultoria jurídica. Quem não puder comparecer pode passar uma procuração <a href="/kelim/mismach/yipui-koach/pt/">procuração</a> para um vizinho. Afixe o convite na portaria, envie pelo WhatsApp e mande um lembrete na véspera da reunião.</p>
+  <h3>Taxa de condomínio sem briga</h3>
+  <p>Um lembrete da taxa funciona bem quando é direto e cortês: agradecimento a quem já pagou, o valor, a forma de pagamento e um QR code para escanear. Não é preciso citar nomes. Você pode acompanhar as movimentações do fundo na <a href="/kesef/taktziv/pt/">tabela de receitas e despesas</a>, e mostrar aos moradores para onde vai o dinheiro.</p>
+  <h3>Limpeza, lixo, garagem e silêncio</h3>
+  <p>Pedidos permanentes (não deixar carrinhos de bebê na portaria, achatar as caixas de papelão, não bloquear a garagem) valem a pena ser afixados uma vez, em um layout agradável, em vez de serem escritos de novo a cada vez. Você pode organizar a escala de limpeza da escada na <a href="/bait/toranut/pt/">um quadro de tarefas</a>, e problemas de vaga podem ser resolvidos com um sorteio justo. Quando precisar pedir "por favor, baixem o barulho", um texto caloroso no estilo "Caloroso e amigável" funciona melhor do que uma carta irritada.</p>
+  <h3>Onde afixar e o que funciona melhor na tela da portaria</h3>
+  <p>As pessoas param perto do elevador, na porta de entrada e no quadro de avisos, então é ali que se deve pendurar uma única página com um título grande. Imprima em A4, ou em A3 para um cartaz maior. Se o seu prédio tem tela na portaria (plasma), clique em "Tela da portaria": o aviso é exibido em tela cheia, com letras enormes, relógio e data. Vários avisos salvos alternam sozinhos. Sem conexão com a tela? Baixe uma imagem de 1920 por 1080 e transfira por um pendrive.</p>
+  <h3>Perfil do prédio: seus dados ficam salvos</h3>
+  <p>Nome da rua, entrada, membros da comissão, telefone, assinatura e também linhas fixas, como "Pagamento por Pix: ...", são escritos uma única vez no perfil do prédio e aparecem em todo aviso. Se você administra vários prédios, salve um perfil para cada um e alterne entre eles. Você pode compartilhar com um membro da comissão por link ou fazer backup em um arquivo.</p>
+  <h3>O grupo de WhatsApp do prédio</h3>
+  <p>A maioria dos prédios se comunica por um grupo de WhatsApp. A ferramenta prepara tanto uma imagem da página criada quanto um texto pronto para enviar, com destaques, para você mandar com um clique. Para mais formatação de texto há <a href="/kelim/tochen/wa/pt/">Formatação de texto para WhatsApp</a>, e para um panfleto sobre um evento no prédio, como uma festa ou uma inauguração de apartamento, há <a href="/kelim/tochen/moda/">o criador de panfletos de eventos</a>. Mais páginas para imprimir estão em <a href="/kelim/hadpasa/pt/">páginas para imprimir</a>.</p>
+  <h3>Privacidade</h3>
+  <p>A ferramenta funciona inteiramente no seu navegador. Não há servidor nem cadastro, e os nomes e telefones dos moradores não são enviados para lugar nenhum. Se não quiser salvar dados, basta não preenchê-los. A ferramenta é grátis e sem limites, como parte do "Projeto de Ferramentas de Gilad Rachamim": um projeto de chessed (bondade), sem fins lucrativos.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Perguntas e respostas</h2>
+  <details><summary>Como escrever um aviso para os moradores?</summary><p>Escolha um modelo (por exemplo, corte de água), ajuste a data e a hora e escreva o que é importante em linhas separadas. A página criada se atualiza na sua frente, e você a imprime ou envia pelo WhatsApp.</p></details>
+  <details><summary>Como destacar algo em vermelho?</summary><p>Cada linha que você escrever na caixa "Importante, em vermelho" é impressa em vermelho, dentro de uma moldura vermelha com um sinal de alerta. No texto, você pode destacar palavras colocando asteriscos em volta delas ou clicando no botão "Marcar em vermelho".</p></details>
+  <details><summary>Posso imprimir o aviso para afixar perto do elevador?</summary><p>Sim. Ele é impresso em uma página, em A4 na vertical ou na horizontal, A3 para um cartaz grande, ou duas cópias em uma página (A5). Na impressão em preto e branco, a parte importante continua se destacando graças a uma moldura grossa e a um sinal de alerta.</p></details>
+  <details><summary>Como mostrar o aviso na tela da portaria?</summary><p>Clique em "Tela da portaria" e a página abre em tela cheia, com letras grandes, relógio e data. Se você salvou vários avisos, eles alternam sozinhos. Você também pode baixar uma imagem de 1920 por 1080 e transferi-la para a tela por um pendrive.</p></details>
+  <details><summary>Como salvar os dados do prédio?</summary><p>Preencha o nome, o endereço, os membros da comissão, o telefone e a assinatura uma única vez, e eles aparecem em todo aviso. Você pode salvar vários prédios e alternar entre eles. Tudo fica salvo somente no seu dispositivo, e você pode fazer backup em um arquivo.</p></details>
+  <details><summary>Com quanta antecedência deve ser anunciada uma reunião de condôminos?</summary><p>Pelas regras padrão de condomínio, um convite costuma ser enviado com pelo menos uma semana de antecedência, com data, hora, local e pauta. Se o seu prédio tem convenção própria, ela é que vale. Esta é uma informação geral, não uma consultoria jurídica.</p></details>
+  <details><summary>É grátis?</summary><p>Sim, é grátis, sem limites, sem cadastro e sem anúncios. A ferramenta faz parte do "Projeto de Ferramentas de Gilad Rachamim", um projeto de chessed (bondade) sem fins lucrativos.</p></details>
+</section>
+<!--/seo-txt-->

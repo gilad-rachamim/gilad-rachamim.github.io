@@ -1,0 +1,14 @@
+{
+ "page": "/kodesh/psak/pt/",
+ "inherit": false,
+ "steps": [
+  {
+   "fill": "#ps-title",
+   "value": "Velas de Chanucá na janela"
+  }
+ ],
+ "expect": {
+  "selector": "#dp-sheet",
+  "matches": "(?s)Velas de Chanucá na janela.*A pergunta"
+ }
+}

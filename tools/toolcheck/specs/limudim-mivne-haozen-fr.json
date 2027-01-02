@@ -1,0 +1,13 @@
+{
+ "page": "/limudim/mivne-haozen/fr/",
+ "steps": [
+  {
+   "click": "button[data-part=\"pinna\"]"
+  }
+ ],
+ "expect": {
+  "selector": ".g109h-info",
+  "contains": "Pavillon (auricule): La partie visible sur"
+ },
+ "timeout": 30
+}

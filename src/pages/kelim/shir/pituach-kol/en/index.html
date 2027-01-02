@@ -1,0 +1,132 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "kol_pituach_kol_en",
+ "title": "Free Online Voice Training with Mic | Gilad Rachamim",
+ "description": "Online voice training: hear a note, sing it, and see if you hit it or were off-key and by how much. Real-time note detection, scales and drills. Free, no sign-up.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/nosim.css\"><link rel=\"stylesheet\" href=\"/assets/kol.css\">",
+ "foot": "<script src=\"/assets/kol-engine-en.js\" defer></script><script src=\"/assets/kol-chimum-en.js\" defer></script><script src=\"/assets/kol-en.js\" defer></script>",
+ "og_title": "Online voice training",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "My Song",
+   "/kelim/shir/"
+  ],
+  [
+   "Voice training",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Online voice training: singing practice with your mic</h1>
+  <p class="sub">Hear a note, sing it, and your phone tells you if you hit it, if you were flat or sharp and by how much. The recording isn't saved or sent.</p>
+</header>
+
+<div class="tool" id="kv" data-start="chimum">
+  <div class="ns-chips" role="group" aria-label="What to do">
+    <button type="button" data-tab="chimum" aria-pressed="true">🔥 Vocal warm-up</button>
+    <button type="button" data-tab="range" aria-pressed="false">📏 My vocal range</button>
+    <button type="button" data-tab="game" aria-pressed="false">🎯 Hit the note</button>
+    <button type="button" data-tab="free" aria-pressed="false">🎵 What note am I singing</button>
+    <button type="button" data-tab="history" aria-pressed="false">📈 My progress</button>
+  </div>
+
+  <div data-pane="range" hidden>
+    <label for="kv-sex">Who's singing?</label>
+    <select id="kv-sex"><option value="m">Gever</option><option value="f">A woman</option><option value="child">Boy or girl</option></select>
+    <p id="kv-step" aria-live="polite">Three minutes, in a quiet room. No need to read music.</p>
+    <div id="kv-now" aria-live="off"></div>
+    <button type="button" class="btn btn-gold btn-block" id="kv-range-start">🎤 Start the range test</button>
+    <button type="button" class="btn btn-gold btn-block" id="kv-range-next" hidden>✓ I finished this step</button>
+    <div id="kv-result" hidden></div>
+  </div>
+
+  <div data-pane="chimum"><div id="kch"></div></div>
+
+  <div data-pane="game" hidden>
+    <button type="button" class="btn btn-line btn-block" data-tab="chimum">🔥 First, a vocal warm-up (5 minutes)</button>
+    <label for="kv-ex">Exercise</label>
+    <select id="kv-ex"><option value="random">Random notes in my range</option><option value="scale">Do re mi scale</option></select>
+    <label for="kv-level-voice">Exercise range (if you haven't tested your range yet)</label>
+    <select id="kv-level-voice"><option value="m">Man's voice</option><option value="f">Woman's voice</option><option value="child">Child's voice</option></select>
+    <label><input type="checkbox" id="kv-any" checked> An octave above or below also counts</label>
+    <p class="kv-sub" id="kv-count" dir="rtl"></p>
+    <div id="kv-target"></div>
+    <p id="kv-game-msg" aria-live="polite">Hear a note, sing it and hold it for two seconds.</p>
+    <p id="kv-live" aria-live="off"></p>
+    <p id="kv-res" aria-live="polite"></p>
+    <button type="button" class="btn btn-gold btn-block" id="kv-game-start">▶ Start exercise</button>
+    <button type="button" class="btn btn-gold btn-block" id="kv-next" hidden>Next note ←</button>
+    <button type="button" class="btn btn-line btn-block" id="kv-again" hidden>🔁 Same note again</button>
+  </div>
+
+  <div data-pane="free" hidden>
+    <div class="kv-big" id="kv-note">–</div>
+    <span class="kv-sub" id="kv-sci"></span>
+    <div class="gt-meter" aria-hidden="true"><div class="gt-needle" id="kv-needle"></div></div>
+    <p class="ns-sub" id="kv-free-msg" aria-live="polite"></p>
+    <canvas id="kv-trail" width="300" height="180" role="img" aria-label="Pitch line of your singing"></canvas>
+    <button type="button" class="btn btn-gold btn-block" id="kv-free-btn">🎤 Start singing</button>
+  </div>
+
+  <div data-pane="history" hidden><div id="kv-history"></div></div>
+
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Free vocal range test and voice training:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Send the tool to a friend</a></div>
+</div>
+
+<section class="k-sec" aria-labelledby="mike-h">
+  <h2 id="mike-h">Voice lessons in Jerusalem and the surrounding area</h2>
+  <p class="lead2"><b>Mike Perry</b>, a voice teacher with over 20 years of experience and a unique learning method. The method makes singing easier: singing effortlessly and without straining, and so without getting hoarse.</p>
+  <p class="lead2">"Mike is my teacher, my master" – Gilad Rachamim</p>
+  <p class="lead2"><b>A perk for those who come from the tools project (a chesed, or kindness, project):</b> A trial lesson at half price, and if you sign up for a month (4 lessons), one lesson is free.</p>
+  <div class="actions"><a class="btn btn-gold" href="https://wa.me/972546652134?text=%D7%A9%D7%9C%D7%95%D7%9D%20%D7%9E%D7%99%D7%99%D7%A7%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%9E%D7%99%D7%96%D7%9D%20%D7%94%D7%9B%D7%9C%D7%99%D7%9D%20%D7%A9%D7%9C%20%D7%92%D7%99%D7%9C%D7%A2%D7%93%20%D7%A8%D7%97%D7%9E%D7%99%D7%9D%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%9C%20%D7%A9%D7%99%D7%A2%D7%95%D7%A8%D7%99%20%D7%A4%D7%99%D7%AA%D7%95%D7%97%20%D7%A7%D7%95%D7%9C" data-mv="mike_wa" onclick="window.gtag&&gtag('event','showcase_click',{tool:'mike_wa'})" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Message Mike on WhatsApp</a></div>
+</section>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+<h2 id="seo-h">Voice Training: How to Practice Singing in Tune</h2>
+<p>Voice training works your breathing, ear and vocal muscles so you can sing in tune, steadily and without strain. Here you practice the part that's hardest to check on your own: whether the note you sang really is the right one. The tool plays a note, listens to you through the microphone, and shows whether you were accurate, flat or sharp, by how much, and how steady your voice was.</p>
+<h2>How to practice voice training on your phone</h2>
+<p>Tap "Start exercise" and allow microphone access. You'll hear a note; wait for it to end, then sing it on "ah" for two seconds. The tool listens only after the sound has stopped, so the speaker isn't mistaken for you. After each note you get a score from 0 to 100, and after eight notes an average score.</p>
+<h3>Random notes in your range</h3>
+<p>This is the ear exercise. You get a different note each time, within your comfortable range. If you've taken the <a href="/kelim/shir/menad-kol/en/">vocal range test</a>, the exercise adapts to your result.</p>
+<h3>Do re mi scale</h3>
+<p>Sing the eight notes of the scale one after another. This trains small, precise steps and lets you hear where your voice tends to drift down or up.</p>
+<h3>What note am I singing?</h3>
+<p>On this screen you simply sing or hum, and see in real time the name of the note, how far you are from it, and a line tracing your pitch. A long, steady note looks like a straight line. A wobbly line shows that you need to work on your breathing.</p>
+<h2>What is a cent, and what counts as out of tune?</h2>
+<p>A cent is one hundredth of a semitone. Within 10 cents of the note is accurate, within 25 is very good, within 50 is close, and beyond that the ear already hears a different note. You don't need to get to zero: even professional singers move slightly around the note, especially with vibrato.</p>
+<h2>Vocal warm-up before singing</h2>
+<p>Start every practice session in the "Voice warm-up" tab: the phone plays a pattern, you sing it back, and each round goes up a semitone within your range. There's a 5-minute track and a 10-minute track. A full explanation of each exercise is on the page <a href="/kelim/shir/chimum-kol/en/">Vocal warm-up before singing</a>.</p>
+<h2>Voice training exercises for beginners</h2>
+<h3>Breathing</h3>
+<p>Inhale through your nose so that your belly expands and your shoulders don't rise. Exhale on a long, even "sss". Start with ten seconds and gradually add more.</p>
+<h3>Humming</h3>
+<p>Humming with closed lips warms up your voice without straining it. Hum a comfortable note, then slide slowly up and down.</p>
+<h3>Siren slide</h3>
+<p>On "oo", slide from low to high and back in one continuous sound. This connects your chest voice and head voice without a jump.</p>
+<h3>Long note</h3>
+<p>Pick a middle note and hold it as long as you can at the same volume. The "What note am I singing?" screen shows whether it stays steady.</p>
+<h2>A ten-minute practice plan</h2>
+<p>Two minutes of breathing, two minutes of humming and sliding, three minutes of scales, and three minutes of random notes. Practice a few times a week, and drink water. If you feel pain, hoarseness or strain in your throat, stop. Have an ear, nose and throat doctor check any hoarseness that lasts more than two weeks.</p>
+<h2>Voice training for beginners: where to start</h2>
+<p>In the first week, don't chase high notes. Choose "Random notes in my range", sing at a comfortable volume, and just try to reach the note and stay on it. If it's hard, leave "An octave above or below also counts" checked, so a man can comfortably answer a note played high, and vice versa. Once your average score is usually above 80, move on to the scale, and turn that option off if you want accuracy in the exact octave.</p>
+<h2>A musical ear: you can improve it</h2>
+<p>Many people think they have no ear because they sing "out of tune". Usually the difficulty is in coordinating what you hear with what your throat does, and coordination improves with practice and instant feedback. Sing, see whether to go up or down, and correct as you go. In time the correction happens before you even look at the screen. A good method: before singing, "hear" the note in your head for one second.</p>
+<h2>How to read the score</h2>
+<p>The score is calculated from your median distance from the note and from your steadiness, after skipping the moment you come in. So starting slightly low and then correcting doesn't lower it much, but a note that wobbles the whole time does. Next to the score you'll see the deviation in cents: a positive number means you sang sharp, and a negative one flat. If the deviation is always in the same direction, that's a habit worth noticing: for example, dropping at the ends of phrases because you run out of air.</p>
+<h2>Taking care of your voice</h2>
+<p>Drink water throughout the day, don't shout to reach a note, and don't practice when your voice is hoarse. Repeated coughing and frequent throat clearing tire the vocal cords. After intense practice, rest your voice, and finish with a soft hum from high to low.</p>
+<h2>What the tool can't do</h2>
+<p>The tool measures pitch and steadiness. It doesn't judge how beautiful your voice is, and it can't see your posture, jaw or breathing. So it complements a voice teacher and doesn't replace one. If you take lessons, you can practice here between them.</p>
+<h2>Moving on to songs</h2>
+<p>After practicing, sing full songs in <a href="/kelim/shir/karaoke/en/">Karaoke</a>, record in the <a href="/kelim/shir/ulpan/">Recording Studio</a> with pitch correction, and practice rhythm with <a href="/kelim/shir/metronom/en/">Metronome</a>.</p>
+<nav class="gr-links" aria-label="More music tools"><a href="/kelim/shir/ulpan/">🎙️ Recording studio</a> · <a href="/kelim/shir/karaoke/en/">🎤 Karaoke</a> · <a href="/kelim/shir/kivun-gitara/en/">🎸 Guitar tuner</a> · <a href="/kelim/shir/metronom/en/">🥁 Metronome</a> · <a href="/kelim/shir/">the songwriting tool</a></nav>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+<h2 id="seo-faq-h">Questions and answers</h2>
+<h3>Can I do voice training on my own?</h3><p>You can start on your own with breathing, humming and pitch accuracy exercises. A teacher will help with technique and with habits you can't hear yourself.</p><h3>How do I know if I'm singing out of tune?</h3><p>Sing a note to the tool. If you're off by more than 50 cents, you sang a different note. The tool shows whether to go up or down.</p><h3>What note am I singing right now?</h3><p>On the 'What note am I singing?' screen, the note name appears in real time, in Hebrew and in letters.</p><h3>How long should I practice each day?</h3><p>Ten to twenty minutes. Consistency matters more than length.</p><h3>Do I need headphones?</h3><p>No. The note is played, and only afterward does the tool listen. In a noisy room, earphones with a microphone help.</p><h3>Why can't the tool hear me?</h3><p>Check that you allowed microphone access, move closer to the phone and sing loudly enough. Close other apps that are using the microphone.</p><h3>Is it suitable for children?</h3><p>Yes. Choose 'Child's voice' and the notes will be higher. Keep practice short and without strain.</p><h3>Does it work on iPhone and Android?</h3><p>Yes, in the browser, with no app to install.</p><h3>Is it free?</h3><p>Yes. Free, unlimited, with no sign-up and no ads. A chesed (kindness) project, not for profit.</p><h3>Is the recording saved?</h3><p>No. Your voice isn't saved or sent anywhere. Only the scores are saved on your phone.</p>
+</section>

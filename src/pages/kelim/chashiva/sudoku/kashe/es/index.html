@@ -1,0 +1,76 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "es",
+ "crumb_root": "Herramientas gratis",
+ "tool": "chashiva_sudoku_es",
+ "title": "Sudoku difícil en línea: acepte el reto",
+ "description": "Sudoku difícil y experto en línea, con unas 27 o 22 pistas y solución única: aprenda técnicas avanzadas y juegue gratis, sin registro.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/chashiva.css\"><link rel=\"stylesheet\" href=\"/assets/chashiva-sudoku-extra.css\"><link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿Qué diferencia hay entre sudoku difícil y muy difícil?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"El difícil tiene unos 27 números dados, y el muy difícil (experto) unos 22. Los dos exigen técnicas avanzadas, y el muy difícil a veces exige cadenas.\"}}, {\"@type\": \"Question\", \"name\": \"¿Hay que adivinar en el sudoku difícil?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. Cada tablero tiene una sola solución y siempre se puede llegar a ella con lógica, aunque haya que revisar dos casos.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cómo se resuelve un sudoku difícil?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Anote con lápiz las posibilidades en todas las casillas y busque pares cerrados, pares apuntadores y X-Wing. La explicación completa está en la página.\"}}, {\"@type\": \"Question\", \"name\": \"¿Qué es X-Wing en el sudoku?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Un número que en dos filas solo puede estar en las mismas dos columnas. Entonces tiene que estar en una de las cuatro esquinas, y puede borrarlo del resto de esas columnas.\"}}, {\"@type\": \"Question\", \"name\": \"¿Se puede imprimir el sudoku difícil?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí, en la página de sudoku para imprimir: elija \\\"Difícil\\\" o \\\"Muy difícil\\\", con hoja de soluciones.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cuánto lleva un tablero muy difícil?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"A los jugadores con experiencia, de 20 a 45 minutos, y a veces más. El reloj se detiene al cerrar la página y el tablero queda guardado.\"}}]}</script>",
+ "foot": "<script src=\"/assets/chashiva-es.js\" defer></script><script src=\"/assets/chashiva-sudoku-es.js\" defer></script>",
+ "og_title": "Sudoku difícil en línea: acepte el reto",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Juegos mentales",
+   "/kelim/chashiva/es/"
+  ],
+  [
+   "Sudoku",
+   "/kelim/chashiva/sudoku/es/"
+  ],
+  [
+   "Difícil",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Sudoku difícil en línea</h1>
+  <p class="sub">Un tablero difícil con unos 27 números dados y un tablero "muy difícil" con unos 22. Se necesita lápiz y hay que pensar varios pasos por adelantado.</p>
+</header>
+<div class="tool">
+  <div class="ch-tabs" id="sd-tabs" role="tablist"><button type="button" role="tab" data-m="daily" aria-selected="true"><span lang="he" dir="rtl">⭐</span> Reto diario</button><button type="button" role="tab" data-m="levels" aria-selected="false">🪜 Cuatro niveles</button></div>
+  <p class="ch-weekline" id="ch-weekline"></p>
+  <div class="ch-vsbanner" id="ch-vsbanner" hidden></div>
+  <div id="sd-lvlbox" hidden><div class="ch-chips" id="sd-levels"></div><p class="ch-hint" id="sd-lockmsg"></p></div>
+  <div class="ch-done-today" id="sd-today" hidden></div>
+  <div class="ch-bar"><span id="sd-label"></span><span><span lang="he" dir="rtl">⏱</span> <b id="sd-time">0:00</b></span></div>
+  <div class="sd-board" id="sd-board" data-level="kashe" dir="ltr" aria-label="Tablero de sudoku"></div>
+  <div class="sd-pad" id="sd-pad" dir="ltr"><button type="button" data-d="1">1<small></small></button><button type="button" data-d="2">2<small></small></button><button type="button" data-d="3">3<small></small></button><button type="button" data-d="4">4<small></small></button><button type="button" data-d="5">5<small></small></button><button type="button" data-d="6">6<small></small></button><button type="button" data-d="7">7<small></small></button><button type="button" data-d="8">8<small></small></button><button type="button" data-d="9">9<small></small></button></div>
+  <div class="ch-tools"><button type="button" id="sd-pencil" aria-pressed="false"><span lang="he" dir="rtl">✏</span>️ Lápiz</button><button type="button" id="sd-erase"><span lang="he" dir="rtl">⌫</span> Borrar</button><button type="button" id="sd-undo"><span lang="he" dir="rtl">↶</span> Deshacer</button><button type="button" id="sd-hint">💡 Pista</button><button type="button" id="sd-check"><span lang="he" dir="rtl">✓</span> Revisar</button><button type="button" id="sd-new" hidden>🎲 Tablero nuevo</button></div>
+  <p class="ch-msg" id="sd-msg" aria-live="polite"></p>
+  <div id="sd-win"></div>
+  <details class="ch-how"><summary>¿Cómo se juega?</summary><ul>
+    <li>Toque una casilla vacía y luego un dígito abajo. El número pequeño bajo cada dígito indica cuántas veces falta colocarlo.</li>
+    <li>"Lápiz": anote en pequeño varias posibilidades en una casilla. Al colocar un dígito, se borra solo de las notas de las casillas relacionadas.</li>
+    <li>Un dígito repetido en la misma fila, columna o cuadro se marca en rojo.</li>
+    <li>Los niveles fácil y medio se resuelven sin adivinar. En difícil y experto hay menos dígitos y hay que pensar varios pasos por adelantado.</li>
+    <li>El tablero queda guardado en su celular. Puede cerrar y volver cuando quiera.</li>
+  </ul></details>
+</div>
+<nav class="gr-links sd-links" aria-label="Más tipos de sudoku"><a href="/kelim/chashiva/sudoku/es/">🔢 Sudoku diario</a><a href="/kelim/chashiva/sudoku/kal/es/">Fácil</a><a href="/kelim/chashiva/sudoku/beinoni/es/">Medio</a><a href="/kelim/chashiva/sudoku/kashe/es/" aria-current="page">Difícil y muy difícil</a><a href="/kelim/chashiva/sudoku/lehadpasa/es/">🖨 Para imprimir</a><a href="/kelim/chashiva/sudoku/yeladim/es/">🧒 Para niños</a><a href="/kelim/chashiva/sudoku/pitaron/es/">🧩 Resolver sudoku</a></nav>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+<h2 id="seo-h">Sudoku difícil y muy difícil: tableros que no se resuelven con pasos simples</h2>
+  <p>Aquí un tablero difícil no es solo un tablero con menos números. La computadora revisa cada tablero difícil: si se puede resolver solo con "número único" y "lugar único", se descarta y se crea otro. Así le llega un tablero que de verdad exige técnicas avanzadas y que, aun así, tiene una sola solución a la que se llega sin adivinar. El nivel <b>difícil</b> tiene unos 27 números, y el nivel <b>muy difícil</b> (experto) unos 22. Elija "Experto" en la fila de niveles de arriba.</p>
+  <h3>La herramienta más importante: el lápiz</h3>
+  <p>En un tablero difícil es casi imposible tenerlo todo en la cabeza. Active "Lápiz" y anote en cada casilla vacía todos los números posibles. Al colocar un dígito, se borra solo de las notas de todas las casillas relacionadas, así que casi no hay trabajo manual.</p>
+  <h3>Las técnicas para el nivel difícil</h3>
+  <p><b>Par cerrado y trío cerrado:</b> si dos casillas de una misma fila solo admiten 4 y 7, entonces el 4 y el 7 no pueden estar en ninguna otra casilla de la fila. Lo mismo con tres casillas y tres números. <b>Pares apuntadores:</b> si en cierto cuadro el 3 solo puede estar en una fila, puede borrar el 3 del resto de esa fila fuera del cuadro. <b>X-Wing:</b> Si en dos filas un número solo puede estar en las mismas dos columnas, puede borrarlo del resto de esas dos columnas.</p>
+  <h3>Y para el muy difícil</h3>
+  <p>En el nivel experto hay momentos en que ninguna técnica simple funciona. Aquí ayudan las <b>cadenas</b>: revise una casilla con solo dos posibilidades y siga adónde lleva cada una. Si los dos caminos llegan a la misma conclusión en otra casilla, la conclusión es correcta. No es adivinar, es una demostración por dos casos.</p>
+  <h3>Reto para amigos e impresión</h3>
+  <p>Al terminar, puede enviar exactamente el mismo tablero a un amigo y ver quién lo resuelve más rápido. Si prefiere resolver en papel, puede imprimir <a href="/kelim/chashiva/sudoku/lehadpasa/es/">sudoku difícil para imprimir</a>. Y si por ahora el tablero es demasiado difícil, el <a href="/kelim/chashiva/sudoku/beinoni/es/">sudoku medio</a> es el paso anterior.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Preguntas y respuestas</h2>
+  <details><summary>¿Qué diferencia hay entre sudoku difícil y muy difícil?</summary><p>El difícil tiene unos 27 números dados, y el muy difícil (experto) unos 22. Los dos exigen técnicas avanzadas, y el muy difícil a veces exige cadenas.</p></details>
+  <details><summary>¿Hay que adivinar en el sudoku difícil?</summary><p>No. Cada tablero tiene una sola solución y siempre se puede llegar a ella con lógica, aunque haya que revisar dos casos.</p></details>
+  <details><summary>¿Cómo se resuelve un sudoku difícil?</summary><p>Anote con lápiz las posibilidades en todas las casillas y busque pares cerrados, pares apuntadores y X-Wing. La explicación completa está en la página.</p></details>
+  <details><summary>¿Qué es X-Wing en el sudoku?</summary><p>Un número que en dos filas solo puede estar en las mismas dos columnas. Entonces tiene que estar en una de las cuatro esquinas, y puede borrarlo del resto de esas columnas.</p></details>
+  <details><summary>¿Se puede imprimir el sudoku difícil?</summary><p>Sí, en la página de sudoku para imprimir: elija "Difícil" o "Muy difícil", con hoja de soluciones.</p></details>
+  <details><summary>¿Cuánto lleva un tablero muy difícil?</summary><p>A los jugadores con experiencia, de 20 a 45 minutos, y a veces más. El reloj se detiene al cerrar la página y el tablero queda guardado.</p></details>
+</section>
+<!--/seo-txt-->

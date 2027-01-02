@@ -1,0 +1,18 @@
+﻿# אישורי הגעה לברית – Cloudflare Worker + KV (חינמי).
+# פריסה:        cd tools/rsvp-worker && npx wrangler deploy   (wrangler login פעם אחת, אותו חשבון כמו superal-comments)
+# KV חדש:       npx wrangler kv namespace create RSVP   ← להדביק את ה-id למטה לפני הפריסה הראשונה
+# בדיקה מקומית: npx wrangler dev --local --port 8787      (KV מדומה בזיכרון, בלי חשבון)
+name = "mohel-rsvp"
+main = "rsvp-worker.js"
+compatibility_date = "2026-09-01"
+workers_dev = true
+# כתובת תחת hakelim.com לקישורי ההזמנה: ברשתות מסוננות workers.dev נחסם לפעמים.
+routes = [{ pattern = "mrsvp.hakelim.com", custom_domain = true }]
+
+[[kv_namespaces]]
+binding = "RSVP"
+id = "f6d5af2359fb499eb47d9a49878c19b1"
+
+[vars]
+# מקורות נוספים שמותר להם לקרוא ל-API, מופרדים בפסיק
+EXTRA_ORIGINS = ""

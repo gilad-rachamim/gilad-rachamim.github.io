@@ -1,0 +1,21 @@
+{
+ "page": "/kelim/machshev/mone-lechitzot/pt/",
+ "steps": [
+  {
+   "fill": "body > main:nth-child(7) > section:nth-child(2) > div:nth-child(5) > label:nth-child(2) > input:nth-child(1)",
+   "value": "7"
+  },
+  {
+   "fill": "body > main:nth-child(7) > section:nth-child(2) > div:nth-child(5) > label:nth-child(3) > input:nth-child(1)",
+   "value": "2"
+  },
+  {
+   "click": "body > main:nth-child(7) > section:nth-child(2) > button:nth-child(1)"
+  }
+ ],
+ "expect": {
+  "selector": "body > main:nth-child(7) > section:nth-child(2) > p:nth-child(3)",
+  "contains": "Faltam 5 para a meta 7"
+ },
+ "inherit": false
+}

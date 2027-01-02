@@ -1,0 +1,25 @@
+{
+ "allow_console": [
+  "INFO: Created TensorFlow Lite"
+ ],
+ "page": "/limudim/kartisiot/pt/",
+ "steps": [
+  {
+   "fill": "#fc-text",
+   "value": "Ana\nBruno\nCarla\nDavid"
+  },
+  {
+   "select": "#fc-sep",
+   "value": "dash"
+  },
+  {
+   "click": "#fc-share"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "O link do baralho está pronto"
+ },
+ "inherit": false,
+ "timeout": 20
+}

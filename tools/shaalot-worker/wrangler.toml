@@ -1,0 +1,19 @@
+# "שאלה או תגובה" מתחת למאמרים האישיים – Cloudflare Worker + Durable Object אחד (חינמי).
+# פריסה: cd tools/shaalot-worker && npx wrangler deploy     בדיקה מקומית: npx wrangler dev --local --port 8798
+# סוד: ADMIN_KEY (npx wrangler secret put ADMIN_KEY) – מפתח הלוח הפרטי.
+name = "kelim-shaalot"
+main = "shaalot-worker.js"
+compatibility_date = "2026-09-01"
+workers_dev = true
+
+[[durable_objects.bindings]]
+name = "BOX"
+class_name = "Box"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Box"]
+
+[vars]
+# סקריפט הלידים (Apps Script): שולח לגילעד "יש פנייה חדשה", בלי תוכן. אותה כתובת כמו LEAD_ENDPOINT ב-build.py.
+MAIL_URL = "https://script.google.com/macros/s/AKfycbxgWe4xxaclqfzmOD_E0hOg2XDr2genZZyvAcf0hpHw_AHkgvQAqDop-XjdURdARYNx-Q/exec"

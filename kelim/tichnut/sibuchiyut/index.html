@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8"><script src="/assets/hk/50825dc033.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>סיבוכיות זמן ריצה: מחשבון Big-O וטבלאות – בחינם, חשבו עכשיו</title>
+<meta name="description" content="סיבוכיות זמן ריצה: בוחרים n ורואים כמה פעולות וכמה זמן. חשבו עכשיו. מיזם חסד: בחינם, בלי הרשמה ובלי פרסומות.">
+<link rel="canonical" href="https://hakelim.com/kelim/tichnut/sibuchiyut/">
+<meta name="robots" content="max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="he_IL">
+<meta property="og:site_name" content="מיזם הכלים של גילעד רחמים">
+<meta property="og:title" content="סיבוכיות זמן ריצה: מחשבון Big-O וטבלאות | הכלים של גילעד רחמים">
+<meta property="og:description" content="בחינם, בלי הגבלה ובלי הרשמה. סיבוכיות זמן ריצה: בוחרים n ורואים כמה פעולות וכמה זמן. מ-O(log n) עד O(2ⁿ), וגם עד איזה n עומדים בשנייה.">
+<meta property="og:image" content="https://gilad-rachamim.github.io/hakelim-media-c/assets/og/kelim-tichnut-sibuchiyut.jpg?v=6">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="סיבוכיות זמן ריצה: מחשבון Big-O וטבלאות | הכלים של גילעד רחמים">
+<meta property="og:url" content="https://hakelim.com/kelim/tichnut/sibuchiyut/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="/assets/icon-kelim-192.png?v=fed82887" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/icon-kelim-180.png?v=c5c7b63f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="הכלים">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<link rel="manifest" href="/kelim/manifest.webmanifest">
+<link rel="preload" href="/assets/fonts/Assistant-wght.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="/assets/fonts/FrankRuhlLibre-wght.woff" as="font" type="font/woff" crossorigin>
+<link rel="expect" href="#hk-search" blocking="render">
+<link rel="stylesheet" href="/assets/site.css?v=20b6dc74">
+<link rel="stylesheet" href="/assets/search.css?v=23412586">
+<link rel="stylesheet" href="/assets/kelim.css?v=aae84442">
+<link rel="stylesheet" href="/assets/theme.css?v=d2bbc432">
+<script src="/assets/hk/9aa463b822.js"></script>
+<script src="/assets/track.js?v=82cf3e75" defer></script>
+<script src="/assets/hk/a6d223494d.js"></script>
+<script src="/assets/kishur.js?v=05b326ca" defer></script>
+<link rel="stylesheet" href="/assets/seo-txt.css?v=354cc78c"><style>.tn-ltr{direction:ltr;text-align:left}.tn-row{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}input[type=range]{width:100%;accent-color:var(--gold);direction:ltr}.sb-n{display:flex;align-items:center;gap:.6rem}.sb-n b{font-family:var(--serif);font-size:1.6rem;color:var(--cream);direction:ltr;min-width:7rem;text-align:center}.sb-t{width:100%;border-collapse:collapse;margin-top:1rem;font-size:.92rem}.sb-t th,.sb-t td{padding:.45rem .35rem;border-bottom:1px solid var(--line);color:var(--parchment);text-align:right}.sb-t thead th{color:var(--muted);font-weight:400;font-size:.82rem}.sb-t tbody th{color:var(--cream);font-family:ui-monospace,Consolas,monospace;white-space:nowrap;text-align:left}.sb-t tr.ok td:nth-child(3){color:#9fd39b}.sb-t tr.bad td:nth-child(3){color:#f0a39b}.sb-t tr.ex td{color:var(--muted);font-size:.8rem;padding-top:0;border-bottom:1px solid var(--line)}.sb-t tr.ok,.sb-t tr.bad{border-bottom:0}.sb-t tr.ok td,.sb-t tr.ok th,.sb-t tr.bad td,.sb-t tr.bad th{border-bottom:0}.tn-h{margin-top:1.6rem;color:var(--cream);font-size:1.2rem}.sb-cs{overflow-x:auto;margin-top:.5rem}.sb-cs table{width:100%;border-collapse:collapse;font-size:.88rem;min-width:30rem}.sb-cs th,.sb-cs td{padding:.4rem .35rem;border-bottom:1px solid var(--line);text-align:center;color:var(--parchment)}.sb-cs thead th{color:var(--gold);font-weight:600}.sb-cs tbody th{text-align:right;color:var(--cream);font-weight:600}.sb-cs td{direction:ltr;font-family:ui-monospace,Consolas,monospace;font-size:.82rem}.sb-cs td.g{color:#9fd39b}.sb-cs td.r{color:#f0a39b}@media print{.topbar,.site-foot,.crumbs,.no-print{display:none!important}body{background:#fff}.sb-cs th,.sb-cs td,.sb-t th,.sb-t td{color:#000}}</style><script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"מה זה סיבוכיות זמן?","acceptedAnswer":{"@type":"Answer","text":"כמה הזמן גדל כשהקלט גדל. O(n) גדל באותו קצב, O(n²) בריבוע. במחשבון רואים את זה בשניות."}},{"@type":"Question","name":"עד איזה n פתרון O(n²) עובר בשנייה?","acceptedAnswer":{"@type":"Answer","text":"בערך 10,000 ב-C++ לפי 10⁸ פעולות לשנייה. המחשבון מחשב לפי מה שבוחרים."}},{"@type":"Question","name":"מה הסיבוכיות של טבלת hash?","acceptedAnswer":{"@type":"Answer","text":"חיפוש, הכנסה ומחיקה בממוצע O(1). זה מופיע בטבלה עם הערות."}},{"@type":"Question","name":"אפשר להדפיס?","acceptedAnswer":{"@type":"Answer","text":"כן, יש כפתור \"להדפיס דף סיכום\"."}},{"@type":"Question","name":"הדף הזה בחינם?","acceptedAnswer":{"@type":"Answer","text":"כן. הכול כאן בחינם, בלי הרשמה ובלי פרסומות."}},{"@type":"Question","name":"זה עובד גם בטלפון?","acceptedAnswer":{"@type":"Answer","text":"כן. הדף נפתח בדפדפן של הטלפון ושל המחשב, ולא צריך להתקין שום דבר."}},{"@type":"Question","name":"איך יודעים מה הסיבוכיות של הקוד שלי?","acceptedAnswer":{"@type":"Answer","text":"סופרים לולאות מקוננות. לולאה אחת על כל האיברים היא O(n), שתיים זו בתוך זו O(n²), וחלוקה בחצי בכל צעד היא O(log n). כדאי לשים לב גם לפעולות שנראות פשוטות, כמו חיפוש ברשימה, שהן O(n) בעצמן."}},{"@type":"Question","name":"מה ההבדל בין O(n log n) ל-O(n²) במספרים?","acceptedAnswer":{"@type":"Answer","text":"ל-n של מיליון, O(n log n) הוא בערך 20 מיליון פעולות, פחות משנייה. O(n²) הוא מיליון מיליון פעולות, כמה שעות גם בשפה מהירה."}}]}</script><link rel="stylesheet" href="/assets/yukra.css?v=61ac0d02"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "הכלים של גילעד רחמים", "item": "https://hakelim.com/kelim/"}, {"@type": "ListItem", "position": 2, "name": "כלים למתכנתים", "item": "https://hakelim.com/kelim/tichnut/"}, {"@type": "ListItem", "position": 3, "name": "סיבוכיות Big-O", "item": "https://hakelim.com/kelim/tichnut/sibuchiyut/"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "סיבוכיות זמן ריצה: מחשבון Big-O לפי n", "description": "סיבוכיות זמן ריצה במחשבון Big-O: בוחרים n ורואים כמה פעולות וכמה זמן לוקח O(log n), O(n), O(n log n), O(n²), O(2ⁿ) – ועד איזה n עוד עומדים בשנייה אחת.", "url": "https://hakelim.com/kelim/tichnut/sibuchiyut/", "inLanguage": "he", "applicationCategory": "EducationalApplication", "operatingSystem": "Any", "browserRequirements": "דפדפן רגיל בטלפון או במחשב, בלי התקנה.", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "ILS"}, "author": {"@type": "Person", "name": "גילעד רחמים אביעד", "url": "https://hakelim.com/kelim/#mi"}, "publisher": {"@type": "Person", "name": "גילעד רחמים אביעד", "url": "https://hakelim.com/kelim/#mi"}, "isPartOf": {"@type": "WebSite", "name": "הכלים של גילעד רחמים", "url": "https://hakelim.com/kelim/"}}</script><link rel="stylesheet" href="/assets/yt-embed.css?v=d360f4fd"><script src="/assets/yt-embed.js?v=fe2d6736" defer></script><link rel="alternate" hreflang="he" href="https://hakelim.com/kelim/tichnut/sibuchiyut/"><link rel="alternate" hreflang="en" href="https://hakelim.com/kelim/tichnut/sibuchiyut/en/"><link rel="alternate" hreflang="fr" href="https://hakelim.com/kelim/tichnut/sibuchiyut/fr/"><link rel="alternate" hreflang="ru" href="https://hakelim.com/kelim/tichnut/sibuchiyut/ru/"><link rel="alternate" hreflang="es" href="https://hakelim.com/kelim/tichnut/sibuchiyut/es/"><link rel="alternate" hreflang="pt" href="https://hakelim.com/kelim/tichnut/sibuchiyut/pt/"><link rel="alternate" hreflang="x-default" href="https://hakelim.com/kelim/tichnut/sibuchiyut/en/">
+<link rel="stylesheet" href="/assets/itzuv.css?v=83415f2c"><script src="/assets/itzuv.js?v=204d5d28" defer></script><!-- in-app: באפליקציות Google Play (TWA) בלי מכירה, תשלום ותרומה (כללי Play Billing). באתר הרגיל אין שום שינוי.
+     טקסט או קוביה שצריך להסתיר רק באפליקציה: class="no-app". דף שכולו מכירה: להוסיף לביטוי ההפניה. -->
+<script src="/assets/hk/240cbb01cb.js"></script>
+<link rel="stylesheet" href="/assets/hk/fa9ee89b74.css">
+<!-- בלי כלים רפואיים באפליקציה: הצהרת הבריאות ב-Play (דחייה 17.12.2026), וחשבון אישי לא רשאי להצהיר על אפליקציה רפואית -->
+<link rel="stylesheet" href="/assets/hk/f6d4a1c3d6.css">
+</head>
+<body class="site-kelim tool-v2 hk-iz" data-site="kelim" data-tool="tichnut_sibuchiyut" data-home="/kelim/">
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+  <!-- איורי קו בזהב – מצוירים לאתר של גילעד רחמים המוהל. שימוש: <svg class="ic"><use href="/assets/icons.svg#kos"/></svg> -->
+  <symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.7 11.7 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></symbol>
+</svg>
+
+<a class="skip" href="#main">דילוג לתוכן</a>
+<header class="topbar">
+  <div class="in">
+    <a class="brand" href="/kelim/" aria-label="מיזם הכלים של גילעד רחמים – לדף הראשי של מיזם הכלים"><img src="/assets/icon-kelim-192.png?v=fed82887" alt="" width="192" height="192"><b>מיזם הכלים של גילעד רחמים</b></a>
+    <nav class="topnav" aria-label="ניווט ראשי"><a href="/kelim/#tchumim" aria-current="page">התחומים</a><a href="/kelim/tamlul/">תמלול</a><a href="/kodesh/">כלי קודש</a><a href="/kelim/bakasha/">רוצים כלי?</a><a href="/kelim/chanut/">חנות</a><a href="/kelim/shutafim/">שותפים במיזם</a><a href="/kelim/#litmoch">לתמוך</a><a href="/kelim/#mi">מי אני</a></nav>
+    <a class="hk-sbtn no-print" href="#hk-search" role="button" aria-label="חיפוש כלי" aria-controls="hk-q">🔍</a>
+    <button class="hk-abtn no-print" type="button" aria-label="התאמות נגישות: גודל טקסט וניגודיות" aria-haspopup="dialog" aria-expanded="false" data-a11y><span class="hk-aa" aria-hidden="true"></span></button>
+  </div>
+</header>
+<nav class="hk-lang no-print" dir="ltr" aria-label="בחירת שפה"><a href="/kelim/tichnut/sibuchiyut/" lang="he" hreflang="he" data-real aria-current="page">עברית</a><a href="/kelim/tichnut/sibuchiyut/en/" lang="en" hreflang="en" data-real>English</a><a href="/kelim/tichnut/sibuchiyut/fr/" lang="fr" hreflang="fr" data-real>Français</a><a href="/kelim/tichnut/sibuchiyut/ru/" lang="ru" hreflang="ru" data-real>Русский</a><a href="/kelim/tichnut/sibuchiyut/es/" lang="es" hreflang="es" data-real>Español</a><a href="/kelim/tichnut/sibuchiyut/pt/" lang="pt" hreflang="pt" data-real>Português</a></nav>
+<script src="/assets/lang-hint.js?v=ff1d2571" defer></script>
+<div id="hk-search" class="no-print"></div>
+<nav class="crumbs" aria-label="פירורי לחם"><a href="/kelim/">הכלים של גילעד רחמים</a><span><a href="/kelim/tichnut/">כלים למתכנתים</a></span><span>סיבוכיות Big-O</span></nav>
+<main id="main">
+<header class="k-hero">
+<img class="hk-art no-print" src="/assets/i3d-screen.webp" width="440" height="300" alt="" decoding="async">
+
+  <h1>סיבוכיות זמן ריצה: מחשבון Big-O לפי n</h1><p class="k-perks no-print"><button class="k-favtop" type="button" data-fav aria-pressed="false">☆ לשמור במועדפים</button><a class="k-tag" href="/kelim/">הכלים</a><span class="k-pk">✓ בחינם · בלי פרסומות · בלי הרשמה</span></p>
+  <p class="sub">O(n²) נשמע מופשט – עד שרואים שעבור מיליון איברים זה כמעט 3 שעות. בוחרים n ורואים את ההבדל, ועד איזה גודל הפתרון עוד עומד בזמן.</p>
+</header>
+<div class="tool">
+  <div class="field no-print"><label for="sb-n">גודל הקלט n</label>
+    <div class="sb-n"><input id="sb-n" type="range" min="0" max="9" step="0.01"><b id="sb-n-v"></b></div>
+  </div>
+  <div class="tn-row no-print">
+    <div class="field"><label for="sb-nn">או להקליד n</label><input id="sb-nn" type="number" min="1" class="tn-ltr"></div>
+    <div class="field"><label for="sb-lim">מגבלת זמן (שניות)</label><input id="sb-lim" type="number" min="0.001" step="0.5" class="tn-ltr"></div>
+  </div>
+  <div class="field no-print"><label for="sb-ops">כמה פעולות פשוטות בשנייה</label><select id="sb-ops"><option value="10000000">10 מיליון – Python</option><option value="100000000">100 מיליון – Java / C++ (הערכה מקובלת)</option><option value="1000000000">מיליארד – C++ מהיר מאוד</option></select></div>
+  <table class="sb-t">
+    <thead><tr><th>סיבוכיות</th><th>פעולות</th><th>זמן</th><th>n מקסימלי ב-<span id="sb-lim-l"></span> שנ׳</th></tr></thead>
+    <tbody id="sb-rows"></tbody>
+  </table>
+
+  <h2 class="tn-h">מבני נתונים – כמה עולה כל פעולה</h2>
+  <div class="sb-cs"><table>
+    <thead><tr><th>מבנה</th><th>גישה</th><th>חיפוש</th><th>הכנסה</th><th>מחיקה</th></tr></thead>
+    <tbody>
+      <tr><th>מערך</th><td class="g">O(1)</td><td>O(n)</td><td>O(n)</td><td>O(n)</td></tr>
+      <tr><th>מערך דינמי (סוף)</th><td class="g">O(1)</td><td>O(n)</td><td class="g">O(1)*</td><td class="g">O(1)</td></tr>
+      <tr><th>רשימה מקושרת</th><td>O(n)</td><td>O(n)</td><td class="g">O(1)**</td><td class="g">O(1)**</td></tr>
+      <tr><th>מחסנית / תור</th><td>O(n)</td><td>O(n)</td><td class="g">O(1)</td><td class="g">O(1)</td></tr>
+      <tr><th>טבלת hash</th><td>—</td><td class="g">O(1)*</td><td class="g">O(1)*</td><td class="g">O(1)*</td></tr>
+      <tr><th>עץ חיפוש מאוזן</th><td>O(log n)</td><td>O(log n)</td><td>O(log n)</td><td>O(log n)</td></tr>
+      <tr><th>עץ חיפוש לא מאוזן</th><td class="r">O(n)</td><td class="r">O(n)</td><td class="r">O(n)</td><td class="r">O(n)</td></tr>
+      <tr><th>ערימה (heap)</th><td>O(1) מינ׳</td><td>O(n)</td><td>O(log n)</td><td>O(log n)</td></tr>
+    </tbody></table></div>
+  <p class="note">* בממוצע / amortized. ** כשכבר מחזיקים מצביע למקום. בעץ לא מאוזן – המקרה הגרוע.</p>
+
+  <h2 class="tn-h">מיונים</h2>
+  <div class="sb-cs"><table>
+    <thead><tr><th>מיון</th><th>הכי טוב</th><th>ממוצע</th><th>הכי גרוע</th><th>זיכרון</th><th>יציב</th></tr></thead>
+    <tbody>
+      <tr><th>Bubble / Insertion</th><td class="g">O(n)</td><td class="r">O(n²)</td><td class="r">O(n²)</td><td class="g">O(1)</td><td>✓</td></tr>
+      <tr><th>Selection</th><td class="r">O(n²)</td><td class="r">O(n²)</td><td class="r">O(n²)</td><td class="g">O(1)</td><td>✗</td></tr>
+      <tr><th>Merge sort</th><td>O(n log n)</td><td>O(n log n)</td><td>O(n log n)</td><td>O(n)</td><td>✓</td></tr>
+      <tr><th>Quick sort</th><td>O(n log n)</td><td>O(n log n)</td><td class="r">O(n²)</td><td>O(log n)</td><td>✗</td></tr>
+      <tr><th>Heap sort</th><td>O(n log n)</td><td>O(n log n)</td><td>O(n log n)</td><td class="g">O(1)</td><td>✗</td></tr>
+      <tr><th>Counting / Radix</th><td class="g">O(n+k)</td><td class="g">O(n+k)</td><td class="g">O(n+k)</td><td>O(n+k)</td><td>✓</td></tr>
+    </tbody></table></div>
+  <p class="note">יציב = איברים שווים נשארים באותו סדר. k = טווח הערכים. אין מיון השוואות מהיר מ-O(n log n) במקרה הגרוע.</p>
+  <p class="disclaimer">הזמנים הם סדר גודל: הקבועים, המטמון והשפה משנים הרבה. הכלל של "בערך 10⁸ פעולות לשנייה" מקובל בתחרויות ובמבחנים.</p>
+  <div class="share-row no-print">
+    <button class="btn btn-line btn-sm" type="button" id="sb-print">להדפיס דף סיכום</button>
+    <a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Big-O במספרים + טבלאות מבני נתונים ומיונים – לקורס אלגוריתמים ולראיונות. בחינם:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> לשלוח לחבר מהלימודים</a>
+  </div>
+</div>
+<link rel="stylesheet" href="/assets/hk/5d64bc656b.css"><section class="k-sec yte-sec no-print" aria-labelledby="yv-h"><h2 id="yv-h">🎬 סיבוכיות זמן ריצה: כמה זה בשניות? מחשבון חינם</h2><article class="yte-item" id="v-hlPld3cDqbg"><div class="yte" data-id="hlPld3cDqbg" data-title="סיבוכיות זמן ריצה: כמה זה בשניות? מחשבון חינם"><img src="https://i.ytimg.com/vi/hlPld3cDqbg/hqdefault.jpg" alt="תמונה מתוך הסרטון: סיבוכיות זמן ריצה: כמה זה בשניות? מחשבון חינם" width="640" height="360" loading="lazy" decoding="async"><button type="button" class="yte-play" aria-label="הפעלת הסרטון: סיבוכיות זמן ריצה: כמה זה בשניות? מחשבון חינם"><span aria-hidden="true">▶</span></button></div><ol class="yte-ch" aria-label="פרקים בסרטון"><li><a href="https://www.youtube.com/watch?v=hlPld3cDqbg&amp;t=0s" target="_blank" rel="noopener" data-yt-id="hlPld3cDqbg" data-yt-sec="0"><b dir="ltr">0:00</b> התוצאה</a></li><li><a href="https://www.youtube.com/watch?v=hlPld3cDqbg&amp;t=11s" target="_blank" rel="noopener" data-yt-id="hlPld3cDqbg" data-yt-sec="11"><b dir="ltr">0:11</b> הדף</a></li><li><a href="https://www.youtube.com/watch?v=hlPld3cDqbg&amp;t=21s" target="_blank" rel="noopener" data-yt-id="hlPld3cDqbg" data-yt-sec="21"><b dir="ltr">0:21</b> בוחרים נתונים</a></li><li><a href="https://www.youtube.com/watch?v=hlPld3cDqbg&amp;t=34s" target="_blank" rel="noopener" data-yt-id="hlPld3cDqbg" data-yt-sec="34"><b dir="ltr">0:34</b> קוראים את הטבלה</a></li><li><a href="https://www.youtube.com/watch?v=hlPld3cDqbg&amp;t=57s" target="_blank" rel="noopener" data-yt-id="hlPld3cDqbg" data-yt-sec="57"><b dir="ltr">0:57</b> מה לא עובר בזמן</a></li><li><a href="https://www.youtube.com/watch?v=hlPld3cDqbg&amp;t=73s" target="_blank" rel="noopener" data-yt-id="hlPld3cDqbg" data-yt-sec="73"><b dir="ltr">1:13</b> מזהים מתוך הקוד</a></li><li><a href="https://www.youtube.com/watch?v=hlPld3cDqbg&amp;t=93s" target="_blank" rel="noopener" data-yt-id="hlPld3cDqbg" data-yt-sec="93"><b dir="ltr">1:33</b> מלכודת נפוצה</a></li><li><a href="https://www.youtube.com/watch?v=hlPld3cDqbg&amp;t=112s" target="_blank" rel="noopener" data-yt-id="hlPld3cDqbg" data-yt-sec="112"><b dir="ltr">1:52</b> מבני נתונים ומיונים</a></li><li><a href="https://www.youtube.com/watch?v=hlPld3cDqbg&amp;t=132s" target="_blank" rel="noopener" data-yt-id="hlPld3cDqbg" data-yt-sec="132"><b dir="ltr">2:12</b> הדפסה למבחן</a></li><li><a href="https://www.youtube.com/watch?v=hlPld3cDqbg&amp;t=147s" target="_blank" rel="noopener" data-yt-id="hlPld3cDqbg" data-yt-sec="147"><b dir="ltr">2:27</b> סיכום</a></li></ol><details class="yte-tr"><summary>📄 תמלול הסרטון</summary><p><b>התוצאה:</b> סיבוכיות זמן ריצה, ככה רואים אותה בשניות מיליון איברים, ואו של אן בריבוע התוצאה היא שלוש שעות ומיון טוב נגמר בפחות משנייה.</p><p><b>הדף:</b> זה מחשבון בעברית, לפי גודל הקלט בלי הרשמה, ובלי פרסומות או של אן בריבוע נשמע מופשט, עד שרואים כמה זמן זה לוקח באמת.</p><p><b>בוחרים נתונים:</b> קודם בוחרים את גודל הקלט, שנקרא אן כאן הקלדנו מיליון ליד זה קובעים מגבלת זמן בשניות ואז בוחרים כמה פעולות רצות בשנייה למשל, לפי שפת התכנות שלכם.</p><p><b>קוראים את הטבלה:</b> עכשיו לטבלה עצמה, שורה אחרי שורה רואים כמה פעולות, וכמה זמן זה ייקח ועד איזה גודל קלט עוד עומדים בזמן או של אחד, זו גישה למערך לפי מקום סיבוכיות לוגריתמית, כמו בחיפוש בינארי או של אן, עוברים על המערך פעם אחת על מיליון איברים, עשר אלפיות שנייה ואחריה השורה של מיון טוב.</p><p><b>מה לא עובר בזמן:</b> שורה אדומה אומרת שחרגתם ממגבלת הזמן אן בריבוע, אלה שתי לולאות מקוננות בשנייה אחת הוא עובר רק עד עשר בחזקת ארבע אן בשלישית כבר לוקח מאות שנים ושתיים בחזקת אן, יותר מגיל היקום.</p><p><b>מזהים מתוך הקוד:</b> איך יודעים מה הסיבוכיות של הקוד שלכם? לולאה אחת על כל האיברים, או של אן לולאה בתוך לולאה, או של אן בריבוע לולאה שחוצה את התחום בכל צעד, היא לוגריתמית במיליון, כעשרים צעדים ורקורסיה עם שתי קריאות לעצמה בכל צעד, היא או של שתיים בחזקת אן ויש מלכודת נפוצה.</p><p><b>מלכודת נפוצה:</b> שכדאי להכיר הקוד נראה כמו לולאה אחת בלבד אבל בדיקה אם איבר נמצא ברשימה, עוברת בעצמה על כל הרשימה ביחד יוצא או של אן בריבוע הפתרון, להפוך את הרשימה לקבוצה ואז הבדיקה היא או של אחד, בממוצע.</p><p><b>מבני נתונים ומיונים:</b> בדף יש גם טבלה של מבני נתונים כמה עולה גישה, חיפוש, הכנסה ומחיקה במערך, הגישה מהירה והחיפוש איטי יותר בטבלת גיבוב, החיפוש מהיר בממוצע בעץ מאוזן, כל הפעולות לוגריתמיות ויש גם טבלה נפרדת למיונים.</p><p><b>הדפסה למבחן:</b> חשוב לזכור שהזמנים הם סדר גודל ולקראת מבחן או ראיון עבודה, יש כפתור להדפסת דף סיכום ובכנות, הנה מה שחשוב לדעת המספרים נותנים סדר גודל, ולא מדידה של מחשב מסוים.</p><p><b>סיכום:</b> כל זה בדף סיבוכיות זמן ריצה, במיזם הכלים של גילעד רחמים בחינם, ובלי הגבלה מיזם חסד עשו מנוי, כל שבוע עולים לכאן כלים וסרטונים חדשים, בחינם וכתבו לי בתגובה נרשמתי, ואשלח לכם מתנה בהפתעה.</p></details></article><p class="yte-more"><a href="/kelim/madrichim/sibuchiyut/">🎬 לצפייה במדריך הווידאו המלא</a></p><p class="yte-more"><a href="/limudim/matematika/" data-yt-next>מדריך קרוב: תרגילים במתמטיקה צעד אחר צעד</a> · <a href="/kelim/madrichim/">לכל מדריכי הווידאו</a></p></section><!--seo-txt-->
+<section class="k-sec dv-sec no-print" aria-labelledby="dv-h"><h2 id="dv-h">💌 לשתף את הכלי</h2><details class="dv-fl"><summary>📄 פרוספקט לשיתוף – תמונה אחת שמסבירה הכול</summary><a href="https://gilad-rachamim.github.io/hakelim-media/assets/demo/tichnut_sibuchiyut-post.png" target="_blank" rel="noopener"><img src="https://gilad-rachamim.github.io/hakelim-media/assets/demo/tichnut_sibuchiyut-post.png" alt="פרוספקט: סיבוכיות Big-O – ככה זה עובד" loading="lazy" width="1080" height="1350"></a><div class="dv-acts"><button type="button" class="btn btn-gold" data-dv-share="https://gilad-rachamim.github.io/hakelim-media/assets/demo/tichnut_sibuchiyut-post.png" data-dv-kind="flyer">💌 לשלוח את הפרוספקט</button><a class="btn btn-line" href="https://gilad-rachamim.github.io/hakelim-media/assets/demo/tichnut_sibuchiyut-post.png" download data-dv-dl="flyer">⬇️ להורדה (פוסט)</a></div></details><p class="dv-help">💛 <b>באהבה ממיזם הכלים של גילעד רחמים</b> · מיזם חינמי להנגשה. לא הכול זה כסף: <a href="/kelim/#truma">רעיון, תוכן או עזרה בהפצה</a>, או <a href="/kelim/#litmoch">שותפות במיזם</a>.</p><script>window.DV_SHARE={"tool": "tichnut_sibuchiyut", "text": "סיבוכיות זמן ריצה: מחשבון Big-O וטבלאות", "url": "https://hakelim.com/kelim/tichnut/sibuchiyut/"}</script><script src="/assets/demo-share.js?v=d8c233fa" defer></script></section><div class="chesed no-print" role="note"><p class="chesed-t"><b>✓ בחינם</b><b>✓ ללא הגבלה</b><b>✓ בלי פרסומות</b></p><p class="chesed-s">הרבה כלים כאלה ברשת מוגבלים ומלאים בפרסומות. כאן לא, וגם בלי הרשמה – מתוך רצון לעשות חסד.</p></div>
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Big-O במספרים: כמה זמן באמת ייקח</h2>
+  <p>בוחרים את גודל הקלט n, מגבלת זמן, וכמה פעולות בשנייה (Python, Java ו-C++ או C++ מהיר). הטבלה מראה לכל סיבוכיות, מ-O(log n) ועד O(2ⁿ), כמה פעולות זה, כמה זמן, ועד איזה n עוד עומדים בזמן.</p>
+  <h3>טבלאות לחזרה</h3>
+  <p>בדף יש טבלה של מבני נתונים, כמה עולה גישה, חיפוש, הכנסה ומחיקה במערך, ברשימה מקושרת, בטבלת hash, בעץ ובערימה. ויש טבלת מיונים: מקרה טוב, ממוצע וגרוע, זיכרון ויציבות. אפשר להדפיס דף סיכום.</p>
+  <p>הזמנים הם סדר גודל, והכלל של בערך 10⁸ פעולות לשנייה מקובל בתחרויות ובמבחנים. לראות מיון עובד: <a class="gold" href="/kelim/tichnut/miunim/">מיונים בתנועה</a>. לתרגול: <a class="gold" href="/kelim/tichnut/simulator/">סימולטור ראיון</a>.</p>
+  <h3>דוגמה</h3>
+  <p>נניח n = 100,000 ומגבלה של שנייה אחת. O(n log n) הוא בערך 1.7 מיליון פעולות, שעוברות מהר בכל שפה. O(n²) הוא 10 מיליארד פעולות, שלא יעברו בשנייה גם ב-C++. ככה יודעים מראש אם האלגוריתם יעבור, לפני שכותבים קוד. זה חוסך הרבה ניסוי וטעייה.</p>
+  <h3>למבחן, לתחרות ולראיון</h3>
+  <p>בראיון עבודה ובתחרויות תכנות שואלים מה הסיבוכיות של הפתרון, ואם הוא יעבור במגבלת הזמן. הטבלה עונה על זה במספרים, והטבלאות של מבני הנתונים והמיונים נותנות את מה שצריך לזכור בעל פה.</p>
+  <h3>Python, Java או C++</h3>
+  <p>המהירות תלויה בשפה: Python איטית יותר, Java ו-C++ מהירות יותר. בוחרים את השפה שלכם, והטבלה מתעדכנת. המספרים הם סדר גודל, ולא מדידה של מחשב מסוים.</p>
+  <h3>למה זה בחינם</h3>
+  <p>הכלים של גילעד רחמים נבנים כחסד: בלי תשלום, בלי פרסומות ובלי הרשמה, כדי שכל אחד יוכל להשתמש בהם. מי שרוצה לעזור, שולח את הדף לחבר שזה יכול לעזור לו. חסר לכם כלי? אפשר <a class="gold" href="/kelim/bakasha/">לבקש כלי חדש</a>.</p>
+<h3>איך מזהים את הסיבוכיות מתוך הקוד</h3>
+  <ul style="color:var(--body);line-height:1.8;margin:0 0 .9rem;padding-inline-start:1.2rem">
+    <li>לולאה אחת שעוברת על כל האיברים: O(n).</li>
+    <li>לולאה בתוך לולאה, שתיהן על כל האיברים: O(n²). למשל בדיקה של כל זוג אפשרי.</li>
+    <li>לולאה שבכל צעד מחלקת את התחום בחצי, כמו חיפוש בינארי: O(log n). למיליון איברים זה בערך 20 צעדים בלבד.</li>
+    <li>מיון, או חלוקה לחצאים שבה כל שלב עובר על כל האיברים: O(n log n).</li>
+    <li>רקורסיה שקוראת לעצמה פעמיים בכל צעד, כמו פיבונאצ'י הנאיבי: O(2ⁿ). כבר ב-n = 50 זה לא יסתיים.</li>
+  </ul>
+  <h3>מלכודת נפוצה: O(n²) שמתחבא בשורה אחת</h3>
+  <p>הקוד <code>for x in a: if x in b: ...</code> נראה כמו לולאה אחת. אבל אם <code>b</code> היא רשימה, הבדיקה <code>x in b</code> עוברת על כל הרשימה, והכול יחד הוא O(n²). הופכים את <code>b</code> לקבוצה עם <code>set(b)</code>, והבדיקה יורדת ל-O(1) בממוצע. כך גם <code>list.pop(0)</code> ב-Python: הוא מזיז את כל האיברים, ולכן לתור משתמשים ב-<code>collections.deque</code>.</p>
+  <h3>גם זיכרון הוא סיבוכיות</h3>
+  <p>חוץ מזמן יש גם סיבוכיות מקום: כמה זיכרון האלגוריתם צריך. מיון מיזוג רגיל צריך O(n) זיכרון נוסף, ומיון ערימה מסתדר עם O(1). מטריצה של n על n תופסת O(n²), ול-n = 100,000 זה כבר עשרה מיליארד תאים, הרבה יותר ממה שנכנס בזיכרון של מחשב רגיל.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">שאלות ותשובות</h2>
+  <details><summary>מה זה סיבוכיות זמן?</summary><p>כמה הזמן גדל כשהקלט גדל. O(n) גדל באותו קצב, O(n²) בריבוע. במחשבון רואים את זה בשניות.</p></details>
+  <details><summary>עד איזה n פתרון O(n²) עובר בשנייה?</summary><p>בערך 10,000 ב-C++ לפי 10⁸ פעולות לשנייה. המחשבון מחשב לפי מה שבוחרים.</p></details>
+  <details><summary>מה הסיבוכיות של טבלת hash?</summary><p>חיפוש, הכנסה ומחיקה בממוצע O(1). זה מופיע בטבלה עם הערות.</p></details>
+  <details><summary>אפשר להדפיס?</summary><p>כן, יש כפתור "להדפיס דף סיכום".</p></details>
+  <details><summary>הדף הזה בחינם?</summary><p>כן. הכול כאן בחינם, בלי הרשמה ובלי פרסומות.</p></details>
+  <details><summary>זה עובד גם בטלפון?</summary><p>כן. הדף נפתח בדפדפן של הטלפון ושל המחשב, ולא צריך להתקין שום דבר.</p></details>
+  <details><summary>איך יודעים מה הסיבוכיות של הקוד שלי?</summary><p>סופרים לולאות מקוננות. לולאה אחת על כל האיברים היא O(n), שתיים זו בתוך זו O(n²), וחלוקה בחצי בכל צעד היא O(log n). כדאי לשים לב גם לפעולות שנראות פשוטות, כמו חיפוש ברשימה, שהן O(n) בעצמן.</p></details>
+  <details><summary>מה ההבדל בין O(n log n) ל-O(n²) במספרים?</summary><p>ל-n של מיליון, O(n log n) הוא בערך 20 מיליון פעולות, פחות משנייה. O(n²) הוא מיליון מיליון פעולות, כמה שעות גם בשפה מהירה.</p></details>
+</section>
+<!--/seo-txt-->
+<section class="k-sec al-more no-print"><p>לצד הכלי הזה: <a class="al" data-al="2" href="/kelim/tichnut/maslul/">לימוד CUDA</a></p></section>
+
+<section class="k-sec rel rel-v2 no-print" aria-labelledby="rel-h" data-rel="6">
+  <h2 id="rel-h">עוד כלים שיעזרו לכם</h2>
+  <div class="dom"><div class="rc" data-slot="sib"><a href="/kelim/tichnut/simulator/">סימולטור ראיון טכני</a><span>סימולטור ראיון טכני: מתרגלים לראיון בהייטק: תרגילי קוד ב-JavaScript שרצים מול בדיקות, עם…</span></div><div class="rc" data-slot="sib"><a href="/kelim/tichnut/sql/">תרגול SQL אונליין בחינם בעברית: מ-SELECT ועד JOIN</a><span>תרגול SQL אונליין בחינם בעברית: תרגול SQL בחינם ובעברית, בלי התקנה: מסד נתונים אמיתי (SQLite)…</span></div><div class="rc" data-slot="rel"><a href="/kesef/pidyon-chufsha/">מחשבון פדיון חופשה</a><span>חישוב ערך יום חופשה: מחשבון פדיון חופשה בחינם: תאריך תחילת עבודה וסיום, ימים שנוצלו ושכר…</span></div><div class="rc" data-slot="rel"><a href="/kodesh/basar-vechalav/">בשר וחלב: מה קרה במטבח ומה מותר</a><span>בשר וחלב: כתבו מה קרה במטבח וקבלו מיד מה מותר.</span></div><div class="rc" data-slot="top"><a href="/kelim/tamlul/">תמלול הקלטות בעברית, מהטלפון</a><span>מעלים הקלטה או הודעה קולית ומקבלים טקסט בעברית לוורד או ל-PDF. בחינם, העלו ונסו.</span></div><div class="rc" data-slot="new"><a href="/kelim/apps/yeladim-app/">אפליקציה לניהול דמי כיס וחיסכון לילדים</a><span class="badge">חדש</span><span>אפליקציה לניהול דמי כיס להורים: פנקס לכל ילד, מטרות חיסכון והדמיית ריבית דריבית, בלי בנק, בלי…</span></div></div>
+  <p class="rel-all"><a class="gold" href="/kelim/tichnut/">לכל הכלים בנושא ←</a></p>
+</section>
+<nav class="tnav no-print" aria-label="ניווט בין כלים בתחום מחשב, טלפון ותמלול"><a class="tn-prev" href="/kelim/tichnut/tzaad/" rel="prev"><small>הכלי הקודם במחשב, טלפון ותמלול</small><b>צעד אחר צעד</b></a><a class="tn-next" href="/kelim/machshev/tzilum-masach/" rel="next"><small>הכלי הבא במחשב, טלפון ותמלול</small><b>צילום מסך</b></a></nav><link rel="stylesheet" href="/assets/hk/238e583e49.css"><nav class="rel-sec no-print" aria-labelledby="rel-h"><h2 id="rel-h">עוד באותו נושא</h2><ul><li><a href="/kelim/tichnut/simulator/">סימולטור ראיון טכני</a></li><li><a href="/kelim/tichnut/sql/">תרגול SQL אונליין בחינם בעברית: מ-SELECT ועד JOIN</a></li><li><a href="/kelim/tichnut/tzaad/">מריץ צעד אחר צעד: רואים מה הקוד עושה ב-JavaScript ו-Python</a></li><li><a href="/kelim/tichnut/vram/">מחשבון VRAM: כמה זיכרון צריך למודל AI</a></li><li><a href="/kelim/tipul-post-trauma/">טיפול בפוסט טראומה: מטפלים מומלצים להלומי קרב</a></li><li><a href="/kelim/tiyulim/">כלים לטיולים ולנסיעות</a></li><li><a href="/kelim/tiyulim/chof-kalia/">חוף קליה</a></li><li><a href="/kelim/tiyulim/gan-leumi-caesarea/">גן לאומי קיסריה</a></li><li><a href="/kelim/tiyulim/hotzaot/">חלוקת הוצאות בין חברים</a></li><li><a href="/kelim/tiyulim/maslul/">תכנון טיול: מסלול יום אחרי יום</a></li></ul></nav>
+<aside class="kurs-band no-print no-app" aria-label="ללמוד לבנות כלים"><p><b>🛠️ את הכלי הזה בניתי עם Claude, בלי להיות מתכנת.</b> רוצים לבנות כלי כזה בעצמכם? </p><p class="kurs-band-go"><a class="btn btn-gold" href="/kelim/claude/kurs/?utm_source=tool" data-kurs="band">להכיר את הקורס ←</a> <a class="kurs-band-store" href="/kelim/chanut/" data-kurs="band_store">לספרים ולקורסים בחנות</a></p></aside>
+<section class="founder-band no-print no-app" aria-labelledby="founder-h"><h2 id="founder-h">למה הכול כאן בחינם</h2><p>אני גילעד רחמים, נכה צה״ל, הלום קרב קשה. אחרי הפציעה במלחמה גם היום-יום הפשוט נהיה לי קשה. בעזרת Claude בניתי לעצמי כלים קטנים שהחזירו לי את היום-יום. כשראיתי כמה זה עוזר, החלטתי לפתוח הכול לכולם: בחינם, בלי הגבלה, בלי הרשמה, בלי פרסומות. מיזם חסד, בלי כוונת רווח.</p><p class="founder-quote">״בחרת לשקם את עצמך בדרך של נתינה ואני מאד מכבד אותך.״ (חיים) · <a class="gold" href="/kelim/hamlatzot/">לכל ההמלצות</a></p><p>אני מחבר שלושה ספרים: <a class="gold" href="/kelim/chanut/sefer-halom-krav/">אל תגידו לי שזה נגמר</a>, <a class="gold" href="/kelim/chanut/sefer-kesef-lezugot/">איך לחיות כמו מיליארדרים מגיל צעיר – לא חוסכים על החיים</a> ו<a class="gold" href="/kelim/chanut/hasuper-al-shebach/">הסופר-על שבך</a>.</p><p>כחלק מהמיזם בניתי יותר מ-30 אפליקציות חסד, בחינם ובלי פרסומות: 20 מהן כבר ב-Google Play והשאר בדרך.</p><p>לראות הכול: <a class="gold" href="/kelim/">כל הכלים</a> · <a class="gold" href="/kelim/apps/">האפליקציות</a> · <a class="gold" href="/kelim/chanut/">הספרים והחנות</a></p><p>אני עושה את זה לבד. מי שרוצה לתמוך ולהיות חלק, מוזמן: <a class="gold" href="/kelim/shutafim/">שותפים במיזם</a>.</p><p>לא תמיד יש לי כוח לענות, אבל כל מילה טובה אני קורא, והיא מחזקת אותי יותר ממה שנדמה לכם.</p><p class="follow-h">גם מעקב הוא שותפות במיזם, בלי לשלם שקל</p><div class="follow-row"><a class="btn btn-line" href="https://www.youtube.com/channel/UCOvIQu0Ha6vUeegvR-vK6-Q?sub_confirmation=1" target="_blank" rel="noopener" data-founder="follow_youtube">יוטיוב</a><a class="btn btn-line" href="https://www.instagram.com/hakelim.gilad/" target="_blank" rel="noopener" data-founder="follow_instagram">אינסטגרם</a><a class="btn btn-line" href="https://www.facebook.com/1394494510419888" target="_blank" rel="noopener" data-founder="follow_facebook">פייסבוק</a></div><div class="founder-btns"><a class="btn btn-gold" href="https://wa.me/972584049049?text=%D7%92%D7%99%D7%9C%D7%A2%D7%93%20%D7%A8%D7%97%D7%9E%D7%99%D7%9D%2C%20%D7%94%D7%A9%D7%AA%D7%9E%D7%A9%D7%AA%D7%99%20%D7%91%22%D7%A1%D7%99%D7%91%D7%95%D7%9B%D7%99%D7%95%D7%AA%20Big-O%22%20%D7%91%D7%90%D7%AA%D7%A8%20%D7%94%D7%9B%D7%9C%D7%99%D7%9D%20%D7%95%D7%A8%D7%A6%D7%99%D7%AA%D7%99%20%D7%9C%D7%94%D7%92%D7%99%D7%93%20%D7%AA%D7%95%D7%93%D7%94.%20%D7%9E%D7%94%20%D7%A9%D7%90%D7%AA%D7%94%20%D7%A2%D7%95%D7%A9%D7%94%20%D7%91%D7%A9%D7%91%D7%99%D7%9C%20%D7%9B%D7%95%D7%9C%D7%9D%2C%20%D7%9E%D7%AA%D7%95%D7%9A%20%D7%9E%D7%94%20%D7%A9%D7%A2%D7%91%D7%A8%D7%AA%2C%20%D7%9E%D7%97%D7%96%D7%A7%20%D7%95%D7%9E%D7%A8%D7%92%D7%A9%20%F0%9F%92%9A%20%28%23atar-tichnut_sibuchiyut%29" target="_blank" rel="noopener" data-founder="praise">💚 לשלוח לגילעד רחמים מילה טובה</a><a class="btn btn-line" href="/kelim/bakasha/?utm_source=founder" data-founder="bakasha">🛠 חסר לכם כלי? אבנה אותו</a></div><p class="founder-note">אין צורך לחכות לתשובה. המילה שלכם כבר עשתה את שלה 💚</p><p class="founder-gift">כל שותף במיזם, בכל סכום, מקבל ממני מתנה שווה: כתבו לי בווטסאפ את המילה שותף.</p><div class="founder-btns"><a class="btn btn-line" href="https://wa.me/972584049049?text=%D7%A9%D7%95%D7%AA%D7%A3%20%F0%9F%92%9A%20%D7%94%D7%A6%D7%98%D7%A8%D7%A4%D7%AA%D7%99%20%D7%9B%D7%A9%D7%95%D7%AA%D7%A3%20%D7%91%D7%9E%D7%99%D7%96%D7%9D%20%D7%94%D7%9B%D7%9C%D7%99%D7%9D%20%28%23shutaf-tichnut_sibuchiyut%29" target="_blank" rel="noopener" data-shutaf-wa="tichnut_sibuchiyut">🎁 לכתוב לי: שותף</a></div></section>
+</main>
+<aside class="flw no-print" aria-label="עקבו אחרי מיזם הכלים">
+  <b>עוד כלים בחינם, ישר בפיד שלכם</b>
+  <span><a href="https://www.instagram.com/hakelim.gilad/" rel="noopener" target="_blank" data-ft="follow_ig">📸 לעקוב באינסטגרם</a><a href="https://www.facebook.com/1394494510419888" rel="noopener" target="_blank" data-ft="follow_fb">👍 לעקוב בפייסבוק</a></span>
+</aside>
+<section class="fb no-print" id="fb" aria-labelledby="fb-h" data-fb>
+  <div class="in">
+    
+    <p class="fb-q" id="fb-h">הכלי עזר לך?</p>
+    <div class="fb-rate"><button class="btn btn-line btn-sm" type="button" data-rate="yes">👍 כן</button><button class="btn btn-line btn-sm" type="button" data-rate="no">👎 לא ממש</button><button class="btn btn-line btn-sm" type="button" data-fav aria-pressed="false">☆ לשמור במועדפים</button></div>
+    <p class="fb-thanks" role="status" hidden></p>
+    <p class="fb-share" hidden>מכירים מישהו שזה יעזור לו? <a class="btn btn-gold btn-sm" href="#" data-share-tool="wa" target="_blank" rel="noopener">💬 לשלוח לו את הכלי בווטסאפ</a></p>
+    <details class="fb-more">
+      <summary>💡 יש לך רעיון איך לשפר? אשמח מאוד</summary>
+      <form class="k-form lead-form" data-kform="shipur" action="https://script.google.com/macros/s/AKfycbxgWe4xxaclqfzmOD_E0hOg2XDr2genZZyvAcf0hpHw_AHkgvQAqDop-XjdURdARYNx-Q/exec" method="POST">
+        <div class="hp" aria-hidden="true"><label>אל תמלאו שדה זה <input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
+        <div class="field"><label for="fb-what">מה היה עושה את הכלי טוב יותר?</label><textarea id="fb-what" name="what" required maxlength="400" placeholder="משהו שחסר, משהו שלא עבד, או רעיון חדש. כל מילה עוזרת."></textarea></div>
+        <div class="field"><label for="fb-name">שם <span class="opt">(לא חובה)</span></label><input id="fb-name" name="name" type="text" autocomplete="given-name" maxlength="40"><label class="check fb-nameok"><input type="checkbox" name="name_ok" value="1"> אפשר לכתוב את השם הפרטי שלי ליד השיפור, כשהוא מוכן</label></div>
+        <div class="field"><label for="fb-contact">טלפון או מייל <span class="opt">(לא חובה, רק אם תרצה שאעדכן אותך כשזה מוכן)</span></label><input id="fb-contact" name="contact" type="text" maxlength="60" dir="ltr" style="text-align:right" placeholder="050-0000000 או name@gmail.com"></div>
+        <button class="btn btn-gold btn-block" type="submit">לשלוח לגילעד רחמים</button>
+        <p class="privacy">או <a class="gold" href="https://wa.me/972584049049" data-fb-wa target="_blank" rel="noopener">לכתוב לי בווטסאפ</a>. אפשר לשלוח גם בלי שם ובלי פרטים. אם השארת פרטים, הם נשמרים אצלי בלבד, רק כדי לחזור אליך. <a href="/mohel/privacy/">פרטיות</a></p>
+      </form>
+    </details>
+    <p class="fb-note">אני קורא כל הצעה, בשמחה ובתודה. מה שייבנה בעקבות הצעה שלך יופיע כאן, ברשימה "שופר בזכותכם". <a class="gold" href="/kelim/shipurim/">מה כבר שיפרנו בכלים אחרים ←</a></p>
+  </div>
+</section>
+<footer class="site-foot ft">
+  <div class="ft-cta">
+    <div><b class="ft-h">לא מצאתם את הכלי שחיפשתם?</b><p>ספרו לי מה קשה לכם לעשות, במילים שלכם. כלי קטן אני בונה בחינם, לכולם.</p></div>
+    <div class="ft-btns">
+      <a class="btn btn-gold btn-sm" href="/kelim/bakasha/" data-ft="cta_form">לספר לי על כלי</a>
+      <a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="מיזם הכלים של גילעד רחמים: כלים פשוטים, בחינם, לכל מי שצריך הנגשה" target="_blank" rel="noopener" data-ft="cta_share">לשלוח לחבר</a>
+      <a class="btn btn-line btn-sm no-app" href="/kelim/claude/kurs/?utm_source=footer" data-kurs="footer_cta" data-ft="cta_kurs">ללמוד לבנות בעצמכם</a>
+    </div>
+  </div>
+  <div class="ft-help" role="note">
+    <span class="ft-help-t">קשה עכשיו? יש עם מי לדבר, בכל שעה:</span>
+    <a href="tel:*8944" data-ft="line_8944"><b dir="ltr">*8944</b> נפש אחת (אגף השיקום)</a>
+    <a href="tel:1201" data-ft="line_1201"><b>1201</b> ער"ן</a>
+    <a href="tel:*3362" data-ft="line_3362"><b dir="ltr">*3362</b> נט"ל</a>
+    <a class="urgent" href="tel:101" data-ft="line_101"><b>101</b> מד"א, בסכנה</a>
+    <a class="go" href="/nefesh/rega/" data-ft="line_rega">לדף "רגע קשה" ←</a>
+  </div>
+  <div class="cols">
+    <div><b>המיזם</b><a href="/kelim/" data-ft="m_home">דף הבית</a><a href="/kelim/#movilim" data-ft="m_movilim">הכלים המובילים</a><a href="/kelim/#tchumim" data-ft="m_tchumim">כל 13 התחומים</a><a href="/kelim/katalog/" data-ft="m_katalog">📚 קטלוג הכלים</a><a href="/mapa/" data-ft="m_mapa">🗺 מפת האתר: כל הכלים</a><a href="/kelim/#sipur" data-ft="m_sipur">למה הקמתי את זה</a><a href="/kelim/#mi" data-ft="m_mi">מי אני</a><a href="/kelim/al-hamizam/" data-ft="m_al">על המיזם</a><a href="/kelim/shipurim/" data-ft="m_shipurim">שיפרנו בזכותכם</a><a href="/kelim/machshev/chatima/tosaf/" data-ft="m_tosaf">התוסף לכרום</a><a href="https://chromewebstore.google.com/detail/ckjmijllmaoooihonpedfajaofhbegfg?utm_source=hakelim&amp;utm_medium=footer" target="_blank" rel="noopener" data-ft="m_tosaf_store" data-store="footer">🧩 להוסיף לכרום</a></div>
+    <div class="ft-doms"><b>כל התחומים</b><a href="/kodesh/" data-ft="dom_kodesh">כלי קודש</a><a href="/nefesh/" data-ft="dom_nefesh">נפש ויום-יום</a><a href="/limudim/" data-ft="dom_limudim">לימודים</a><a href="/kelim/shikum/" data-ft="dom_kelim_shikum">זכויות ושיקום</a><a href="/kelim/avoda/" data-ft="dom_kelim_avoda">עבודה וחיפוש עבודה</a><a href="/kesef/" data-ft="dom_kesef">כסף</a><a href="/esek/" data-ft="dom_esek">עסק קטן</a><a href="/kelim/tochen/" data-ft="dom_kelim_tochen">יצירת תוכן</a><a href="/bait/" data-ft="dom_bait">משפחה ובית</a><a href="/kelim/briut/" data-ft="dom_kelim_briut">בריאות</a><a href="/kelim/machshev/" data-ft="dom_kelim_machshev">מחשב וטלפון</a><a href="/kelim/miluim/" data-ft="dom_kelim_miluim">צבא ומילואים</a><a href="/kelim/kesharim/" data-ft="dom_kelim_kesharim">חברה וקשרים</a></div>
+    <div><b>הכי שימושיים</b><a href="/kelim/tamlul/" data-ft="top_kelim_tamlul">תמלול מהטלפון</a><a href="/kelim/shir/karaoke/" data-ft="top_karaoke">קריוקי לחברים 🎤</a><a href="/nefesh/rega/" data-ft="top_nefesh_rega">רגע קשה</a><a href="/kelim/shikum/vaada/" data-ft="top_kelim_shikum_vaada">הכנה לוועדה</a><a href="/kelim/machshev/video/" data-ft="top_kelim_machshev_video">הקטנת סרטון</a><a href="/kelim/machshev/pdf/" data-ft="top_kelim_machshev_pdf">הקטנת PDF</a><a href="/kelim/avoda/korot/" data-ft="top_kelim_avoda_korot">קורות חיים</a><a href="/kesef/taktziv/" data-ft="top_kesef_taktziv">תקציב משפחתי</a><a href="/kodesh/taarichim/" data-ft="top_kodesh_taarichim">מחשבון תאריכים</a><a href="/limudim/kartisiot/" data-ft="top_limudim_kartisiot">כרטיסיות חזרה</a><a href="/kodesh/mohalim/" data-ft="top_kodesh_mohalim">כלים למוהלים</a></div>
+    <div><b>להשתתף</b><a href="/kelim/bakasha/" data-ft="p_rotzim">רוצים כלי? ספרו לי</a><a class="no-app" href="/kelim/chanut/" data-ft="p_chanut">🛍️ החנות: ספרים וקורסים</a><a href="/kelim/#litmoch" data-ft="p_litmoch">לתמוך במיזם</a><a href="/kelim/#truma" data-ft="p_truma">לעזור בזמן או ברעיון</a><a href="/kelim/shutafim/" data-ft="p_shutafim">שותפים במיזם</a><a href="/kelim/dargu/" data-ft="p_dargu">דקה של חסד: לדרג אפליקציה</a><a class="no-app" href="/kelim/claude/kurs/?utm_source=footer" data-kurs="footer_link" data-ft="p_kurs">קורס: לבנות כלים עם Claude</a><a class="no-app" href="/kelim/claude/shutafim/" data-kurs="footer_shutaf" data-ft="p_kurs_shutaf">להרוויח כשותף</a><a href="https://t.me/HakelimBot?start=site" target="_blank" rel="noopener" data-ft="p_kelimbot">🤖 כל הכלים בבוט בטלגרם</a><a href="/kelim/#botim" data-ft="p_botim">הבוטים בטלגרם</a><span data-install-wrap hidden><button class="ft-link" type="button" data-install>להתקין כאפליקציה</button></span></div>
+    <div><b>קשר ומידע</b><a href="https://www.youtube.com/channel/UCOvIQu0Ha6vUeegvR-vK6-Q" rel="me noopener" target="_blank" data-ft="c_youtube">ערוץ היוטיוב של הכלים</a><a href="https://www.facebook.com/1394494510419888" rel="me noopener" target="_blank" data-ft="c_facebook">הכלים בפייסבוק</a><a href="https://www.instagram.com/hakelim.gilad/" rel="me noopener" target="_blank" data-ft="c_instagram">הכלים באינסטגרם</a><a href="https://www.tiktok.com/@hakelim.gilad" rel="me noopener" target="_blank" data-ft="c_tiktok">הכלים בטיקטוק</a><a href="https://wa.me/972584049049" data-ft="c_wa"><span dir="ltr" style="white-space:nowrap">058-404-9049</span> (ווטסאפ)</a><a href="mailto:gilad4049@gmail.com" data-ft="c_mail">gilad4049@gmail.com</a><a href="/mohel/" data-ft="c_mohel">אתר המוהל</a><a href="/kelim/pratiut/" data-ft="c_privacy">פרטיות ותנאי שימוש</a><a href="/kelim/takanon/" data-ft="c_takanon">תקנון</a><a href="/kelim/negishut/" data-ft="c_negishut">הצהרת נגישות</a><a href="/kelim/machshev/kasher/" data-ft="c_kasher">גם בטלפון כשר ומסונן</a></div>
+  </div>
+  <nav class="ft-pop" aria-label="הכלים הכי מבוקשים"><b>הכי מבוקשים:</b><a href="/kodesh/shabat/" data-ft="pop">כניסת שבת וצאת שבת</a><a href="/kodesh/luach-ivri/" data-ft="pop">לוח שנה עברי</a><a href="/kodesh/taarich-ivri/" data-ft="pop">תאריך עברי</a><a href="/kodesh/zmanim/" data-ft="pop">זמני היום</a><a href="/kodesh/tehillim/sefer/" data-ft="pop">תהילים</a><a href="/kesef/bruto-neto/" data-ft="pop">מחשבון ברוטו נטו</a><a href="/kesef/achuzim/" data-ft="pop">מחשבון אחוזים</a><a href="/kelim/herayon/" data-ft="pop">מחשבון הריון</a><a href="/kelim/briut/bmi/" data-ft="pop">מחשבון BMI</a><a href="/kelim/tochen/ktav-yad/digitalit/" data-ft="pop">חתימה דיגיטלית</a><a href="/limudim/timer/" data-ft="pop">טיימר אונליין</a><a href="/kelim/cheshbon/shaar/dolar-leshekel/" data-ft="pop">המרת דולר לשקל</a></nav>
+  <ul class="ft-promise">
+    <li>✓ הכול בחינם ובלי פרסומות</li><li>✓ בלי הרשמה ובלי סיסמה</li><li>✓ המידע נשמר רק אצלכם בטלפון</li><li>✓ עובד בטלפון ובמחשב</li>
+  </ul>
+  <div class="end"><span>בס"ד · הכלים של גילעד רחמים · מיזם של גילעד רחמים אביעד, נכה צה"ל הלום קרב קשה</span><span>כלים פשוטים, בחינם, באהבה · <a class="ft-up" href="#" data-ft="up">לראש הדף ↑</a></span></div>
+  <p class="copy">© 2026 גילעד רחמים אביעד · שם העסק הרשום: אביעד גילעד רחמים (המוהל גילעד רחמים) · כל הזכויות שמורות. אין להעתיק, לשכפל או לפרסם תוכן, עיצוב או קוד מהאתר בלי אישור בכתב. מותר ומומלץ לשתף קישור לכלים. · <a href="/kelim/pratiut/" data-ft="copy_pratiut">פרטיות ותנאי שימוש</a> · <a href="/kelim/takanon/" data-ft="copy_takanon">תקנון</a> · <a href="/kelim/negishut/" data-ft="copy_negishut">הצהרת נגישות</a></p>
+</footer>
+<script src="/assets/hk/97e22785a5.js"></script>
+<nav class="hk-bnav no-print" aria-label="ניווט תחתון">
+  <a href="/kelim/" data-bn="home"><span aria-hidden="true">🏠</span>בית</a>
+  <a href="#hk-search" role="button" data-gosearch data-bn="search"><span aria-hidden="true">🔍</span>חיפוש</a>
+  <a href="/kelim/sheli/" data-bn="sheli"><span aria-hidden="true">⭐</span>הכלים שלי</a>
+  <button type="button" data-bn-helper hidden><span aria-hidden="true">💡</span>עוזר</button>
+</nav>
+<div class="install-bar" id="install-bar" role="region" aria-label="התקנה כאפליקציה" hidden>
+  <span data-install-text>📲 הכלים במסך הבית, כמו אפליקציה: נכנסים בלחיצה, ורוב הכלים עובדים גם בלי אינטרנט.</span>
+  <button class="btn btn-gold btn-sm" type="button" data-install>להתקין</button>
+  <button class="x" type="button" data-install-close aria-label="סגירה">×</button>
+</div>
+<script src="/assets/kelim.js?v=e0e1da7b" defer></script>
+<script src="/assets/kurs.js?v=c1f1131a" defer></script>
+<script src="/assets/hk-ux.js?v=9e9e2b6c" defer></script>
+<script src="/assets/fx.js?v=e47e380f" defer></script>
+<script src="/assets/tichnut-data.js?v=e078235f" defer></script><script src="/assets/tichnut-sibuchiyut.js?v=d2cfeff6" defer></script>
+<script src="/assets/hakraa-daf.js?v=863827b6" defer></script>
+<script src="/assets/search.js?v=eda7d346" defer></script>
+<script src="/assets/discover.js?v=15761855" defer></script>
+<script src="/assets/discover2.js?v=a4179b91" defer></script>
+<script src="/assets/helper.js?v=7828b039" defer></script>
+<script src="/assets/media-split.js?v=7ac4179f" defer></script></body>
+</html>

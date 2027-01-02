@@ -1,0 +1,13 @@
+{
+ "page": "/limudim/mivne-haozen/en/",
+ "steps": [
+  {
+   "click": "button[data-part=\"pinna\"]"
+  }
+ ],
+ "expect": {
+  "selector": ".g109h-info",
+  "contains": "Auricle (pinna): The part you see on the"
+ },
+ "timeout": 30
+}

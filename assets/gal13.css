@@ -1,0 +1,22 @@
+.g13 button,.g13 input{min-height:44px;font:inherit;border:2px solid #0a5cff;border-radius:10px;padding:6px 14px;background:#fff;color:#14213d;box-sizing:border-box}
+.g13 button{cursor:pointer;font-weight:700}
+.g13 .g13-f{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.g13 .g13-f input{width:110px}
+.g13 .g13-out{font-size:1.2rem;font-weight:700;background:#fff;color:#14213d;border:2px solid #ffd166;border-radius:14px;padding:12px;margin:10px 0}
+.g13-full{position:fixed;inset:0;z-index:99999;display:flex;align-items:flex-end;justify-content:center;padding-bottom:40px;cursor:pointer}
+.g13-full span{font-size:1rem;transition:opacity .6s}
+.g13-face{background:#0b1220;color:#fff;border-radius:18px;padding:24px 8px;text-align:center;display:flex;flex-direction:column;justify-content:center}
+.g13-face [data-now]{font-size:clamp(2.6rem,13vw,9rem);font-weight:800;direction:ltr;font-variant-numeric:tabular-nums;margin:0;line-height:1.1}
+.g13-face [data-date]{font-size:1.2rem;margin:6px 0 0}
+.g13-scroll{overflow-x:auto;direction:ltr;margin:10px 0;padding-bottom:6px}
+.g13-pt{display:grid;grid-template-columns:repeat(18,minmax(40px,1fr));gap:3px;min-width:760px}
+.g13 .g13-pt button{min-height:48px;padding:2px;border:0;border-radius:6px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1}
+.g13-pt button small{font-size:.65rem;font-weight:400}
+.g13-pt button b{font-size:1rem}
+.g13 .g13-pt button.off{opacity:.18}
+.g13 .g13-pt button.on{outline:3px solid #14213d}
+.g13 .c1{background:#ffd6a5}.g13 .c2{background:#fdffb6}.g13 .c3{background:#caffbf}.g13 .c4{background:#9bf6ff}.g13 .c5{background:#a0c4ff}
+.g13 .c6{background:#bdb2ff}.g13 .c7{background:#ffc6ff}.g13 .c8{background:#e5e5e5}.g13 .c9{background:#ffadad}.g13 .c10{background:#d8e2dc}
+.g13 .g13-el{width:100%;border-collapse:collapse;font-size:.92rem;background:#fff;color:#14213d}
+.g13-el td,.g13-el th{border:1px solid #d0d7e2;padding:4px 6px;text-align:right}
+.g13 details.g13-list summary{cursor:pointer;font-weight:700;padding:10px 0}

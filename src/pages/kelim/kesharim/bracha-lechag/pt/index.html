@@ -1,0 +1,217 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "pt",
+ "crumb_root": "Ferramentas grátis",
+ "tool": "kesharim_bracha_pt",
+ "title": "Saudações de feriado com nome: envie por WhatsApp e e-mail",
+ "description": "Saudações de feriado com o nome de cada contato: Rosh Hashaná, Sucot, Chanucá, Purim, Pessach e aniversário. Envio por WhatsApp, SMS e e-mail. Grátis.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/kesharim-bracha.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Como envio uma saudação de feriado para todos os meus contatos, cada um com o próprio nome?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Cadastre as pessoas uma vez (colando, a partir de um arquivo de contatos ou escolhendo no celular), escolha um feriado e um estilo, e a ferramenta escreve para cada uma uma saudação com o nome dela. No WhatsApp, cada conversa abre com a saudação escrita e você toca em enviar; por e-mail, você pode enviar para todos com um clique.\"}}, {\"@type\": \"Question\", \"name\": \"Posso enviar uma saudação para todos os meus contatos do WhatsApp com um clique?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Não automaticamente: o WhatsApp não permite envio automatizado a partir de um celular comum, e um número que envia dessa forma pode ser bloqueado. Aqui, cada conversa abre com a saudação pessoal já escrita, você toca em enviar e volta para a próxima. Alguns segundos por pessoa, e a saudação também chega a quem não salvou você.\"}}, {\"@type\": \"Question\", \"name\": \"A lista fica salva para o próximo feriado?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. A lista, o texto e a assinatura ficam salvos no seu navegador, e no próximo feriado basta abri-la e enviar. Você também pode salvar uma cópia de segurança em CSV e adicionar um lembrete no calendário dois dias antes de cada feriado.\"}}, {\"@type\": \"Question\", \"name\": \"O que significa \\\"Como chamá-los\\\"?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"É o que será escrito na saudação no lugar do nome. Por exemplo, para Rachel Cohen você escreve \\\"Mãe\\\", e para a família Levi, \\\"Querida família Levi\\\". Sem isso, a ferramenta usa o primeiro nome.\"}}, {\"@type\": \"Question\", \"name\": \"Posso enviar saudações diferentes para clientes e para a família?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. Para cada grupo (família, amigos, clientes, trabalho) você escolhe um estilo: caloroso e pessoal, respeitoso ou curto. Cada pessoa recebe o texto do seu grupo, com o próprio nome.\"}}, {\"@type\": \"Question\", \"name\": \"Custa dinheiro? Alguém vê a lista?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"É grátis, sem cadastro e sem anúncios. A lista fica salva apenas no seu navegador e não é enviada a nenhum servidor. O e-mail com um clique também sai da sua conta, por meio de código instalado no seu lado.\"}}]}</script>",
+ "foot": "<script src=\"/assets/kesharim-bracha-data-pt.js\" defer></script><script src=\"/assets/kesharim-bracha-pt.js\" defer></script>",
+ "og_title": "Uma saudação de feriado para todos próximos a você, pelo nome",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Vida social e vínculos",
+   "/kelim/kesharim/pt/"
+  ],
+  [
+   "Saudação de feriado",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Uma saudação pessoal de feriado com o nome de cada pessoa</h1>
+  <p class="sub">Cadastre uma vez as pessoas próximas a você: família, amigos, clientes. A cada feriado, escolha uma saudação, e cada um recebe com o próprio nome, pelo WhatsApp, SMS ou e-mail. Grátis, e a lista fica só com você.</p>
+</header>
+
+<div class="tool bl">
+  <ol class="bl-steps no-print" aria-label="Cinco passos">
+    <li><a href="#bl-occ-h">1. Feriado</a></li>
+    <li><a href="#bl-ppl-h">2. Pessoas</a></li>
+    <li><a href="#bl-msg-h">3. Saudação</a></li>
+    <li><a href="#bl-send-h">4. Envio</a></li>
+    <li><a href="#bl-rem-h">5. Lembrete</a></li>
+  </ol>
+
+  <section class="bl-box" aria-labelledby="bl-occ-h">
+    <h2 id="bl-occ-h">1. Qual feriado?</h2>
+    <div class="bl-occs" id="bl-occs" role="group" aria-label="Escolha um feriado"></div>
+    <p class="bl-info" id="bl-occ-info" aria-live="polite"></p>
+    <label class="bl-check" id="bl-sh-wrap"><input type="checkbox" id="bl-sh"> <span>Acrescente "e Shabat Shalom" a todas as saudações <small id="bl-sh-why"></small></span></label>
+  </section>
+
+  <section class="bl-box" aria-labelledby="bl-ppl-h">
+    <h2 id="bl-ppl-h">2. As pessoas próximas a mim</h2>
+    <p class="bl-demo" id="bl-demo" hidden>👀 Esta é uma lista de exemplo, para mostrar como funciona. Adicione suas próprias pessoas e o exemplo será apagado. A lista fica salva no seu celular, e no próximo feriado ela já estará aqui.</p>
+    <div class="bl-add">
+      <div class="field"><label for="bl-addgrp">Grupo para a pessoa que você está adicionando agora</label><select id="bl-addgrp"><option value="mishpacha">Família</option><option value="chaverim">Amigos</option><option value="lekochot">Clientes</option><option value="avoda">Trabalho</option></select></div>
+      <label class="bl-lbl" for="bl-paste">Cole nomes e números (do Excel, das Planilhas Google ou do celular)</label>
+      <textarea id="bl-paste" rows="4" dir="auto" placeholder="Vovó Rachel	050-1234567
+Moshe Cohen	052-7654321	moshe@gmail.com
+Família Levi	054-1112233"></textarea>
+      <p class="bl-hint">Uma linha por pessoa: <b>nome, telefone, e-mail</b>. Você não precisa preencher todas, e a ordem não importa: e-mail e telefone são detectados automaticamente. Uma quarta coluna = como tratar a pessoa (por exemplo "Mãe").</p>
+      <div class="bl-row">
+        <button class="btn btn-gold btn-sm" type="button" id="bl-add-paste">Adicionar à lista</button>
+        <button class="btn btn-line btn-sm" type="button" id="bl-pick" hidden>📱 Escolher dos contatos</button>
+        <label class="btn btn-line btn-sm bl-file">📄 Arquivo de contatos (CSV / VCF)<input type="file" id="bl-file" accept=".csv,.vcf,.txt,text/csv,text/vcard,text/x-vcard,text/plain"></label>
+        <button class="btn btn-line btn-sm" type="button" id="bl-one-open" aria-expanded="false">+ Uma pessoa</button>
+      </div>
+      <form class="bl-one" id="bl-one" hidden novalidate>
+        <div class="bl-2">
+          <div class="field"><label for="bl-o-name">Nome</label><input id="bl-o-name" type="text" maxlength="60" autocomplete="off" placeholder="Rachel Cohen"></div>
+          <div class="field"><label for="bl-o-call">Como tratar a pessoa (o que aparece na saudação)</label><input id="bl-o-call" type="text" maxlength="40" autocomplete="off" placeholder="Mãe / Vovó Rachel / Moshe"></div>
+        </div>
+        <div class="bl-2">
+          <div class="field"><label for="bl-o-phone">Telefone</label><input id="bl-o-phone" type="tel" dir="ltr" maxlength="20" autocomplete="off"></div>
+          <div class="field"><label for="bl-o-email">E-mail</label><input id="bl-o-email" type="email" dir="ltr" maxlength="90" autocomplete="off"></div>
+        </div>
+        <div class="field"><label for="bl-o-grp">Grupo</label><select id="bl-o-grp"><option value="mishpacha">Família</option><option value="chaverim">Amigos</option><option value="lekochot">Clientes</option><option value="avoda">Trabalho</option></select></div>
+        <label class="bl-check"><input type="checkbox" id="bl-o-pl"> <span>Família ou casal: trate no plural</span></label>
+        <div class="bl-row" style="margin-top:.7rem"><button class="btn btn-gold btn-sm" type="submit" id="bl-o-save">Adicionar</button><button class="btn btn-line btn-sm" type="button" id="bl-o-cancel">Cancelar</button></div>
+        <p class="bl-msg" id="bl-one-msg" role="status" aria-live="polite"></p>
+      </form>
+      <p class="bl-msg" id="bl-add-msg" role="status" aria-live="polite"></p>
+      <details class="bl-how"><summary>Como exportar um arquivo de contatos do celular ou do Google?</summary>
+        <p><b>Google (Android):</b> Acesse <a class="gold" href="https://contacts.google.com/" target="_blank" rel="noopener">contacts.google.com</a>, você pode selecionar um marcador (por exemplo "Família") e, no menu, escolher <b>Exportar</b> → <b>Google CSV</b>. <b>iPhone:</b> No site do iCloud, Contatos → selecione → <b>Exportar vCard</b>. Envie o arquivo baixado aqui pelo botão "Arquivo de contatos". No Chrome do Android também há um botão "Escolher dos contatos" que puxa direto do celular.</p>
+      </details>
+    </div>
+    <div class="bl-listhead">
+      <p id="bl-count">0 pessoas</p>
+      <div class="bl-row">
+        <input type="search" id="bl-find" placeholder="Pesquisar na lista" aria-label="Pesquisar na lista">
+        <button class="btn btn-line btn-sm" type="button" id="bl-export">⬇ Backup em CSV</button>
+        <button class="btn btn-line btn-sm" type="button" id="bl-clear">🗑 Limpar</button>
+      </div>
+    </div>
+    <ul class="bl-list" id="bl-list" aria-label="Minha lista"></ul>
+    <p class="bl-lbl" style="margin-top:.9rem">Para quem você está enviando desta vez?</p>
+    <div class="bl-sel" id="bl-sel" role="group" aria-label="Grupos para enviar"></div>
+  </section>
+
+  <section class="bl-box" aria-labelledby="bl-msg-h">
+    <h2 id="bl-msg-h">3. A saudação para<span data-occ-name></span></h2>
+    <p class="bl-lbl">Qual estilo para cada grupo?</p>
+    <div class="bl-gstyle" id="bl-gstyle"></div>
+    <p class="bl-lbl">O texto (você pode alterar qualquer palavra)</p>
+    <div class="bl-tabs" id="bl-stabs" role="group" aria-label="Estilo a editar"></div>
+    <div class="field"><label for="bl-text" class="vh">Texto da saudação</label><textarea id="bl-text" rows="6" dir="auto"></textarea></div>
+    <div class="bl-row"><button class="btn btn-line btn-sm" type="button" id="bl-other">↻ Outra versão</button><button class="btn btn-line btn-sm" type="button" id="bl-reset" hidden>Restaurar o texto pronto</button><span class="bl-varn" id="bl-var-n"></span></div>
+    <div class="bl-chips" id="bl-chips" role="group" aria-label="Inserir no texto"><button type="button" data-v="{שם}">{<span lang="he" dir="rtl">שם</span>}</button><button type="button" data-v="{שם מלא}">{<span lang="he" dir="rtl">שם מלא</span>}</button><button type="button" data-v="{לך}">{<span lang="he" dir="rtl">לך</span>}</button><button type="button" data-v="{חתימה}">{<span lang="he" dir="rtl">חתימה</span>}</button></div>
+    <p class="bl-hint"><b>{<span lang="he" dir="rtl">שם</span>}</b> É substituído pelo nome de cada pessoa (ou pelo que você escreveu em "Como tratar a pessoa"). <b>{<span lang="he" dir="rtl">לך</span>}</b> Muda para a forma plural em caso de família ou casal.</p>
+    <div class="field" style="margin-top:.8rem"><label for="bl-sign">Assinatura no fim de cada saudação</label><input id="bl-sign" type="text" maxlength="80" placeholder="Por exemplo: Moshe e Rachel Cohen e as crianças"></div>
+    <div class="bl-prev">
+      <div class="bl-prev-top"><h3>Assim vai ficar</h3><div class="bl-row"><button class="btn btn-line btn-sm" type="button" id="bl-pv-prev" aria-label="Voltar">→</button><span id="bl-pv-who"></span><button class="btn btn-line btn-sm" type="button" id="bl-pv-next" aria-label="Avançar">←</button></div></div>
+      <div class="bl-bubble" id="bl-pv" dir="auto" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section class="bl-box" aria-labelledby="bl-send-h">
+    <h2 id="bl-send-h">4. Envio, um após o outro</h2>
+    <div class="bl-tabs" id="bl-modes" role="group" aria-label="Forma de envio">
+      <button type="button" data-m="wa" aria-pressed="true">WhatsApp</button>
+      <button type="button" data-m="sms" aria-pressed="false">SMS</button>
+      <button type="button" data-m="em" aria-pressed="false">E-mail</button>
+      <button type="button" data-m="acc" aria-pressed="false">Enviar e-mail a todos com um clique</button>
+      <button type="button" data-m="copy" aria-pressed="false">Copiar tudo</button>
+    </div>
+    <div class="bl-mode" data-mode="wa">
+      <div id="bl-next-wa"></div>
+      <p class="bl-note">📌 <b>Por que preciso clicar em "Enviar" em cada conversa?</b> O WhatsApp não permite mensagens automáticas a partir de um celular comum, e um número que envia muitas mensagens desse jeito pode ser bloqueado. Aqui, cada conversa abre com a saudação pessoal já escrita, e você só toca em enviar e volta aqui para a próxima. Alguns segundos por pessoa. A saudação também chega a quem não salvou o seu número.</p>
+      <details class="bl-all"><summary>Lista inteira (abre em qualquer ordem)</summary><ul class="bl-qlist" id="bl-all-wa"></ul></details>
+      <button class="btn btn-line btn-sm" type="button" data-reset>Começar uma nova rodada (limpa as marcações)</button>
+    </div>
+    <div class="bl-mode" data-mode="sms" hidden>
+      <div id="bl-next-sms"></div>
+      <p class="bl-note">📌 Para quem não tem WhatsApp (vovó e vovô, um celular kosher): uma mensagem de texto (SMS) abre com a saudação, e você toca em enviar. Custa o mesmo que qualquer SMS do seu plano.</p>
+      <details class="bl-all"><summary>Lista inteira (abre em qualquer ordem)</summary><ul class="bl-qlist" id="bl-all-sms"></ul></details>
+      <button class="btn btn-line btn-sm" type="button" data-reset>Começar uma nova rodada (limpa as marcações)</button>
+    </div>
+    <div class="bl-mode" data-mode="em" hidden>
+      <div id="bl-next-em"></div>
+      <p class="bl-note">📌 Cada e-mail abre com o nome da pessoa, e você o envia do seu próprio e-mail. Quer enviar para todos com um clique? "Enviar e-mail a todos com um clique".</p>
+      <details class="bl-all"><summary>Lista inteira (abre em qualquer ordem)</summary><ul class="bl-qlist" id="bl-all-em"></ul></details>
+      <button class="btn btn-line btn-sm" type="button" data-reset>Começar uma nova rodada (limpa as marcações)</button>
+    </div>
+    <div class="bl-mode" data-mode="acc" hidden>
+      <p class="bl-note">✉️ <b>Cada um recebe um e-mail pessoal com o seu nome, com um clique.</b> Os e-mails saem do seu Gmail e aparecem na sua pasta "Enviados". Funciona por meio de um pequeno código que você instala uma vez na sua conta do Google, e a lista não passa pelo site. O Google permite cerca de 100 e-mails por dia a partir de uma conta Gmail comum. Grátis.</p>
+      <div id="bl-acc-setup">
+        <h3>Configuração única (cerca de 5 minutos)</h3>
+        <ol class="bl-install">
+          <li>Abrir <a class="gold" href="https://script.google.com/home/projects/create" target="_blank" rel="noopener">script.google.com</a> na sua conta do Google. Abre-se um novo projeto.</li>
+          <li>Apague o que está escrito ali e cole o código: <button class="btn btn-line btn-sm" type="button" id="bl-copy-code">Copiar o código</button> <span class="bl-msg" id="bl-code-msg" role="status"></span></li>
+          <li>Salve (💾) e escolha esta função no topo: <b>setup</b> e clique em <b>Executar</b>. O Google pede que você autorize o envio de e-mails em seu nome: autorize.</li>
+          <li><b>Implantar</b> → <b>Nova implantação</b> → Tipo: <b>Aplicativo da Web</b>. "Executar como": Eu. "Quem tem acesso": <b>Qualquer pessoa</b>. Clique em Implantar e copie a URL do aplicativo da web.</li>
+          <li>Cole aqui:</li>
+        </ol>
+        <textarea id="bl-code" rows="6" dir="ltr" readonly hidden aria-label="Código de envio"></textarea>
+        <form class="bl-form" id="bl-conn" novalidate>
+          <div class="field"><label for="bl-url">URL do aplicativo da Web</label><input id="bl-url" type="url" dir="ltr" placeholder="https://script.google.com/macros/s/.../exec"></div>
+          <button class="btn btn-gold btn-sm" type="submit">Conectar</button>
+          <p class="bl-msg" id="bl-conn-msg" role="status" aria-live="polite"></p>
+        </form>
+        <p class="bl-hint">Já conectou o código no <a class="gold" href="/esek/tfutsa/pt/">lista de e-mails comercial</a> No mesmo navegador? É o mesmo código, e a conexão já está configurada aqui.</p>
+      </div>
+      <div id="bl-acc-ready" hidden>
+        <p class="bl-okline">✓ Conectado à sua conta do Google. <span id="bl-quota"></span></p>
+        <p class="bl-prog" id="bl-acc-prog"></p>
+        <button class="btn btn-gold" type="button" id="bl-acc-send">Enviar todas as saudações por e-mail</button>
+        <p class="bl-msg" id="bl-acc-msg" role="status" aria-live="polite"></p>
+        <p class="bl-hint">Enviado somente para pessoas que têm endereço de e-mail, estão nos grupos marcados e ainda não receberam uma saudação para este feriado. Nome do remetente: a primeira linha da sua assinatura.</p>
+        <button class="btn btn-line btn-sm" type="button" id="bl-acc-off">Desconectar este navegador</button>
+      </div>
+    </div>
+    <div class="bl-mode" data-mode="copy" hidden>
+      <p class="bl-note">Todas as saudações, cada uma com o seu nome, em um único texto. Bom para imprimir, para cartões escritos à mão ou para colar em outro lugar.</p>
+      <button class="btn btn-gold btn-sm" type="button" id="bl-copy">Copiar todas as saudações</button> <span class="bl-msg" id="bl-copy-msg" role="status"></span>
+      <textarea id="bl-copy-ta" rows="10" dir="auto" readonly aria-label="Todas as saudações"></textarea>
+    </div>
+  </section>
+
+  <section class="bl-box" aria-labelledby="bl-rem-h">
+    <h2 id="bl-rem-h">5. Lembrete para o próximo feriado</h2>
+    <div id="bl-rem-next">
+      <p class="bl-hint" id="bl-rem-txt" style="color:var(--parchment)"></p>
+      <div class="bl-row" style="margin-top:.7rem"><a class="btn btn-gold btn-sm" id="bl-rem-g" href="#" target="_blank" rel="noopener">📅 Adicionar à Agenda do Google</a><button class="btn btn-line btn-sm" type="button" id="bl-rem-ics">Lembretes de todos os feriados do ano (arquivo de agenda)</button></div>
+      <p class="bl-msg" id="bl-rem-msg" role="status" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <p class="disclaimer">A ferramenta não envia nada por conta própria: cada saudação sai somente quando você clica. A lista fica salva apenas no seu navegador, e ninguém mais vê. Antes de trocar de celular, clique em "Backup em CSV".</p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Uma ferramenta gratuita que envia uma saudação de feriado a todas as pessoas próximas a você, cada uma com o seu nome:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envie a ferramenta para um amigo</a></div>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Uma saudação de feriado para todos próximos a você, cada um tratado pelo nome</h2>
+  <p>É sempre a mesma história antes de cada feriado: você quer desejar boas festas à família, aos amigos e aos clientes, e ou manda a mesma mensagem copiada para todos, ou desiste por não ter ânimo de escrever para cada um. Esta ferramenta resolve isso. Você cadastra as pessoas próximas a você uma vez, e elas ficam salvas. A cada feriado você escolhe uma saudação, e cada um recebe com o próprio nome: "Um ano bom e doce, Mãe", "Feliz Chanucá, Moshe", "Oi Dana, com a chegada do Pessach...". Parece uma mensagem escrita só para essa pessoa, porque de fato foi.</p>
+  <h3>Saudações prontas para cada feriado, em três estilos</h3>
+  <p>Cada feriado tem nove saudações: três calorosas e pessoais para família e amigos, três respeitosas para clientes e trabalho, e três frases curtas. Há saudações para <a class="gold" href="/kelim/kesharim/bracha-lechag/rosh-hashana/pt/">Rosh Hashaná</a>, Yom Kipur (gmar chatimá tová), <a class="gold" href="/kelim/kesharim/bracha-lechag/sukot/pt/">Sucot</a>, <a class="gold" href="/kelim/kesharim/bracha-lechag/chanuka/pt/">Chanucá</a>, <a class="gold" href="/kelim/kesharim/bracha-lechag/purim/">Purim</a>, <a class="gold" href="/kelim/kesharim/bracha-lechag/pesach/pt/">Pessach</a>, <a class="gold" href="/kelim/kesharim/bracha-lechag/shavuot/">Shavuot</a>, o Ano Novo civil, aniversários e uma feliz festa em geral. Você escolhe um estilo para cada grupo e pode mudar cada palavra. Para família ou casal, a ferramenta muda automaticamente para o plural de "você", e quando o feriado começa na sexta-feira ou no Shabat, ela sugere acrescentar "e Shabat Shalom".</p>
+  <h3>Próximos feriados</h3>
+  <ul>
+    <li>🕎 <b>Chanucá</b>: primeira vela na sexta-feira, 4 de dezembro de 2026 (5787)</li>
+    <li>🎭 <b>Purim</b>: véspera de feriado na segunda-feira, 22 de março de 2027 (5787)</li>
+    <li>🍷 <b>Pessach</b>: véspera na quarta-feira, 21 de abril de 2027 (5787)</li>
+    <li>🌾 <b>Shavuot</b>: véspera na quinta-feira, 10 de junho de 2027 (5787)</li>
+    <li>🍎 <b>Rosh Hashaná</b>: véspera na sexta-feira, 1 de outubro de 2027 (5788)</li>
+    <li>🤍 <b>Yom Kipur</b>: véspera no domingo, 10 de outubro de 2027 (5788)</li>
+    <li>🌿 <b>Sucot</b>: véspera na sexta-feira, 15 de outubro de 2027 (5788)</li>
+  </ul>
+  <h3>Como enviar para todos</h3>
+  <p><b>WhatsApp:</b> Clique em "Abrir no WhatsApp": a conversa abre com a saudação e o nome já escritos. Toque em enviar e volte para a próxima. A ferramenta marca quem já recebeu, então você pode parar no meio e continuar depois. <b>SMS:</b> O mesmo, para quem não tem WhatsApp. <b>E-mail:</b> Um de cada vez pelo Gmail ou pelo seu aplicativo de e-mail, ou para todos de uma vez com um clique pela sua conta, por meio de um pequeno código que você instala uma única vez (como no <a class="gold" href="/esek/tfutsa/pt/">lista de e-mails comercial</a>). A ferramenta não envia nada sem você clicar.</p>
+  <h3>Um lembrete, para você não perder o próximo feriado</h3>
+  <p>No final da página você pode adicionar um lembrete no calendário dois dias antes do próximo feriado, ou um único arquivo com um lembrete antes de cada feriado do ano. Quando chegar o próximo feriado, abra-o, e sua lista e assinatura já estarão esperando. Para aniversários há a  <a class="gold" href="/kelim/kesharim/yomulda/pt/">lista de aniversários e datas</a>, e para saudações de ocasiões alegres (casamento, bar mitzvah, nascimento) há  <a class="gold" href="/kodesh/brachot/pt/">saudações calorosas para cada ocasião</a>. Além disso, sua  <a class="gold" href="/kelim/tochen/chatimat-mail/pt/">assinatura de e-mail</a>  pode incluir uma linha com saudação de feriado.</p>
+  <h3>Grátis, e a lista fica com você</h3>
+  <p>As ferramentas do projeto de Gilad Rachamim são feitas como um ato de bondade (chéssed): sem pagamento, sem anúncios e sem cadastro. A lista é salva apenas no seu navegador e não é enviada a nenhum servidor. Se a ferramenta ajudou você, envie para alguém que também manda saudações para muitas pessoas nos feriados. Falta alguma coisa? <a class="gold" href="/kelim/bakasha/pt/">conte-nos qual ferramenta construir</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Perguntas e respostas</h2>
+  <details><summary>Como envio uma saudação de feriado para todos os meus contatos, cada um com o próprio nome?</summary><p>Cadastre as pessoas uma vez (colando, a partir de um arquivo de contatos ou escolhendo no celular), escolha um feriado e um estilo, e a ferramenta escreve para cada uma uma saudação com o nome dela. No WhatsApp, cada conversa abre com a saudação escrita e você toca em enviar; por e-mail, você pode enviar para todos com um clique.</p></details>
+  <details><summary>Posso enviar uma saudação para todos os meus contatos do WhatsApp com um clique?</summary><p>Não automaticamente: o WhatsApp não permite envio automatizado a partir de um celular comum, e um número que envia dessa forma pode ser bloqueado. Aqui, cada conversa abre com a saudação pessoal já escrita, você toca em enviar e volta para a próxima. Alguns segundos por pessoa, e a saudação também chega a quem não salvou você.</p></details>
+  <details><summary>A lista fica salva para o próximo feriado?</summary><p>Sim. A lista, o texto e a assinatura ficam salvos no seu navegador, e no próximo feriado basta abri-la e enviar. Você também pode salvar uma cópia de segurança em CSV e adicionar um lembrete no calendário dois dias antes de cada feriado.</p></details>
+  <details><summary>O que significa "Como chamá-los"?</summary><p>É o que será escrito na saudação no lugar do nome. Por exemplo, para Rachel Cohen você escreve "Mãe", e para a família Levi, "Querida família Levi". Sem isso, a ferramenta usa o primeiro nome.</p></details>
+  <details><summary>Posso enviar saudações diferentes para clientes e para a família?</summary><p>Sim. Para cada grupo (família, amigos, clientes, trabalho) você escolhe um estilo: caloroso e pessoal, respeitoso ou curto. Cada pessoa recebe o texto do seu grupo, com o próprio nome.</p></details>
+  <details><summary>Custa dinheiro? Alguém vê a lista?</summary><p>É grátis, sem cadastro e sem anúncios. A lista fica salva apenas no seu navegador e não é enviada a nenhum servidor. O e-mail com um clique também sai da sua conta, por meio de código instalado no seu lado.</p></details>
+</section>
+<!--/seo-txt-->

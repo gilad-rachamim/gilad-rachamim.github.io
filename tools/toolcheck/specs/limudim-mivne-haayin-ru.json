@@ -1,0 +1,13 @@
+{
+ "page": "/limudim/mivne-haayin/ru/",
+ "steps": [
+  {
+   "click": "button[data-part=\"lens\"]"
+  }
+ ],
+ "expect": {
+  "selector": ".g108d-info",
+  "contains": "Хрусталик:"
+ },
+ "timeout": 30
+}

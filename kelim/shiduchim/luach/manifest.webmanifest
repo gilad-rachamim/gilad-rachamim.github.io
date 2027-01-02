@@ -1,0 +1,24 @@
+{
+ "id": "/kelim/shiduchim/luach/",
+ "start_url": "/kelim/shiduchim/luach/",
+ "scope": "/kelim/shiduchim/luach/",
+ "dir": "rtl",
+ "lang": "he",
+ "name": "קשר לחיים – מעקב",
+ "short_name": "מעקב שידוכים",
+ "display": "standalone",
+ "background_color": "#0f1d1c",
+ "theme_color": "#0f1d1c",
+ "icons": [
+  {
+   "src": "/assets/icon-kesher-luach-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "/assets/icon-kesher-luach-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}

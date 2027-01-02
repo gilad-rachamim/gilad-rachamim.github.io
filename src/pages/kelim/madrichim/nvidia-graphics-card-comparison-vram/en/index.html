@@ -1,0 +1,48 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "watch_nvidia_graphics_card_comparison_vram_en",
+ "title": "Compare NVIDIA GPUs by VRAM: Pick Your Card",
+ "description": "Compare NVIDIA GPUs by VRAM: filter by VRAM and Compute Capability, then compare up to three cards side by side. Please watch and try it.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\">",
+ "og_title": "Watch: Comparing NVIDIA Cards by VRAM and Bandwidth",
+ "priority": "0.5",
+ "crumbs": [
+  [
+   "Video guides",
+   "/kelim/madrichim/en/"
+  ],
+  [
+   "Card comparison",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Choosing an NVIDIA Graphics Card for AI, Side by Side</h1>
+  <p class="sub">The video shows a table of cards, from the home card to the cloud server.</p>
+</header>
+<!--watch-demo:tichnut_gpu-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">What you can compare</h2>
+  <p>In the 28-second video, starting at 10.5 seconds, you'll see the specs being checked: memory size, bandwidth, power, architecture and Compute Capability. The page has 30 cards: GeForce for home, workstations, servers such as the A100, H100, H200 and B200, and also Jetson.</p>
+  <h2>How to narrow down the list</h2>
+  <p>First choose the card type, then the minimum VRAM, for example 16 or 24 GB, and the Compute Capability requirement. You can sort by most memory, by memory speed, by memory per watt or by newest generation. Finally, star up to three models and see them side by side.</p>
+  <p>Before visiting a store or requesting a quote, you can print the table or send the comparison.</p>
+  <h2>What to look at first</h2>
+  <p>When working with models, VRAM determines what will load at all, and bandwidth affects response speed. From version 8.0 there's BF16 support and from version 8.9 also FP8, formats that save memory and speed things up.</p>
+  <p>Note: the data is taken from NVIDIA's official specs and refers to the common version. Some models come with a different amount of memory, so before buying, check the exact model and not just the family name.</p>
+  <h2>Example of a speed calculation</h2>
+  <p>The page shows a rough estimate for a single user: bandwidth divided by the model's size in memory. An RTX 4090 with about 1,000 GB per second, running an 8-billion-parameter model in 4-bit with a size of about 5 GB, reaches a ceiling of about 200 tokens per second. In practice the result is lower, but the ratio between cards holds. This is also why the H100, with more than three times the bandwidth, is much faster even when both have enough memory.</p>
+  <p>The comparison is useful for a student weighing a purchase, for someone building a workstation and for a team choosing what to rent in the cloud. You can return to the initial example at any time and try a different filter.</p>
+  <h2>Questions and answers</h2>
+  <h3>GeForce or a server card?</h3>
+  <p>GeForce is cheaper and suits home use and gaming. Workstation cards usually come with more memory, and server cards such as the H100 are usually rented in the cloud by the hour.</p>
+  <h3>Why does bandwidth matter?</h3>
+  <p>To write each token, the model reads all the weights from memory. So faster memory allows a higher ceiling of tokens per second.</p>
+  <h3>Do I need to install anything?</h3>
+  <p>No. The tool runs in the browser, free and with no sign-up, and it also has a search by model name.</p>
+  <p>Try it now: <a class="gold" href="/kelim/tichnut/gpu/en/">Compare NVIDIA cards now</a>.</p>
+</section>

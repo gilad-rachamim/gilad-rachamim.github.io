@@ -1,0 +1,14 @@
+{
+ "page": "/kodesh/kohen-tuma/pt/",
+ "inherit": false,
+ "steps": [
+  {
+   "click": "[data-pk-pick=\"Cohen no túmulo de um tzadik\"]"
+  }
+ ],
+ "expect": {
+  "selector": "[data-pk=\"res\"]",
+  "matches": "\\S[\\s\\S]{60}"
+ },
+ "timeout": 30
+}

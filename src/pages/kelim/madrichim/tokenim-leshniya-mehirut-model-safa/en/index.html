@@ -1,0 +1,47 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "watch_tokenim_leshniya_mehirut_model_safa_en",
+ "title": "Tokens per Second for NVIDIA Graphics Cards, Try It Free",
+ "description": "Estimate a graphics card's tokens per second: pick a model, precision and card to see how fast a language model answers. Please try it free.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\">",
+ "og_title": "Watch: how to estimate a graphics card's tokens per second",
+ "priority": "0.5",
+ "crumbs": [
+  [
+   "Video guides",
+   "/kelim/madrichim/en/"
+  ],
+  [
+   "Tokens per second",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>LLM Speed Calculator for NVIDIA Cards</h1>
+  <p class="sub">The video shows choosing a model and card, and estimated response times</p>
+</header>
+<!--watch-demo:tichnut_mehirut-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">What goes in and what comes out</h2>
+  <p>Choose a model, precision (FP16, 8-bit or 4-bit), an NVIDIA card and the number of cards, then add question length, answer length and the number of concurrent users. The 28-second video shows the result: tokens per second, time to the first word and time for the whole answer. At the bottom is a comparison of the same model on other cards.</p>
+  <h2>Two stages, two bottlenecks</h2>
+  <p>First the model reads the question and context, which depends mainly on compute power. Then it writes token after token, which depends mainly on memory bandwidth. When several people ask at once, total throughput goes up, but each one gets answers a bit more slowly and needs memory of their own.</p>
+  <h2>A worked example</h2>
+  <p>An 8-billion-parameter model at 4-bit takes up about 4.5 GB. On an RTX 4090, with a bandwidth of about 1,000 GB per second, the ceiling is about 220 tokens per second, and in practice about 150 for a single user. This is only an estimate, and the result also depends on the software.</p>
+  <h2>Before you buy or rent a card</h2>
+  <p>The calculator is especially useful when you're choosing between cards. Enter the model and the context length you really need, and look at the comparison table at the bottom. That way you can see whether a cheaper card is enough for your use, or whether you need several cards.</p>
+  <p>Pay attention to precision: the same model at FP16 takes up about 16 GB instead of 4.5 at 4-bit, so it will write about three and a half times more slowly. The calculation assumes 70% of the bandwidth is used. In software that uses speculative decoding, the result can be faster. To check whether the model fits in memory at all, the page links to a VRAM calculator.</p>
+  <p>The results are an estimate for planning, so it's worth verifying them with a measurement once you've actually installed the model. If the number is close to your comfort threshold, try a lower precision or a different card and compare.</p>
+  <h2>Questions and answers</h2>
+  <h3>What speed feels comfortable?</h3>
+  <p>According to the page, more than 20 tokens per second feels like normal reading.</p>
+  <h3>How much is a token in Hebrew?</h3>
+  <p>About half a word. In English, about three quarters of a word.</p>
+  <h3>How do I start over?</h3>
+  <p>Tap "Back to the example" and the fields return to their starting values. You can also send the result.</p>
+  <p>Try it now: <a class="gold" href="/kelim/tichnut/mehirut/en/">Calculate model speed</a>.</p>
+</section>

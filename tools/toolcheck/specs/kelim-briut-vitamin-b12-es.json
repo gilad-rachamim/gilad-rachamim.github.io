@@ -1,0 +1,18 @@
+{
+ "page": "/kelim/briut/vitamin-b12/es/",
+ "steps": [
+  {
+   "select": "#g100i-age",
+   "value": "preg"
+  },
+  {
+   "click": "#main > section:nth-child(2) > div:nth-child(1) > div:nth-child(1) > label:nth-child(4) > input:nth-child(1)"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "Vegano o vegetariano: un grupo"
+ },
+ "inherit": false,
+ "timeout": 20
+}

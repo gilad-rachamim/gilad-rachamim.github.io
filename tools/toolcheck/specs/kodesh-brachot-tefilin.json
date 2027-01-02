@@ -1,0 +1,14 @@
+{
+ "page": "/kodesh/brachot/tefilin/",
+ "steps": [
+  {
+   "fill": "[data-pk=\"q\"]",
+   "value": "חול המועד"
+  }
+ ],
+ "expect": {
+  "selector": "[data-pk=\"res\"]",
+  "contains": "הרב"
+ },
+ "inherit": false
+}

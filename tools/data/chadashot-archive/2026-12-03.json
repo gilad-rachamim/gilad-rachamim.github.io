@@ -1,0 +1,391 @@
+{
+ "day": "2026-12-03",
+ "editions": [
+  {
+   "name": "בוקר",
+   "time": "07:00",
+   "at": "2026-12-03T05:00:50.783Z",
+   "mode": "summary",
+   "date": {
+    "he": "כ״ג כסלו תשפ״ז",
+    "day": "חמישי"
+   },
+   "sections": {
+    "main": [
+     {
+      "text": "מזג האוויר החורפי נמשך: גשמים מלווים בסופות רעמים ירדו מהצפון ועד לצפון הנגב, ולקראת הבוקר צפויה התחזקות משמעותית עם חשש להצפות במישור החוף ובשפלה, ושיטפונות בנחלי מדבר יהודה וים המלח.",
+      "sources": [
+       {
+        "name": "כיכר השבת",
+        "link": "https://www.kikar.co.il/israel-news/winter-peaks-snow-hermon-storm-flood-fears"
+       },
+       {
+        "name": "ערוץ 14",
+        "link": "https://www.c14.co.il/article/1822871/"
+       },
+       {
+        "name": "וואלה",
+        "link": "https://www.walla.co.il/news/israel/383964341"
+       }
+      ]
+     },
+     {
+      "text": "הודעתו של נפתלי בנט כי לא יתמוך בממשלה הנשענת על הרשימה המשותפת עוררה סערה פוליטית וחילופי האשמות במערכת הפוליטית, בזמן שגדי איזנקוט מבהיר כי הוא ממשיך בשיחות עם השותפים.",
+      "sources": [
+       {
+        "name": "ערוץ 14",
+        "link": "https://www.c14.co.il/article/1822882/"
+       },
+       {
+        "name": "סרוגים",
+        "link": "https://www.srugim.co.il/101017752-גדי-איזנקוט-בתגובה-ראשונה-לדרמה-הפוליטית"
+       },
+       {
+        "name": "ynet",
+        "link": "https://www.ynet.co.il/news/article/bk7znbay7x"
+       }
+      ]
+     },
+     {
+      "text": "דובר צה״ל הודיע כי במהלך חג החנוכה יותר למטיילים להיכנס לחלק משטחי האימונים בדרום, וציר 10 ייפתח לתנועה למשך שמונה ימים בתיאום מראש.",
+      "sources": [
+       {
+        "name": "ערוץ 14",
+        "link": "https://www.c14.co.il/article/1822889/"
+       },
+       {
+        "name": "ערוץ 7",
+        "link": "https://www.inn.co.il/flashes/1143751"
+       }
+      ]
+     },
+     {
+      "text": "שריפה פרצה בבית מגורים ברחוב שביל היסמין בתל אביב, וכוחות משטרה מכוונים את התנועה בדרך השלום לכיוון מזרח עקב עומסי תנועה.",
+      "sources": [
+       {
+        "name": "ערוץ 7",
+        "link": "https://www.inn.co.il/flashes/1143754"
+       },
+       {
+        "name": "ynet",
+        "link": "https://www.ynet.co.il/news/article/r1s00gpr1qx"
+       },
+       {
+        "name": "ערוץ 14",
+        "link": "https://www.c14.co.il/article/1822890/"
+       }
+      ]
+     },
+     {
+      "text": "הגנה האזרחית בסעודיה עדכנה כי ארבעה בני אדם נפצעו מרסיסים לאחר שמערכות ההגנה יירטו טיל ששיגרו החות'ים לעבר הבירה ריאד.",
+      "sources": [
+       {
+        "name": "ערוץ 14",
+        "link": "https://www.c14.co.il/article/1822875/"
+       },
+       {
+        "name": "ערוץ 7",
+        "link": "https://www.inn.co.il/flashes/1143745"
+       },
+       {
+        "name": "ynet",
+        "link": "https://www.ynet.co.il/news/article/sy09obajqg"
+       }
+      ]
+     }
+    ],
+    "haredi": [
+     {
+      "text": "שריפה פרצה על גג מבנה ישיבה בבני ברק וכיבתה הסתיימה ללא נפגעים בסיוע מנופי כיבוי.",
+      "sources": [
+       {
+        "name": "כיכר השבת",
+        "link": "https://www.kikar.co.il/israel-news/fire-breaks-out-bnei-brak-yeshiva-roof"
+       }
+      ]
+     },
+     {
+      "text": "יו״ר יהדות התורה ח״כ יעקב אשר הגיב לדברי נפתלי בנט ואמר כי הוא ממשיך להשמיע מסרים נגד עולם התורה.",
+      "sources": [
+       {
+        "name": "ynet",
+        "link": "https://www.ynet.co.il/news/article/h12rr11r1xg"
+       },
+       {
+        "name": "כיכר השבת",
+        "link": "https://www.kikar.co.il/israel-news/yacov-asher-bennett-against-torah-world"
+       },
+       {
+        "name": "בחדרי חרדים",
+        "link": "https://www.bhol.co.il/news/1746310"
+       }
+      ]
+     }
+    ],
+    "economy": [
+     {
+      "text": "הדולר האמריקני המשיך להתחזק והגיע לרמתו הגבוהה ביותר מזה 21 חודשים, על רקע ההערכה כי הבנק המרכזי בארצות הברית יעלה את הריבית.",
+      "sources": [
+       {
+        "name": "ערוץ 14",
+        "link": "https://www.c14.co.il/article/1822877/"
+       }
+      ]
+     }
+    ],
+    "good": []
+   }
+  },
+  {
+   "name": "צהריים",
+   "time": "13:00",
+   "at": "2026-12-03T11:00:50.833Z",
+   "mode": "summary",
+   "date": {
+    "he": "כ״ג כסלו תשפ״ז",
+    "day": "חמישי"
+   },
+   "sections": {
+    "main": [
+     {
+      "text": "חברת התעופה פליי דובאי חזרה להפעיל את הקו לנתב״ג, לאחר יותר מחודשיים של השעיה בעקבות אירוע ביטחוני, בהתאם להסדרי אבטחה חדשים ואישור גורמי הביטחון.",
+      "sources": [
+       {
+        "name": "כיכר השבת",
+        "link": "https://www.kikar.co.il/israel-news/flydubai-resumes-israel-flights"
+       }
+      ]
+     },
+     {
+      "text": "שר הביטחון ישראל כ״ץ הזהיר מפני ממשלה שעשויה להישען על השמאל והסיעות הערביות, וטענה כי איראן מקדמת יכולת לשגר טילים עם גז קטלני לעבר ישראל.",
+      "sources": [
+       {
+        "name": "סרוגים",
+        "link": "https://www.srugim.co.il/101017810-שר-הביטחון-באזהרה-חמורה-עלול-לגרום-למותם"
+       },
+       {
+        "name": "ערוץ 7",
+        "link": "https://www.inn.co.il/flashes/1143824"
+       },
+       {
+        "name": "בחדרי חרדים",
+        "link": "https://www.bhol.co.il/news/1746361"
+       }
+      ]
+     },
+     {
+      "text": "צה״ל ושב״כ דיווחו על מעצר מחבל שתכנן לבצע פיגוע בטווח הזמן המיידי, ובמקביל נמשכים המבצעים לאיתור מבוקשים בגזרה.",
+      "sources": [
+       {
+        "name": "ynet",
+        "link": "https://www.ynet.co.il/news/article/hkc1fj0kxg"
+       }
+      ]
+     },
+     {
+      "text": "ששת חברי הכנסת מסיעת ביחד הודיעו על פרישה מהמשך דרכו של נפתלי בנט והחלו במגעים עצמאיים עם גדי איזנקוט להקמת ממשלה.",
+      "sources": [
+       {
+        "name": "ערוץ 14",
+        "link": "https://www.c14.co.il/article/1823740/"
+       },
+       {
+        "name": "כיפה",
+        "link": "https://www.kipa.co.il/%D7%97%D7%93%D7%A9%D7%95%D7%AA/1238037-0/"
+       },
+       {
+        "name": "גלובס",
+        "link": "https://www.globes.co.il/news/article.aspx?did=1001566126"
+       }
+      ]
+     },
+     {
+      "text": "צה״ל חשף כי מאז תחילת המלחמה פותחו ובססו שיתופי פעולה צבאיים חשאיים חדשים עם יותר מחמש מדינות.",
+      "sources": [
+       {
+        "name": "JDN",
+        "link": "https://www.jdn.co.il/news/2778155/"
+       },
+       {
+        "name": "מעריב",
+        "link": "https://www.maariv.co.il/news/military/article-1394952"
+       },
+       {
+        "name": "בחדרי חרדים",
+        "link": "https://www.bhol.co.il/news/1746347"
+       }
+      ]
+     }
+    ],
+    "haredi": [
+     {
+      "text": "הדיין הרב יחיאל נדל, שמונה על ידי גדולי ישראל לפקח על המגעים בנושא חוק הגיוס מטעם יהדות התורה, הודיע על פרישתו מהמשך המגעים לאחר שקבע שהמתווה המתגבש אינו עומד במבחן המשפטי.",
+      "sources": [
+       {
+        "name": "וואלה",
+        "link": "https://www.walla.co.il/news/israel/383964420"
+       },
+       {
+        "name": "ערוץ 14",
+        "link": "https://www.c14.co.il/article/1823658/"
+       },
+       {
+        "name": "כיכר השבת",
+        "link": "https://www.kikar.co.il/haredim-news/rabbi-yechiel-nadel-quits-eisenkot-talks"
+       }
+      ]
+     },
+     {
+      "text": "בני ברק: מודעות חריפות נגד הפשרות בחוק הגיוס נתלו על דלת ביתו של הדיין הרב יחיאל נדל.",
+      "sources": [
+       {
+        "name": "כיכר השבת",
+        "link": "https://www.kikar.co.il/general/suicide-platoons-posters-dayan-bnei-brak"
+       }
+      ]
+     },
+     {
+      "text": "פדרציית הקהילות היהודיות שיגרה כלי טיס בלתי מאויש שנשא חנוכיות ומארזי חג עבור כ-100 לוחמים יהודים בחזית במחוז דונייצק.",
+      "sources": [
+       {
+        "name": "בחדרי חרדים",
+        "link": "https://www.bhol.co.il/news/1746359"
+       }
+      ]
+     }
+    ],
+    "economy": [
+     {
+      "text": "קבוצת משקיעים בראשות אסף רפפורט השלימה את רכישת הזיכיון להפעלת רשת מקדונלד'ס בישראל לתקופה של 20 שנה.",
+      "sources": [
+       {
+        "name": "גלובס",
+        "link": "https://www.globes.co.il/news/article.aspx?did=1001566150"
+       }
+      ]
+     },
+     {
+      "text": "ההסתדרות הכריזה על סכסוך עבודה במפעל חברת התרופות טבע בכפר סבא, בעקבות כוונה לסגור את פעילות המחקר והפיתוח ולפטר כ-150 עובדים.",
+      "sources": [
+       {
+        "name": "גלובס",
+        "link": "https://www.globes.co.il/news/article.aspx?did=1001566155"
+       }
+      ]
+     }
+    ],
+    "good": []
+   }
+  },
+  {
+   "name": "ערב",
+   "time": "20:00",
+   "at": "2026-12-03T18:00:50.841Z",
+   "mode": "summary",
+   "date": {
+    "he": "כ״ג כסלו תשפ״ז",
+    "day": "חמישי"
+   },
+   "sections": {
+    "main": [
+     {
+      "text": "מערכת חורפיות סוערת צפויה בסוף השבוע ובשבוע הבא עם גשמים חזקים וחשש ממשי להצפות במרכז ובאזורים נוספים.",
+      "sources": [
+       {
+        "name": "כיפה",
+        "link": "https://www.kipa.co.il/%D7%97%D7%93%D7%A9%D7%95%D7%AA/1238080-0/"
+       },
+       {
+        "name": "מעריב",
+        "link": "https://www.maariv.co.il/news/weather/article-1395168"
+       },
+       {
+        "name": "וואלה",
+        "link": "https://www.walla.co.il/news/israel/383964479"
+       }
+      ]
+     },
+     {
+      "text": "נמשכים המגעים להקמת ממשלה, כאשר גדי איזנקוט מקדם מתווה מול יהדות התורה הכולל פטור בחוק יסוד ללומדי תורה.",
+      "sources": [
+       {
+        "name": "כיכר השבת",
+        "link": "https://www.kikar.co.il/haredim/torah-study-law-committee-defines-draft-framework"
+       },
+       {
+        "name": "JDN",
+        "link": "https://www.jdn.co.il/news/2778970/"
+       },
+       {
+        "name": "כיפה",
+        "link": "https://www.kipa.co.il/%D7%97%D7%93%D7%A9%D7%95%D7%AA/%D7%A4%D7%95%D7%9C%D7%99%D7%98%D7%99/1238075-0/"
+       }
+      ]
+     },
+     {
+      "text": "צה״ל חיסל בעזה שני מפקדי חמאס שפשטו לישראל ב-7 באוקטובר, ובמקביל נמשכת הלחימה במספר זירות.",
+      "sources": [
+       {
+        "name": "גלובס",
+        "link": "https://www.globes.co.il/news/article.aspx?did=1001566114"
+       }
+      ]
+     },
+     {
+      "text": "לאחר נאומו נגד ממשלת מיעוט, ששת חברי סיעתו של נפתלי בנט החלו בניהול משא ומתן עצמאי, מה שהשאיר אותו לבד.",
+      "sources": [
+       {
+        "name": "כיכר השבת",
+        "link": "https://www.kikar.co.il/friday-night-studio/political-turmoil-yahadut-hatorah-talks-bennett"
+       },
+       {
+        "name": "כיפה",
+        "link": "https://www.kipa.co.il/%D7%97%D7%93%D7%A9%D7%95%D7%AA/%D7%A4%D7%95%D7%9C%D7%99%D7%98%D7%99/1238076-0/"
+       },
+       {
+        "name": "בחדרי חרדים",
+        "link": "https://www.bhol.co.il/news/1746395"
+       }
+      ]
+     }
+    ],
+    "haredi": [
+     {
+      "text": "ראשי יהדות התורה הבהירו כי הפרסומים על הסכמות במו״מ מוקדמים, והם ממשיכים לפעול לפי הוראות גדולי ישראל.",
+      "sources": [
+       {
+        "name": "סרוגים",
+        "link": "https://www.srugim.co.il/101017870-יהדות-התורה-מכחישים-מציעים-להמתין"
+       },
+       {
+        "name": "ערוץ 7",
+        "link": "https://www.inn.co.il/flashes/1143905"
+       }
+      ]
+     }
+    ],
+    "economy": [
+     {
+      "text": "השכר הממוצע במשק רשם עלייה, כאשר בענף ההייטק נרשם שכר ממוצע של יותר מ-35 אלף שקלים.",
+      "sources": [
+       {
+        "name": "כיכר השבת",
+        "link": "https://www.kikar.co.il/economy-israel/israel-average-salary-rise-2024"
+       }
+      ]
+     },
+     {
+      "text": "תחזיות בשוק הסמארטפונים מעריכות כי המחירים צפויים לזנק בשל מחסור מתמשך בשבבי זיכרון.",
+      "sources": [
+       {
+        "name": "כיפה",
+        "link": "https://www.kipa.co.il/%D7%97%D7%93%D7%A9%D7%95%D7%AA/1238073-0/"
+       }
+      ]
+     }
+    ],
+    "good": []
+   }
+  }
+ ]
+}

@@ -1,0 +1,20 @@
+{
+ "page": "/kodesh/giur/shut/ru/",
+ "steps": [
+  {
+   "click": ".gr-tabs [data-cat=\"אחרי הגיור\"]"
+  }
+ ],
+ "expect": {
+  "selector": "#sh-count",
+  "contains": "Показано 15 из 85 вопросов"
+ },
+ "mock": [
+  {
+   "url": "*giur-shaal.gilad4049.workers.dev/*",
+   "json": {
+    "ok": true
+   }
+  }
+ ]
+}

@@ -1,0 +1,6 @@
+.g27-cap{display:inline-block;min-width:1.4em;font-size:1.5em}
+.g27-name{text-align:center;font-size:1.6em}
+.g27-q{text-align:center;font-size:clamp(34px,11vw,56px);font-weight:700;margin:8px 0}
+.g27-ans{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:420px;margin:0 auto}
+.g27-ans button{font-size:30px;padding:16px;border-radius:12px;border:2px solid #2456a6;background:#fff;color:#14213d;cursor:pointer}
+@media print{body *{visibility:hidden}.g27-acro,.g27-acro *{visibility:visible}.g27-acro{position:absolute;inset:0;background:#fff;color:#000}}

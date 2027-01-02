@@ -1,0 +1,13 @@
+# ספירת פתיחות מייל (12.12.2026) – Cloudflare Worker + D1 (חינמי).
+# פתיחות לפי מייל:  npx wrangler d1 execute mail-opens --remote --command "SELECT code, COUNT(*) FROM opens GROUP BY code ORDER BY 2 DESC"
+# שליחות לפי מייל:  <כתובת הסקריפט>?mailstats=1
+name = "mail-opens"
+main = "open.js"
+compatibility_date = "2026-09-01"
+workers_dev = true
+routes = [{ pattern = "o.hakelim.com", custom_domain = true }]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "mail-opens"
+database_id = "99342104-9678-434d-b933-3a64947e3cce"

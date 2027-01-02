@@ -1,0 +1,95 @@
+<!--meta {
+ "site": "kodesh",
+ "nav": "rabanim",
+ "lang": "en",
+ "crumb_root": "Jewish tools",
+ "tool": "luach_en",
+ "title": "Army synagogue weekly bulletin – Print in Minutes | Gilad Rachamim's tools",
+ "description": "Army synagogue weekly bulletin: a free tool for unit rabbis. Zmanim by location, parasha, Shabbat times and your own columns. Print it or send as an image.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/luach.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"How do I make a weekly synagogue bulletin?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Fill in the place and details, choose columns, and print or send as an image.\"}}, {\"@type\": \"Question\", \"name\": \"Do the times update by themselves?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes, according to the location and the week you choose.\"}}, {\"@type\": \"Question\", \"name\": \"How is candle lighting set?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"By place (Jerusalem 40, Haifa 30, others 20) or by the number of minutes you choose.\"}}, {\"@type\": \"Question\", \"name\": \"Is the bulletin saved?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes, on your phone, and next week it's waiting.\"}}, {\"@type\": \"Question\", \"name\": \"How do I move the bulletin to next week?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Choose \\\"Next week\\\". The times and parasha update, and you can clear the weekly content and keep the prayer times.\"}}]}</script>",
+ "foot": "<script src=\"/assets/vendor/hebcal-bundle/hebcal-core-6.14.7.min.js\" data-hebcal defer></script><script src=\"/assets/vendor/html-to-image/html-to-image-1.11.11.js\" defer></script><script src=\"/assets/luach-en.js\" defer></script>",
+ "og_title": "Army synagogue weekly bulletin",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "the weekly schedule",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero no-print">
+  <h1>Army synagogue weekly bulletin</h1>
+  <p class="sub">A designed bulletin to hang in your unit's synagogue, renewed every week: daily zmanim, parasha, Shabbat and whatever you choose to write for the soldiers. Fill it in once, then just update it next week.</p>
+</header>
+<div class="tool lv-tool no-print">
+  <form class="k-form lead-form" id="lv-form" novalidate>
+    <details open><summary>Details and week</summary>
+      <div class="field"><label for="lv-title">Title</label><input id="lv-title" name="title" type="text" maxlength="40"></div>
+      <div class="field"><label for="lv-unit">Unit or synagogue</label><input id="lv-unit" name="unit" type="text" maxlength="60" placeholder="Battalion 51 synagogue"></div>
+      <div class="field"><label for="lv-week">Which week?</label><input id="lv-week" name="week" type="date">
+        <div class="lv-row"><button class="btn btn-line btn-sm" type="button" id="lv-this">This week</button><button class="btn btn-gold btn-sm" type="button" id="lv-next">Next week ←</button></div>
+        <label class="check"><input type="checkbox" id="lv-clear" checked> <span>When moving to next week: clear the dvar Torah, encouragement, mussar, Mishnah and halacha (prayer times and announcements stay)</span></label></div>
+      <div class="field"><label for="lv-sig">Signature</label><input id="lv-sig" name="sig" type="text" maxlength="60" placeholder="Unit rabbi"></div>
+    </details>
+    <details open><summary>Location and times</summary>
+      <div class="field"><label for="lv-place">Where is the unit?</label><select id="lv-place"></select></div>
+      <div class="field" id="lv-coords-row" hidden><label for="lv-coords">Coordinates (latitude,longitude)</label><input id="lv-coords" type="text" dir="ltr" placeholder="31.5,34.6"></div>
+      <div class="field"><span class="label">Which times in the table?</span><div class="lv-checks" id="lv-zm"></div></div>
+      <div class="field"><label for="lv-candle">Candle lighting</label><select id="lv-candle" name="candle"><option value="auto">By place (Jerusalem 40, Haifa 30, others 20)</option><option value="20">20 minutes before sunset</option><option value="30">30 minutes</option><option value="40">40 minutes</option></select></div>
+    </details>
+    <details open><summary>Bulletin columns</summary>
+      <p class="note">Tick what will appear, and write. You can change each column's heading.</p>
+      <div id="lv-cols"></div>
+      <div class="field"><label for="lv-pasuk">Verse of encouragement at the bottom <span class="opt">(Leave empty for a different verse each week, from a set of 12)</span></label><input id="lv-pasuk" name="pasuk" type="text" maxlength="140"></div>
+    </details>
+    <details open><summary>Design</summary>
+      <div class="field"><div class="radios lv-themes">
+        <label><input type="radio" name="theme" value="zayit"> Olive green</label>
+        <label><input type="radio" name="theme" value="kachol"> Blue and gold</label>
+        <label><input type="radio" name="theme" value="klaf"> Parchment</label>
+        <label><input type="radio" name="theme" value="lavan"> White (saves ink)</label>
+        <label><input type="radio" name="theme" value="layla"> Night (for image)</label>
+      </div></div>
+    </details>
+  </form>
+  <div class="share-row">
+    <button class="btn btn-gold btn-sm" type="button" id="lv-print">Print / save PDF</button>
+    <button class="btn btn-line btn-sm" type="button" id="lv-img"><svg class="ic"><use href="#wa"/></svg> Send as image</button>
+  </div>
+  <h2 class="lv-h">This is how the bulletin will look</h2>
+</div>
+<div id="lv-wrap"><div id="lv-board" class="lv-board"></div></div>
+<div class="tool no-print">
+  <p class="disclaimer">Times are calculated by location (level-horizon sunset, nightfall at 8.5°). For exact halachic times in a particular place, use a local calendar. The halachic content of the bulletin is the responsibility of the rabbi who signs it.</p>
+  <p class="disclaimer">Everything is saved on your phone, and next week the bulletin is waiting. Want another column or style? <a class="gold" href="/kelim/bakasha/en/">Tell me</a>.</p>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Weekly bulletin for the unit synagogue</h2>
+  <p>A designed bulletin to hang up, renewed every week: daily zmanim by location, the parasha, candle lighting and end of Shabbat. Add the columns you like: dvar Torah, encouragement, mussar, Mishnah, halacha, prayer times and announcements.</p>
+  <h3>Once, then every week</h3>
+  <p>Fill it in once. When you move to next week you can clear the weekly content and keep the prayer times and announcements. Five designs, for printing or as an image.</p>
+  <p>Times are calculated by location. For exact halachic times in a particular place check a local calendar, and for any question ask your rabbi. Also: <a class="gold" href="/kodesh/zmanim/en/">Zmanim by city or location</a>.</p>
+  <p><p>For a full-year calendar with parashiyot, holidays and Shabbat times by city: <a class="gold" href="/kodesh/luach-shana/en/">Printable Hebrew calendar</a>.</p></p>
+  <h3>Fresh every week</h3>
+  <p>The first time, fill in a title, the unit or synagogue name, location and signature. Every week after that choose "Next week", and the times and parasha update by themselves. You can clear the dvar Torah, encouragement, mussar, Mishnah and halacha and keep the prayer times and announcements.</p>
+  <h3>Times by location</h3>
+  <p>Daily zmanim, candle lighting and end of Shabbat are calculated for your unit's place. On a base without a town name, type coordinates. Candle lighting follows the local custom, or your choice: 20, 30 or 40 minutes.</p>
+  <h3>Design and printing</h3>
+  <p>Choose which columns appear and one of five designs. Print it for the synagogue or dining hall wall, or save it as an image for the group.</p>
+  <h3>How much does it cost?</h3>
+  <p>Nothing. The tool was built as an act of kindness, with no ads and no data collection. Use it as much as you like, and send it to your gabbai, rabbi or friends.</p>
+  <h3>Hang it and share it</h3>
+  <p>The same bulletin as a PDF for the wall and an image for the group.</p>
+  <h3>For your city</h3>
+  <p>Times are calculated by the synagogue's location.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>How do I make a weekly synagogue bulletin?</summary><p>Fill in the place and details, choose columns, and print or send as an image.</p></details>
+  <details><summary>Do the times update by themselves?</summary><p>Yes, according to the location and the week you choose.</p></details>
+  <details><summary>How is candle lighting set?</summary><p>By place (Jerusalem 40, Haifa 30, others 20) or by the number of minutes you choose.</p></details>
+  <details><summary>Is the bulletin saved?</summary><p>Yes, on your phone, and next week it's waiting.</p></details>
+  <details><summary>How do I move the bulletin to next week?</summary><p>Choose "Next week". The times and parasha update, and you can clear the weekly content and keep the prayer times.</p></details>
+</section>
+<!--/seo-txt-->

@@ -1,0 +1,30 @@
+{
+ "allow_console": [
+  "INFO: Created TensorFlow Lite"
+ ],
+ "page": "/kelim/hamlatzot/pt/",
+ "steps": [
+  {
+   "fill": "#hm-find",
+   "value": "Ana"
+  },
+  {
+   "fill": "#hm-t",
+   "value": "Ana\nBruno\nCarla\nDavid"
+  },
+  {
+   "fill": "#hm-n",
+   "value": "Ana"
+  },
+  {
+   "select": "#hm-s",
+   "value": "Somente o primeiro nome"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "Mostrando 0 de 0 depoimentos"
+ },
+ "inherit": false,
+ "timeout": 20
+}

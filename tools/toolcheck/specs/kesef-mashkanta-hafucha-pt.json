@@ -1,0 +1,34 @@
+{
+ "allow_console": [
+  "INFO: Created TensorFlow Lite"
+ ],
+ "page": "/kesef/mashkanta-hafucha/pt/",
+ "steps": [
+  {
+   "fill": "#f-loan",
+   "value": "300002"
+  },
+  {
+   "fill": "#f-rate",
+   "value": "8"
+  },
+  {
+   "fill": "#f-years",
+   "value": "17"
+  },
+  {
+   "fill": "#f-house",
+   "value": "1500002"
+  },
+  {
+   "select": "#f-mode",
+   "value": "interest"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "A dívida após 17 anos: 300,002 shekels"
+ },
+ "inherit": false,
+ "timeout": 20
+}

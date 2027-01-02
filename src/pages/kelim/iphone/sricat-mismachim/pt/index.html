@@ -1,0 +1,113 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "pt",
+ "crumb_root": "Ferramentas grátis",
+ "tool": "iphone_sricat_mismachim_pt",
+ "title": "Digitalize Documentos em PDF no iPhone, sem aplicativo",
+ "description": "Digitalize documentos no iPhone pelo navegador: fotografe, recorte e salve as páginas em um PDF. Grátis, sem cadastro e sem marca d'água.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/iphone.css\"><style>#sk-cv{max-width:100%;border-radius:10px;touch-action:none;display:block;margin:.5rem auto}#sk-pages{list-style:none;padding:0;display:grid;gap:.7rem}#sk-pages li{display:flex;gap:.8rem;align-items:center;border:1px solid var(--line);border-radius:12px;padding:.5rem}#sk-pages canvas{border-radius:6px;background:#fff;flex:0 0 110px}.sk-pg{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}.sk-pg b{flex:1 0 100%}.sk-in{position:absolute;width:1px;height:1px;opacity:0}.sk-up{display:block;text-align:center;padding:1.2rem 1rem;border:2px dashed var(--gold-soft);border-radius:16px;cursor:pointer;color:var(--cream);font-size:1.15rem;margin:.5rem 0}.sk-up small{display:block;color:var(--muted);font-size:.95rem;margin-top:.25rem}.sk-in:focus-visible+.sk-up,.sk-up:focus-within{outline:3px solid var(--gold)}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Como digitalizar um documento no iPhone?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Nesta página: fotografe a página, recorte, escolha preto e branco limpo e salve um PDF. Ou no aplicativo Notas: o botão de anexos e depois 'Digitalizar Documentos'.\"}}, {\"@type\": \"Question\", \"name\": \"Existe um scanner grátis para iPhone sem aplicativo?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. O scanner desta página funciona pelo navegador, é grátis, sem cadastro e sem marca d'água. O scanner do Notas da Apple também é grátis.\"}}, {\"@type\": \"Question\", \"name\": \"Como digitalizar várias páginas em um só PDF?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Fotografe uma página e toque em 'Adicionar a página', depois fotografe a próxima. No final, 'Salvar PDF' cria um único arquivo com todas as páginas.\"}}, {\"@type\": \"Question\", \"name\": \"As minhas fotos são enviadas para um servidor?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Não. O recorte, a limpeza e a criação do PDF acontecem dentro do celular. Nenhuma foto é enviada para a internet.\"}}, {\"@type\": \"Question\", \"name\": \"Também funciona no Android?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. O scanner funciona em qualquer celular com navegador e câmera, e também em computadores.\"}}, {\"@type\": \"Question\", \"name\": \"Como envio a digitalização pelo WhatsApp?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Toque em 'Compartilhar' e escolha o WhatsApp, ou salve o PDF e anexe no chat como documento.\"}}, {\"@type\": \"Question\", \"name\": \"Onde o PDF fica salvo no iPhone?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No aplicativo Arquivos, na pasta Downloads. Você também pode tocar em 'Compartilhar' e escolher 'Salvar em Arquivos' para colocá-lo em outro lugar.\"}}, {\"@type\": \"Question\", \"name\": \"É grátis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. Grátis, sem cadastro, sem anúncios e sem limite de número de páginas.\"}}]}</script>",
+ "foot": "<script src=\"/assets/iphone-install-pt.js\" defer></script><script src=\"/assets/iphone-sorek-pt.js\" defer></script>",
+ "og_title": "Digitalização de documentos no iPhone: scanner PDF grátis",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Ferramentas para iPhone",
+   "/kelim/iphone/pt/"
+  ],
+  [
+   "escaneamento de documentos",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Digitalize documentos no iPhone: fotografe, limpe e salve um PDF</h1>
+  <p class="sub">Um scanner que funciona direto desta página, no iPhone e no Android. Fotografe a página, recorte as margens e transforme em preto e branco limpo. Várias páginas cabem em um só PDF. As imagens não são enviadas a nenhum servidor.</p>
+</header>
+<div data-ip-install hidden></div>
+<section class="k-sec" aria-labelledby="sk-h1">
+  <h2 id="sk-h1">Passo 1: Fotografe a página</h2>
+  <input class="sk-in" id="sk-cam" type="file" accept="image/*" capture="environment">
+  <label class="sk-up" for="sk-cam">📷 Fotografar uma página agora<small>Coloque a página sobre uma superfície escura, com boa luz, e fotografe de cima</small></label>
+  <input class="sk-in" id="sk-gal" type="file" accept="image/*" multiple>
+  <label class="sk-up" for="sk-gal" style="padding:.8rem 1rem;font-size:1rem">🖼 Escolher fotos que eu já tirei</label>
+  <p class="ip-why" id="sk-msg" role="status" aria-live="polite"></p>
+
+  <div class="ip-out" id="sk-edit" hidden>
+    <h3>Passo 2: Recorte e limpe</h3>
+    <p class="ip-why">Arraste os quatro pontos dourados até que apenas a página fique dentro.</p>
+    <canvas id="sk-cv" role="img" aria-label="A foto capturada, com a moldura de recorte"></canvas>
+    <div class="ip-chips" id="sk-mode" role="group" aria-label="Tipo de digitalização">
+      <button type="button" data-m="bw" aria-pressed="true">Preto e branco limpo</button>
+      <button type="button" data-m="gray" aria-pressed="false">Escala de cinza</button>
+      <button type="button" data-m="color" aria-pressed="false">Colorido</button>
+    </div>
+    <div class="actions">
+      <button class="btn btn-gold" id="sk-add" type="button">✅ Adicionar a página</button>
+      <button class="btn btn-line btn-sm" id="sk-rot" type="button">↻ Girar</button>
+      <button class="btn btn-line btn-sm" id="sk-full" type="button">Sem recorte</button>
+      <button class="btn btn-line btn-sm" id="sk-skip" type="button">Pular esta foto</button>
+    </div>
+  </div>
+
+  <ul id="sk-pages" aria-label="Páginas digitalizadas"></ul>
+
+  <div class="ip-out" id="sk-out" hidden>
+    <h3>Passo 3: Salve o PDF</h3>
+    <p id="sk-count" class="ip-why"></p>
+    <div class="ip-field"><label for="sk-name">Nome do arquivo</label><input id="sk-name" type="text" value="מסמך סרוק" maxlength="60"></div>
+    <div class="actions">
+      <button class="btn btn-gold" id="sk-save" type="button">⬇ Salvar PDF</button>
+      <button class="btn btn-line" id="sk-share" type="button" hidden>📤 Compartilhar (WhatsApp, e-mail, Arquivos)</button>
+    </div>
+    <p class="ip-why">Quer adicionar outra página? Basta tirar outra foto acima. Precisa assinar o documento? <a class="gold" href="/kelim/machshev/chatima/">Assine um PDF no seu celular</a>.</p>
+  </div>
+  <p class="ip-warn">🔒 A digitalização acontece inteiramente dentro do seu celular. As imagens e o PDF não são enviados a nenhum servidor, e não há marca d'água.</p>
+</section>
+
+<section class="k-sec" aria-labelledby="sk-h2">
+  <h2 id="sk-h2">O scanner que você já tem no iPhone: no Notas</h2>
+  <ol class="ip-steps">
+    <li>Abrir <b>Notas</b> e crie uma nova nota.</li>
+    <li>Toque no botão de anexos (um clipe de papel ou uma câmera, dependendo da versão) e escolha <b>escaneamento de documentos</b>.</li>
+    <li>Aponte a câmera para a página. O iPhone detecta as bordas e captura automaticamente, ou você pode tocar no botão do obturador.</li>
+    <li>Continue para a próxima página e, quando terminar, toque em <b>Salvar</b>. A digitalização fica salva na nota como um PDF.</li>
+  </ol>
+  <p class="ip-why">Segundo a <a class="gold" href="https://support.apple.com/he-il/guide/iphone/iph653f28965/ios" target="_blank" rel="noopener">guia da Apple</a>. Os nomes podem variar um pouco entre as versões.</p>
+</section>
+<p class="ip-test">Testado em simulações de iPhone e Android em navegador, não em um iPhone real. Encontrou algo que não funciona? <a class="gold" href="/kelim/bakasha/pt/">Me conte</a>.</p>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+<h2 id="seo-h">Digitalizar documentos no iPhone: três formas, todas grátis</h2>
+  <p>Você não precisa de um scanner de escritório nem de um aplicativo pago. O iPhone tem três maneiras de digitalizar um documento em PDF: o scanner desta página, o scanner integrado ao aplicativo Notas e o scanner do aplicativo Arquivos. Cada um serve a uma situação diferente. Veja quando usar cada um e como obter uma digitalização limpa, que parece ter sido feita por um scanner de verdade.</p>
+  <h3>Como digitalizar documentos com o Notas no iPhone</h3>
+  <p>Abra uma nova nota, toque no botão de anexos e escolha <b>escaneamento de documentos</b>. O iPhone detecta a página, endireita e captura. Você pode continuar para a próxima página e, quando terminar, toque em <b>Salvar</b>. A digitalização fica dentro da nota. Para enviá-la, toque nela e depois no botão de compartilhar. Essa é uma ótima opção quando você quer que a digitalização fique no iCloud junto com as suas outras notas.</p>
+  <h3>Quando o scanner desta página é a melhor escolha</h3>
+  <p>Quando você quer ter um arquivo PDF na mão imediatamente: para enviar pelo WhatsApp, anexar a um e-mail ou enviar a um site do governo. Aqui o arquivo é baixado direto para o seu celular, com o nome que você escolheu, sem precisar procurá-lo dentro de uma nota. O scanner também funciona no Android e em um computador com câmera, então você pode mandar o link para seus pais ou para um amigo que não tenha iPhone. E você pode adicionar à digitalização fotos que tirou antes.</p>
+  <h3>Existe um aplicativo de scanner grátis para iPhone?</h3>
+  <p>Existe, e você já o tem: o scanner do Notas e do Arquivos é da Apple, gratuito e sem anúncios. A maioria dos aplicativos de digitalização da loja oferece um teste curto e depois uma assinatura semanal ou anual, e às vezes adicionam uma marca d'água. O scanner daqui faz parte de um projeto de ferramentas gratuitas: sem cadastro, sem limite de páginas e sem marca d'água.</p>
+  <h3>Como obter uma digitalização limpa</h3>
+  <p>Três coisas fazem a diferença. Uma superfície escura sob a página, para que as bordas fiquem nítidas. Luz vinda do lado e não de cima, para que o celular não projete sombra. E fotografar bem de cima, em linha reta. Depois escolha "Preto e branco limpo": a ferramenta remove sombras e iluminação irregular, deixando o papel branco e o texto escuro. Para certificados, fotos e documentos com carimbo colorido, "Colorido" é melhor.</p>
+  <h3>Como digitalizar uma foto ou várias páginas em um só PDF</h3>
+  <p>Fotografe uma página, toque em "Adicionar a página" e fotografe a próxima. Todas as páginas aparecem em uma lista, e você pode reordená-las ou excluir uma que não ficou boa. No final, toque em "Salvar PDF" e você recebe um único arquivo A4. Já tem vários arquivos PDF separados? Una-os com a <a class="gold" href="/kelim/machshev/ichud-pdf/">ferramenta de unir PDFs</a>.</p>
+  <h3>Como digitalizar no iPhone 17 e nas versões mais novas</h3>
+  <p>A digitalização no Notas existe há muitos anos e funciona da mesma forma nos iPhones novos. O que muda entre as versões é principalmente a aparência do botão: às vezes uma câmera, às vezes um clipe de papel. Se você não encontrar, o scanner desta página funciona em qualquer iPhone com Safari, independentemente da versão.</p>
+  <h3>Depois de digitalizar: assine, envie, salve</h3>
+  <p>Precisa assinar o formulário digitalizado? <a class="gold" href="/kelim/machshev/chatima/">Assinar um PDF</a> Do seu celular. Precisa enviar para um lugar que exige fax? <a class="gold" href="/kelim/machshev/fax/">Enviar sem fax</a>. Quer fazer backup dos seus documentos? <a class="gold" href="/kelim/machshev/gibui/pt/">Backup do celular</a>. E todas as ferramentas para donos de iPhone: <a class="gold" href="/kelim/iphone/pt/">Ferramentas do iPhone</a>.</p>
+  <h3>Privacidade: por que importa, especialmente ao digitalizar</h3>
+  <p>Documentos digitalizados costumam ser as coisas mais sensíveis que existem: uma carteira de identidade, um holerite, um documento médico. Por isso este scanner não envia nada. A foto é aberta no navegador, o recorte e a limpeza acontecem no celular, e o PDF é montado no celular. Você pode verificar: depois que a página carregar, o scanner funciona até no modo avião.</p>
+</section>
+<p style="max-width:40rem;margin:1.2rem auto;padding:0 1rem;text-align:center">Depois de digitalizar: <a href="/kelim/machshev/fax/">Uma alternativa ao fax pelo celular, com folha de rosto e registro pessoal</a>.</p>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Perguntas e respostas</h2>
+  <details><summary>Como digitalizar um documento no iPhone?</summary><p>Nesta página: fotografe a página, recorte, escolha preto e branco limpo e salve um PDF. Ou no aplicativo Notas: o botão de anexos e depois 'Digitalizar Documentos'.</p></details>
+  <details><summary>Existe um scanner grátis para iPhone sem aplicativo?</summary><p>Sim. O scanner desta página funciona pelo navegador, é grátis, sem cadastro e sem marca d'água. O scanner do Notas da Apple também é grátis.</p></details>
+  <details><summary>Como digitalizar várias páginas em um só PDF?</summary><p>Fotografe uma página e toque em 'Adicionar a página', depois fotografe a próxima. No final, 'Salvar PDF' cria um único arquivo com todas as páginas.</p></details>
+  <details><summary>As minhas fotos são enviadas para um servidor?</summary><p>Não. O recorte, a limpeza e a criação do PDF acontecem dentro do celular. Nenhuma foto é enviada para a internet.</p></details>
+  <details><summary>Também funciona no Android?</summary><p>Sim. O scanner funciona em qualquer celular com navegador e câmera, e também em computadores.</p></details>
+  <details><summary>Como envio a digitalização pelo WhatsApp?</summary><p>Toque em 'Compartilhar' e escolha o WhatsApp, ou salve o PDF e anexe no chat como documento.</p></details>
+  <details><summary>Onde o PDF fica salvo no iPhone?</summary><p>No aplicativo Arquivos, na pasta Downloads. Você também pode tocar em 'Compartilhar' e escolher 'Salvar em Arquivos' para colocá-lo em outro lugar.</p></details>
+  <details><summary>É grátis?</summary><p>Sim. Grátis, sem cadastro, sem anúncios e sem limite de número de páginas.</p></details>
+</section>
+<!--/seo-txt-->

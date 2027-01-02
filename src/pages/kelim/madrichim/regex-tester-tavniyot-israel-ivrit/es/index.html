@@ -1,0 +1,52 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "es",
+ "crumb_root": "Herramientas gratis",
+ "tool": "watch_regex_tester_tavniyot_israel_ivrit_es",
+ "title": "Cómo escribir una expresión regular y probarla",
+ "description": "¿Cómo se prueba una expresión regular? Escriba un patrón o elija uno predefinido, vea las coincidencias en su texto y copie el código. Vea la demostración y pruébelo gratis.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\">",
+ "og_title": "Vea: pruebe una expresión regular y encuentre números de teléfono y hebreo",
+ "priority": "0.5",
+ "crumbs": [
+  [
+   "Guías en video",
+   "/kelim/madrichim/es/"
+  ],
+  [
+   "Probador de expresiones regulares",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Vea: cómo escribir una expresión regular y ver qué coincide</h1>
+  <p class="sub">El video muestra un patrón y sus coincidencias resaltadas en color dentro del texto.</p>
+</header>
+<!--watch-demo:tichnut_regex-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Lo que ve en la demostración</h2>
+  <p>El video muestra el probador de expresiones regulares en hebreo: usted escribe un patrón y de inmediato ve qué coincide, con un color para cada coincidencia. Hay patrones listos para Israel: celular, correo electrónico, fecha y palabras en hebreo. Elija uno, vea cómo está construido y cámbielo según necesite.</p>
+  <h2>Grupos, banderas y reemplazo</h2>
+  <p>Para cada coincidencia, se muestran los grupos entre paréntesis. La bandera g encuentra todas las coincidencias, i ignora mayúsculas y minúsculas, m se aplica a cada línea, s permite que el punto coincida con un salto de línea, y u es para Unicode.</p>
+  <p>Marque "Reemplazar también", escriba el texto de reemplazo con $1 y $2 para los grupos, y vea el resultado. Al final puede copiar todo como código JavaScript, listo para pegar.</p>
+  <h2>La trampa del hebreo</h2>
+  <p>La abreviatura para una letra o dígito en inglés no coincide con una palabra en hebreo, y el límite de palabra también funciona peor. Para letras hebreas, use un rango de alef a tav dentro de corchetes. Este es un error común al copiar un patrón escrito para inglés.</p>
+  <p>También conviene recordar: el signo más significa una o más veces, el asterisco cero o más veces, y el signo de interrogación hace opcional una parte.</p>
+  <h2>Diferencias entre lenguajes y ejemplos para probar</h2>
+  <p>La prueba se ejecuta en el motor de JavaScript. La mayoría de los patrones son idénticos en Python y C++, con pequeñas diferencias, por ejemplo en los grupos con nombre. Todo se ejecuta en su navegador, así que incluso puede probar texto que contenga información personal.</p>
+  <p>Para un celular israelí, empiece con el prefijo 05 seguido de un dígito, un guion opcional y siete dígitos más; para un código postal, busque siete dígitos seguidos. Los patrones listos le ahorran escribirlo desde cero, y puede ajustarlos según necesite, por ejemplo para permitir un espacio.</p>
+  <p>Conviene pegar en el cuadro tanto los ejemplos que deben coincidir como los que no, y comprobar que el patrón capture solo lo que usted quiere. El botón para volver al ejemplo le permite empezar de nuevo después de probar. Es útil para quienes prueban formularios, buscan en un documento o reemplazan texto en lote.</p>
+  <p>Cuando el patrón funcione en la prueba, cópielo en su código y vuelva a probarlo en el entorno donde se va a ejecutar.</p>
+  <h2>Preguntas y respuestas</h2>
+  <h3>¿Qué es Regex, en realidad?</h3>
+  <p>Un patrón que describe el texto que usted busca, y que se usa para buscar, validar formularios y reemplazar.</p>
+  <h3>¿Hay más herramientas para programadores?</h3>
+  <p>Sí, un formateador de JSON y un conversor de Base64 están enlazados desde la página.</p>
+  <h3>¿Necesito registrarme?</h3>
+  <p>No. Es gratis, sin registrarse y sin anuncios.</p>
+  <h3>¿Por qué el patrón no encuentra nada?</h3>
+  <p>Revise que las banderas sean las correctas, que no haya espacios de más y que las letras hebreas estén cubiertas por su propio rango, y no por la abreviatura para inglés.</p>
+  <p>Pruébelo ahora: <a class="gold" href="/kelim/tichnut/regex/es/">Pruebe su expresión</a>.</p>
+</section>

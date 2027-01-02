@@ -1,0 +1,17 @@
+{
+ "page": "/kelim/cheshbon/shana-meuberet/pt/",
+ "steps": [
+  {
+   "fill": "[data-g42-y]",
+   "value": "2026"
+  },
+  {
+   "click": "[data-g42-go]"
+  }
+ ],
+ "expect": {
+  "selector": "body > main:nth-child(7) > section:nth-child(2) > div:nth-child(1) > div:nth-child(3)",
+  "contains": "O ano civil 2026 não é um ano bissexto"
+ },
+ "inherit": false
+}

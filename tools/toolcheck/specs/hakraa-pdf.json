@@ -1,0 +1,49 @@
+{
+ "page": "/kelim/tochen/hakraa/",
+ "steps": [
+  {
+   "upload": "#hk-file",
+   "file": "fixtures/hebrew.pdf"
+  }
+ ],
+ "expect": {
+  "selector": "#hk-status",
+  "matches": "הקובץ נקרא|File read|Archivo leído|Fichier lu|Файл прочитан|Arquivo lido"
+ },
+ "timeout": 60,
+ "heavy": [
+  {
+   "block": "*/vendor/pdfjs/pdf.min.js*",
+   "error": {
+    "selector": "#hk-status",
+    "matches": "לא הצלחנו לטעון",
+    "matches_en": "couldn’t load the component",
+    "matches_es": "No pudimos cargar el componente",
+    "matches_fr": "Impossible de charger le composant",
+    "matches_ru": "Не удалось загрузить компонент",
+    "matches_pt": "carregar o componente"
+   },
+   "within": 150
+  },
+  {
+   "block": "*/vendor/pdfjs/pdf.worker.min.js*",
+   "error": {
+    "selector": "#hk-status",
+    "matches": "לא הצלחנו לטעון",
+    "matches_en": "couldn’t load the component",
+    "matches_es": "No pudimos cargar el componente",
+    "matches_fr": "Impossible de charger le composant",
+    "matches_ru": "Не удалось загрузить компонент",
+    "matches_pt": "carregar o componente"
+   },
+   "within": 150
+  }
+ ],
+ "mock": [
+  {
+   "url": "*hakelim-media/*",
+   "body": "",
+   "content_type": "image/jpeg"
+  }
+ ]
+}

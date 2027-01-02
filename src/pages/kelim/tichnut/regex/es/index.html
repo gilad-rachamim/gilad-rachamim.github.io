@@ -1,0 +1,93 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "es",
+ "crumb_root": "Herramientas gratis",
+ "tool": "tichnut_regex_es",
+ "title": "Probar expresiones regulares online: pruebe su regex",
+ "description": "Probar expresiones regulares online: escriba su regex y vea coincidencias, grupos y reemplazo. Plantillas para celular israelí, correo y fecha.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><style>.tn-code{width:100%;direction:ltr;text-align:left;font-family:ui-monospace,Consolas,monospace;font-size:.95rem;line-height:1.55;padding:.7rem .8rem;border:1px solid var(--line);border-radius:12px;background:rgba(0,0,0,.25);color:var(--parchment);unicode-bidi:plaintext;text-align:start;white-space:pre-wrap;word-break:break-word}textarea.tn-code{min-height:7rem;resize:vertical}.tn-lab{display:block;margin:.8rem 0 .3rem;color:var(--cream);font-weight:600}.rx-flags{display:flex;flex-wrap:wrap;gap:.35rem .9rem;margin-top:.45rem;color:var(--body);font-size:.92rem;direction:ltr;justify-content:flex-end}.rx-flags label{white-space:nowrap}.rx-slash{direction:ltr;text-align:left;color:var(--muted);font-family:ui-monospace,Consolas,monospace;font-size:.85rem;margin-top:.3rem;word-break:break-all}.rx-view mark{background:var(--cta,var(--gold));color:#111;border-radius:3px;padding:0 1px}.rx-list{list-style:none;display:grid;gap:.4rem;margin-top:.6rem}.rx-list li{display:flex;flex-wrap:wrap;gap:.3rem .7rem;align-items:baseline;padding:.5rem .7rem;border:1px solid var(--line);border-radius:10px;color:var(--parchment)}.rx-list b{color:var(--gold)}.rx-list code{direction:ltr;font-size:.95rem}.rx-list small{color:var(--muted)}.rx-list div{flex-basis:100%;display:flex;flex-wrap:wrap;gap:.6rem;direction:ltr;justify-content:flex-end;font-family:ui-monospace,Consolas,monospace;font-size:.85rem;color:var(--body)}.note.ok{color:#9fd39b}.note.bad{color:#f0a39b}.tn-btns{display:flex;flex-wrap:wrap;gap:.45rem;margin:.8rem 0}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿Qué es Regex?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Una expresión regular: un patrón que describe el texto que se busca, por ejemplo \\\"tres dígitos, un guion y siete dígitos\\\". Se usa para buscar, validar formularios y reemplazar texto.\"}}, {\"@type\": \"Question\", \"name\": \"¿El texto se envía a un servidor?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. La prueba se ejecuta solo en su navegador.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cómo encontrar palabras en hebreo con Regex?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Con un rango de alef a tav entre corchetes, seguido de +, que captura una secuencia de letras hebreas. La herramienta tiene una plantilla lista para palabras en hebreo y usted puede modificarla.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cuál es el patrón de un celular en Israel?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"05\\\\d-{0,1}\\\\d{7}: empieza con 05, otro dígito, un guion opcional y siete dígitos. Está disponible como plantilla en la herramienta.\"}}, {\"@type\": \"Question\", \"name\": \"¿Esta página es gratis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Todo aquí es gratis, sin registro y sin anuncios.\"}}, {\"@type\": \"Question\", \"name\": \"¿Qué diferencia hay entre * y + en Regex?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"* significa cero veces o más, así que también coincide cuando no hay ningún carácter. + significa al menos una vez. Por ejemplo, \\\\d* coincide incluso con una cadena vacía, y \\\\d+ exige al menos un dígito.\"}}, {\"@type\": \"Question\", \"name\": \"¿Por qué .* captura demasiado?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Porque los cuantificadores son codiciosos: capturan todo lo posible. En el texto <b>א</b><b>ב</b>, el patrón <.*> capturará toda la línea. Agregue un signo de interrogación después del asterisco y se detendrá en el primer cierre.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cómo validar un correo con Regex?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Un patrón simple y bueno es ^[^\\\\s@]+@[^\\\\s@]+\\\\.[^\\\\s@]+$: algo sin espacios, una arroba y un punto después. No hay un patrón perfecto para toda dirección válida, así que la verificación real es enviar un correo de confirmación.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cómo buscar un carácter especial como un punto o un paréntesis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Ponga delante una barra invertida. \\\\. es un punto normal, \\\\( un paréntesis de apertura normal y \\\\$ el signo de dólar. Sin la barra, el punto captura cualquier carácter.\"}}, {\"@type\": \"Question\", \"name\": \"¿Qué es un grupo sin captura y para qué sirve?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Son paréntesis que agrupan sin guardar el grupo; se escriben con un signo de interrogación y dos puntos después de abrir. Se usan cuando quiere repetir una parte del patrón, sin agregar otro $1 o $2 al resultado.\"}}, {\"@type\": \"Question\", \"name\": \"¿Regex en Python es distinto de JavaScript?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"La mayoría de los patrones son iguales. Las diferencias principales: en Python se reemplaza con \\\\1 en lugar de $1, un grupo con nombre lleva además una P antes del nombre, y no hay bandera g, porque re.findall y re.sub ya recorren todas las coincidencias.\"}}]}</script>",
+ "foot": "<script src=\"/assets/tichnut-data-es.js\" defer></script><script src=\"/assets/tichnut-regex-es.js\" defer></script>",
+ "og_title": "Probar expresiones regulares online: pruebe su regex",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Herramientas para programadores",
+   "/kelim/tichnut/es/"
+  ],
+  [
+   "Probador de Regex",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Regex tester: probar expresiones regulares con explicación</h1>
+  <p class="sub">Escriba un patrón y vea al instante qué encuentra en el texto. Con plantillas listas para teléfono israelí, correo, fecha y hebreo.</p>
+</header>
+<div class="tool">
+  <div class="field"><label for="rx-ready">Plantilla lista</label><select id="rx-ready"><option value="">Elija una plantilla…</option></select></div>
+  <label class="tn-lab" for="rx-p">El patrón</label>
+  <input id="rx-p" class="tn-code" dir="ltr" style="unicode-bidi:normal;text-align:left" type="text" spellcheck="false" autocomplete="off">
+  <div class="rx-flags" id="rx-flags">
+    <label><input type="checkbox" id="rx-fg"> g todas las coincidencias</label>
+    <label><input type="checkbox" id="rx-fi"> i sin distinguir mayúsculas</label>
+    <label><input type="checkbox" id="rx-fm"> m cada línea</label>
+    <label><input type="checkbox" id="rx-fs"> s el punto incluye saltos de línea</label>
+    <label><input type="checkbox" id="rx-fu"> u Unicode</label>
+  </div>
+  <p class="rx-slash" id="rx-slash"></p>
+  <label class="tn-lab" for="rx-t">El texto de prueba</label>
+  <textarea id="rx-t" class="tn-code" spellcheck="false" dir="auto"></textarea>
+  <p class="note" id="rx-msg" aria-live="polite"></p>
+  <div class="tn-code rx-view" id="rx-view" dir="auto"></div>
+  <ul class="rx-list" id="rx-list"></ul>
+  <label class="tn-lab"><input type="checkbox" id="rx-rep"> También reemplazar</label>
+  <div id="rx-rbox" hidden>
+    <input id="rx-r" class="tn-code" type="text" spellcheck="false" aria-label="Reemplazar por (puede usar $1, $2 para los grupos)">
+    <p class="note">Puede usar $1, $2 para los grupos entre paréntesis.</p>
+    <div class="tn-code" id="rx-out" dir="auto"></div>
+  </div>
+  <div class="tn-btns">
+    <button class="btn btn-gold btn-sm" type="button" id="rx-copy">Copiar como código JavaScript</button>
+    <button class="btn btn-line btn-sm" type="button" id="rx-reset">Volver al ejemplo</button>
+  </div>
+  <p class="disclaimer">La prueba usa el motor de Regex de JavaScript. En Python y C++ la mayoría de los patrones son iguales, pero hay pequeñas diferencias (por ejemplo, en los grupos con nombre).</p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Probador de Regex con plantillas listas para teléfono israelí, correo y fecha. Gratis:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar la herramienta a un amigo</a></div>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Probador de expresiones regulares online</h2>
+  <p>Una expresión regular (Regex) es un patrón que busca texto: todos los números de teléfono de un documento, todas las direcciones de correo o cada palabra en hebreo. Aquí escribe un patrón y ve al instante qué encuentra, con un color para cada coincidencia.</p>
+  <h3>Plantillas listas para Israel</h3>
+  <p>Celular israelí, correo, fecha y palabras en hebreo. Elija una plantilla, vea cómo está armada y cámbiela según necesite. Muy cómodo cuando el texto es mixto, en hebreo e inglés a la vez.</p>
+  <h3>Grupos, banderas y reemplazo</h3>
+  <p>En cada coincidencia se ven los grupos entre paréntesis. Puede marcar banderas: g para todas las coincidencias, i sin distinguir mayúsculas de minúsculas, m para cada línea, s para que el punto incluya también los saltos de línea, y u para Unicode. En el modo de reemplazo se usan $1 y $2, y al final puede copiar todo como código JavaScript.</p>
+  <h3>Funciona en el navegador</h3>
+  <p>La prueba usa el motor de Regex de JavaScript. En Python y C++ la mayoría de los patrones son iguales, con pequeñas diferencias. Más herramientas para programadores: <a class="gold" href="/kelim/tichnut/json/es/">Formateador JSON</a> y <a class="gold" href="/kelim/tichnut/base64/es/">Conversor Base64</a>.</p>
+  <h3>Reemplazo y código listo</h3>
+  <p>Marque "También reemplazar", escriba el texto nuevo y vea el resultado al instante. Puede usar grupos en el reemplazo, por ejemplo $1 para el primer grupo. "Copiar como código JavaScript" le da el patrón con las banderas, listo para pegar en el código.</p>
+  <h3>Símbolos básicos</h3>
+  <p>\d es un dígito, \w una letra inglesa o un dígito, y el punto es cualquier carácter. + significa una vez o más, * cero veces o más, y <code lang="zxx" dir="ltr">?</code> es opcional. ^ y $ son el inicio y el final. Para el hebreo se usa el rango <span lang="he" dir="rtl">[א-ת]</span>. Todo se ejecuta en el navegador, así que puede probar también texto con datos personales.</p>
+  <h3>Por qué es gratis</h3>
+  <p>Las herramientas de Gilad Rachamim se crean como un acto de jésed (bondad): sin pago, sin anuncios y sin registro, para que todos puedan usarlas. Quien quiera ayudar puede enviar la página a un amigo al que le sirva. ¿Le falta alguna herramienta? Puede <a class="gold" href="/kelim/bakasha/es/">pedir una herramienta nueva</a>.</p>
+  <h3>Regex con hebreo: lo que hay que saber</h3>
+  <p>Para encontrar letras hebreas se usa el rango <span lang="he" dir="rtl">[א-ת]</span>. El atajo \w solo reconoce letras inglesas, dígitos y guion bajo, así que no encontrará una palabra en hebreo. Tampoco \b (límite de palabra) funciona bien con el hebreo por la misma razón. Para un celular israelí sirve el patrón <code lang="zxx" dir="ltr">05\d-?\d{7}</code>, y para un código postal de siete dígitos \d{7}.</p>
+  <h3>Las banderas</h3>
+  <p><b>g</b> encuentra todas las coincidencias y no solo la primera, <b>i</b> ignora las mayúsculas y minúsculas, <b>m</b> hace que ^ y $ funcionen en cada línea, y<b>s</b> permite que el punto incluya también los saltos de línea. Para ordenar los resultados que devuelve una API está el <a class="gold" href="/kelim/tichnut/json/es/">formateador JSON</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Preguntas y respuestas</h2>
+  <details><summary>¿Qué es Regex?</summary><p>Una expresión regular: un patrón que describe el texto que se busca, por ejemplo "tres dígitos, un guion y siete dígitos". Se usa para buscar, validar formularios y reemplazar texto.</p></details>
+  <details><summary>¿El texto se envía a un servidor?</summary><p>No. La prueba se ejecuta solo en su navegador.</p></details>
+  <details><summary>¿Cómo encontrar palabras en hebreo con Regex?</summary><p>Con un rango de alef a tav entre corchetes, seguido de +, que captura una secuencia de letras hebreas. La herramienta tiene una plantilla lista para palabras en hebreo y usted puede modificarla.</p></details>
+  <details><summary>¿Cuál es el patrón de un celular en Israel?</summary><p><code lang="zxx" dir="ltr">05\d-{0,1}\d{7}</code>: empieza con 05, otro dígito, un guion opcional y siete dígitos. Está disponible como plantilla en la herramienta.</p></details>
+  <details><summary>¿Esta página es gratis?</summary><p>Sí. Todo aquí es gratis, sin registro y sin anuncios.</p></details>
+  <details><summary>¿Qué diferencia hay entre * y + en Regex?</summary><p>* significa cero veces o más, así que también coincide cuando no hay ningún carácter. + significa al menos una vez. Por ejemplo, \d* coincide incluso con una cadena vacía, y \d+ exige al menos un dígito.</p></details>
+  <details><summary>¿Por qué .* captura demasiado?</summary><p>Porque los cuantificadores son codiciosos: capturan todo lo posible. En el texto &lt;b&gt;<span lang="he" dir="rtl">א</span>&lt;/b&gt;&lt;b&gt;<span lang="he" dir="rtl">ב</span>&lt;/b&gt;, el patrón &lt;.*&gt; capturará toda la línea. Agregue un signo de interrogación después del asterisco y se detendrá en el primer cierre.</p></details>
+  <details><summary>¿Cómo validar un correo con Regex?</summary><p>Un patrón simple y bueno es ^[^\s@]+@[^\s@]+\.[^\s@]+$: algo sin espacios, una arroba y un punto después. No hay un patrón perfecto para toda dirección válida, así que la verificación real es enviar un correo de confirmación.</p></details>
+  <details><summary>¿Cómo buscar un carácter especial como un punto o un paréntesis?</summary><p>Ponga delante una barra invertida. \. es un punto normal, \( un paréntesis de apertura normal y \$ el signo de dólar. Sin la barra, el punto captura cualquier carácter.</p></details>
+  <details><summary>¿Qué es un grupo sin captura y para qué sirve?</summary><p>Son paréntesis que agrupan sin guardar el grupo; se escriben con un signo de interrogación y dos puntos después de abrir. Se usan cuando quiere repetir una parte del patrón, sin agregar otro $1 o $2 al resultado.</p></details>
+  <details><summary>¿Regex en Python es distinto de JavaScript?</summary><p>La mayoría de los patrones son iguales. Las diferencias principales: en Python se reemplaza con \1 en lugar de $1, un grupo con nombre lleva además una P antes del nombre, y no hay bandera g, porque re.findall y re.sub ya recorren todas las coincidencias.</p></details>
+</section>
+<!--/seo-txt-->

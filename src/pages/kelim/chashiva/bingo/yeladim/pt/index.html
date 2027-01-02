@@ -1,0 +1,152 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "pt",
+ "crumb_root": "Ferramentas grátis",
+ "tool": "machol_bingo_kids_pt",
+ "title": "Bingo para crianças para imprimir: baixe grátis agora",
+ "description": "Bingo para crianças para imprimir, com cartelas 3×3 com figuras e bingo de palavras. Temas de animais, Chanucá e frutas. Imprima agora!",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/machol.css\"><link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Como jogar bingo com crianças pequenas?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Para pré-escolares, escolha uma cartela 3×3 com um quadrado livre no meio e palavras com uma pequena figura para cada uma, para que até uma criança que ainda não lê reconheça o quadrado. Um adulto sorteia e lê em voz alta, e as crianças marcam suas cartelas. Quem completar uma linha grita \\\"Bingo!\\\".\"}}, {\"@type\": \"Question\", \"name\": \"A partir de que idade se pode jogar bingo?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"A partir de cerca de 3–4 anos, com cartela 3×3 e figuras. A partir dos 6 anos, você pode usar cartela 4×4 e bingo de palavras para praticar leitura, e a partir do 2º–3º ano, também bingo de números e de tabuada.\"}}, {\"@type\": \"Question\", \"name\": \"Existe bingo de Chanucá e de feriados para crianças?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. Clique em um tema pronto (Chanucá, Purim, Pessach, Sucot, Tu BiShvat, Shavuot ou Dia da Independência de Israel) e receba palavras e figuras do feriado. Você pode mudar e acrescentar palavras antes de imprimir.\"}}, {\"@type\": \"Question\", \"name\": \"Quantas cartelas são necessárias para uma turma ou pré-escola?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Uma cartela por criança. O padrão são 30 cartelas diferentes, e você pode escolher até 200. Imprima 2, 4 ou 6 cartelas por página para economizar papel.\"}}, {\"@type\": \"Question\", \"name\": \"As crianças podem jogar bingo sem imprimir?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. Envie um link para o grupo dos pais, e cada criança recebe sua própria cartela no celular ou tablet e marca com um toque. Também é ótimo para um aniversário ou para uma família espalhada por várias casas.\"}}, {\"@type\": \"Question\", \"name\": \"O bingo infantil é grátis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim, é grátis, sem cadastro e sem anúncios. Você pode imprimir e distribuir quantas quiser na pré-escola, na turma, em movimentos juvenis e em casa.\"}}]}</script>",
+ "foot": "<script src=\"/assets/machol-banks-pt.js\" defer></script><script src=\"/assets/machol-core-pt.js\" defer></script><script src=\"/assets/machol-bingo-pt.js\" defer></script>",
+ "og_title": "Bingo para crianças – cartelas com figuras, grátis",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Jogos de raciocínio",
+   "/kelim/chashiva/pt/"
+  ],
+  [
+   "Gerador de bingo",
+   "/kelim/chashiva/bingo/pt/"
+  ],
+  [
+   "Bingo para crianças",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Bingo para crianças – cartelas com figuras para imprimir</h1>
+  <p class="sub">Um jogo de bingo para a pré-escola, a turma e aniversários: tabuleiro 3×3 com uma figura ao lado de cada palavra, temas prontos para cada feriado e uma cartela diferente para cada criança. Imprima, ou deixe cada criança jogar no celular. Grátis.</p>
+</header>
+<div class="tool" id="bg-app" data-k="w" data-example="chayot" data-z="3" data-wkey="-kids">
+  <div class="mc-from mc-sonly" id="bg-from" hidden>
+    <span>🎉 Você foi convidado para o bingo</span><b id="bg-from-t">Bingo</b>
+    <p class="note">Esta é a sua cartela. Toque em uma palavra quando quem canta a lê em voz alta. Uma linha completa – na vertical, na horizontal ou na diagonal – é bingo!</p>
+  </div>
+  <div class="mc-sonly" id="bg-player">
+    <div class="bg-show bg-mine" id="bg-mine"></div>
+    <div class="bg-yes" id="bg-yes" role="status" hidden></div>
+    <div class="mc-acts">
+      <button class="btn btn-line btn-sm" type="button" id="bg-clearm">Apagar minhas marcações</button>
+      <button class="btn btn-line btn-sm" type="button" id="bg-newcard">Outra cartela</button>
+      <button class="btn btn-gold btn-sm" type="button" id="bg-own">🎲 Criar meu próprio bingo</button>
+    </div>
+  </div>
+
+  <div class="mc-build">
+    <h2 class="mc-step"><b>1</b> O que vai nas cartelas?</h2>
+    <div class="mc-seg" id="bg-kind" role="radiogroup" aria-label="Tipo de bingo">
+      <button type="button" role="radio" data-k="w" aria-checked="true">🔤 Bingo de palavras</button>
+      <button type="button" role="radio" data-k="n" aria-checked="false">🔢 Bingo de números</button>
+    </div>
+    <div class="mc-box-ui bg-wonly" style="margin-top:.8rem"><div id="bg-words"></div></div>
+    <div class="mc-box-ui bg-nonly" style="margin-top:.8rem">
+      <div class="mc-opts">
+        <div class="field"><label for="bg-nfrom">Do número</label><input id="bg-nfrom" type="number" min="0" max="998" inputmode="numeric"></div>
+        <div class="field"><label for="bg-nto">Até o número</label><input id="bg-nto" type="number" min="2" max="999" inputmode="numeric"></div>
+      </div>
+      <div class="mc-checks" id="bg-colsf"><label><input type="checkbox" id="bg-cols"> Bingo clássico: colunas B-I-N-G-O, cada uma com sua própria faixa de números</label></div>
+      <p class="note">Clássico: 1 a 75 em um tabuleiro 5×5. Para os pequenos: 1 a 20 em um tabuleiro 3×3. Para praticar tabuada: use o modo de palavras e digite "6×7" e similares.</p>
+    </div>
+
+    <h2 class="mc-step"><b>2</b> As cartelas</h2>
+    <div class="mc-box-ui">
+      <div class="field"><span class="label" id="bg-size-l">Tamanho do tabuleiro</span>
+        <div class="mc-seg" id="bg-size" role="radiogroup" aria-labelledby="bg-size-l">
+          <button type="button" role="radio" data-z="3">3×3 · para os pequenos</button>
+          <button type="button" role="radio" data-z="4">4×4</button>
+          <button type="button" role="radio" data-z="5">5×5 · clássico</button>
+        </div>
+      </div>
+      <div class="mc-opts" style="margin-top:.8rem">
+        <div class="field"><label for="bg-cntn">Número de cartelas</label><input id="bg-cntn" type="number" min="1" max="200" inputmode="numeric"></div>
+        <div class="field"><label for="bg-per">Cartelas por página</label><select id="bg-per"><option value="1">1 – grande</option><option value="2">2</option><option value="4">4</option><option value="6">6 – pequena</option></select></div>
+        <div class="field"><label for="bg-title">Título <span class="opt">(opcional)</span></label><input id="bg-title" type="text" maxlength="50" placeholder="Bingo de Chanucá do 3º ano"></div>
+        <div class="field" id="bg-freef"><label for="bg-ft">Casa livre no meio</label><input id="bg-ft" type="text" maxlength="14" placeholder="Livre ★"></div>
+      </div>
+      <div class="mc-checks">
+        <label><input type="checkbox" id="bg-free"> Casa livre no meio (tabuleiros 3×3 e 5×5)</label>
+        <label class="bg-wonly"><input type="checkbox" id="bg-em"> Pequena figura ao lado da palavra (para os pequenos)</label>
+        <label><input type="checkbox" id="bg-name"> Linha para o nome</label>
+        <label><input type="checkbox" id="bg-callp"> Folha de quem canta com todos os itens</label>
+        <label><input type="checkbox" id="bg-slips"> Tiras para recortar e sortear</label>
+      </div>
+    </div>
+    <button class="btn btn-gold btn-block mc-make" type="button" id="bg-make">🎉 Criar as cartelas de bingo</button>
+  </div>
+  <p class="mc-msg mc-build" id="bg-need" aria-live="polite"></p>
+
+  <div class="mc-build" id="bg-out">
+    <h2 class="mc-step"><b>3</b> Suas cartelas estão prontas</h2>
+    <p class="mc-sum" id="bg-sum"></p>
+    <div class="bg-show" id="bg-one"></div>
+    <div class="bg-nav"><button class="btn btn-line btn-sm" type="button" id="bg-prevc" aria-label="Cartela anterior">›</button><span id="bg-pos" aria-live="polite"></span><button class="btn btn-line btn-sm" type="button" id="bg-nextc" aria-label="Próxima cartela">‹</button></div>
+    <div class="mc-acts">
+      <button class="btn btn-gold btn-sm" type="button" id="bg-print">🖨️ Imprimir</button>
+      <button class="btn btn-line btn-sm" type="button" id="bg-pdf">📄 Arquivo PDF</button>
+      <button class="btn btn-line btn-sm" type="button" id="bg-send"><svg class="ic"><use href="#wa"/></svg> Cada um no seu celular</button>
+      <button class="btn btn-line btn-sm" type="button" id="bg-copy">🔗 Copiar link</button>
+      <button class="btn btn-line btn-sm" type="button" id="bg-shuf">🔀 Cartelas diferentes</button>
+    </div>
+
+    <h2 class="mc-step"><b>4</b> Modo de quem canta: sortear e ler em voz alta</h2>
+    <div class="mc-box-ui bg-caller">
+      <div class="bg-now" id="bg-now" aria-live="assertive"></div>
+      <p class="bg-cnt" id="bg-cnt"></p>
+      <div class="mc-acts" style="margin:0">
+        <button class="btn btn-gold" type="button" id="bg-next">🎲 Sortear</button>
+        <button class="btn btn-line btn-sm" type="button" id="bg-say">🔊 De novo</button>
+        <button class="btn btn-line btn-sm" type="button" id="bg-undo">↩ Desfazer</button>
+        <button class="btn btn-line btn-sm" type="button" id="bg-again">Nova partida</button>
+      </div>
+      <div class="mc-checks" style="justify-content:center;margin:0"><label><input type="checkbox" id="bg-voice" checked> Ler em voz alta</label></div>
+      <ul class="bg-hist" id="bg-hist" aria-label="Já sorteado"></ul>
+      <div class="bg-chk">
+        <div class="field"><label for="bg-chkn">Alguém gritou "Bingo"? Número da cartela:</label><input id="bg-chkn" type="number" min="1" max="2000" inputmode="numeric" placeholder="7"></div>
+        <button class="btn btn-line btn-sm" type="button" id="bg-chk">✓ Conferir a cartela</button>
+      </div>
+      <div class="bg-chkout" id="bg-chkout" aria-live="polite"></div>
+    </div>
+
+    <h2 class="mc-step"><b>5</b> É assim que vai ficar na página</h2>
+    <div class="mc-prev" id="bg-prev"></div>
+  </div>
+
+  <p class="k-next mc-build">🧩 Mais geradores: <a class="gold" href="/kelim/chashiva/tashbetz/pt/">Gerador de palavras cruzadas</a> · <a class="gold" href="/kelim/chashiva/tifzoret/pt/">Gerador de caça-palavras</a> · <a class="gold" href="/kelim/chashiva/tzviya-misparim/pt/">Pintar por número</a></p>
+  <div class="share-row mc-build"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Gerador de bingo grátis: uma cartela diferente para cada criança, com palavras, números ou um tema. Imprima ou jogue no celular:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envie a ferramenta para um amigo</a></div>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Bingo para crianças: simples, tranquilo e educativo</h2>
+  <p>O bingo é um jogo que as crianças entendem em um minuto: cada uma recebe uma cartela, alguém canta, e todas procuram. No caminho, elas praticam a escuta, o reconhecimento de palavras e números e a espera da vez – sem que pareça uma aula. O gerador cria uma cartela diferente para cada criança, então duas crianças não fazem bingo exatamente no mesmo momento, e ninguém copia do colega.</p>
+  <h3>Bingo com figuras para a pré-escola e a primeira infância</h3>
+  <p>Para crianças que ainda não leem, escolha um <b>3×3</b> tabuleiro com uma casa livre no meio. Uma pequena figura é impressa ao lado de cada palavra – um leão, uma maçã, um pião – e a criança reconhece a casa pela figura. São 8 casas para preencher, um jogo curto de alguns minutos que combina com a atenção de crianças de 3 a 5 anos. A página pronta já traz o tema "Animais"; toque em outro tema e as palavras mudam na hora.</p>
+  <p>Depois do jogo, você pode continuar pintando: <a class="gold" href="/kelim/hadpasa/dapei-tzvia/pt/">Desenhos para colorir para imprimir</a>.</p>
+  <h3>Bingo para o 1º ao 6º ano</h3>
+  <p>A partir do primeiro ano, passe para um <b>4×4</b> E para o bingo de palavras para praticar leitura: digite as palavras da aula ou escolha um tema pronto. Nas séries mais avançadas, você pode jogar bingo de números, bingo de tabuada (escreva "6×7" na cartela e anuncie "42") e bingo de inglês para vocabulário. Os professores também recebem uma folha do mediador com todos os itens e tiras para recortar e sortear de um chapéu.</p>
+  <h3>Bingo de Chanucá e de todos os feriados</h3>
+  <p>Há temas prontos para Chanucá, Purim, Pessach, Rosh Hashaná, Sucot, Tu BiShvat, Shavuot e o Dia da Independência de Israel, cada um com palavras e figuras correspondentes. O bingo de Chanucá, com dreidels e sufganiyot, é uma ótima atividade para uma festa de Chanucá na pré-escola ou para uma reunião em família à luz das velas.</p>
+  <h3>Para aniversários e sem impressora</h3>
+  <p>Para um aniversário, escolha o tema "Aniversário e Festa" e você pode incluir os nomes das crianças convidadas. Sem impressora? Envie um link para o grupo dos pais, e cada criança recebe uma cartela no celular. Quer mais opções, como bingo de números de 1 a 75 para adultos? Está tudo no <a class="gold" href="/kelim/chashiva/bingo/pt/">gerador de bingo</a>. Para mais atividades infantis, tem o <a class="gold" href="/kelim/chashiva/sudoku/yeladim/pt/">Sudoku para crianças</a> com figuras, <a class="gold" href="/kelim/chashiva/tifzoret/pt/">caça-palavras para imprimir</a> e o <a class="gold" href="/kelim/chashiva/galgal/pt/">roda da sorte</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Perguntas e respostas</h2>
+  <details><summary>Como jogar bingo com crianças pequenas?</summary><p>Para pré-escolares, escolha uma cartela 3×3 com um quadrado livre no meio e palavras com uma pequena figura para cada uma, para que até uma criança que ainda não lê reconheça o quadrado. Um adulto sorteia e lê em voz alta, e as crianças marcam suas cartelas. Quem completar uma linha grita "Bingo!".</p></details>
+  <details><summary>A partir de que idade se pode jogar bingo?</summary><p>A partir de cerca de 3–4 anos, com cartela 3×3 e figuras. A partir dos 6 anos, você pode usar cartela 4×4 e bingo de palavras para praticar leitura, e a partir do 2º–3º ano, também bingo de números e de tabuada.</p></details>
+  <details><summary>Existe bingo de Chanucá e de feriados para crianças?</summary><p>Sim. Clique em um tema pronto (Chanucá, Purim, Pessach, Sucot, Tu BiShvat, Shavuot ou Dia da Independência de Israel) e receba palavras e figuras do feriado. Você pode mudar e acrescentar palavras antes de imprimir.</p></details>
+  <details><summary>Quantas cartelas são necessárias para uma turma ou pré-escola?</summary><p>Uma cartela por criança. O padrão são 30 cartelas diferentes, e você pode escolher até 200. Imprima 2, 4 ou 6 cartelas por página para economizar papel.</p></details>
+  <details><summary>As crianças podem jogar bingo sem imprimir?</summary><p>Sim. Envie um link para o grupo dos pais, e cada criança recebe sua própria cartela no celular ou tablet e marca com um toque. Também é ótimo para um aniversário ou para uma família espalhada por várias casas.</p></details>
+  <details><summary>O bingo infantil é grátis?</summary><p>Sim, é grátis, sem cadastro e sem anúncios. Você pode imprimir e distribuir quantas quiser na pré-escola, na turma, em movimentos juvenis e em casa.</p></details>
+</section>
+<!--/seo-txt-->

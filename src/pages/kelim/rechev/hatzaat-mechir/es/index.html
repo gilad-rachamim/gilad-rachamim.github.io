@@ -1,0 +1,82 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "es",
+ "crumb_root": "Herramientas gratis",
+ "tool": "rechev_hatzaa_es",
+ "title": "Cotización de seguro de auto: 5 minutos, sin teléfono",
+ "description": "Cotización de seguro de auto: un cuestionario breve arma una solicitud clara para enviar a varias aseguradoras y comparar línea por línea. Gratis, sin número de teléfono.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/rechev.css\">",
+ "foot": "<script src=\"/assets/rechev-bakasha-es.js\" defer></script>",
+ "og_title": "Una cotización de seguro de auto sin dejar su número de teléfono",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Vehículo",
+   "/kelim/rechev/es/"
+  ],
+  [
+   "Cotización de seguro",
+   null
+  ]
+ ]
+} -->
+<style>#rb:empty{min-height:100vh}</style>
+<header class="k-hero">
+  <h1>Cotización de seguro de auto: un formulario de 5 minutos y una solicitud clara</h1>
+  <p class="sub">Complételo una vez, envíelo a varias compañías o agentes y reciba respuestas que pueda comparar. No hay número de teléfono que dejar en esta página.</p>
+</header>
+<div class="tool">
+  <div class="rb" id="rb"></div>
+  <script type="application/json" id="rb-data">{"key": "rechev-bit", "tool": "rechev_hatzaa", "title": "Solicitud de cotización de seguro de auto", "intro": "Hola, quisiera una cotización con los siguientes datos:", "asksTitle": "Responda punto por punto, por número", "asks": ["Precio anual final desglosado: obligatorio, contra todo riesgo o de terceros, cada complemento por separado", "Deducible: monto, incluso para un conductor joven o nuevo", "Límite de responsabilidad por daños a la propiedad de terceros", "Taller concertado o un taller de mi elección, y la diferencia en precio y deducible", "Qué incluye: grúa, auto de reemplazo, cristales y parabrisas, defensa legal: sí o no en cada caso", "Quién puede conducir según la póliza, y qué no está cubierto", "Condiciones de pago, número de cuotas y si hay recargo", "Condiciones de cancelación y reembolso", "Durante cuánto tiempo es válida la cotización", "El nombre de la aseguradora y la forma de pago de la póliza"], "outro": "Estoy pidiendo cotizaciones para compararlas, así que le agradecería una respuesta con la misma numeración. ¡Gracias!", "sections": [["Cobertura", [["kisui", "Tipo de seguro", "multi", ["Obligatorio", "Todo riesgo", "Terceros"]], ["start", "Fecha de inicio", "text", ["Por ejemplo: el 1 del mes que viene"]]]], ["El auto (sin número de patente)", [["car", "Marca, modelo y año", "text", ["Por ejemplo: Toyota Corolla 2020"]], ["engine", "Cilindrada y tracción", "text", ["Por ejemplo: 1.8 híbrido"]], ["yad", "Mano de propiedad", "text", ["Por ejemplo: segundo dueño"]], ["migun", "Dispositivos antirrobo", "text", ["Por ejemplo: inmovilizador"]], ["shib", "Prenda", "select", ["No", "Sí", "Desconocido"]]]], ["Conductores", [["age", "Edad del conductor más joven", "text", ["Por ejemplo: 30"]], ["vetek", "Años que el conductor joven tiene licencia", "text", ["Por ejemplo: 8 años"]], ["who", "Quién conduce", "select", ["Un conductor nombrado", "Dos conductores nombrados", "Cualquier conductor mayor de cierta edad", "Incluye un conductor nuevo o joven"]]]], ["Historial de seguros", [["claims", "Siniestros en los últimos tres años", "select", ["No", "Uno", "Dos o más"]], ["shlila", "Suspensiones de licencia", "select", ["No", "Sí, hubo"]], ["retz", "Años consecutivos asegurado", "text", ["Por ejemplo: 5"]]]], ["Uso", [["use", "Tipo de uso", "select", ["Particular", "Particular y comercial"]], ["kmy", "Kilómetros por año (aprox.)", "text", ["Por ejemplo: 15.000"]], ["city", "Ciudad", "text", ["Por ejemplo: Jerusalén"]], ["park", "Estacionamiento nocturno", "select", ["En la calle", "En un lugar privado de estacionamiento", "En un garaje cerrado"]]]], ["Lo que me importa", [["want", "Extras que quiero", "multi", ["Grúa", "Auto de reemplazo", "Vidrios y parabrisas", "Defensa legal"]], ["self", "Franquicia deseada", "text", ["Por ejemplo: la más baja posible"]], ["note", "Nota adicional", "area", ["Cualquier cosa que deban saber"]]]]], "example": {"kisui": ["Obligatorio", "Todo riesgo"], "start": "El 1 del mes que viene", "car": "Toyota Corolla 2020", "engine": "1.8 híbrido", "age": "30", "vetek": "8 años", "who": "Dos conductores nombrados", "claims": "No", "city": "Jerusalén", "want": ["Grúa", "Vidrios y parabrisas"]}}</script>
+  <div class="rb-out" id="rb-out" aria-live="off"></div>
+  <div class="rb-tools no-print">
+    <a class="btn btn-gold btn-sm" href="#" id="rb-wa" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar por WhatsApp</a>
+    <a class="btn btn-line btn-sm" href="#" id="rb-mail">Enviar por correo</a>
+    <button class="btn btn-line btn-sm" type="button" id="rb-copy">Copiar</button>
+    <button class="btn btn-line btn-sm" type="button" id="rb-print">Imprimir</button>
+    <button class="btn btn-line btn-sm" type="button" id="rb-clear">Limpiar</button>
+  </div>
+  <p class="rb-msg no-print" id="rb-msg" role="status"></p>
+</div>
+<section class="k-sec" aria-labelledby="rec-h">
+  <h2 id="rec-h">Mi experiencia</h2>
+  <p>Tengo seguro contra todo riesgo con Bituach 9 (de marzo de 2026 a febrero de 2027) y me inscribí en línea. Declaración completa: soy un cliente común y recibí un vale de compras de 200 NIS como beneficio por inscribirme. No recibo nada por la recomendación ni por quien se inscriba gracias a ella. Esto no es asesoramiento de seguros, así que compare precios y coberturas antes de elegir.</p>
+</section>
+<div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Una cotización de seguro de auto sin dejar su número de teléfono, gratis:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envíe la herramienta a un amigo</a></div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Una cotización de seguro de auto que realmente puede comparar</h2>
+  <h2>El problema de la comparación habitual</h2>
+  <p>Usted llama a tres compañías, y cada una hace preguntas distintas y cotiza algo ligeramente diferente. Una tiene una franquicia alta, otra no incluye grúa y una tercera cubre solo talleres de su red. El precio más bajo no siempre es la mejor oferta. Cuando envía a todos la misma solicitud y pide respuestas con los mismos números, las diferencias se ven de inmediato.</p>
+  <h2>Qué tener listo antes de completarlo</h2>
+  <ul><li>Marca, modelo, año y cilindrada del motor</li><li>Edad y años de manejo con licencia del conductor más joven</li><li>Siniestros y suspensiones de licencia en los últimos años</li><li>Cuándo termina su seguro actual</li></ul>
+  <p>No incluya su número de identidad ni la patente en la primera solicitud. Entréguelos solo a la aseguradora que elija para seguir adelante.</p>
+  <h2>Seguro obligatorio</h2>
+  <p>Según <a class="gold" href="https://www.nevo.co.il/law_html/law01/500_277.htm" target="_blank" rel="noopener">normas del seguro obligatorio</a> Cubre solo lesiones corporales, no daños a la propiedad. El tomador puede cancelar en cualquier momento, y el reembolso se paga dentro de 14 días menos una deducción: hasta 7 días, 5 % de la prima anual; después, 5 % más 0,3 % por cada día a partir del octavo día. En caso de cancelación por robo, transferencia de titularidad, vehículo fuera de uso o fallecimiento del único conductor, el reembolso es proporcional sin deducción.</p>
+  <h2>Contra todo riesgo y de terceros</h2>
+  <p>Según <a class="gold" href="https://www.nevo.co.il/law_html/law01/p194_038.htm" target="_blank" rel="noopener">las normas del seguro de vehículos particulares</a> El seguro contra todo riesgo cubre la pérdida y los daños del auto (accidente, robo, incendio, inundación y más) y también los daños a la propiedad de un tercero. Si el asegurado cancela, el reembolso es proporcional a los días restantes, dentro de 14 días, lo que difiere del seguro obligatorio. La franquicia se descuenta de un reclamo según la especificación de la póliza, y un reclamo bajo ambas partes de la póliza se cobra con una única franquicia.</p>
+  <h2>¿Contra todo riesgo o solo de terceros?</h2>
+  <p>La decisión depende del valor del auto y de cuánto podría absorber si se dañara. Para un auto viejo y de poco valor, algunas personas se conforman con el obligatorio y el de terceros. Para un auto caro, o con un préstamo, normalmente se quiere el contra todo riesgo. Pida al agente un precio para ambas opciones y compárelas.</p>
+  <h2>Preguntas que vale la pena hacer al agente</h2>
+  <p>Un agente de seguros recibe una comisión de la aseguradora. No hay nada malo en eso, y usted puede preguntar. Pregunte: ¿con qué compañías trabaja? ¿Por qué recomienda esta? ¿Qué pasa con un reclamo y quién lo gestiona? ¿Qué no está cubierto? El décimo punto de la solicitud pregunta con cortesía por la comisión.</p>
+  <h2>Después de recibir las respuestas</h2>
+  <p>Coloque las respuestas una al lado de la otra, por número. Si una oferta no respondió a un punto, vuelva a preguntar antes de decidir. Al elegir, pida la póliza y la especificación por escrito y verifique que coincidan con la oferta.</p>
+  <h2>Preguntas y respuestas</h2>
+  <h3>¿Este sitio vende seguros?</h3>
+  <p>No. Aquí no hay corretaje de seguros, y la página no envía nada a las compañías ni recopila datos. Usted lo completa y lo envía a quien elija. El dueño del sitio no recibe ningún pago por esto.</p>
+  <h3>¿Tengo que dejar un número de teléfono?</h3>
+  <p>No. La página no tiene campo de teléfono ni registro, y nadie le llamará por causa de esta página.</p>
+  <h3>¿A quién envío la solicitud?</h3>
+  <p>A un agente de seguros, o a una aseguradora que venda directamente. Conviene enviar el mismo texto a al menos tres, para poder comparar.</p>
+  <h3>¿Por qué pedir respuestas por número?</h3>
+  <p>Así todas las ofertas quedan ordenadas de la misma manera, y puede comparar línea por línea y ver qué le falta a la más barata.</p>
+  <h3>¿Cuál es la diferencia entre el seguro obligatorio y el contra todo riesgo?</h3>
+  <p>El obligatorio cubre solo lesiones corporales. El contra todo riesgo cubre daños o pérdida de su auto y también daños a la propiedad de otras personas.</p>
+  <h3>¿Puedo cancelar el seguro de auto a mitad de año?</h3>
+  <p>Sí, el tomador puede cancelar. El reembolso del seguro obligatorio y del contra todo riesgo se calcula de manera distinta; vea arriba.</p>
+  <h3>¿Es gratis?</h3>
+  <p>Sí. Gratis, sin límite, sin registro y sin anuncios.</p>
+  <h2>Más herramientas para ayudarle</h2>
+  <ul><li><a class="gold" href="/kelim/rechev/bdika-lifnei-kniya/es/">Revisión previa a la compra del auto</a> – antes de comprar</li><li><a class="gold" href="/kelim/rechev/haavarat-baalut/es/">Transferencia de titularidad del vehículo</a> – el seguro debe estar listo el día de la transferencia</li><li><a class="gold" href="/kelim/mismach/irur-chanaya/es/">Recurso de multa de estacionamiento</a> – un borrador listo para presentar</li><li><a class="gold" href="/kesef/delek/es/">Calculadora de combustible</a> – cuánto costarán el combustible del viaje y el funcionamiento del auto</li><li><a class="gold" href="/kelim/rechev/es/">Todas las herramientas de vehículos</a> – la sección completa</li></ul>
+</section>

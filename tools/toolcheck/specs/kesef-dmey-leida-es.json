@@ -1,0 +1,17 @@
+{
+ "page": "/kesef/dmey-leida/es/",
+ "steps": [
+  {
+   "fill": "#dl-m3",
+   "value": "12000"
+  },
+  {
+   "fill": "#dl-m6",
+   "value": "9000"
+  }
+ ],
+ "expect": {
+  "selector": "#dl-total",
+  "contains": "42,000"
+ }
+}

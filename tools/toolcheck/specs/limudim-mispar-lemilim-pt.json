@@ -1,0 +1,14 @@
+{
+ "page": "/limudim/mispar-lemilim/pt/",
+ "steps": [
+  {
+   "fill": "[data-n]",
+   "value": "4567"
+  }
+ ],
+ "expect": {
+  "selector": "[data-out]",
+  "contains": "quatro mil quinhentos e sessenta e sete"
+ },
+ "inherit": false
+}

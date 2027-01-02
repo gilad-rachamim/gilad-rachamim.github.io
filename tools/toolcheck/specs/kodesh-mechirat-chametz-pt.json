@@ -1,0 +1,14 @@
+{
+ "page": "/kodesh/mechirat-chametz/pt/",
+ "inherit": false,
+ "steps": [
+  {
+   "click": "[data-pk-pick=\"Chamets gamur (chamets propriamente dito)\"]"
+  }
+ ],
+ "expect": {
+  "selector": "[data-pk=\"res\"]",
+  "matches": "\\S[\\s\\S]{60}"
+ },
+ "timeout": 30
+}

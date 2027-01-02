@@ -1,0 +1,13 @@
+{
+ "page": "/kelim/chashiva/sudoku/lehadpasa/pt/",
+ "steps": [
+  {
+   "click": "body > main:nth-child(7) > div:nth-child(2) > div:nth-child(1) > div:nth-child(2) > button:nth-child(2)"
+  }
+ ],
+ "expect": {
+  "selector": "#pr-sheets",
+  "contains": "Sudoku 6×6 · Fácil"
+ },
+ "inherit": false
+}

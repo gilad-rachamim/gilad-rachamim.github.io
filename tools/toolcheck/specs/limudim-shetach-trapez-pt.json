@@ -1,0 +1,22 @@
+{
+ "page": "/limudim/shetach-trapez/pt/",
+ "steps": [
+  {
+   "fill": "[data-a]",
+   "value": "12"
+  },
+  {
+   "fill": "[data-b]",
+   "value": "8"
+  },
+  {
+   "fill": "[data-h]",
+   "value": "5"
+  }
+ ],
+ "expect": {
+  "selector": "[data-out]",
+  "matches": "Área do trapézio: 50 "
+ },
+ "inherit": false
+}

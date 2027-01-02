@@ -1,0 +1,144 @@
+<!--meta {
+ "site": "bait",
+ "nav": "kniyot",
+ "lang": "ru",
+ "crumb_root": "Бесплатные инструменты",
+ "tool": "bait_kniyot_ru",
+ "title": "Список покупок на телефон: галочки и отправка в WhatsApp",
+ "description": "Список покупок на телефоне, бесплатно и без регистрации: постоянные товары в одно нажатие, отметки в магазине, отправка в WhatsApp и игра «покупки» для детей.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Нужно скачивать приложение?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Нет. Список работает в браузере и хранится в телефоне, без регистрации.\"}}, {\"@type\": \"Question\", \"name\": \"Как поделиться списком с мужем или женой?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Отправьте в WhatsApp или скопируйте ссылку. Тот, кто нажмёт на ссылку, получит список в свой телефон, готовый для отметок.\"}}, {\"@type\": \"Question\", \"name\": \"Что такое игра «покупки»?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Игра для детей: получаете бюджет, записываете цену каждого товара и стараетесь купить всё, не выходя за бюджет.\"}}, {\"@type\": \"Question\", \"name\": \"Список хранится у вас?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Нет. Он хранится только в вашем телефоне.\"}}, {\"@type\": \"Question\", \"name\": \"Есть ли готовый список покупок для малыша или к родам?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да. На странице есть готовые списки для малыша, к первым родам, в армию, на шашлыки и для новой квартиры. Каждый добавляется в телефон одним нажатием, и его можно редактировать.\"}}, {\"@type\": \"Question\", \"name\": \"Можно ли распечатать список покупок?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да. Когда список готов, распечатайте из браузера (меню, затем «Печать») или отправьте в WhatsApp тому, кто покупает.\"}}]}</script>",
+ "og_title": "Список покупок на неделю и игра «покупки» для детей",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Список покупок",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Список покупок на неделю</h1>
+  <p class="sub">Составляйте дома, отмечайте в магазине. То, что покупаете всегда, добавляется одним нажатием, а список сохраняется в телефоне.</p>
+</header>
+<div class="tool bt">
+  <div class="mv-banner" id="kn-import" hidden>
+    <p id="kn-import-txt"></p>
+    <div class="tools" style="margin-top:.6rem">
+      <button class="btn btn-gold btn-sm" type="button" id="kn-import-add">Добавить в мой список</button>
+      <button class="btn btn-line btn-sm" type="button" id="kn-import-rep">Заменить мой список</button>
+      <button class="btn btn-line btn-sm" type="button" id="kn-import-no">Не сейчас</button>
+    </div>
+  </div>
+
+  <form class="row" id="kn-add" style="margin-top:1rem">
+    <input id="kn-new" type="text" maxlength="80" placeholder="Что купить?" aria-label="Новый товар" autocomplete="off">
+    <input id="kn-qty" type="text" maxlength="15" placeholder="Сколько?" aria-label="Количество" style="flex:0 0 5.5rem">
+    <button class="btn btn-gold" type="submit">+</button>
+  </form>
+
+  <div id="kn-home-only">
+    <h2>Всегда покупаем <small>Нажмите – и товар попадёт в список</small></h2>
+    <div class="chips" id="kn-always"></div>
+    <div class="tools" style="margin-top:.7rem;justify-content:flex-start"><button class="btn btn-line btn-sm" type="button" id="kn-all">Добавить все постоянные</button></div>
+    <p class="muted" style="margin-top:.4rem">Хотите добавить товар в постоянные? Нажмите на ☆ рядом с ним в списке.</p>
+  </div>
+
+  <div class="seg" id="kn-modes" role="group" aria-label="Состояние">
+    <button type="button" data-mode="home" aria-pressed="true">✏️ Дома</button>
+    <button type="button" data-mode="shop" aria-pressed="false">🛒 В магазине</button>
+    <button type="button" data-mode="game" aria-pressed="false">🎲 Игра</button>
+  </div>
+
+  <div class="kn-game" id="kn-game" hidden>
+    <h3>🎲 Игра «покупки»</h3>
+    <p class="muted">Дети получают бюджет. Для каждого товара, попавшего в тележку, они записывают цену с полки. Получится купить всё и не выйти за бюджет? Звёзды!</p>
+    <div class="row" style="margin-top:.7rem">
+      <label class="muted no-flex" for="kn-budget">Бюджет ₪</label>
+      <input id="kn-budget" type="number" inputmode="decimal" min="0" step="1" style="flex:0 0 6rem">
+      <input id="kn-kid" type="text" maxlength="20" placeholder="Имя юного покупателя" aria-label="Имя мальчика или девочки">
+    </div>
+    <p id="kn-ch" style="margin-top:.8rem;color:var(--cream)"></p>
+    <div class="tools" style="justify-content:flex-start;margin-top:.5rem">
+      <button class="btn btn-line btn-sm" type="button" id="kn-ch-next">Другое задание</button>
+      <button class="btn btn-line btn-sm" type="button" id="kn-prices-reset">Новая игра (очистить цены)</button>
+    </div>
+    <div class="kn-stars" id="kn-stars" aria-live="polite"></div>
+  </div>
+
+  <div class="kn-meter"><div class="track"><div class="fill" id="kn-bar"></div></div><p id="kn-txt" aria-live="polite"></p></div>
+  <div id="kn-list"></div>
+
+  <div class="tools">
+    <a class="btn btn-gold btn-sm" href="#" id="kn-wa" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Отправить список в WhatsApp</a>
+    <button class="btn btn-line btn-sm" type="button" id="kn-link">Скопировать ссылку на список</button>
+    <button class="btn btn-line btn-sm" type="button" id="kn-clear-done">Убрать купленное</button>
+    <button class="btn btn-line btn-sm" type="button" id="kn-clear-all">Очистить всё</button>
+  </div>
+  <p class="disclaimer">Получатель сообщения нажимает на ссылку, и список открывается у него в телефоне, готовый для отметок в магазине. Список хранится только в вашем телефоне.</p>
+  <p class="disclaimer">Планируете шаббат с гостями? <a class="gold" href="/bait/shabat/ru/">Планировщик шаббата</a> добавит сюда всё нужное с количествами.</p>
+  <p class="k-next no-print">💾 Список хранится только в этом телефоне. Меняете телефон или хотите его и на компьютере? <a class="gold" href="/bait/ru/#gibui">Резервная копия всех домашних инструментов одним нажатием ←</a></p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Список покупок на телефон с игрой «покупки» для детей. Бесплатно, без регистрации:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Отправить инструмент другу</a></div>
+</div>
+
+<!--app-dl:start-->
+<link rel="stylesheet" href="/assets/apps.css">
+<section class="k-sec ap-promo no-app no-print" id="app-dl" aria-labelledby="app-dl-h">
+  <h2 id="app-dl-h">Список покупок для супермаркета: приложение для Android, скачать бесплатно</h2>
+  <div class="ap-card ap-one" style="--ap:#166534">
+    <img src="/assets/apps/icon-kniyot-96.webp" srcset="/assets/apps/icon-kniyot-96.webp 1x, /assets/apps/icon-kniyot-192.webp 2x" width="72" height="72" loading="lazy" decoding="async" alt="Значок приложения Список покупок в супермаркет">
+    <p>Список, который раскладывается по отделам и отправляется в WhatsApp</p>
+    <a class="ap-dl" href="https://play.google.com/store/apps/details?id=com.hakelim.kniyot&amp;referrer=utm_source%3Dhakelim%26utm_medium%3Dtool_page%26utm_campaign%3Dkniyot_app" target="_blank" rel="noopener" data-app-dl="kniyot" data-mv="app_kniyot_tool" aria-label="Скачать из Google Play: список покупок для супермаркета"><span aria-hidden="true">▶</span> Скачать из Google Play</a>
+    <div class="ap-links"><a class="ap-more" href="/kelim/apps/#app-kniyot">О приложении</a></div>
+  </div>
+  <nav class="ap-pn" aria-label="Другие приложения"><a href="/kelim/apps/#app-kivun" data-mv="apps_prev">→ Направление на Иерусалим</a><a href="/kelim/apps/ru/" data-mv="apps_all">Все приложения</a><a href="/kelim/apps/#app-hotzaot" data-mv="apps_next">Учёт расходов и бюджет ←</a></nav>
+</section>
+<script>if(window.hkApp||window.HakelimApp||document.documentElement.classList.contains('in-app'))document.getElementById('app-dl').remove()</script>
+<!--app-dl:end-->
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Список покупок, который остаётся в телефоне</h2>
+  <p>Записка на холодильнике остаётся дома, а сообщение в WhatsApp тонет среди других. Этот список подходит семьям, которые закупаются раз в неделю, парам, которые делят покупки, и тем, кто вечно забывает молоко. Приложение скачивать не нужно, регистрации нет.</p>
+  <h3>Дома: составляем список</h3>
+  <p>То, что покупаете всегда, показано кнопками: нажмите — и они в списке. Все постоянные можно добавить одним нажатием и дописать любой другой товар. Чтобы товар стал постоянным, отметьте его звёздочкой.</p>
+  <h3>В магазине: отмечаем</h3>
+  <p>В режиме «В магазине» отмечайте каждый товар, попавший в тележку. В конце купленное можно убрать из списка, а чего не нашли — останется на следующий раз.</p>
+  <h3>Отправляем тому, кто покупает</h3>
+  <p>Отправьте список в WhatsApp или скопируйте ссылку. Получатель нажимает на ссылку, и список открывается у него в телефоне, готовый для отметок в магазине. Планируете шаббат с гостями? Планировщик шаббата добавит в список всё нужное с количествами.</p>
+  <h3>Игра «покупки» для детей</h3>
+  <p>Дети получают бюджет. Для каждого товара в тележке они записывают цену с полки. Получится купить всё и не выйти за бюджет? Получают звёзды. Так покупка становится маленьким уроком арифметики и ценности денег. Список хранится только в вашем телефоне, всё бесплатно и без рекламы.</p>
+  <p>Хотите понять, честна ли цена на полке? <a class="gold" href="/kesef/mechir/ru/">Сравнение цен в супермаркетах</a>.</p>
+<h2>Готовые списки покупок</h2>
+  <p>Не всегда нужно писать с нуля. Здесь есть готовые списки для случаев, которые ищут чаще всего. Любой список добавляется в ваш список в телефоне одним нажатием: нажмите кнопку и выберите — добавить к существующему или заменить его. Потом удалите лишнее и добавьте недостающее.</p>
+  <h3>Список покупок для младенца</h3>
+  <p>Основа для первых недель дома. Количество и размеры сверяйте по ребёнку, а ненужное просто удалите.</p>
+  <ul class="kn-ready"><li>Подгузники, размер 1</li><li>Влажные салфетки</li><li>Крем от опрелостей</li><li>Боди 0–3 месяца</li><li>Шапочка и пинетки</li><li>Тканевые пелёнки</li><li>Тонкое одеяло в кроватку</li><li>Мыло и шампунь для малыша</li><li>Полотенце с капюшоном</li><li>Термометр</li><li>Вата и ватные палочки</li><li>Увлажняющий крем для малыша</li><li>Пакеты для использованных подгузников</li><li>Прокладки для груди</li></ul>
+  <p><a class="gold" href="/bait/kniyot/pesach/ru/">Список покупок на Песах, готовый для отметок</a></p>
+  <p><a class="btn btn-gold btn-sm" href="/bait/kniyot/ru/?list=tinok#d=eyJrIjpbWyLXl9eZ16rXldec15nXnSDXnteZ15PXlCAxIiwiIl0sWyLXnteS15HXldeg15nXnSDXnNeX15nXnSIsIiJdLFsi157XqdeX15Qg15zXqtek16jXl9eqINeX15nXqteV15zXmdedIiwiIl0sWyLXkdeS15PXmSDXkteV16MgMOKAkzMg15fXldeT16nXmdedIiwiIl0sWyLXm9eV15HXoiDXldek15XXltee16fXkNeV16oiLCIiXSxbIteX15nXqteV15zXmSDXkdeTIiwiIl0sWyLXqdee15nXm9eUINeT16fXlCDXnNei16jXmdeh15QiLCIiXSxbIteh15HXldefINeV16nXntek15Ug15zXqteZ16DXldenIiwiIl0sWyLXnteS15HXqiDXotedINeb15XXkdeiIiwiIl0sWyLXnteT15fXldedIiwiIl0sWyLXptee16gg15LXpNefINeV157Xp9ec15XXoNeZ150iLCIiXSxbIten16jXnSDXnNeX15XXqiDXnNeq15nXoNeV16ciLCIiXSxbItep16fXmdeV16og15zXl9eZ16rXldec15nXnSDXntep15XXntep15nXnSIsIiJdLFsi16HXpNeV15LXmdeV16og15TXoNen15QiLCIiXV0sImYiOiLXqNep15nXnteUINee15XXm9eg15QifQ">➕ Добавить список в телефон (14 позиций)</a></p>
+  <h3>Список покупок к первым родам (сумка в роддом)</h3>
+  <p>Что стоит иметь в сумке за несколько недель до родов. В роддоме скажут, что они уже выдают.</p>
+  <ul class="kn-ready"><li>Удобная ночная рубашка или пижама</li><li>Халат</li><li>Тапочки</li><li>Тёплые носки</li><li>Послеродовые прокладки</li><li>Одноразовые трусы</li><li>Бюстгальтер для кормления</li><li>Зарядка для телефона</li><li>Бутылка воды</li><li>Перекусы и сухофрукты</li><li>Зубная щётка и паста</li><li>Одежда для выписки малыша</li><li>Одеяло для малыша</li><li>Автолюлька для выписки из роддома</li></ul>
+  <p><a class="btn btn-gold btn-sm" href="/bait/kniyot/ru/?list=leida#d=eyJrIjpbWyLXm9eV16rXldeg16og15DXlSDXpNeZ15In157XlCDXoNeV15fXlCIsIiJdLFsi15fXnNeV16ciLCIiXSxbIteg16LXnNeZINeR15nXqiIsIiJdLFsi15LXqNeR15nXmdedINeX157XldeqIiwiIl0sWyLXqteX15HXldep15XXqiDXnNeQ15fXqCDXnNeZ15PXlCIsIiJdLFsi16rXl9eq15XXoNeZ150g15fXky3XpNei157XmdeZ150iLCIiXSxbIteX15bXmdeZ16og15TXoNen15QiLCIiXSxbItee15jXotefINec15jXnNek15XXnyIsIiJdLFsi15HXp9eR15XXpyDXnteZ150iLCIiXSxbIteX15jXmdek15nXnSDXldek15nXqNeV16og15nXkdep15nXnSIsIiJdLFsi157Xkdeo16nXqiDXqdeZ16DXmdeZ150g15XXntep15fXlCIsIiJdLFsi15HXkteTINec15nXpteZ15DXlCDXnNeq15nXoNeV16ciLCIiXSxbItep157Xmdeb15Qg15zXqteZ16DXldenIiwiIl0sWyLXodec16fXnCDXnNeo15vXkSDXnNeZ16bXmdeQ15Qg157XkdeZ16og15TXl9eV15zXmdedIiwiIl1dLCJmIjoi16jXqdeZ157XlCDXnteV15vXoNeUIn0">➕ Добавить список в телефон (14 позиций)</a></p>
+  <h3>Список покупок в армию (к призыву и курсу молодого бойца)</h3>
+  <p>То, что советуют приготовить бывалые солдаты и солдатки перед призывом. Военное снаряжение выдают в части.</p>
+  <ul class="kn-ready"><li>Носки (несколько пар)</li><li>Трусы</li><li>Майки</li><li>Быстросохнущее полотенце</li><li>Мыло и шампунь</li><li>Зубная щётка и паста</li><li>Дезодорант</li><li>Шлёпанцы для душа</li><li>Зарядка и пауэрбанк</li><li>Маленький замок для шкафчика</li><li>Пакеты и зиплок-пакеты</li><li>Беруши</li><li>Налобный фонарь</li><li>Перекусы и шоколад</li></ul>
+  <p><a class="btn btn-gold btn-sm" href="/bait/kniyot/ru/?list=tzava#d=eyJrIjpbWyLXkteo15HXmdeZ150gKNeb157XlCDXlteV15LXldeqKSIsIiJdLFsi16rXl9eq15XXoNeZ150iLCIiXSxbIteS15XXpNeZ15XXqiIsIiJdLFsi157XkteR16og16nXnteq15nXmdeR16nXqiDXnteU16giLCIiXSxbIteh15HXldefINeV16nXntek15UiLCIiXSxbItee15HXqNep16og16nXmdeg15nXmdedINeV157XqdeX15QiLCIiXSxbIteT15DXldeT15XXqNeg15giLCIiXSxbIteb16TXm9ek15nXnSDXnNee16fXnNeX16oiLCIiXSxbItee15jXotefINeV157XmNei158g16DXmdeZ15MiLCIiXSxbItee16DXoteV15wg16fXmNefINec15DXqNeV158iLCIiXSxbItep16fXmdeV16og16DXmdeZ15zXldefINeV15bXmdek15zXldenIiwiIl0sWyLXkNeY157XmSDXkNeV15bXoNeZ15nXnSIsIiJdLFsi16TXoNehINeo15DXqSIsIiJdLFsi15fXmNeZ16TXmdedINeV16nXlden15XXnNeTIiwiIl1dLCJmIjoi16jXqdeZ157XlCDXnteV15vXoNeUIn0">➕ Добавить список в телефон (14 позиций)</a></p>
+  <h3>Список покупок для шашлыка</h3>
+  <p>На трапезу примерно на 8–10 человек. Добавляйте или убавляйте по числу людей.</p>
+  <ul class="kn-ready"><li>Уголь</li><li>Кубики для розжига</li><li>Зажигалка или спички</li><li>Шампуры или кебаб</li><li>Бедро без кости или крылышки</li><li>Стейки</li><li>Питы или булочки</li><li>Хумус</li><li>Тхина</li><li>Овощной салат</li><li>Соленья</li><li>Картофель для запекания в углях</li><li>Одноразовые тарелки и стаканы</li><li>Салфетки</li><li>Мусорные пакеты</li><li>Холодные напитки</li><li>Лёд</li><li>Щипцы</li></ul>
+  <p><a class="btn btn-gold btn-sm" href="/bait/kniyot/ru/?list=al-haesh#d=eyJrIjpbWyLXpNeX157XmdedIiwiIl0sWyLXp9eV15HXmdeV16og15TXpteq15QiLCIiXSxbItee16bXmdeqINeQ15Ug15LXpNeo15XXqNeZ150iLCIiXSxbItep15nXpNeV15PXmdedINeQ15Ug16fXkdeRIiwiIl0sWyLXpNeo15LXmdeV16og15DXlSDXm9eg16TXmdeZ150iLCIiXSxbIteh15jXmdeZ16fXmdedIiwiIl0sWyLXpNeZ16rXldeqINeQ15Ug15zXl9ee16DXmdeV16oiLCIiXSxbIteX15XXnteV16EiLCIiXSxbIteY15fXmdeg15QiLCIiXSxbIteh15zXmCDXmdeo16fXldeqIiwiIl0sWyLXl9ee15XXpteZ150iLCIiXSxbIteq16TXldeX15kg15DXk9ee15Qg15zXkteX15zXmdedIiwiIl0sWyLXptec15fXldeqINeV15vXldeh15XXqiDXl9eTLdek16LXnteZ15XXqiIsIiJdLFsi157XpNeZ15XXqiIsIiJdLFsi16nXp9eZ15XXqiDXlteR15wiLCIiXSxbItep16rXmdeZ15Qg16fXqNeUIiwiIl0sWyLXp9eo15ciLCIiXSxbItee15zXp9eX15nXmdedIiwiIl1dLCJmIjoi16jXqdeZ157XlCDXnteV15vXoNeUIn0">➕ Добавить список в телефон (18 позиций)</a></p>
+  <h3>Список покупок для новой квартиры</h3>
+  <p>То, что нужно в первый день в квартире, пока коробки не распакованы.</p>
+  <ul class="kn-ready"><li>Туалетная бумага</li><li>Мыло для рук</li><li>Средство для посуды и губка</li><li>Мусорные пакеты</li><li>Универсальное чистящее средство</li><li>Тряпки</li><li>Кухонные полотенца</li><li>Лампочки</li><li>Фонарь и батарейки</li><li>Аптечка первой помощи</li><li>Соль, сахар и масло</li><li>Кофе, чай и молоко</li><li>Хлеб</li><li>Мезузы (с кошерным пергаментом)</li><li>Разводной ключ и молоток</li></ul>
+  <p><a class="btn btn-gold btn-sm" href="/bait/kniyot/ru/?list=bait-chadash#d=eyJrIjpbWyLXoNeZ15nXqCDXmNeV15DXnNeYIiwiIl0sWyLXodeR15XXnyDXmdeT15nXmdedIiwiIl0sWyLXodeR15XXnyDXm9ec15nXnSDXldeh16TXldeSIiwiIl0sWyLXqden15nXldeqINeW15HXnCIsIiJdLFsi15fXldee16gg16DXmden15XXmSDXm9ec15zXmSIsIiJdLFsi157XmNec15nXldeqIiwiIl0sWyLXnteS15HXldeqINee15jXkdeXIiwiIl0sWyLXoNeV16jXldeqIiwiIl0sWyLXpNeg16Eg15XXodeV15zXnNeV16oiLCIiXSxbItei16jXm9eqINei15bXqNeUINeo15DXqdeV16DXlCIsIiJdLFsi157XnNeXLCDXodeV15vXqCDXldep157XnyIsIiJdLFsi16fXpNeULCDXqteUINeV15fXnNeRIiwiIl0sWyLXnNeX150iLCIiXSxbItee15bXldeW15XXqiAo16LXnSDXp9ec16Mg15vXqdeoKSIsIiJdLFsi157XpNeq15cg15HXqNeS15nXnSDXldek15jXmdepIiwiIl1dLCJmIjoi16jXqdeZ157XlCDXnteV15vXoNeUIn0">➕ Добавить список в телефон (15 позиций)</a></p>
+  <p>Сколько ушло на покупки за месяц? <a class="gold" href="/kesef/ashrai/ru/">Разбор выписки по кредитной карте</a> покажет по категориям и по магазинам.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Вопросы и ответы</h2>
+  <details><summary>Нужно скачивать приложение?</summary><p>Нет. Список работает в браузере и хранится в телефоне, без регистрации.</p></details>
+  <details><summary>Как поделиться списком с мужем или женой?</summary><p>Отправьте в WhatsApp или скопируйте ссылку. Тот, кто нажмёт на ссылку, получит список в свой телефон, готовый для отметок.</p></details>
+  <details><summary>Что такое игра «покупки»?</summary><p>Игра для детей: получаете бюджет, записываете цену каждого товара и стараетесь купить всё, не выходя за бюджет.</p></details>
+  <details><summary>Список хранится у вас?</summary><p>Нет. Он хранится только в вашем телефоне.</p></details>
+  <details><summary>Есть ли готовый список покупок для малыша или к родам?</summary><p>Да. На странице есть готовые списки для малыша, к первым родам, в армию, на шашлыки и для новой квартиры. Каждый добавляется в телефон одним нажатием, и его можно редактировать.</p></details>
+  <details><summary>Можно ли распечатать список покупок?</summary><p>Да. Когда список готов, распечатайте из браузера (меню, затем «Печать») или отправьте в WhatsApp тому, кто покупает.</p></details>
+</section>
+<!--/seo-txt-->

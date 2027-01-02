@@ -1,0 +1,420 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "pt",
+ "crumb_root": "Ferramentas grátis",
+ "tool": "kodesh-omer_pt",
+ "title": "Contagem do Ômer hoje: confira agora",
+ "description": "Contagem do Ômer hoje: brachá e texto com nikud pela data hebraica, Edot HaMizrach, Sefard e Ashkenaz, 49 dias. Esqueceu? Confira agora.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/gal36.css\"><link rel=\"stylesheet\" href=\"/assets/gal49.css\"><style>.kd-he{font-size:1.45rem;line-height:2;text-align:center;font-weight:600}.kd-who{text-align:center;font-weight:700;margin:6px 0 0}.om-e,.om-s,.om-a{display:none}body:not(.om-sf):not(.om-ak) .om-e,body.om-sf .om-s,body.om-ak .om-a{display:block}.om-acts{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0}.om-acts button,.om-acts a{font:inherit;font-weight:700;padding:10px 16px;border-radius:12px;border:2px solid #0a3fb5;background:#fff;color:#0a3fb5;text-decoration:none;cursor:pointer}.om-acts [aria-pressed=true]{background:#0a3fb5;color:#fff}.om-big{font-size:1.5rem;font-weight:800;text-align:center}.om-d{cursor:pointer;border-top:1px solid #c7d2e8;padding-top:6px}body.kd-big .kd-he{font-size:2.1rem}#om-all>summary{font-size:1.25rem;font-weight:800;cursor:pointer;text-align:center;padding:10px}@media print{.om-acts,[data-psak],.seo-txt,.seo-faq,#om-tonight{display:none!important}}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Que dia do Omer se conta hoje?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"A caixa no topo da página mostra, conforme a data hebraica, o dia que se conta esta noite, com a berachá e o texto vocalizado. Fora dos dias da contagem, mostra quando ela começa.\"}}, {\"@type\": \"Question\", \"name\": \"Esqueci de contar à noite, o que fazer?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Segundo o Rabino Shaul Azriel, se o dia ainda não passou, diz-se agora o dia correto sem berachá, e à noite continua-se contando com berachá. Se passaram uma noite e um dia sem contagem, segundo o nosso costume, não se conta mais com berachá.\"}}, {\"@type\": \"Question\", \"name\": \"Não lembro se contei ontem à noite. Posso fazer a berachá?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Conforme a resposta do rabino, é possível continuar contando com berachá.\"}}, {\"@type\": \"Question\", \"name\": \"É possível contar antes do surgimento das estrelas?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Conforme a resposta do rabino, pode-se lechatchilá contar a partir do pôr do sol, e não é preciso esperar o surgimento das estrelas.\"}}, {\"@type\": \"Question\", \"name\": \"É permitido ouvir música nos dias da contagem do Omer?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Segundo o Rabino Shaul Azriel, não há proibição de ouvir canções nos dias da contagem do Omer, e esse não é um costume dos nossos antepassados. Quem age de outra forma conforme sua comunidade pergunte ao seu rabino.\"}}, {\"@type\": \"Question\", \"name\": \"Qual é a diferença entre os nussachim?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"A página apresenta três nussachim: Edot HaMizrach, Sefarad e Ashkenaz. É possível trocar com um clique, e a escolha fica salva no aparelho. Uma diferença que salta aos olhos: no sidur Ashkenaz da página termina-se com \\\"baOmer\\\", e nos outros dois, \\\"laOmer\\\".\"}}]}</script>",
+ "foot": "<script src=\"/assets/omer-tonight-pt.js\" defer></script><script src=\"/assets/omer-pt.js\" defer></script>",
+ "og_title": "Contagem do Ômer hoje: confira agora",
+ "priority": "0.9",
+ "crumbs": [
+  [
+   "Bênçãos para toda ocasião",
+   "/kodesh/brachot/pt/"
+  ],
+  [
+   "Contagem do Omer",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Contagem do Ômer hoje: brachá e texto para os 49 dias</h1>
+  <p class="chesed-line" style="background:#0a5cff;color:#fff;font-weight:700;border-radius:12px;padding:10px 14px;margin:10px 0;text-align:center">Projeto de chéssed: grátis, sem limite, sem cadastro e sem anúncios. E mais centenas de ferramentas de presente.</p>
+  <p class="sub">A contagem desta noite aparece sozinha conforme a data hebraica, com a berachá. Esqueceu ou ficou em dúvida? Escreva o que aconteceu e receba a decisão segundo o rabino Shaul Azriel.</p>
+</header>
+
+<section class="k-sec" id="om-tonight" aria-labelledby="om-tn-title" aria-live="polite">
+  <h2 class="om-big" id="om-tn-title">Contagem do Omer hoje</h2>
+  <p class="g49-note" id="om-tn-sub">Escolha um dia na lista de todos os dias.</p>
+  <div id="om-tn-box"></div>
+  <div class="om-acts" id="om-nus" role="group" aria-label="Escolha do nusach">
+    <button type="button" data-n="e" aria-pressed="true">Edot HaMizrach</button>
+    <button type="button" data-n="s" aria-pressed="false">Sefard</button>
+    <button type="button" data-n="a" aria-pressed="false">Ashkenaz</button>
+  </div>
+  <div class="om-acts">
+    <button type="button" id="kd-big" aria-pressed="false">Letras grandes</button>
+    <a href="#" id="kd-wa" target="_blank" rel="noopener">Enviar pelo WhatsApp</a>
+    <button type="button" id="kd-print">Imprimir os 49 dias</button>
+    <a href="#om-q">Esqueceu? Veja o que fazer</a>
+  </div>
+</section>
+
+<template id="om-tpl">
+<div id="om-bless"><p class="kd-who">Diz-se a berachá</p>
+<p class="kd-he om-e" lang="he">בָּרוּךְ אַתָּה יי, אֱלֹהֵינוּ מֶלֶךְ הָעוֹלָם, אֲשֶׁר קִדְּשָׁנוּ בְּמִצְוֹתָיו וְצִוָּנוּ עַל סְפִירַת הָעֹמֶר:</p>
+<p class="kd-he om-s" lang="he">בָּרוּךְ אַתָּה יי אֱלֹהֵינוּ מֶלֶךְ הָעוֹלָם אֲשֶׁר קִדְּשָׁנוּ בְּמִצְוֹתָיו וְצִוָּנוּ עַל סְפִירַת הָעֹמֶר:</p>
+<p class="kd-he om-a" lang="he">בָּרוּךְ אַתָּה יי אֱלֹהֵינוּ מֶלֶךְ הָעוֹלָם אֲשֶׁר קִדְּשָׁנוּ בְּמִצְוֹתָיו וְצִוָּנוּ עַל סְפִירַת הָעֹמֶר:</p>
+</div>
+<div id="om-hara"><p class="kd-who">Depois da contagem</p>
+<p class="kd-he om-e" lang="he">הָרַחֲמָן הוּא יַחֲזִיר עֲבוֹדַת בֵּית הַמִּקְדָּשׁ לִמְקוֹמָהּ בִּמְהֵרָה בְיָמֵינוּ אָמֵן:</p>
+<p class="kd-he om-s" lang="he">הָרַחֲמָן הוּא יַחֲזִיר לָנוּ עֲבוֹדַת בֵּית הַמִּקְדָּשׁ לִמְקוֹמָהּ בִּמְהֵרָה בְּיָמֵינוּ אָמֵן סֶלָה:</p>
+<p class="kd-he om-a" lang="he">הָרַחֲמָן הוּא יַחֲזִיר לָנוּ עֲבוֹדַת בֵּית הַמִּקְדָּשׁ לִמְקוֹמָהּ בִּמְהֵרָה בְּיָמֵינוּ אָמֵן סֶלָה:</p>
+</div>
+</template>
+
+<section class="k-sec" id="om-list">
+<details id="om-all"><summary>Os 49 dias da contagem do Omer – clique em um dia</summary>
+<div class="kd-b om-d" id="day-1" data-n="1">
+<p class="kd-who">1º dia do Omer</p>
+<p class="kd-he om-e" lang="he">הַיּוֹם יוֹם אֶחָד לָעֹמֶר:</p>
+<p class="kd-he om-s" lang="he">הַיּוֹם יוֹם אֶחָד לָעֹמֶר:</p>
+<p class="kd-he om-a" lang="he">הַיּוֹם יוֹם אֶחָד בָּעֹמֶר:</p>
+</div>
+<div class="kd-b om-d" id="day-2" data-n="2">
+<p class="kd-who">2º dia do Omer</p>
+<p class="kd-he om-e" lang="he">הַיּוֹם שְׁנֵי יָמִים לָעֹמֶר:</p>
+<p class="kd-he om-s" lang="he">הַיּוֹם שְׁנֵי יָמִים לָעֹמֶר:</p>
+<p class="kd-he om-a" lang="he">הַיּוֹם שְׁנֵי יָמִים בָּעֹמֶר:</p>
+</div>
+<div class="kd-b om-d" id="day-3" data-n="3">
+<p class="kd-who">3º dia do Omer</p>
+<p class="kd-he om-e" lang="he">הַיּוֹם שְׁלֹשָׁה יָמִים לָעֹמֶר:</p>
+<p class="kd-he om-s" lang="he">הַיּוֹם שְׁלשָׁה יָמִים לָעֹמֶר:</p>
+<p class="kd-he om-a" lang="he">הַיּוֹם שְׁלשָׁה יָמִים בָּעֹמֶר:</p>
+</div>
+<div class="kd-b om-d" id="day-4" data-n="4">
+<p class="kd-who">4º dia do Omer</p>
+<p class="kd-he om-e" lang="he">הַיּוֹם אַרְבָּעָה יָמִים לָעֹמֶר:</p>
+<p class="kd-he om-s" lang="he">הַיּוֹם אַרְבָּעָה יָמִים לָעֹמֶר:</p>
+<p class="kd-he om-a" lang="he">הַיּוֹם אַרְבָּעָה יָמִים בָּעֹמֶר:</p>
+</div>
+<div class="kd-b om-d" id="day-5" data-n="5">
+<p class="kd-who">5º dia do Omer</p>
+<p class="kd-he om-e" lang="he">הַיּוֹם חֲמִשָּׁה יָמִים לָעֹמֶר:</p>
+<p class="kd-he om-s" lang="he">הַיּוֹם חֲמִשָּׁה יָמִים לָעֹמֶר:</p>
+<p class="kd-he om-a" lang="he">הַיּוֹם חֲמִשָּׁה יָמִים בָּעֹמֶר:</p>
+</div>
+<div class="kd-b om-d" id="day-6" data-n="6">
+<p class="kd-who">6º dia do Omer</p>
+<p class="kd-he om-e" lang="he">הַיּוֹם שִׁשָּׁה יָמִים לָעֹמֶר:</p>
+<p class="kd-he om-s" lang="he">הַיּוֹם שִׁשָּׁה יָמִים לָעֹמֶר:</p>
+<p class="kd-he om-a" lang="he">הַיּוֹם שִׁשָּׁה יָמִים בָּעֹמֶר:</p>
+</div>
+<div class="kd-b om-d" id="day-7" data-n="7">
+<p class="kd-who">7º dia do Omer</p>
+<p class="kd-he om-e" lang="he">הַיּוֹם שִׁבְעָה יָמִים לָעֹמֶר, שֶׁהֵם שָׁבוּעַ אֶחָד:</p>
+<p class="kd-he om-s" lang="he">הַיּוֹם שִׁבְעָה יָמִים שֶׁהֵם שָׁבוּעַ אֶחָד לָעֹמֶר:</p>
+<p class="kd-he om-a" lang="he">הַיּוֹם שִׁבְעָה יָמִים שֶׁהֵם שָׁבוּעַ אֶחָד בָּעֹמֶר:</p>
+</div>
+<div class="kd-b om-d" id="day-8" data-n="8">
+<p class="kd-who">8º dia do Omer</p>
+<p class="kd-he om-e" lang="he">הַיּוֹם שְׁמוֹנָה יָמִים לָעֹמֶר, שֶׁהֵם שָׁבוּעַ אֶחָד וְיוֹם אֶחָד:</p>
+<p class="kd-he om-s" lang="he">הַיּוֹם שְׁמוֹנָה יָמִים שֶׁהֵם שָׁבוּעַ אֶחָד וְיוֹם אֶחָד לָעֹמֶר:</p>
+<p class="kd-he om-a" lang="he">הַיּוֹם שְׁמוֹנָה יָמִים שֶׁהֵם שָׁבוּעַ אֶחָד וְיוֹם אֶחָד בָּעֹמֶר:</p>
+</div>
+<div class="kd-b om-d" id="day-9" data-n="9">
+<p class="kd-who">9º dia do Omer</p>
+<p class="kd-he om-e" lang="he">הַיּוֹם תִּשְׁעָה יָמִים לָעֹמֶר, שֶׁהֵם שָׁבוּעַ אֶחָד וּשְׁנֵי יָמִים:</p>
+<p class="kd-he om-s" lang="he">הַיּוֹם תִּשְׁעָה יָמִים שֶׁהֵם שָׁבוּעַ אֶחָד וּשְׁנֵי יָמִים לָעֹמֶר:</p>
+<p class="kd-he om-a" lang="he">הַיּוֹם תִּשְׁעָה יָמִים שֶׁהֵם שָׁבוּעַ אֶחָד וּשְׁנֵי יָמִים בָּעֹמֶר:</p>
+</div>
+<div class="kd-b om-d" id="day-10" data-n="10">
+<p class="kd-who">10º dia do Omer</p>
+<p class="kd-he om-e" lang="he">הַיּוֹם עֲשָׂרָה יָמִים לָעֹמֶר, שֶׁהֵם שָׁבוּעַ אֶחָד וּשְׁלֹשָׁה יָמִים:</p>
+<p class="kd-he om-s" lang="he">הַיּוֹם עֲשָׂרָה יָמִים שֶׁהֵם שָׁבוּעַ אֶחָד וּשְׁלשָׁה יָמִים לָעֹמֶר:</p>
+<p class="kd-he om-a" lang="he">הַיּוֹם עֲשָׂרָה יָמִים שֶׁהֵם שָׁבוּעַ אֶחָד וּשְׁלשָׁה יָמִים בָּעֹמֶר:</p>
+</div>
+<div class="kd-b om-d" id="day-11" data-n="11">
+<p class="kd-who">11º dia do Omer</p>
+<p class="kd-he om-e" lang="he">הַיּוֹם אַחַד עָשָׂר יוֹם לָעֹמֶר, שֶׁהֵם שָׁבוּעַ אֶחָד וְאַרְבָּעָה יָמִים:</p>
+<p class="kd-he om-s" lang="he">הַיּוֹם אַחַד עָשָׂר יוֹם שֶׁהֵם שָׁבוּעַ אֶחָד וְאַרְבָּעָה יָמִים לָעֹמֶר:</p>
+<p class="kd-he om-a" lang="he">הַיּוֹם אַחַד עָשָׂר יוֹם שֶׁהֵם שָׁבוּעַ אֶחָד וְאַרְבָּעָה יָמִים בָּעֹמֶר:</p>
+</div>
+<div class="kd-b om-d" id="day-12" data-n="12">
+<p class="kd-who">12º dia do Omer</p>
+<p class="kd-he om-e" lang="he">הַיּוֹם שְׁנֵים עָשָׂר יוֹם לָעֹמֶר, שֶׁהֵם שָׁבוּעַ אֶחָד וַחֲמִשָּׁה יָמִים:</p>
+<p class="kd-he om-s" lang="he">הַיּוֹם שְׁנֵים עָשָׂר יוֹם שֶׁהֵם שָׁבוּעַ אֶחָד וַחֲמִשָּׁה יָמִים לָעֹמֶר:</p>
+<p class="kd-he om-a" lang="he">הַיּוֹם שְׁנֵים עָשָׂר יוֹם שֶׁהֵם שָׁבוּעַ אֶחָד וַחֲמִשָּׁה יָמִים בָּעֹמֶר:</p>
+</div>
+<div class="kd-b om-d" id="day-13" data-n="13">
+<p class="kd-who">13º dia do Omer</p>
+<p class="kd-he om-e" lang="he">הַיּוֹם שְׁלֹשָׁה עָשָׂר יוֹם לָעֹמֶר, שֶׁהֵם שָׁבוּעַ אֶחָד וְשִׁשָּׁה יָמִים:</p>
+<p class="kd-he om-s" lang="he">הַיּוֹם שְׁלשָׁה עָשָׂר יוֹם שֶׁהֵם שָׁבוּעַ אֶחָד וְשִׁשָּׁה יָמִים לָעֹמֶר:</p>
+<p class="kd-he om-a" lang="he">הַיּוֹם שְׁלשָׁה עָשָׂר יוֹם שֶׁהֵם שָׁבוּעַ אֶחָד וְשִׁשָּׁה יָמִים בָּעֹמֶר:</p>
+</div>
+<div class="kd-b om-d" id="day-14" data-n="14">
+<p class="kd-who">14º dia do Omer</p>
+<p class="kd-he om-e" lang="he">הַיּוֹם אַרְבָּעָה עָשָׂר יוֹם לָעֹמֶר, שֶׁהֵם שְׁנֵי שָׁבוּעוֹת:</p>
+<p class="kd-he om-s" lang="he">הַיּוֹם אַרְבָּעָה עָשָׂר יוֹם שֶׁהֵם שְׁנֵי שָׁבוּעוֹת לָעֹמֶר:</p>
+<p class="kd-he om-a" lang="he">הַיּוֹם אַרְבָּעָה עָשָׂר יוֹם שֶׁהֵם שְׁנֵי שָׁבוּעוֹת בָּעֹמֶר:</p>
+</div>
+<div class="kd-b om-d" id="day-15" data-n="15">
+<p class="kd-who">15º dia do Omer</p>
+<p class="kd-he om-e" lang="he">הַיּוֹם חֲמִשָּׁה עָשָׂר יוֹם לָעֹמֶר, שֶׁהֵם שְׁנֵי שָׁבוּעוֹת ויוֹם אֶחָד:</p>
+<p class="kd-he om-s" lang="he">הַיּוֹם חֲמִשָּׁה עָשָׂר יוֹם שֶׁהֵם שְׁנֵי שָׁבוּעוֹת וְיוֹם אֶחָד לָעֹמֶר:</p>
+<p class="kd-he om-a" lang="he">הַיּוֹם חֲמִשָּׁה עָשָׂר יוֹם שֶׁהֵם שְׁנֵי שָׁבוּעוֹת וְיוֹם אֶחָד בָּעֹמֶר:</p>
+</div>
+<div class="kd-b om-d" id="day-16" data-n="16">
+<p class="kd-who">16º dia do Omer</p>
+<p class="kd-he om-e" lang="he">הַיּוֹם שִׁשָּׁה עָשָׂר יוֹם לָעֹמֶר, שֶׁהֵם שְׁנֵי שָׁבוּעוֹת וּשְׁנֵי יָמִים:</p>
+<p class="kd-he om-s" lang="he">הַיּוֹם שִׁשָּׁה עָשָׂר יוֹם שֶׁהֵם שְׁנֵי שָׁבוּעוֹת וּשְׁנֵי יָמִים לָעֹמֶר:</p>
+<p class="kd-he om-a" lang="he">הַיּוֹם שִׁשָּׁה עָשָׂר יוֹם שֶׁהֵם שְׁנֵי שָׁבוּעוֹת וּשְׁנֵי יָמִים בָּעֹמֶר:</p>
+</div>
+<div class="kd-b om-d" id="day-17" data-n="17">
+<p class="kd-who">17º dia do Omer</p>
+<p class="kd-he om-e" lang="he">הַיּוֹם שִׁבְעָה עָשָׂר יוֹם לָעֹמֶר, שֶׁהֵם שְׁנֵי שָׁבוּעוֹת וּשְׁלֹשָׁה יָמִים:</p>
+<p class="kd-he om-s" lang="he">הַיּוֹם שִׁבְעָה עָשָׂר יוֹם שֶׁהֵם שְׁנֵי שָׁבוּעוֹת וּשְׁלשָׁה יָמִים לָעֹמֶר:</p>
+<p class="kd-he om-a" lang="he">הַיּוֹם שִׁבְעָה עָשָׂר יוֹם שֶׁהֵם שְׁנֵי שָׁבוּעוֹת וּשְׁלשָׁה יָמִים בָּעֹמֶר:</p>
+</div>
+<div class="kd-b om-d" id="day-18" data-n="18">
+<p class="kd-who">18º dia do Omer</p>
+<p class="kd-he om-e" lang="he">הַיּוֹם שְׁמוֹנָה עָשָׂר יוֹם לָעֹמֶר, שֶׁהֵם שְׁנֵי שָׁבוּעוֹת וְאַרְבָּעָה יָמִים:</p>
+<p class="kd-he om-s" lang="he">הַיּוֹם שְׁמוֹנָה עָשָׂר יוֹם שֶׁהֵם שְׁנֵי שָׁבוּעוֹת וְאַרְבָּעָה יָמִים לָעֹמֶר:</p>
+<p class="kd-he om-a" lang="he">הַיּוֹם שְׁמוֹנָה עָשָׂר יוֹם שֶׁהֵם שְׁנֵי שָׁבוּעוֹת וְאַרְבָּעָה יָמִים בָּעֹמֶר:</p>
+</div>
+<div class="kd-b om-d" id="day-19" data-n="19">
+<p class="kd-who">19º dia do Omer</p>
+<p class="kd-he om-e" lang="he">הַיּוֹם תִּשְׁעָה עָשָׂר יוֹם לָעֹמֶר, שֶׁהֵם שְׁנֵי שָׁבוּעוֹת וַחֲמִשָּׁה יָמִים:</p>
+<p class="kd-he om-s" lang="he">הַיּוֹם תִּשְׁעָה עָשָׂר יוֹם שֶׁהֵם שְׁנֵי שָׁבוּעוֹת וַחֲמִשָּׁה יָמִים לָעֹמֶר:</p>
+<p class="kd-he om-a" lang="he">הַיּוֹם תִּשְׁעָה עָשָׂר יוֹם שֶׁהֵם שְׁנֵי שָׁבוּעוֹת וַחֲמִשָּׁה יָמִים בָּעֹמֶר:</p>
+</div>
+<div class="kd-b om-d" id="day-20" data-n="20">
+<p class="kd-who">20º dia do Omer</p>
+<p class="kd-he om-e" lang="he">הַיּוֹם עֶשְׂרִים יוֹם לָעֹמֶר, שֶׁהֵם שְׁנֵי שָׁבוּעוֹת וְשִׁשָּׁה יָמִים:</p>
+<p class="kd-he om-s" lang="he">הַיּוֹם עֶשְׂרִים יוֹם שֶׁהֵם שְׁנֵי שָׁבוּעוֹת וְשִׁשָּׁה יָמִים לָעֹמֶר:</p>
+<p class="kd-he om-a" lang="he">הַיּוֹם עֶשְׂרִים יוֹם שֶׁהֵם שְׁנֵי שָׁבוּעוֹת וְשִׁשָּׁה יָמִים בָּעֹמֶר:</p>
+</div>
+<div class="kd-b om-d" id="day-21" data-n="21">
+<p class="kd-who">21º dia do Omer</p>
+<p class="kd-he om-e" lang="he">הַיּוֹם אֶחָד וְעֶשְׂרִים יוֹם לָעֹמֶר, שֶׁהֵם שְׁלֹשָׁה שָׁבוּעוֹת:</p>
+<p class="kd-he om-s" lang="he">הַיּוֹם אֶחָד וְעֶשְׂרִים יוֹם שֶׁהֵם שְׁלשָׁה שָׁבוּעוֹת לָעֹמֶר:</p>
+<p class="kd-he om-a" lang="he">הַיּוֹם אֶחָד וְעֶשְׂרִים יוֹם שֶׁהֵם שְׁלשָׁה שָׁבוּעוֹת בָּעֹמֶר:</p>
+</div>
+<div class="kd-b om-d" id="day-22" data-n="22">
+<p class="kd-who">22º dia do Omer</p>
+<p class="kd-he om-e" lang="he">הַיּוֹם שְׁנַיִם וְעֶשְׂרִים יוֹם לָעֹמֶר, שֶׁהֵם שְׁלֹשָׁה שָׁבוּעוֹת וְיוֹם אֶחָד:</p>
+<p class="kd-he om-s" lang="he">הַיּוֹם שְׁנַיִם וְעֶשְׂרִים יוֹם שֶׁהֵם שְׁלשָׁה שָׁבוּעוֹת וְיוֹם אֶחָד לָעֹמֶר:</p>
+<p class="kd-he om-a" lang="he">הַיּוֹם שְׁנַיִם וְעֶשְׂרִים יוֹם שֶׁהֵם שְׁלשָׁה שָׁבוּעוֹת וְיוֹם אֶחָד בָּעֹמֶר:</p>
+</div>
+<div class="kd-b om-d" id="day-23" data-n="23">
+<p class="kd-who">23º dia do Omer</p>
+<p class="kd-he om-e" lang="he">הַיּוֹם שְׁלֹשָׁה וְעֶשְׂרִים יוֹם לָעֹמֶר, שֶׁהֵם שְׁלֹשָׁה שָׁבוּעוֹת וּשְׁנֵי יָמִים:</p>
+<p class="kd-he om-s" lang="he">הַיּוֹם שְׁלשָׁה וְעֶשְׂרִים יוֹם שֶׁהֵם שְׁלשָׁה שָׁבוּעוֹת וּשְׁנֵי יָמִים לָעֹמֶר:</p>
+<p class="kd-he om-a" lang="he">הַיּוֹם שְׁלשָׁה וְעֶשְׂרִים יוֹם שֶׁהֵם שְׁלשָׁה שָׁבוּעוֹת וּשְׁנֵי יָמִים בָּעֹמֶר:</p>
+</div>
+<div class="kd-b om-d" id="day-24" data-n="24">
+<p class="kd-who">24º dia do Omer</p>
+<p class="kd-he om-e" lang="he">הַיּוֹם אַרְבָּעָה וְעֶשְׂרִים יוֹם לָעֹמֶר, שֶׁהֵם שְׁלֹשָׁה שָׁבוּעוֹת וּשְׁלֹשָׁה יָמִים:</p>
+<p class="kd-he om-s" lang="he">הַיּוֹם אַרְבָּעָה וְעֶשְׂרִים יוֹם שֶׁהֵם שְׁלשָׁה שָׁבוּעוֹת וּשְׁלשָׁה יָמִים לָעֹמֶר:</p>
+<p class="kd-he om-a" lang="he">הַיּוֹם אַרְבָּעָה וְעֶשְׂרִים יוֹם שֶׁהֵם שְׁלשָׁה שָׁבוּעוֹת וּשְׁלשָׁה יָמִים בָּעֹמֶר:</p>
+</div>
+<div class="kd-b om-d" id="day-25" data-n="25">
+<p class="kd-who">25º dia do Omer</p>
+<p class="kd-he om-e" lang="he">הַיּוֹם חֲמִשָּׁה וְעֶשְׂרִים יוֹם לָעֹמֶר, שֶׁהֵם שְׁלֹשָׁה שָׁבוּעוֹת וְאַרְבָּעָה יָמִים:</p>
+<p class="kd-he om-s" lang="he">הַיּוֹם חֲמִשָׁה וְעֶשְׂרִים יוֹם שֶׁהֵם שְׁלשָׁה שָׁבוּעוֹת וְאַרְבָּעָה יָמִים לָעֹמֶר:</p>
+<p class="kd-he om-a" lang="he">הַיּוֹם חֲמִשָׁה וְעֶשְׂרִים יוֹם שֶׁהֵם שְׁלשָׁה שָׁבוּעוֹת וְאַרְבָּעָה יָמִים בָּעֹמֶר:</p>
+</div>
+<div class="kd-b om-d" id="day-26" data-n="26">
+<p class="kd-who">26º dia do Omer</p>
+<p class="kd-he om-e" lang="he">הַיּוֹם שִׁשָּׁה וְעֶשְׂרִים יוֹם לָעֹמֶר, שֶׁהֵם שְׁלֹשָׁה שָׁבוּעוֹת וַחֲמִשָּׁה יָמִים:</p>
+<p class="kd-he om-s" lang="he">הַיּוֹם שִׁשָּׁה וְעֶשְׂרִים יוֹם שֶׁהֵם שְׁלשָׁה שָׁבוּעוֹת וַחֲמִשָּׁה יָמִים לָעֹמֶר:</p>
+<p class="kd-he om-a" lang="he">הַיּוֹם שִׁשָּׁה וְעֶשְׂרִים יוֹם שֶׁהֵם שְׁלשָׁה שָׁבוּעוֹת וַחֲמִשָּׁה יָמִים בָּעֹמֶר:</p>
+</div>
+<div class="kd-b om-d" id="day-27" data-n="27">
+<p class="kd-who">27º dia do Omer</p>
+<p class="kd-he om-e" lang="he">הַיּוֹם שִׁבְעָה וְעֶשְׂרִים יוֹם לָעֹמֶר, שֶׁהֵם שְׁלֹשָׁה שָׁבוּעוֹת וְשִׁשָּׁה יָמִים:</p>
+<p class="kd-he om-s" lang="he">הַיּוֹם שִׁבְעָה וְעֶשְׂרִים יוֹם שֶׁהֵם שְׁלשָׁה שָׁבוּעוֹת וְשִׁשָּׁה יָמִים לָעֹמֶר:</p>
+<p class="kd-he om-a" lang="he">הַיּוֹם שִׁבְעָה וְעֶשְׂרִים יוֹם שֶׁהֵם שְׁלשָׁה שָׁבוּעוֹת וְשִׁשָּׁה יָמִים בָּעֹמֶר:</p>
+</div>
+<div class="kd-b om-d" id="day-28" data-n="28">
+<p class="kd-who">28º dia do Omer</p>
+<p class="kd-he om-e" lang="he">הַיּוֹם שְׁמוֹנָה וְעֶשְׂרִים יוֹם לָעֹמֶר, שֶׁהֵם אַרְבָּעָה שָׁבוּעוֹת:</p>
+<p class="kd-he om-s" lang="he">הַיּוֹם שְׁמוֹנָה וְעֶשְׂרִים יוֹם שֶׁהֵם אַרְבָּעָה שָׁבוּעוֹת לָעֹמֶר:</p>
+<p class="kd-he om-a" lang="he">הַיּוֹם שְׁמוֹנָה וְעֶשְׂרִים יוֹם שֶׁהֵם אַרְבָּעָה שָׁבוּעוֹת בָּעֹמֶר:</p>
+</div>
+<div class="kd-b om-d" id="day-29" data-n="29">
+<p class="kd-who">29º dia do Omer</p>
+<p class="kd-he om-e" lang="he">הַיּוֹם תִּשְׁעָה וְעֶשְׂרִים יוֹם לָעֹמֶר, שֶׁהֵם אַרְבָּעָה שָׁבוּעוֹת וְיוֹם אֶחָד:</p>
+<p class="kd-he om-s" lang="he">הַיּוֹם תִּשְׁעָה וְעֶשְׂרִים יוֹם שֶׁהֵם אַרְבָּעָה שָׁבוּעוֹת וְיוֹם אֶחָד לָעֹמֶר:</p>
+<p class="kd-he om-a" lang="he">הַיּוֹם תִּשְׁעָה וְעֶשְׂרִים יוֹם שֶׁהֵם אַרְבָּעָה שָׁבוּעוֹת וְיוֹם אֶחָד בָּעֹמֶר:</p>
+</div>
+<div class="kd-b om-d" id="day-30" data-n="30">
+<p class="kd-who">30º dia do Omer</p>
+<p class="kd-he om-e" lang="he">הַיּוֹם שְׁלֹשִׁים יוֹם לָעֹמֶר, שֶׁהֵם אַרְבָּעָה שָׁבוּעוֹת וּשְׁנֵי יָמִים:</p>
+<p class="kd-he om-s" lang="he">הַיּוֹם שְׁלשִׁים יוֹם שֶׁהֵם אַרְבָּעָה שָׁבוּעוֹת וּשְׁנֵי יָמִים לָעֹמֶר:</p>
+<p class="kd-he om-a" lang="he">הַיּוֹם שְׁלשִׁים יוֹם שֶׁהֵם אַרְבָּעָה שָׁבוּעוֹת וּשְׁנֵי יָמִים בָּעֹמֶר:</p>
+</div>
+<div class="kd-b om-d" id="day-31" data-n="31">
+<p class="kd-who">31º dia do Omer</p>
+<p class="kd-he om-e" lang="he">הַיּוֹם אֶחָד וּשְׁלֹשִׁים יוֹם לָעֹמֶר, שֶׁהֵם אַרְבָּעָה שָׁבוּעוֹת וּשְׁלֹשָׁה יָמִים:</p>
+<p class="kd-he om-s" lang="he">הַיּוֹם אֶחָד וּשְׁלשִׁים יוֹם שֶׁהֵם אַרְבָּעָה שָׁבוּעוֹת וּשְׁלשָׁה יָמִים לָעֹמֶר:</p>
+<p class="kd-he om-a" lang="he">הַיּוֹם אֶחָד וּשְׁלשִׁים יוֹם שֶׁהֵם אַרְבָּעָה שָׁבוּעוֹת וּשְׁלשָׁה יָמִים בָּעֹמֶר:</p>
+</div>
+<div class="kd-b om-d" id="day-32" data-n="32">
+<p class="kd-who">32º dia do Omer</p>
+<p class="kd-he om-e" lang="he">הַיּוֹם שְׁנַיִם וּשְׁלֹשִׁים יוֹם לָעֹמֶר, שֶׁהֵם אַרְבָּעָה שָׁבוּעוֹת וְאַרְבָּעָה יָמִים:</p>
+<p class="kd-he om-s" lang="he">הַיּוֹם שְׁנַיִם וּשְׁלשִׁים יוֹם שֶׁהֵם אַרְבָּעָה שָׁבוּעוֹת וְאַרְבָּעָה יָמִים לָעֹמֶר:</p>
+<p class="kd-he om-a" lang="he">הַיּוֹם שְׁנַיִם וּשְׁלשִׁים יוֹם שֶׁהֵם אַרְבָּעָה שָׁבוּעוֹת וְאַרְבָּעָה יָמִים בָּעֹמֶר:</p>
+</div>
+<div class="kd-b om-d" id="day-33" data-n="33">
+<p class="kd-who">33º dia do Omer</p>
+<p class="kd-he om-e" lang="he">הַיּוֹם שְׁלֹשָׁה וּשְׁלֹשִׁים יוֹם לָעֹמֶר, שֶׁהֵם אַרְבָּעָה שָׁבוּעוֹת וַחֲמִשָּׁה יָמִים:</p>
+<p class="kd-he om-s" lang="he">הַיּוֹם שְׁלשָׁה וּשְׁלשִׁים יוֹם שֶׁהֵם אַרְבָּעָה שָׁבוּעוֹת וַחֲמִשָּׁה יָמִים לָעֹמֶר:</p>
+<p class="kd-he om-a" lang="he">הַיּוֹם שְׁלשָׁה וּשְׁלשִׁים יוֹם שֶׁהֵם אַרְבָּעָה שָׁבוּעוֹת וַחֲמִשָּׁה יָמִים בָּעֹמֶר:</p>
+</div>
+<div class="kd-b om-d" id="day-34" data-n="34">
+<p class="kd-who">34º dia do Omer</p>
+<p class="kd-he om-e" lang="he">הַיּוֹם אַרְבָּעָה וּשְׁלֹשִׁים יוֹם לָעֹמֶר, שֶׁהֵם אַרְבָּעָה שָׁבוּעוֹת וְשִׁשָּׁה יָמִים:</p>
+<p class="kd-he om-s" lang="he">הַיּוֹם אַרְבָּעָה וּשְׁלשִׁים יוֹם שֶׁהֵם אַרְבָּעָה שָׁבוּעוֹת וְשִׁשָּׁה יָמִים לָעֹמֶר:</p>
+<p class="kd-he om-a" lang="he">הַיּוֹם אַרְבָּעָה וּשְׁלשִׁים יוֹם שֶׁהֵם אַרְבָּעָה שָׁבוּעוֹת וְשִׁשָּׁה יָמִים בָּעֹמֶר:</p>
+</div>
+<div class="kd-b om-d" id="day-35" data-n="35">
+<p class="kd-who">35º dia do Omer</p>
+<p class="kd-he om-e" lang="he">הַיּוֹם חֲמִשָּׁה וּשְׁלֹשִׁים יוֹם לָעֹמֶר, שֶׁהֵם חֲמִשָּׁה שָׁבוּעוֹת:</p>
+<p class="kd-he om-s" lang="he">הַיּוֹם חֲמִשָּׁה וּשְׁלשִׁים יוֹם שֶׁהֵם חֲמִשָּׁה שָׁבוּעוֹת לָעֹמֶר:</p>
+<p class="kd-he om-a" lang="he">הַיּוֹם חֲמִשָּׁה וּשְׁלשִׁים יוֹם שֶׁהֵם חֲמִשָּׁה שָׁבוּעוֹת בָּעֹמֶר:</p>
+</div>
+<div class="kd-b om-d" id="day-36" data-n="36">
+<p class="kd-who">36º dia do Omer</p>
+<p class="kd-he om-e" lang="he">הַיּוֹם שִׁשָּׁה וּשְׁלֹשִׁים יוֹם לָעֹמֶר, שֶׁהֵם חֲמִשָּׁה שָׁבוּעוֹת וְיוֹם אֶחָד:</p>
+<p class="kd-he om-s" lang="he">הַיּוֹם שִׁשָּׁה וּשְׁלשִׁים יוֹם שֶׁהֵם חֲמִשָּׁה שָׁבוּעוֹת וְיוֹם אֶחָד לָעֹמֶר:</p>
+<p class="kd-he om-a" lang="he">הַיּוֹם שִׁשָּׁה וּשְׁלשִׁים יוֹם שֶׁהֵם חֲמִשָּׁה שָׁבוּעוֹת וְיוֹם אֶחָד בָּעֹמֶר:</p>
+</div>
+<div class="kd-b om-d" id="day-37" data-n="37">
+<p class="kd-who">37º dia do Omer</p>
+<p class="kd-he om-e" lang="he">הַיּוֹם שִׁבְעָה וּשְׁלֹשִׁים יוֹם לָעֹמֶר, שֶׁהֵם חֲמִשָּׁה שָׁבוּעוֹת וּשְׁנֵי יָמִים:</p>
+<p class="kd-he om-s" lang="he">הַיּוֹם שִׁבְעָה וּשְׁלשִׁים יוֹם שֶׁהֵם חֲמִשָּׁה שָׁבוּעוֹת וּשְׁנֵי יָמִים לָעֹמֶר:</p>
+<p class="kd-he om-a" lang="he">הַיּוֹם שִׁבְעָה וּשְׁלשִׁים יוֹם שֶׁהֵם חֲמִשָּׁה שָׁבוּעוֹת וּשְׁנֵי יָמִים בָּעֹמֶר:</p>
+</div>
+<div class="kd-b om-d" id="day-38" data-n="38">
+<p class="kd-who">38º dia do Omer</p>
+<p class="kd-he om-e" lang="he">הַיּוֹם שְׁמוֹנָה וּשְׁלֹשִׁים יוֹם לָעֹמֶר, שֶׁהֵם חֲמִשָּׁה שָׁבוּעוֹת וּשְׁלֹשָׁה יָמִים:</p>
+<p class="kd-he om-s" lang="he">הַיּוֹם שְׁמוֹנָה וּשְׁלשִׁים יוֹם שֶׁהֵם חֲמִשָּׁה שָׁבוּעוֹת וּשְׁלשָׁה יָמִים לָעֹמֶר:</p>
+<p class="kd-he om-a" lang="he">הַיּוֹם שְׁמוֹנָה וּשְׁלשִׁים יוֹם שֶׁהֵם חֲמִשָּׁה שָׁבוּעוֹת וּשְׁלשָׁה יָמִים בָּעֹמֶר:</p>
+</div>
+<div class="kd-b om-d" id="day-39" data-n="39">
+<p class="kd-who">39º dia do Omer</p>
+<p class="kd-he om-e" lang="he">הַיּוֹם תִּשְׁעָה וּשְׁלֹשִׁים יוֹם לָעֹמֶר, שֶׁהֵם חֲמִשָּׁה שָׁבוּעוֹת וְאַרְבָּעָה יָמִים:</p>
+<p class="kd-he om-s" lang="he">הַיּוֹם תִּשְׁעָה וּשְׁלשִׁים יוֹם שֶׁהֵם חֲמִשָּׁה שָׁבוּעוֹת וְאַרְבָּעָה יָמִים לָעֹמֶר:</p>
+<p class="kd-he om-a" lang="he">הַיּוֹם תִּשְׁעָה וּשְׁלשִׁים יוֹם שֶׁהֵם חֲמִשָּׁה שָׁבוּעוֹת וְאַרְבָּעָה יָמִים בָּעֹמֶר:</p>
+</div>
+<div class="kd-b om-d" id="day-40" data-n="40">
+<p class="kd-who">40º dia do Omer</p>
+<p class="kd-he om-e" lang="he">הַיּוֹם אַרְבָּעִים יוֹם לָעֹמֶר, שֶׁהֵם חֲמִשָּׁה שָׁבוּעוֹת וַחֲמִשָּׁה יָמִים:</p>
+<p class="kd-he om-s" lang="he">הַיּוֹם אַרְבָּעִים יוֹם שֶׁהֵם חֲמִשָּׁה שָׁבוּעוֹת וַחֲמִשָּׁה יָמִים לָעֹמֶר:</p>
+<p class="kd-he om-a" lang="he">הַיּוֹם אַרְבָּעִים יוֹם שֶׁהֵם חֲמִשָּׁה שָׁבוּעוֹת וַחֲמִשָּׁה יָמִים בָּעֹמֶר:</p>
+</div>
+<div class="kd-b om-d" id="day-41" data-n="41">
+<p class="kd-who">41º dia do Omer</p>
+<p class="kd-he om-e" lang="he">הַיּוֹם אֶחָד וְאַרְבָּעִים יוֹם לָעֹמֶר, שֶׁהֵם חֲמִשָּׁה שָׁבוּעוֹת וְשִׁשָּׁה יָמִים:</p>
+<p class="kd-he om-s" lang="he">הַיּוֹם אֶחָד וְאַרְבָּעִים יוֹם שֶׁהֵם חֲמִשָּׁה שָׁבוּעוֹת וְשִׁשָּׁה יָמִים לָעֹמֶר:</p>
+<p class="kd-he om-a" lang="he">הַיּוֹם אֶחָד וְאַרְבָּעִים יוֹם שֶׁהֵם חֲמִשָּׁה שָׁבוּעוֹת וְשִׁשָּׁה יָמִים בָּעֹמֶר:</p>
+</div>
+<div class="kd-b om-d" id="day-42" data-n="42">
+<p class="kd-who">42º dia do Omer</p>
+<p class="kd-he om-e" lang="he">הַיּוֹם שְׁנַיִם וְאַרְבָּעִים יוֹם לָעֹמֶר, שֶׁהֵם שִׁשָּׁה שָׁבוּעוֹת:</p>
+<p class="kd-he om-s" lang="he">הַיּוֹם שְׁנַיִם וְאַרְבָּעִים יוֹם שֶׁהֵם שִׁשָּׁה שָׁבוּעוֹת לָעֹמֶר:</p>
+<p class="kd-he om-a" lang="he">הַיּוֹם שְׁנַיִם וְאַרְבָּעִים יוֹם שֶׁהֵם שִׁשָּׁה שָׁבוּעוֹת בָּעֹמֶר:</p>
+</div>
+<div class="kd-b om-d" id="day-43" data-n="43">
+<p class="kd-who">43º dia do Omer</p>
+<p class="kd-he om-e" lang="he">הַיּוֹם שְׁלֹשָׁה וְאַרְבָּעִים יוֹם לָעֹמֶר, שֶׁהֵם שִׁשָּׁה שָׁבוּעוֹת וְיוֹם אֶחָד:</p>
+<p class="kd-he om-s" lang="he">הַיּוֹם שְׁלשָׁה וְאַרְבָּעִים יוֹם שֶׁהֵם שִׁשָּׁה שָׁבוּעוֹת וְיוֹם אֶחָד לָעֹמֶר:</p>
+<p class="kd-he om-a" lang="he">הַיּוֹם שְׁלשָׁה וְאַרְבָּעִים יוֹם שֶׁהֵם שִׁשָּׁה שָׁבוּעוֹת וְיוֹם אֶחָד בָּעֹמֶר:</p>
+</div>
+<div class="kd-b om-d" id="day-44" data-n="44">
+<p class="kd-who">44º dia do Omer</p>
+<p class="kd-he om-e" lang="he">הַיּוֹם אַרְבָּעָה וְאַרְבָּעִים יוֹם לָעֹמֶר, שֶׁהֵם שִׁשָּׁה שָׁבוּעוֹת וּשְׁנֵי יָמִים:</p>
+<p class="kd-he om-s" lang="he">הַיּוֹם אַרְבָּעָה וְאַרְבָּעִים יוֹם שֶׁהֵם שִׁשָּׁה שָׁבוּעוֹת וּשְׁנֵי יָמִים לָעֹמֶר:</p>
+<p class="kd-he om-a" lang="he">הַיּוֹם אַרְבָּעָה וְאַרְבָּעִים יוֹם שֶׁהֵם שִׁשָּׁה שָׁבוּעוֹת וּשְׁנֵי יָמִים בָּעֹמֶר:</p>
+</div>
+<div class="kd-b om-d" id="day-45" data-n="45">
+<p class="kd-who">45º dia do Omer</p>
+<p class="kd-he om-e" lang="he">הַיּוֹם חֲמִשָּׁה וְאַרְבָּעִים יוֹם לָעֹמֶר, שֶׁהֵם שִׁשָּׁה שָׁבוּעוֹת וּשְׁלֹשָׁה יָמִים:</p>
+<p class="kd-he om-s" lang="he">הַיּוֹם חֲמִשָּׁה וְאַרְבָּעִים יוֹם שֶׁהֵם שִׁשָּׁה שָׁבוּעוֹת וּשְׁלשָׁה יָמִים לָעֹמֶר:</p>
+<p class="kd-he om-a" lang="he">הַיּוֹם חֲמִשָּׁה וְאַרְבָּעִים יוֹם שֶׁהֵם שִׁשָּׁה שָׁבוּעוֹת וּשְׁלשָׁה יָמִים בָּעֹמֶר:</p>
+</div>
+<div class="kd-b om-d" id="day-46" data-n="46">
+<p class="kd-who">46º dia do Omer</p>
+<p class="kd-he om-e" lang="he">הַיּוֹם שִׁשָּׁה וְאַרְבָּעִים יוֹם לָעֹמֶר, שֶׁהֵם שִׁשָּׁה שָׁבוּעוֹת וְאַרְבָּעָה יָמִים:</p>
+<p class="kd-he om-s" lang="he">הַיּוֹם שִׁשָּׁה וְאַרְבָּעִים יוֹם שֶׁהֵם שִׁשָּׁה שָׁבוּעוֹת וְאַרְבָּעָה יָמִים לָעֹמֶר:</p>
+<p class="kd-he om-a" lang="he">הַיּוֹם שִׁשָּׁה וְאַרְבָּעִים יוֹם שֶׁהֵם שִׁשָּׁה שָׁבוּעוֹת וְאַרְבָּעָה יָמִים בָּעֹמֶר:</p>
+</div>
+<div class="kd-b om-d" id="day-47" data-n="47">
+<p class="kd-who">47º dia do Omer</p>
+<p class="kd-he om-e" lang="he">הַיּוֹם שִׁבְעָה וְאַרְבָּעִים יוֹם לָעֹמֶר, שֶׁהֵם שִׁשָּׁה שָׁבוּעוֹת וַחֲמִשָּׁה יָמִים:</p>
+<p class="kd-he om-s" lang="he">הַיּוֹם שִׁבְעָה וְאַרְבָּעִים יוֹם שֶׁהֵם שִׁשָּׁה שָׁבוּעוֹת וַחֲמִשָּׁה יָמִים לָעֹמֶר:</p>
+<p class="kd-he om-a" lang="he">הַיּוֹם שִׁבְעָה וְאַרְבָּעִים יוֹם שֶׁהֵם שִׁשָּׁה שָׁבוּעוֹת וַחֲמִשָּׁה יָמִים בָּעֹמֶר:</p>
+</div>
+<div class="kd-b om-d" id="day-48" data-n="48">
+<p class="kd-who">48º dia do Omer</p>
+<p class="kd-he om-e" lang="he">הַיּוֹם שְׁמוֹנָה וְאַרְבָּעִים יוֹם לָעֹמֶר, שֶׁהֵם שִׁשָּׁה שָׁבוּעוֹת וְשִׁשָּׁה יָמִים:</p>
+<p class="kd-he om-s" lang="he">הַיּוֹם שְׁמוֹנָה וְאַרְבָּעִים יוֹם שֶׁהֵם שִׁשָּׁה שָׁבוּעוֹת וְשִׁשָּׁה יָמִים לָעֹמֶר:</p>
+<p class="kd-he om-a" lang="he">הַיּוֹם שְׁמוֹנָה וְאַרְבָּעִים יוֹם שֶׁהֵם שִׁשָּׁה שָׁבוּעוֹת וְשִׁשָּׁה יָמִים בָּעֹמֶר:</p>
+</div>
+<div class="kd-b om-d" id="day-49" data-n="49">
+<p class="kd-who">49º dia do Omer</p>
+<p class="kd-he om-e" lang="he">הַיּוֹם תִּשְׁעָה וְאַרְבָּעִים יוֹם לָעֹמֶר, שֶׁהֵם שִׁבְעָה שָׁבוּעוֹת:</p>
+<p class="kd-he om-s" lang="he">הַיּוֹם תִּשְׁעָה וְאַרְבָּעִים יוֹם שֶׁהֵם שִׁבְעָה שָׁבוּעוֹת לָעֹמֶר:</p>
+<p class="kd-he om-a" lang="he">הַיּוֹם תִּשְׁעָה וְאַרְבָּעִים יוֹם שֶׁהֵם שִׁבְעָה שָׁבוּעוֹת בָּעֹמֶר:</p>
+</div>
+</details>
+</section>
+
+<!--psak-->
+<section class="k-sec g49" data-psak>
+<div class="g49-card"><div class="g49-fields"><label class="g49-f">O que aconteceu? Escreva em poucas palavras<input class="g49-in tv-q-in" type="search" list="pk-list" autocomplete="off" placeholder="Por exemplo: esqueci de contar à noite" data-pk="q"></label></div><datalist id="pk-list"><option value="Esqueci de contar à noite"><option value="Passaram uma noite e um dia e não contei"><option value="Esqueci de contar na primeira noite e lembrei de dia"><option value="Não lembro se contei"><option value="Dúvida se eu disse o número certo"><option value="Contei um número errado (percebi na mesma noite)"><option value="Há alguns dias contei duas vezes o mesmo dia"><option value="Esqueci à noite e de manhã só ouvi o chazan"><option value="Não fiz a berachá por dois dias, mas contei de dia sem berachá"><option value="Contei de dia sem berachá - devo fazer a berachá à noite?"><option value="Fazer a berachá a partir do pôr do sol, antes da saída das estrelas"><option value="Contar antes de Arvit (cheguei atrasado e a congregação está contando)"><option value="Comer antes da contagem do Ômer (refeição fixa, seudat keva)"><option value="Lembrei depois da netilat yadayim"><option value="Cumprir a obrigação com a berachá do shliach tzibur"><option value="Responder Baruch Hu uvaruch Shemô na berachá"><option value="Mulheres na contagem do Ômer (berachá)"><option value="Menor que atingiu a maioridade durante os dias da contagem (bar mitzvah)"><option value="Menor que esqueceu de contar"><option value="Em que momento de Arvit se conta"><option value="Kadish depois de Alênu nos dias do Ômer (Meio Kadish ou Yehê Shelamá)"><option value="LeShem Yichud antes da contagem"><option value="Birshut morai verabotai"><option value="Harachaman Hu yachazir / yivnê"><option value="Saquinho de sal"><option value="Ouvir música e canções"><option value="Tocar instrumentos musicais (violão, piano)"><option value="Danças"><option value="Casamento nos dias da sefirá (casar-se)"><option value="Casamento adiado por causa da guerra"><option value="Ir ao casamento de outras pessoas"><option value="Cortar o cabelo (corte de cabelo)"><option value="Fazer a barba"><option value="Fazer a barba na sexta-feira em honra do Shabat"><option value="Corte de cabelo para mulheres"><option value="Chalaká para menino de 3 anos"><option value="Aparar o bigode (no que atrapalha comer)"><option value="Pelos no nariz e nas orelhas"><option value="Remover pelos do corpo"><option value="Corte de cabelo para o sandak no dia do brit milá"><option value="Corte de cabelo para o menino do bar mitzvah"><option value="Corte de cabelo para o enlutado depois dos shloshim"><option value="Fazer a barba para uma reunião / para o trabalho"><option value="Barbeiro (trabalha num salão)"><option value="Comprar roupas novas"><option value="Dizer a berachá Shehecheyanu"><option value="Comprar um carro"><option value="Comprar um imóvel ou mudar de casa"><option value="Comprar móveis"><option value="Reforma e pintura"><option value="Chanukat habait (inauguração da casa)"><option value="Mar e piscina"><option value="Férias e hotel"><option value="Viajar de avião para o exterior"><option value="Bar mitzvah (festa) nos dias da sefirá"><option value="Bat mitzvah"><option value="Hachnassat sefer Torá (entrada de um rolo da Torá)"><option value="Quando se corta o cabelo: Lag BaÔmer ou 34 do Omer"><option value="Melachá para mulheres depois do pôr do sol"><option value="Lag BaÔmer no domingo – faz-se a barba na sexta-feira?"></datalist><div class="g49-btns"><button type="button" class="g49-b" data-pk-pick="Esqueci de contar à noite">Esqueci de contar à noite</button><button type="button" class="g49-b" data-pk-pick="Não lembro se contei">Não lembro se contei</button><button type="button" class="g49-b" data-pk-pick="Barbear">Barbear</button><button type="button" class="g49-b" data-pk-pick="Música">Música</button><button type="button" class="g49-b" data-pk-pick="Casamento">Casamento</button></div><div data-pk="res" role="status"></div><div class="g49-btns" data-pk="btns" hidden><button type="button" class="g49-b g49-main" data-pk="copy">Copiar</button><button type="button" class="g49-b" data-pk="share">Compartilhar</button></div><p class="g49-note" data-pk="msg" role="status"></p><p class="g49-note">Segundo as respostas haláchicas do Rabino Shaul Azriel a quem lhe perguntou e, ao lado, um resumo de Peninei Halachá com nossas palavras. Na prática: conforme o costume de vocês.</p></div>
+</section>
+<!--/psak-->
+
+<div id="om-q"></div>
+
+<!--psak-t-->
+<h2>Decisões haláchicas para os dias da contagem do Omer</h2>
+<p><button type="button" class="btn btn-line" data-pk-only aria-pressed="false">Onde os poskim divergem (5 de 60)</button></p>
+<div class="pk-group"><h3><a class="gold" href="https://ph.yhb.org.il/05-02-01/" target="_blank" rel="noopener">Peninei Halachá: Halachá 1 - A mitzvá da contagem e seu significado</a></h3><ul class="pk-list"><li data-rel="same"><p><b><a class="gold" href="https://ravazriel.co.il/t-05.10.01.03.html#q5623" target="_blank" rel="noopener">Cumprir a obrigação com a berachá do shliach tzibur</a></b> <span class="pk-st pk-st-same">= Concorda</span></p><p>Rabino Azriel: assim se faz. Quanto à berachá, é possível cumprir a obrigação com a berachá dele; quanto à contagem dos dias, há discussão, e lechatchilá cada um conta por si.</p></li></ul></div><div class="pk-group"><h3><a class="gold" href="https://ph.yhb.org.il/05-02-03/" target="_blank" rel="noopener">Peninei Halachá: Halachá 3 - O texto da contagem</a></h3><ul class="pk-list"><li data-rel="same"><p><b><a class="gold" href="https://ravazriel.co.il/shela-27851.html" target="_blank" rel="noopener">LeShem Yichud antes da contagem</a></b> <span class="pk-st pk-st-same">= Concorda</span></p><p>Rabino Azriel: assim se faz. Este é um dos poucos lugares em que se consagrou o costume de dizê-lo.</p></li></ul></div><div class="pk-group"><h3><a class="gold" href="https://ph.yhb.org.il/05-02-04/" target="_blank" rel="noopener">Peninei Halachá: Halachá 4 - O status da mitzvá após a destruição do Templo</a></h3><ul class="pk-list"><li data-rel="differ"><p><b><a class="gold" href="https://ravazriel.co.il/t-02.07.05.html#q44035" target="_blank" rel="noopener">Fazer a berachá a partir do pôr do sol, antes do surgimento das estrelas</a></b> <span class="pk-st pk-st-differ">⇄ Divergem</span></p><p>Rabino Azriel: permitido. Pode-se lechatchilá contar a partir do pôr do sol, e não é preciso esperar o surgimento das estrelas.</p><p>Peninei Halachá: quem contou entre o pôr do sol e o surgimento das estrelas cumpriu a obrigação segundo a maioria dos poskim, pois na dúvida sobre uma lei rabínica se é leniente. Mas, segundo muitos Acharonim, é correto contar novamente após o surgimento das estrelas, sem berachá.</p></li></ul></div><div class="pk-group"><h3><a class="gold" href="https://ph.yhb.org.il/05-02-05/" target="_blank" rel="noopener">Peninei Halachá: Halachá 5 - O horário da contagem à noite</a></h3><ul class="pk-list"><li data-rel="same"><p><b><a class="gold" href="https://ravazriel.co.il/t-02.03.11.html#q40423" target="_blank" rel="noopener">Em que momento de Arvit se conta</a></b> <span class="pk-st pk-st-same">= Concorda</span></p><p>Rabino Azriel: assim se faz. Na maioria das comunidades, depois de Barechu e antes de Alênu Leshabêach, e em algumas comunidades, logo depois do Kadish Titkabal e antes de Shir LaMaalot.</p></li></ul></div><div class="pk-group"><h3><a class="gold" href="https://ph.yhb.org.il/05-02-06/" target="_blank" rel="noopener">Peninei Halachá: Halachá 6 - Quem esquece de contar à noite e quem esquece de contar</a></h3><ul class="pk-list"><li data-rel="same"><p><b><a class="gold" href="https://ravazriel.co.il/shela-44121.html" target="_blank" rel="noopener">Esqueci de contar à noite</a></b> <span class="pk-st pk-st-same">= Concorda</span></p><p>Rabino Azriel: conta-se sem berachá. Diz-se agora o dia correto sem berachá, e à noite continua-se contando com berachá.</p></li><li data-rel="same"><p><b><a class="gold" href="https://ravazriel.co.il/shela-40446.html" target="_blank" rel="noopener">Passaram-se uma noite e um dia e não contei</a></b> <span class="pk-st pk-st-same">= Concorda</span></p><p>Rabino Azriel: conta-se sem berachá. Segundo o nosso costume, não se conta mais com berachá.</p></li><li data-rel="same"><p><b><a class="gold" href="https://ravazriel.co.il/t-05.10.01.05.html#q32745" target="_blank" rel="noopener">Esqueci de contar na primeira noite e lembrei de dia</a></b> <span class="pk-st pk-st-same">= Concorda</span></p><p>Rabino Azriel: conta-se sem berachá. Conta-se agora, até o anoitecer, sem berachá, e à noite com berachá.</p></li></ul></div><div class="pk-group"><h3><a class="gold" href="https://ph.yhb.org.il/05-02-07/" target="_blank" rel="noopener">Peninei Halachá: Halachá 7 - Em todos os casos de dúvida, deve-se continuar contando com berachá</a></h3><ul class="pk-list"><li data-rel="same"><p><b><a class="gold" href="https://ravazriel.co.il/t-05.10.01.07.html#q33169" target="_blank" rel="noopener">Não lembro se contei</a></b> <span class="pk-st pk-st-same">= Concorda</span></p><p>Rabino Azriel: continua-se contando com berachá. É possível continuar contando com berachá.</p></li><li data-rel="same"><p><b><a class="gold" href="https://ravazriel.co.il/shela-40477.html" target="_blank" rel="noopener">Dúvida se eu disse o número certo</a></b> <span class="pk-st pk-st-same">= Concorda</span></p><p>Rabino Azriel: continua-se contando com berachá. Quem tem dúvida se contou como se deve, ou se confundiu, pode continuar nos demais dias com berachá.</p></li><li data-rel="same"><p><b><a class="gold" href="https://ravazriel.co.il/t-05.10.01.05.html#q33270" target="_blank" rel="noopener">Fiquei dois dias sem fazer a berachá, mas contei de dia sem berachá</a></b> <span class="pk-st pk-st-same">= Concorda</span></p><p>Rabino Azriel: continua-se contando com berachá. Quem foi impedido por força maior e não fez a berachá por dois dias seguidos, mas contou de dia sem berachá, pode continuar contando com berachá.</p></li><li data-rel="same"><p><b><a class="gold" href="https://ravazriel.co.il/t-05.10.01.05.html#q13697" target="_blank" rel="noopener">Contei de dia sem berachá - devo fazer a berachá à noite?</a></b> <span class="pk-st pk-st-same">= Concorda</span></p><p>Rabino Azriel: continua-se contando com berachá. Quem esqueceu à noite e contou no dia seguinte sem berachá faz a berachá à noite normalmente.</p></li><li data-rel="same"><p><b><a class="gold" href="https://ravazriel.co.il/shela-36801.html" target="_blank" rel="noopener">Menino que se tornou adulto durante os dias da contagem (bar mitzvah)</a></b> <span class="pk-st pk-st-same">= Concorda</span></p><p>Rabino Azriel: continua-se contando com berachá. Se contou todos os dias até agora, pode contar e fazer a berachá.</p></li></ul></div><div class="pk-group"><h3><a class="gold" href="https://ph.yhb.org.il/05-02-08/" target="_blank" rel="noopener">Peninei Halachá: Halachá 8 - Detalhes das leis</a></h3><ul class="pk-list"><li data-rel="same"><p><b><a class="gold" href="https://ravazriel.co.il/shela-44057.html" target="_blank" rel="noopener">Mulheres na contagem do Omer (berachá)</a></b> <span class="pk-st pk-st-same">= Concorda</span></p><p>Rabino Azriel: depende do costume. É uma mitzvá que depende do tempo, e elas não podem fazer a berachá, a não ser que tenham um costume de família de que as mulheres fazem a berachá em mitzvot desse tipo.</p></li></ul></div><div class="pk-group"><h3><a class="gold" href="https://ph.yhb.org.il/05-03-04/" target="_blank" rel="noopener">Peninei Halachá: Halachá 4 - Casamento e noivado nos dias da contagem do Omer</a></h3><ul class="pk-list"><li data-rel="same"><p><b><a class="gold" href="https://ravazriel.co.il/t-05.11.02.06.html#q40529" target="_blank" rel="noopener">Casamento nos dias da contagem (casar-se)</a></b> <span class="pk-st pk-st-same">= Concorda</span></p><p>Rabino Azriel: proibido. Nos dias da contagem do Omer é proibido casar-se.</p></li><li data-rel="same"><p><b><a class="gold" href="https://ravazriel.co.il/shela-44350.html" target="_blank" rel="noopener">Ir ao casamento de outras pessoas</a></b> <span class="pk-st pk-st-same">= Concorda</span></p><p>Rabino Azriel: permitido. Pode-se ir ao casamento e também participar das danças.</p></li></ul></div><div class="pk-group"><h3><a class="gold" href="https://ph.yhb.org.il/05-03-05/" target="_blank" rel="noopener">Peninei Halachá: Halachá 5 - Corte de cabelo e barba</a></h3><ul class="pk-list"><li data-rel="same"><p><b><a class="gold" href="https://ravazriel.co.il/t-05.11.02.06.html#q40529" target="_blank" rel="noopener">Cortar o cabelo</a></b> <span class="pk-st pk-st-same">= Concorda</span></p><p>Rabino Azriel: proibido. Tudo o que é proibido nos dias da contagem é casar-se e cortar o cabelo.</p></li><li data-rel="same"><p><b><a class="gold" href="https://ravazriel.co.il/t-05.11.02.06.html#q40529" target="_blank" rel="noopener">Fazer a barba</a></b> <span class="pk-st pk-st-same">= Concorda</span></p><p>Rabino Azriel: depende do costume. Quanto a fazer a barba, há diferentes costumes.</p></li><li data-rel="same"><p><b><a class="gold" href="https://ravazriel.co.il/shela-36738.html" target="_blank" rel="noopener">Fazer a barba na sexta-feira em honra ao Shabat</a></b> <span class="pk-st pk-st-same">= Concorda</span></p><p>Rabino Azriel: depende do costume. Depende do costume da família: há quem costumou ser leniente e há quem costumou ser rigoroso, e se não há um costume conhecido, pode-se ser leniente.</p></li><li data-rel="same"><p><b><a class="gold" href="https://ravazriel.co.il/t-05.10.02.06.html#q32779" target="_blank" rel="noopener">Corte de cabelo para mulheres</a></b> <span class="pk-st pk-st-same">= Concorda</span></p><p>Rabino Azriel: proibido. Não há diferença entre mulheres e homens no que diz respeito à contagem do Omer.</p></li><li data-rel="differ"><p><b><a class="gold" href="https://ravazriel.co.il/t-05.10.02.06.html#q44340" target="_blank" rel="noopener">Chalaká para menino de 3 anos</a></b> <span class="pk-st pk-st-differ">⇄ Divergem</span></p><p>Rabino Azriel: permitido. Fazer chalaká para um menino de 3 anos - não há problema nisso.</p><p>Peninei Halachá: também não se corta o cabelo de crianças pequenas nos dias de luto da contagem, a não ser em caso de grande necessidade, para evitar-lhes sofrimento. Os que seguem o costume segundo o Ari cortam o cabelo das crianças pequenas em Lag BaÔmer.</p></li><li data-rel="same"><p><b><a class="gold" href="https://ravazriel.co.il/t-05.10.02.03.html#q13348" target="_blank" rel="noopener">Aparar o bigode (no que atrapalha comer)</a></b> <span class="pk-st pk-st-same">= Concorda</span></p><p>Rabino Azriel: permitido. Para quem é rigoroso quanto a fazer a barba, é proibido arrumar a barba, e apenas aparar um pouco o bigode no que atrapalha comer é permitido.</p></li><li data-rel="same"><p><b><a class="gold" href="https://ravazriel.co.il/t-05.10.02.05.html#q36854" target="_blank" rel="noopener">Corte de cabelo para o sandak no dia do brit</a></b> <span class="pk-st pk-st-same">= Concorda</span></p><p>Rabino Azriel: permitido. O sandak pode cortar o cabelo nos dias do Omer em honra ao brit.</p></li></ul></div><div class="pk-group"><h3><a class="gold" href="https://ph.yhb.org.il/05-03-06/" target="_blank" rel="noopener">Peninei Halachá: Halachá 6 - Danças, instrumentos musicais e ouvir música</a></h3><ul class="pk-list"><li data-rel="differ"><p><b><a class="gold" href="https://ravazriel.co.il/t-05.10.02.07.html#q40767" target="_blank" rel="noopener">Ouvir música e canções</a></b> <span class="pk-st pk-st-differ">⇄ Divergem</span></p><p>Rabino Azriel: permitido. Não há proibição alguma de ouvir canções nos dias da contagem do Omer; esse não é um costume dos nossos antepassados.</p><p>Peninei Halachá: nos dias de luto da contagem não se deve ouvir canções alegres, nem mesmo por um aparelho. Canções comuns ou tristes é permitido ouvir por um aparelho, mas não em volume alto; e numa seudat mitzvá é permitida também música alegre.</p></li><li data-rel="differ"><p><b><a class="gold" href="https://ravazriel.co.il/t-05.10.02.08.html#q36678" target="_blank" rel="noopener">Tocar um instrumento musical (violão, piano)</a></b> <span class="pk-st pk-st-differ">⇄ Divergem</span></p><p>Rabino Azriel: permitido. Não há proibição de ouvir canções ou de tocar instrumentos musicais.</p><p>Peninei Halachá: nos dias de luto da contagem costumou-se não tocar instrumentos. É permitido aprender e ensinar música, tocar para o sustento em festas de não judeus, tocar canções de memória e de despertar espiritual e tocar numa seudat mitzvá.</p></li><li data-rel="differ"><p><b><a class="gold" href="https://ravazriel.co.il/shela-36667.html" target="_blank" rel="noopener">Danças</a></b> <span class="pk-st pk-st-differ">⇄ Divergem</span></p><p>Rabino Azriel: permitido. É permitido dançar: nos dias da contagem é proibido casar-se e cortar o cabelo, e além disso não há proibição ou restrição alguma.</p><p>Peninei Halachá: nos dias de luto da contagem são proibidas as danças opcionais. Numa seudat mitzvá, como um brit ou um bar mitzvah no dia em que o menino passa a ser obrigado nas mitzvot, é permitido dançar normalmente, e uma aula de aeróbica para exercício físico pode ser realizada.</p></li></ul></div><div class="pk-group"><h3><a class="gold" href="https://ph.yhb.org.il/05-03-07/" target="_blank" rel="noopener">Peninei Halachá: Halachá 7 - Brit milá, inauguração de Sefer Torá e bar mitzvah</a></h3><ul class="pk-list"><li data-rel="same"><p><b><a class="gold" href="https://ravazriel.co.il/t-05.10.01.08.html#q36127" target="_blank" rel="noopener">Bar mitzvah (festa) nos dias da contagem</a></b> <span class="pk-st pk-st-same">= Concorda</span></p><p>Rabino Azriel: permitido. Não há problema em fazer um bar mitzvah, apenas os tefilin se colocam no tempo devido.</p></li><li data-rel="same"><p><b><a class="gold" href="https://ravazriel.co.il/shela-39442.html" target="_blank" rel="noopener">Bat mitzvah</a></b> <span class="pk-st pk-st-same">= Concorda</span></p><p>Rabino Azriel: permitido. Do ponto de vista haláchico é possível segundo o nosso costume, e vale considerar que há convidados que não virão por causa dos dias do Omer.</p></li><li data-rel="same"><p><b><a class="gold" href="https://ravazriel.co.il/t-05.10.02.09.html#q8837" target="_blank" rel="noopener">Inauguração de um Sefer Torá</a></b> <span class="pk-st pk-st-same">= Concorda</span></p><p>Rabino Azriel: permitido. Não vejo problema nisso.</p></li></ul></div><div class="pk-group"><h3><a class="gold" href="https://ph.yhb.org.il/05-03-08/" target="_blank" rel="noopener">Peninei Halachá: Halachá 8 - Shehecheyanu, festas e passeios</a></h3><ul class="pk-list"><li data-rel="same"><p><b><a class="gold" href="https://ravazriel.co.il/t-05.10.02.10.html#q36762" target="_blank" rel="noopener">Comprar roupas novas</a></b> <span class="pk-st pk-st-same">= Concorda</span></p><p>Rabino Azriel: permitido. Não há problema em comprar coisas novas.</p></li><li data-rel="same"><p><b><a class="gold" href="https://ravazriel.co.il/t-05.10.02.10.html#q44393" target="_blank" rel="noopener">Dizer a berachá Shehecheyanu</a></b> <span class="pk-st pk-st-same">= Concorda</span></p><p>Rabino Azriel: permitido. Não há proibição de comprar coisas novas, nem de dizer a berachá Shehecheyanu.</p></li><li data-rel="same"><p><b><a class="gold" href="https://ravazriel.co.il/t-05.10.02.10.html#q18500" target="_blank" rel="noopener">Comprar móveis</a></b> <span class="pk-st pk-st-same">= Concorda</span></p><p>Rabino Azriel: permitido. Não há proibição de comprar e dizer Shehecheyanu.</p></li><li data-rel="same"><p><b><a class="gold" href="https://ravazriel.co.il/t-05.10.02.12.html#q25902" target="_blank" rel="noopener">Férias e hotel</a></b> <span class="pk-st pk-st-same">= Concorda</span></p><p>Rabino Azriel: permitido. Não há problema algum em sair de férias.</p></li><li data-rel="same"><p><b><a class="gold" href="https://ravazriel.co.il/t-05.10.02.09.html#q39680" target="_blank" rel="noopener">Viajar de avião para o exterior</a></b> <span class="pk-st pk-st-same">= Concorda</span></p><p>Rabino Azriel: permitido. Isso é totalmente permitido.</p></li></ul></div><div class="pk-group"><h3><a class="gold" href="https://ph.yhb.org.il/05-03-09/" target="_blank" rel="noopener">Peninei Halachá: Halachá 9 - Dias de alegria durante os dias de luto da contagem do Omer</a></h3><ul class="pk-list"><li data-rel="same"><p><b><a class="gold" href="https://ravazriel.co.il/t-05.10.02.02.html#q9770" target="_blank" rel="noopener">Quando se corta o cabelo: 33 ou 34 do Omer</a></b> <span class="pk-st pk-st-same">= Concorda</span></p><p>Rabino Azriel: depende do costume. Quanto ao corte de cabelo, havia dois costumes: há quem cortava o cabelo em Lag BaÔmer (33) e há quem o fazia no dia 34.</p></li><li data-rel="same"><p><b><a class="gold" href="https://ravazriel.co.il/t-05.10.02.02.html#q36877" target="_blank" rel="noopener">Lag BaÔmer no domingo – faz-se a barba na sexta-feira?</a></b> <span class="pk-st pk-st-same">= Concorda</span></p><p>Rabino Azriel: depende do costume. Quando Lag BaÔmer cai no domingo, é possível, conforme o costume, fazer a barba na sexta-feira anterior em honra ao Shabat; quem tem o costume de esperar até o dia 34 faz a barba na segunda-feira.</p></li></ul></div><div class="pk-group"><h3>Não tratado no Peninei Halachá</h3><ul class="pk-list"><li data-rel="none"><p><b><a class="gold" href="https://ravazriel.co.il/t-05.10.01.07.html#q18871" target="_blank" rel="noopener">Contei um número errado (descobri na mesma noite)</a></b> <span class="pk-st pk-st-none">… Não tratado</span></p><p>Rabino Azriel: continua-se contando com berachá. É preciso contar novamente com berachá; o que foi contado não está correto e é considerado como se não tivesse contado nada.</p></li><li data-rel="none"><p><b><a class="gold" href="https://ravazriel.co.il/t-05.10.01.07.html#q18831" target="_blank" rel="noopener">Há alguns dias contei duas vezes o mesmo dia</a></b> <span class="pk-st pk-st-none">… Não tratado</span></p><p>Rabino Azriel: conta-se sem berachá. Se não se trata do último dia que contou duas vezes, considera-se que perdeu um dia, e não poderá mais contar com berachá.</p></li><li data-rel="none"><p><b><a class="gold" href="https://ravazriel.co.il/t-05.10.01.05.html#q28108" target="_blank" rel="noopener">Esqueci à noite e de manhã apenas ouvi o chazan</a></b> <span class="pk-st pk-st-none">… Não tratado</span></p><p>Rabino Azriel: não se cumpre a obrigação com isso. Nesse caso, ouvir do chazan não adianta. Nesta resposta o rabino sugeriu mencionar na contagem também o dia que passou, mas em uma resposta posterior respondeu que quem esqueceu uma noite e um dia, segundo o nosso costume, não conta mais com berachá.</p></li><li data-rel="none"><p><b><a class="gold" href="https://ravazriel.co.il/shela-44093.html" target="_blank" rel="noopener">Contar antes de Arvit (cheguei atrasado e a congregação está contando)</a></b> <span class="pk-st pk-st-none">… Não tratado</span></p><p>Rabino Azriel: permitido. Não há problema em contar com a congregação e depois rezar.</p></li><li data-rel="none"><p><b><a class="gold" href="https://ravazriel.co.il/shela-33251.html" target="_blank" rel="noopener">Comer antes da contagem do Omer (seudat keva)</a></b> <span class="pk-st pk-st-none">… Não tratado</span></p><p>Rabino Azriel: proibido. Fazer uma refeição fixa (achilat keva) antes da contagem do Omer é, em princípio, proibido. Em uma resposta posterior, a quem recebeu o Shabat cedo e terminou de rezar dentro da meia hora anterior ao horário da contagem, o rabino permitiu fazer o Kidush e contar durante a refeição.</p></li><li data-rel="none"><p><b><a class="gold" href="https://ravazriel.co.il/t-05.10.01.02.html#q18845" target="_blank" rel="noopener">Lembrei depois da netilat yadayim</a></b> <span class="pk-st pk-st-none">… Não tratado</span></p><p>Rabino Azriel: assim se faz. Faz-se a berachá HaMotzi, e depois do Birkat HaMazon conta-se.</p></li><li data-rel="none"><p><b><a class="gold" href="https://ravazriel.co.il/t-05.10.01.03.html#q32749" target="_blank" rel="noopener">Responder Baruch Hu uVaruch Shemo na berachá</a></b> <span class="pk-st pk-st-none">… Não tratado</span></p><p>Rabino Azriel: permitido. Responde-se sem hesitação alguma, e não é preciso ter a intenção de não cumprir a obrigação com a berachá do shliach tzibur.</p></li><li data-rel="none"><p><b><a class="gold" href="https://ravazriel.co.il/t-05.10.01.08.html#q26005" target="_blank" rel="noopener">Menino que esqueceu de contar</a></b> <span class="pk-st pk-st-none">… Não tratado</span></p><p>Rabino Azriel: depende da idade. Se ele é bem pequeno, pode fazer a berachá; se já é grande, na opinião do rabino é apropriado que não faça mais a berachá, pois isso também é educação.</p></li><li data-rel="none"><p><b><a class="gold" href="https://ravazriel.co.il/shela-44425.html" target="_blank" rel="noopener">Kadish depois de Alênu nos dias do Omer (Chatzi Kadish ou Yehê Shelamá)</a></b> <span class="pk-st pk-st-none">… Não tratado</span></p><p>Rabino Azriel: depende do costume. Os dois costumes existiam; na suposição do rabino, Yehê Shelamá é o costume mais recente.</p></li><li data-rel="none"><p><b><a class="gold" href="https://ravazriel.co.il/t-05.10.01.04.html#q22613" target="_blank" rel="noopener">Birshut morai verabotai</a></b> <span class="pk-st pk-st-none">… Não tratado</span></p><p>Rabino Azriel: depende do costume. Há costumes diferentes, há quem costumava dizer e há quem não.</p></li><li data-rel="none"><p><b><a class="gold" href="https://ravazriel.co.il/t-05.10.01.04.html#q5777" target="_blank" rel="noopener">HaRachaman Hu yachazir / yivnê</a></b> <span class="pk-st pk-st-none">… Não tratado</span></p><p>Rabino Azriel: assim se faz. As duas versões eram aceitas em Marrocos e não há preferência por nenhuma.</p></li><li data-rel="none"><p><b><a class="gold" href="https://ravazriel.co.il/shela-22358.html" target="_blank" rel="noopener">Saquinho de sal</a></b> <span class="pk-st pk-st-none">… Não tratado</span></p><p>Rabino Azriel: assim se faz. Ninguém sabe qual é a origem do costume; faziam isso por ser costume de seus pais.</p></li><li data-rel="none"><p><b><a class="gold" href="https://ravazriel.co.il/t-06.04.08.html#q43582" target="_blank" rel="noopener">Casamento adiado por causa da guerra</a></b> <span class="pk-st pk-st-none">… Não tratado</span></p><p>Rabino Azriel: permitido. Se o Rabinato Chefe autoriza casar-se nos dias do Omer, não há problema nisso, também segundo o nosso costume.</p></li><li data-rel="none"><p><b><a class="gold" href="https://ravazriel.co.il/shela-18527.html" target="_blank" rel="noopener">Pelos no nariz e nas orelhas</a></b> <span class="pk-st pk-st-none">… Não tratado</span></p><p>Rabino Azriel: permitido. Pode-se ser leniente nessas coisas.</p></li><li data-rel="none"><p><b><a class="gold" href="https://ravazriel.co.il/shela-36408.html" target="_blank" rel="noopener">Remover pelos do corpo</a></b> <span class="pk-st pk-st-none">… Não tratado</span></p><p>Rabino Azriel: permitido. Somente quanto ao cabelo da cabeça se costumou proibir, quanto à barba depende do costume, e nas demais partes, não; para fins de um exame, certamente não há problema.</p></li><li data-rel="none"><p><b><a class="gold" href="https://ravazriel.co.il/t-05.10.02.07.html#q36664" target="_blank" rel="noopener">Corte de cabelo para o menino do bar mitzvah</a></b> <span class="pk-st pk-st-none">… Não tratado</span></p><p>Rabino Azriel: proibido. Podem fazer a barba, mas não cortar o cabelo.</p></li><li data-rel="none"><p><b><a class="gold" href="https://ravazriel.co.il/t-05.10.02.04.html#q40449" target="_blank" rel="noopener">Corte de cabelo para o enlutado depois dos shloshim</a></b> <span class="pk-st pk-st-none">… Não tratado</span></p><p>Rabino Azriel: permitido. Pode-se permitir que ele corte o cabelo depois dos shloshim e da gue'ará, mesmo nos dias da contagem.</p></li><li data-rel="none"><p><b><a class="gold" href="https://ravazriel.co.il/t-05.10.02.05.html#q13356" target="_blank" rel="noopener">Fazer a barba para uma reunião / para o trabalho</a></b> <span class="pk-st pk-st-none">… Não tratado</span></p><p>Rabino Azriel: pergunte a um rabino. Há permissão se for necessário, mas para cada caso é preciso uma consulta específica a um rabino.</p></li><li data-rel="none"><p><b><a class="gold" href="https://ravazriel.co.il/t-05.10.02.06.html#q33013" target="_blank" rel="noopener">Barbeiro (trabalha em barbearia)</a></b> <span class="pk-st pk-st-none">… Não tratado</span></p><p>Rabino Azriel: permitido. É permitido que eles trabalhem.</p></li><li data-rel="none"><p><b><a class="gold" href="https://ravazriel.co.il/shela-43709.html" target="_blank" rel="noopener">Comprar um carro</a></b> <span class="pk-st pk-st-none">… Não tratado</span></p><p>Rabino Azriel: permitido. Não há problema, não é Bein HaMetzarim.</p></li><li data-rel="none"><p><b><a class="gold" href="https://ravazriel.co.il/t-05.10.02.11.html#q4667" target="_blank" rel="noopener">Comprar um apartamento ou mudar-se</a></b> <span class="pk-st pk-st-none">… Não tratado</span></p><p>Rabino Azriel: permitido. É permitido mudar de apartamento; não encontramos que tenham sido rigorosos quanto a comprar e fazer coisas novas.</p></li><li data-rel="none"><p><b><a class="gold" href="https://ravazriel.co.il/shela-18696.html" target="_blank" rel="noopener">Reforma e pintura</a></b> <span class="pk-st pk-st-none">… Não tratado</span></p><p>Rabino Azriel: permitido. Não há problema em pintar, consertar e reformar, comprar e vender.</p></li><li data-rel="none"><p><b><a class="gold" href="https://ravazriel.co.il/t-05.10.02.11.html#q12983" target="_blank" rel="noopener">Chanukat habait (inauguração da casa)</a></b> <span class="pk-st pk-st-none">… Não tratado</span></p><p>Rabino Azriel: permitido. Isso é permitido.</p></li><li data-rel="none"><p><b><a class="gold" href="https://ravazriel.co.il/t-05.11.06.06.html#q36814" target="_blank" rel="noopener">Mar e piscina</a></b> <span class="pk-st pk-st-none">… Não tratado</span></p><p>Rabino Azriel: depende do costume. Há quem se preocupou por causa do luto ou por perigo, mas nem todos seguiram esse costume.</p></li><li data-rel="none"><p><b><a class="gold" href="https://ravazriel.co.il/t-05.10.02.01.html#q10031" target="_blank" rel="noopener">Trabalho para as mulheres depois do pôr do sol</a></b> <span class="pk-st pk-st-none">… Não tratado</span></p><p>Rabino Azriel: assim se faz. Assim está explicado no Shulchan Aruch, que as mulheres costumavam não fazer trabalhos depois do pôr do sol; não se sabe até que ponto eram cuidadosas, e há quem seja leniente, e por isso pode-se interromper o trabalho por um curto tempo e depois continuar.</p></li></ul></div>
+<p>Conforme as respostas do Rabino Shaul Azriel a quem perguntou. Cada linha tem um link para a resposta completa.</p>
+<!--/psak-t-->
+
+<!--halacha-nav-->
+<link rel="stylesheet" href="/assets/halacha-hub.css"><aside class="hh-rav no-print"><h2>Não encontrou sua pergunta ou quer se aprofundar?</h2><p>Aqui você recebe a decisão no seu idioma. A resposta completa no site do Rabino Shaul Azriel está escrita em hebraico.</p><p>Para se aprofundar, abra a resposta do Rabino e traduza-a com o tradutor do navegador.</p><p>Você também pode enviar ao Rabino uma mensagem pessoal no seu idioma, e ele cuidará da tradução.</p><p><a class="hh-more" href="https://wa.me/972525439581?text=Shalom%2C%20Rabino%2C%20gostaria%20de%20perguntar%20sobre%3A%20" rel="noopener" target="_blank">Enviar mensagem ao Rabino pelo WhatsApp</a></p></aside>
+<nav class="hh-back no-print" aria-label="Mais decisões haláchicas" style="--c:#0f5e59"><a class="hh-up" href="/kodesh/halacha/moadim/pt/">📅 Todas as ferramentas no tema Festas →</a><ul><li><a href="/kodesh/tishat-hayamim/pt/">Pode fazer isto nos Nove Dias?</a></li><li><a href="/kodesh/arbaat-haminim/pt/">O lulav ou o etrog está em ordem?</a></li><li><a href="/kodesh/bdikat-chametz/pt/">É preciso fazer a busca do chamêts aqui?</a></li></ul></nav>
+<!--/halacha-nav-->
+<!--seo-txt-->
+<section class="k-sec seo-txt">
+<h2>Contagem do Omer hoje: como usar a página</h2>
+<p>Abra a página e veja no topo a contagem desta noite: a berachá e, em seguida, "HaYom" com o número de dias e semanas, com vocalização completa. Não é preciso calcular nem procurar o dia numa lista, porque a página lê a data hebraica do seu aparelho. Quem abre depois da meia-noite e antes do amanhecer recebe a contagem daquela noite, e não a da noite seguinte.</p>
+<p>Antes de fazer a berachá, vale a pena olhar a linha abaixo do título. Ela informa a que noite a contagem pertence, e assim é fácil perceber se o relógio ou a data do aparelho estão errados. Se você estiver contando para outro dia, abra a lista de todos os dias e clique no dia desejado. Ele aparecerá no topo junto com a berachá.</p>
+<h3>Letras grandes, compartilhamento e impressão</h3>
+<p>O botão "Letras grandes" aumenta o texto para quem lê de longe ou sem óculos. O botão de compartilhar envia pelo WhatsApp um link para a contagem, prático para um grupo da família ou para a sinagoga. O botão de imprimir imprime todos os quarenta e nove dias no nusach que você escolheu, para pendurar na geladeira ou perto das velas.</p>
+<h2>Berachá e nusach: Edot HaMizrach, Sefarad e Ashkenaz</h2>
+<p>O padrão é o nusach Edot HaMizrach. É possível mudar com um clique para o nusach Sefarad ou para o nusach Ashkenaz, e o aparelho lembra a escolha para a próxima vez. Se você não sabe qual é o seu nusach, pergunte ao rabino.</p>
+<h3>A berachá</h3>
+<p>Faz-se a berachá antes da contagem, e logo depois dela diz-se o dia. Quem já disse o número do dia desta noite, por exemplo ao responder a um amigo que perguntou, e está em dúvida se ainda pode fazer a berachá, pergunte a um rabino. A página não decide casos para os quais não se encontrou uma resposta clara.</p>
+<h3>Dias e semanas</h3>
+<p>Nas primeiras seis noites diz-se apenas o número de dias. A partir da sétima noite acrescenta-se também o cálculo em semanas: uma semana, uma semana e um dia, duas semanas, e assim por diante até sete semanas na quadragésima nona noite. Por isso o texto muda a cada noite, e é prático tê-lo escrito por completo à sua frente.</p>
+<h3>"HaRachaman" depois da contagem</h3>
+<p>Depois da contagem costuma-se dizer o pedido "HaRachaman" pela restauração do serviço do Beit HaMikdash. Ele aparece na caixa no topo da página depois da contagem, conforme o nusach que você escolheu. Há quem acrescente depois dele o <a href="/kodesh/tehillim/sefer/67/">Salmo 67 (em hebraico)</a> e a oração Ana BeChoach, conforme o seu sidur.</p>
+<h2>Quando se conta o Omer</h2>
+<p>A contagem começa na noite de 16 de Nissan, a segunda noite de Pessach, e continua por quarenta e nove noites até a véspera da festa de Shavuot. O dia hebraico começa ao anoitecer, e por isso a contagem de um determinado dia é dita na noite que o precede. Para saber o pôr do sol e o surgimento das estrelas na sua cidade, você pode consultar a página <a href="/kodesh/zmanim/en/">Horários do dia (em inglês)</a>, e para as datas, a página <a href="/kodesh/luach-ivri/en/">Calendário hebraico (em inglês)</a>.</p>
+<h3>Antes de Arvit e antes da refeição</h3>
+<p>Conforme as respostas do Rabino Shaul Azriel, quem entra na sinagoga quando a congregação está contando e ainda não rezou Arvit pode contar com eles. Por outro lado, fazer uma seudat keva antes da contagem é, em princípio, proibido. Quem lembra depois da netilat yadayim faz a berachá HaMotzi e conta depois do Birkat HaMazon.</p>
+<h2>Esqueci de contar o Omer</h2>
+<p>Esta é a pergunta mais comum nestes dias. Segundo o rabino, quem lembra durante o dia conta sem berachá e à noite continua com berachá. Quem passou uma noite e um dia sem contar, segundo o nosso costume, não conta mais com berachá. Quem esqueceu à noite e de manhã apenas ouviu a contagem do chazan sem dizê-la, ouvir não adianta nesse caso. Escreva na ferramenta da página o que aconteceu com você e receba a decisão com um link para a resposta completa.</p>
+<h3>Dúvida</h3>
+<p>Quem não lembra se fez a berachá ontem à noite, ou tem dúvida se disse o número certo, pode, conforme as respostas do rabino, continuar contando com berachá. Quem descobriu na mesma noite que disse um número errado conta novamente com berachá.</p>
+<h2>O que se costuma fazer nos dias da contagem do Omer</h2>
+<p>Conforme as respostas do Rabino Shaul Azriel segundo o costume de Marrocos, o que é proibido nestes dias é casar-se e cortar o cabelo, e quanto a fazer a barba há costumes diferentes entre as famílias. Ouvir canções, comprar coisas novas e dizer a berachá Shehecheyanu são permitidos segundo as respostas dele. Em outras comunidades o costume é diferente, e quem pertence a elas pergunte ao seu rabino. A tabela acima reúne as decisões com um link para cada resposta.</p>
+<h3>Perguntas sobre corte de cabelo</h3>
+<p>Há muitos casos na tabela: menino pequeno para a chalaká, sandak no dia do brit, enlutado depois dos shloshim, menino do bar mitzvah e reunião de trabalho. Cada caso tem sua própria resposta, portanto procure o caso exato e não deduza de um caso para outro.</p>
+<h2>Estudar algo em cada dia da contagem</h2>
+<p>A contagem é uma boa oportunidade para um estudo fixo e curto. Na página <a href="/kodesh/omer-avot/pt/">Pirkê Avot para cada dia do Omer</a> espera por você um breve estudo diário. Também é possível ler <a href="/kodesh/tehillim/en/">Tehilim (em inglês)</a> ou conferir a <a href="/kodesh/parasha/en/">parashá da semana (em inglês)</a>.</p>
+<p class="kd-src">Fontes do texto, via Sefaria: Edot HaMizrach segundo o Siddur Edot HaMizrach, edição de Shaliehsaboo (CC0). Sefarad e Ashkenaz segundo The Metsudah Siddur, 1981 (CC-BY). O nome de D'us está escrito de forma abreviada.</p>
+<p>Para uma questão prática, pergunte a um rabino. Para mais respostas: <a href="https://ravazriel.co.il/" target="_blank" rel="noopener">Site do Rabino Shaul Azriel</a>.</p>
+<p>Veja também: <a class="gold" href="/kodesh/lag-baomer/">Lag BaÔmer: quando cai e o que se costuma fazer (em hebraico)</a></p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+<h2 id="seo-faq-h">Perguntas e respostas</h2>
+<details><summary>Que dia do Omer se conta hoje?</summary><p>A caixa no topo da página mostra, conforme a data hebraica, o dia que se conta esta noite, com a berachá e o texto vocalizado. Fora dos dias da contagem, mostra quando ela começa.</p></details>
+<details><summary>Esqueci de contar à noite, o que fazer?</summary><p>Segundo o Rabino Shaul Azriel, se o dia ainda não passou, diz-se agora o dia correto sem berachá, e à noite continua-se contando com berachá. Se passaram uma noite e um dia sem contagem, segundo o nosso costume, não se conta mais com berachá.</p></details>
+<details><summary>Não lembro se contei ontem à noite. Posso fazer a berachá?</summary><p>Conforme a resposta do rabino, é possível continuar contando com berachá.</p></details>
+<details><summary>É possível contar antes do surgimento das estrelas?</summary><p>Conforme a resposta do rabino, pode-se lechatchilá contar a partir do pôr do sol, e não é preciso esperar o surgimento das estrelas.</p></details>
+<details><summary>É permitido ouvir música nos dias da contagem do Omer?</summary><p>Segundo o Rabino Shaul Azriel, não há proibição de ouvir canções nos dias da contagem do Omer, e esse não é um costume dos nossos antepassados. Quem age de outra forma conforme sua comunidade pergunte ao seu rabino.</p></details>
+<details><summary>Qual é a diferença entre os nussachim?</summary><p>A página apresenta três nussachim: Edot HaMizrach, Sefarad e Ashkenaz. É possível trocar com um clique, e a escolha fica salva no aparelho. Uma diferença que salta aos olhos: no sidur Ashkenaz da página termina-se com "baOmer", e nos outros dois, "laOmer".</p></details>
+</section>
+<!--/seo-txt-->

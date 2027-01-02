@@ -1,0 +1,30 @@
+/* גל 87: סורק מסמכים, לוח המאה, הצהרת הון. צבעים מהעיצוב המשותף בלבד. */
+.g87-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+.g87-thumbs { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+.g87-thumbs button { border: 2px solid var(--line); border-radius: 10px; background: var(--bg-2); padding: 4px; cursor: pointer; min-width: 76px; color: var(--parchment); font: inherit; }
+.g87-thumbs button[aria-pressed="true"] { border-color: #a8401a; }
+.g87-thumbs canvas { display: block; width: 64px; height: auto; margin: 0 auto 2px; }
+.g87-edit { position: relative; max-width: 560px; margin: 10px auto; touch-action: none; }
+.g87-edit canvas { display: block; width: 100%; height: auto; border-radius: 8px; }
+.g87-edit svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.g87-edit polygon { fill: rgba(168, 64, 26, .12); stroke: #a8401a; stroke-width: 2; vector-effect: non-scaling-stroke; }
+.g87-h { position: absolute; width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 50%; border: 3px solid #a8401a; background: rgba(255, 255, 255, .55); padding: 0; cursor: grab; touch-action: none; }
+.g87-result canvas { display: block; max-width: 100%; max-height: 520px; margin: 10px auto; border: 1px solid var(--line); background: #fff; }
+.g87-grid { display: grid; grid-template-columns: repeat(10, 1fr); gap: 3px; max-width: 520px; margin: 12px auto; direction: ltr; }
+.g87-grid > * { aspect-ratio: 1; min-width: 0; width: 100%; display: flex; align-items: center; justify-content: center; border: 1px solid var(--line); border-radius: 6px; background: var(--bg-2); color: var(--parchment); font: 700 15px/1 inherit; padding: 0; text-align: center; }
+.g87-grid button { cursor: pointer; }
+.g87-grid .is-mark { background: #c9a46a; color: #14252a; }
+.g87-grid .is-ok { background: #1f6b45; color: #fff; }
+.g87-grid .is-no { background: #a8401a; color: #fff; }
+.g87-grid input { appearance: textfield; -moz-appearance: textfield; border: 2px dashed #c9a46a; }
+.g87-grid input::-webkit-inner-spin-button { display: none; }
+.g87-lines { display: grid; gap: 6px; margin: 6px 0 4px; }
+.g87-line { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) 40px; gap: 6px; }
+.g87-line input { width: 100%; min-width: 0; }
+.g87-line button { border: 1px solid var(--line); border-radius: 8px; background: var(--bg-2); color: var(--parchment); cursor: pointer; }
+.g87-total { font-weight: 700; margin: 6px 0 14px; }
+@media print {
+  body.g87-printgrid * { visibility: hidden; }
+  body.g87-printgrid .g87-grid, body.g87-printgrid .g87-grid * { visibility: visible; }
+  body.g87-printgrid .g87-grid { position: absolute; top: 0; left: 0; right: 0; max-width: 18cm; }
+}

@@ -1,0 +1,14 @@
+{
+ "page": "/limudim/shaon-olami/brazil/pt/",
+ "steps": [
+  {
+   "fill": "[data-il]",
+   "value": "00:15"
+  }
+ ],
+ "expect": {
+  "selector": "[data-conv], [data-g60] tr[data-tz] [data-d]",
+  "matches": "^[^\\n]*Israel: 00:15\\.[^\\d\\n]*(?:18:15 \\([^)]*anterior\\)\\.|19:15 \\([^)]*anterior\\)\\.)\\n+(?:6 horas|5 horas)[^\\n]*\\n+(?:7 horas|6 horas)[^\\n]*\\n+(?:8 horas|7 horas)[^\\n]*\\n+(?:5 horas|4 horas)[^\\n]*$"
+ },
+ "inherit": false
+}

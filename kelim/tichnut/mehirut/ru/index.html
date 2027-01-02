@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="ru" dir="ltr">
+<head>
+<meta charset="utf-8"><script src="/assets/hk/50825dc033.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Токенов в секунду калькулятор: скорость LLM на GPU – Посчитайте сейчас</title>
+<meta name="description" content="Токенов в секунду калькулятор: выберите модель и видеокарту NVIDIA и узнайте скорость ответа. Посчитайте сейчас. Бесплатно, без регистрации и рекламы.">
+<link rel="canonical" href="https://hakelim.com/kelim/tichnut/mehirut/ru/">
+<meta name="robots" content="max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:site_name" content="Бесплатные инструменты · hakelim.com">
+<meta property="og:title" content="Токенов в секунду калькулятор: скорость LLM на GPU">
+<meta property="og:description" content="Токенов в секунду калькулятор: выберите модель и видеокарту NVIDIA и узнайте скорость ответа и время до первого слова. Бесплатно.">
+<meta property="og:image" content="https://hakelim.com/assets/og-kelim.jpg?v=cc7578e4">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Токенов в секунду калькулятор: скорость LLM на GPU">
+<meta property="og:url" content="https://hakelim.com/kelim/tichnut/mehirut/ru/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="/assets/icon-kelim-192.png?v=fed82887" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/icon-kelim-180.png?v=c5c7b63f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Бесплатные инструменты">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<link rel="manifest" href="/kelim/manifest.webmanifest">
+<link rel="preload" href="/assets/fonts/Assistant-wght.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="/assets/fonts/FrankRuhlLibre-wght.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=20b6dc74">
+
+<link rel="stylesheet" href="/assets/kelim.css?v=aae84442">
+<link rel="stylesheet" href="/assets/theme.css?v=d2bbc432">
+<script src="/assets/hk/9aa463b822.js"></script>
+<script src="/assets/track.js?v=82cf3e75" defer></script>
+<script src="/assets/hk/a6d223494d.js"></script>
+<link rel="stylesheet" href="/assets/seo-txt.css?v=354cc78c"><style>.tn-row{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}.tn-r3{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem}.tn-ltr{direction:ltr;text-align:left}.mh-big{margin-top:1rem;padding:1rem;border:1px solid var(--gold-soft);border-radius:14px;text-align:center;background:rgba(216,179,95,.07)}.mh-big b{display:block;font-family:var(--serif);font-size:2.8rem;color:var(--cream);line-height:1.1}.mh-big span{color:var(--body);font-size:.95rem}.mh-big small{display:block;margin-top:.35rem;color:var(--muted);font-size:.88rem}.mh-two{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-top:.6rem}.mh-two div{padding:.7rem;border:1px solid var(--line);border-radius:12px;text-align:center}.mh-two b{display:block;color:var(--cream);font-size:1.25rem}.mh-two span{color:var(--muted);font-size:.85rem}.mh-note{margin-top:.7rem;color:var(--parchment)}.mh-cmp{list-style:none;display:grid;gap:.35rem;margin-top:.5rem}.mh-cmp li{display:grid;grid-template-columns:1fr auto;gap:.15rem .6rem;color:var(--parchment);font-size:.93rem}.mh-cmp li.me span,.mh-cmp li.me b{color:var(--gold);font-weight:700}.mh-cmp b{font-weight:400}.mh-cmp i{grid-column:1/-1;height:.35rem;border-radius:99px;background:var(--gold-soft)}.mh-cmp li.me i{background:var(--cta,var(--gold))}.tn-h{margin-top:1.3rem;color:var(--cream);font-size:1.15rem}</style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Сколько токенов в секунду достаточно?", "acceptedAnswer": {"@type": "Answer", "text": "Человек читает примерно 5 слов в секунду. Калькулятор подскажет, опережает ли такой темп скорость чтения или будет казаться медленным."}}, {"@type": "Question", "name": "Почему при росте числа пользователей каждому достаётся меньшая скорость?", "acceptedAnswer": {"@type": "Answer", "text": "Каждый пользователь добавляет KV cache, который нужно читать на каждом шаге. В сумме карта выдаёт больше токенов, но каждый получает меньше."}}, {"@type": "Question", "name": "Это подходит и для MoE-моделей?", "acceptedAnswer": {"@type": "Answer", "text": "Да. Учитываются только параметры, активные для каждого токена."}}, {"@type": "Question", "name": "Почему с точностью 4 бита модель работает быстрее?", "acceptedAnswer": {"@type": "Answer", "text": "Потому что модель занимает меньше памяти и карта читает меньше данных на каждый токен. Скорость генерации зависит в основном от объёма читаемых данных."}}, {"@type": "Question", "name": "Эта страница бесплатная?", "acceptedAnswer": {"@type": "Answer", "text": "Да. Здесь всё бесплатно, без регистрации и без рекламы."}}, {"@type": "Question", "name": "Работает ли это на телефоне?", "acceptedAnswer": {"@type": "Answer", "text": "Да. Страница открывается в браузере телефона и компьютера, устанавливать ничего не нужно."}}, {"@type": "Question", "name": "Почему при длинном запросе первое слово приходится ждать долго?", "acceptedAnswer": {"@type": "Answer", "text": "Прежде чем писать, модель должна прочитать весь запрос и контекст. Этот этап зависит от вычислительной мощности видеокарты, поэтому длинный документ или длинный разговор задерживают первое слово."}}, {"@type": "Question", "name": "Две карты будут писать вдвое быстрее?", "acceptedAnswer": {"@type": "Answer", "text": "Не совсем. Пропускная способность складывается, но картам нужно обмениваться данными. С NVLink получается почти вдвое, а только через PCIe выигрыш меньше."}}, {"@type": "Question", "name": "Почему у меня скорость намного ниже, чем в калькуляторе?", "acceptedAnswer": {"@type": "Answer", "text": "Частая причина – часть модели не поместилась в видеопамять и работает из памяти компьютера. Проверьте через nvidia-smi, сколько памяти занято, и выберите меньшую точность или модель поменьше."}}]}</script><link rel="stylesheet" href="/assets/yukra.css?v=61ac0d02"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Бесплатные инструменты", "item": "https://hakelim.com/kelim/ru/"}, {"@type": "ListItem", "position": 2, "name": "Инструменты для программистов", "item": "https://hakelim.com/kelim/tichnut/ru/"}, {"@type": "ListItem", "position": 3, "name": "Токены в секунду", "item": "https://hakelim.com/kelim/tichnut/mehirut/ru/"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Токенов в секунду калькулятор: скорость языковой модели", "description": "Токенов в секунду калькулятор: выберите модель и видеокарту NVIDIA и узнайте скорость ответа и время до первого слова. Бесплатно.", "url": "https://hakelim.com/kelim/tichnut/mehirut/ru/", "inLanguage": "ru", "applicationCategory": "EducationalApplication", "operatingSystem": "Any", "browserRequirements": "Любой браузер в телефоне или компьютере, без установки.", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "ILS"}, "author": {"@type": "Person", "name": "Gilad Rachamim", "url": "https://hakelim.com/kelim/#mi"}, "publisher": {"@type": "Person", "name": "Gilad Rachamim", "url": "https://hakelim.com/kelim/#mi"}, "isPartOf": {"@type": "WebSite", "name": "hakelim.com", "url": "https://hakelim.com/kelim/"}}</script><link rel="alternate" hreflang="he" href="https://hakelim.com/kelim/tichnut/mehirut/"><link rel="alternate" hreflang="en" href="https://hakelim.com/kelim/tichnut/mehirut/en/"><link rel="alternate" hreflang="fr" href="https://hakelim.com/kelim/tichnut/mehirut/fr/"><link rel="alternate" hreflang="ru" href="https://hakelim.com/kelim/tichnut/mehirut/ru/"><link rel="alternate" hreflang="es" href="https://hakelim.com/kelim/tichnut/mehirut/es/"><link rel="alternate" hreflang="pt" href="https://hakelim.com/kelim/tichnut/mehirut/pt/"><link rel="alternate" hreflang="x-default" href="https://hakelim.com/kelim/tichnut/mehirut/en/">
+<link rel="stylesheet" href="/assets/itzuv.css?v=83415f2c"><script src="/assets/itzuv.js?v=204d5d28" defer></script><!-- in-app: באפליקציות Google Play (TWA) בלי מכירה, תשלום ותרומה (כללי Play Billing). באתר הרגיל אין שום שינוי.
+     טקסט או קוביה שצריך להסתיר רק באפליקציה: class="no-app". דף שכולו מכירה: להוסיף לביטוי ההפניה. -->
+<script src="/assets/hk/240cbb01cb.js"></script>
+<link rel="stylesheet" href="/assets/hk/fa9ee89b74.css">
+<!-- בלי כלים רפואיים באפליקציה: הצהרת הבריאות ב-Play (דחייה 17.12.2026), וחשבון אישי לא רשאי להצהיר על אפליקציה רפואית -->
+<link rel="stylesheet" href="/assets/hk/f6d4a1c3d6.css">
+</head>
+<body class="site-kelim tool-v2 hk-iz" data-site="kelim" data-tool="tichnut_mehirut_ru" data-home="/kelim/">
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+  <!-- איורי קו בזהב – מצוירים לאתר של גילעד רחמים המוהל. שימוש: <svg class="ic"><use href="/assets/icons.svg#kos"/></svg> -->
+  <symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.7 11.7 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></symbol>
+</svg>
+
+<a class="skip" href="#main">Перейти к содержанию</a>
+<header class="topbar">
+  <div class="in">
+    <a class="brand" href="/kelim/ru/" aria-label="Бесплатные инструменты – Главная страница проекта"><img src="/assets/icon-kelim-192.png?v=fed82887" alt="" width="192" height="192"><b>Бесплатные инструменты</b></a>
+    <nav class="topnav" aria-label="Главная навигация"><a href="/ru/">Все инструменты</a><a href="https://wa.me/972584049049?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%2C%20%D0%93%D0%B8%D0%BB%D0%B0%D0%B4%20%D0%A0%D0%B0%D1%85%D0%B0%D0%BC%D0%B8%D0%BC%2C%20%D1%8F%20%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D1%83%D1%8E%D1%81%D1%8C%20%D1%81%D0%B0%D0%B9%D1%82%D0%BE%D0%BC%20%D0%B8%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BC%D0%B5%D0%BD%D1%82%D0%BE%D0%B2%20%D0%B8%20%D1%85%D0%BE%D1%82%D0%B5%D0%BB%28%D0%B0%29%20%D0%BD%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%20%D0%B2%D0%B0%D0%BC%3A%20" rel="noopener">Написать Гиладу Рахамиму</a></nav>
+    </div>
+</header>
+<nav class="hk-lang no-print" dir="ltr" aria-label="Выбор языка"><a href="/kelim/tichnut/mehirut/" lang="he" hreflang="he" data-real>עברית</a><a href="/kelim/tichnut/mehirut/en/" lang="en" hreflang="en" data-real>English</a><a href="/kelim/tichnut/mehirut/fr/" lang="fr" hreflang="fr" data-real>Français</a><a href="/kelim/tichnut/mehirut/ru/" lang="ru" hreflang="ru" data-real aria-current="page">Русский</a><a href="/kelim/tichnut/mehirut/es/" lang="es" hreflang="es" data-real>Español</a><a href="/kelim/tichnut/mehirut/pt/" lang="pt" hreflang="pt" data-real>Português</a></nav>
+<script src="/assets/lang-hint.js?v=ff1d2571" defer></script>
+<nav class="crumbs" aria-label="Навигационная цепочка"><a href="/kelim/ru/">Бесплатные инструменты</a><span><a href="/kelim/tichnut/ru/">Инструменты для программистов</a></span><span>Токены в секунду</span></nav>
+<main id="main">
+<header class="k-hero">
+<img class="hk-art no-print" src="/assets/i3d-screen.webp" width="440" height="300" alt="" decoding="async">
+
+  <h1>Токенов в секунду калькулятор: скорость языковой модели</h1><p class="k-perks no-print"><button class="k-favtop" type="button" data-fav aria-pressed="false">☆ В избранное</button></p>
+  <p class="sub">Как быстро языковая модель напишет ответ на вашей видеокарте, сколько ждать первого слова и что происходит, когда много людей спрашивают одновременно.</p>
+</header>
+<div class="tool">
+  <form class="k-form" id="mh-form" novalidate>
+    <div class="tn-row">
+      <div class="field"><label for="mh-model">Модель</label><select id="mh-model"></select></div>
+      <div class="field"><label for="mh-p">Точность</label><select id="mh-p"><option value="2">FP16 / BF16</option><option value="1">8 бит (INT8 / FP8)</option><option value="0.56">4 бита (Q4, AWQ, GPTQ)</option></select></div>
+    </div>
+    <div class="tn-row">
+      <div class="field"><label for="mh-gpu">Видеокарта</label><select id="mh-gpu"></select></div>
+      <div class="field"><label for="mh-n">Сколько видеокарт</label><input id="mh-n" type="number" min="1" max="16" class="tn-ltr"></div>
+    </div>
+    <div class="tn-r3">
+      <div class="field"><label for="mh-ctx">Длина запроса и контекста</label><input id="mh-ctx" type="number" min="1" step="512" class="tn-ltr"></div>
+      <div class="field"><label for="mh-b">Одновременных пользователей</label><input id="mh-b" type="number" min="1" class="tn-ltr"></div>
+      <div class="field"><label for="mh-ans">Длина ответа</label><input id="mh-ans" type="number" min="1" step="50" class="tn-ltr"></div>
+    </div>
+    <p class="note">Длина запроса, контекста и ответа указывается в токенах. Токен – это примерно ¾ слова по-английски, а на иврите примерно полслова.</p>
+  </form>
+  <div class="mh-big"><b id="mh-tps">—</b><span id="mh-tps-l">Токены в секунду</span><small id="mh-all"></small></div>
+  <div class="mh-two">
+    <div><b id="mh-ttft">—</b><span>до первого слова</span></div>
+    <div><b id="mh-total">—</b><span>на весь ответ</span></div>
+  </div>
+  <p class="mh-note" id="mh-note"></p>
+  <h2 class="tn-h">Та же модель на других видеокартах</h2>
+  <ul class="mh-cmp" id="mh-cmp"></ul>
+  <div class="share-row">
+    <a class="btn btn-gold btn-sm" href="#" id="mh-wa" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Отправить результат</a>
+    <button class="btn btn-line btn-sm" type="button" id="mh-reset">Вернуться к примеру</button>
+  </div>
+  <p class="disclaimer">Расчёт: на каждый токен видеокарта читает из памяти все веса и KV cache, поэтому скорость ≈ пропускная способность памяти ÷ объём, который нужно прочитать (при условии, что используется 70% пропускной способности). Это оценка: на практике всё зависит от программы (llama.cpp, vLLM, TensorRT-LLM, Ollama), а программы со speculative decoding могут работать быстрее.</p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Сколько токенов в секунду напишет ИИ-модель на видеокарте NVIDIA? Калькулятор и сравнение карт. Бесплатно:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Отправить инструмент другу</a></div>
+</div>
+<!--seo-txt-->
+<div class="chesed no-print" role="note"><p class="chesed-t"><b>✓ Бесплатно</b><b>✓ Без ограничений</b><b>✓ Без рекламы</b></p><p class="chesed-s">Многие такие инструменты в сети ограничены и полны рекламы. Здесь нет: без регистрации и без рекламы, как доброе дело (хесед).</p></div>
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Как быстро языковая модель ответит на вашей видеокарте</h2>
+  <p>Выберите модель, точность, видеокарту NVIDIA и количество карт. Добавьте длину запроса, длину ответа и число одновременных пользователей. Калькулятор покажет, сколько токенов в секунду будет писать модель, сколько ждать первого слова и сколько времени займёт весь ответ.</p>
+  <h3>Почему решает пропускная способность</h3>
+  <p>На каждый токен видеокарта читает из памяти все веса и KV cache. Поэтому скорость генерации зависит в основном от пропускной способности памяти, а чтение запроса – от вычислительной мощности. Внизу есть сравнение той же модели на всех видеокартах.</p>
+  <p>Это оценка: на практике всё зависит от программы (llama.cpp, vLLM, Ollama и других). Токен – это примерно ¾ слова по-английски, а на иврите примерно полслова. Ещё: <a class="gold" href="/kelim/tichnut/vram/ru/">калькулятор VRAM</a> и <a class="gold" href="/kelim/tichnut/gpu/ru/">сравнение карт</a>.</p>
+  <h3>Два этапа каждого ответа</h3>
+  <p>Сначала модель читает весь запрос и контекст. Это зависит в основном от вычислительной мощности и определяет время до первого слова. Затем она пишет токен за токеном, и тут всё зависит в основном от пропускной способности памяти.</p>
+  <h3>Сколько человек спрашивают одновременно</h3>
+  <p>Когда несколько человек задают вопросы одновременно, видеокарта читает веса один раз и обслуживает всех, поэтому суммарная скорость растёт. Но каждый пользователь получает ответ чуть медленнее, и каждому нужна память под свой контекст.</p>
+  <h3>Что вы получите</h3>
+  <p>Число токенов в секунду, время до первого слова и время на весь ответ. Внизу есть сравнение той же модели на всех картах, так что сразу видно, как быстро всё будет работать на другой карте, – до покупки или аренды.</p>
+  <h3>Почему это бесплатно</h3>
+  <p>Проект инструментов Гилада Рахамима – благотворительный: без оплаты, рекламы и регистрации, чтобы пользоваться мог каждый. Хотите помочь – отправьте страницу другу, которому она пригодится. Не хватает какого-то инструмента? Можно <a class="gold" href="/kelim/bakasha/ru/">заказать новый инструмент</a>.</p>
+  <h3>Ориентир</h3>
+  <p>Больше 20 токенов в секунду ощущается как обычное чтение.</p>
+<h3>Простой пример расчёта</h3>
+  <p>Модель с 8 миллиардами параметров в 4 битах занимает примерно 4,5 гигабайта. У видеокарты RTX 4090 пропускная способность памяти около 1000 гигабайт в секунду. Если на каждый токен нужно прочитать 4,5 гигабайта, потолок – около 220 токенов в секунду. На практике достигается примерно 70% этого, то есть около 150 токенов в секунду для одного пользователя. Та же модель в FP16 занимает около 16 гигабайт и поэтому будет писать примерно в три с половиной раза медленнее.</p>
+  <h3>Что незаметно замедляет модель</h3>
+  <ul style="color:var(--body);line-height:1.8;margin:0 0 .9rem;padding-inline-start:1.2rem">
+    <li><strong>Модель не помещается в видеокарту целиком.</strong> Когда часть слоёв лежит в памяти компьютера (offload), скорость резко падает, потому что обычная память в разы медленнее видеопамяти.</li>
+    <li><strong>Очень длинный контекст.</strong> Чем длиннее разговор, тем больше KV cache и тем больше данных карта читает на каждый токен.</li>
+    <li><strong>Несколько карт без быстрого соединения.</strong> Разделение модели между двумя картами добавляет обмен данными между ними. Без NVLink, только через PCIe, выигрыш меньше, чем обещает расчёт.</li>
+    <li><strong>Первый замер.</strong> В первый раз модель загружается с диска в память. Измеряйте скорость только со второго запроса.</li>
+  </ul>
+  <h3>Как измерить самому</h3>
+  <p>В Ollama запустите <code>ollama run llama3.1 --verbose</code>, и в конце каждого ответа появится строка <code>eval rate</code> с числом токенов в секунду. В llama.cpp есть инструмент <code>llama-bench</code>, который отдельно измеряет чтение запроса (pp) и генерацию (tg). Сравните полученное число с результатом здесь. Если оно намного ниже, обычно часть модели не поместилась в видеокарту.</p>
+  <h3>Иврит требует больше токенов</h3>
+  <p>Большинство моделей режут иврит на более мелкие куски, чем английский. Поэтому тот же ответ на иврите требует больше токенов и кажется более медленным, даже когда скорость в токенах одинакова. Сравнивая скорость на разных языках, считайте в токенах, а не в словах.</p>
+  <p>Калькулятор бесплатный, без регистрации и без рекламы, а расчёт выполняется у вас в браузере. Чтобы сначала проверить, поместится ли модель в видеокарту вообще, есть <a class="gold" href="/kelim/tichnut/vram/ru/">калькулятор VRAM</a>, а для команд установки и запуска модели есть <a class="gold" href="/kelim/tichnut/pkudot/ru/">генератор команд GPU</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Вопросы и ответы</h2>
+  <details><summary>Сколько токенов в секунду достаточно?</summary><p>Человек читает примерно 5 слов в секунду. Калькулятор подскажет, опережает ли такой темп скорость чтения или будет казаться медленным.</p></details>
+  <details><summary>Почему при росте числа пользователей каждому достаётся меньшая скорость?</summary><p>Каждый пользователь добавляет KV cache, который нужно читать на каждом шаге. В сумме карта выдаёт больше токенов, но каждый получает меньше.</p></details>
+  <details><summary>Это подходит и для MoE-моделей?</summary><p>Да. Учитываются только параметры, активные для каждого токена.</p></details>
+  <details><summary>Почему с точностью 4 бита модель работает быстрее?</summary><p>Потому что модель занимает меньше памяти и карта читает меньше данных на каждый токен. Скорость генерации зависит в основном от объёма читаемых данных.</p></details>
+  <details><summary>Эта страница бесплатная?</summary><p>Да. Здесь всё бесплатно, без регистрации и без рекламы.</p></details>
+  <details><summary>Работает ли это на телефоне?</summary><p>Да. Страница открывается в браузере телефона и компьютера, устанавливать ничего не нужно.</p></details>
+  <details><summary>Почему при длинном запросе первое слово приходится ждать долго?</summary><p>Прежде чем писать, модель должна прочитать весь запрос и контекст. Этот этап зависит от вычислительной мощности видеокарты, поэтому длинный документ или длинный разговор задерживают первое слово.</p></details>
+  <details><summary>Две карты будут писать вдвое быстрее?</summary><p>Не совсем. Пропускная способность складывается, но картам нужно обмениваться данными. С NVLink получается почти вдвое, а только через PCIe выигрыш меньше.</p></details>
+  <details><summary>Почему у меня скорость намного ниже, чем в калькуляторе?</summary><p>Частая причина – часть модели не поместилась в видеопамять и работает из памяти компьютера. Проверьте через nvidia-smi, сколько памяти занято, и выберите меньшую точность или модель поменьше.</p></details>
+</section>
+<!--/seo-txt-->
+
+<section class="k-sec rel no-print" aria-labelledby="rel-h">
+  <h2 id="rel-h">Ещё бесплатные инструменты</h2>
+  <div class="dom"><a href="/kelim/negishut/ani-lo-robot/ru/"><b>Я не робот капча для слепых: как пройти проверку без зрения</b><span>Я не робот капча для слепых: пошагово для программ чтения экрана, звуковая проверка…</span></a><a href="/kelim/negishut/ani-lo-robot/talkback/ru/"><b>Я не робот TalkBack: как пройти проверку на Android</b><span>Я не робот TalkBack? Гид по TalkBack на Android: жесты, элементы чтения, ввод, аудиозадание и…</span></a><a href="/kelim/negishut/ani-lo-robot/voiceover-iphone/ru/"><b>Я не робот VoiceOver на iPhone: как пройти проверку</b><span>Я не робот VoiceOver на iPhone? Гид: жесты, ротор, ввод, аудиозадание и настройка Apple…</span></a><a href="/kelim/negishut/ani-lo-robot/voiceover-mac/ru/"><b>Я не робот VoiceOver на Mac: как пройти проверку</b><span>Я не робот VoiceOver на Mac? Руководство: клавиши VO, включение и выключение, ротор…</span></a></div>
+  <p class="rel-all"><a class="gold" href="/kelim/ru/">Все инструменты раздела “Повседневные инструменты” →</a></p>
+</section>
+<link rel="stylesheet" href="/assets/hk/238e583e49.css"><nav class="rel-sec no-print" aria-labelledby="rel-h"><h2 id="rel-h">Ещё по этой теме</h2><ul><li><a href="/kelim/tichnut/miunim/ru/">Сортировка пузырьком и другие сортировки в движении</a></li><li><a href="/kelim/tichnut/occupancy/ru/">CUDA occupancy calculator</a></li><li><a href="/kelim/tichnut/pkudot/ru/">Команды nvidia-smi, Docker, PyTorch и nvcc для GPU</a></li><li><a href="/kelim/tichnut/reayon-tech/ru/">Вопросы на собеседовании junior разработчика: что спрашивают</a></li><li><a href="/kelim/tichnut/regex/ru/">Проверка регулярных выражений онлайн с пояснениями</a></li><li><a href="/kelim/tichnut/ru/">Инструменты для программистов</a></li><li><a href="/kelim/tichnut/shgiot/ru/">Ошибки Python и CUDA – объяснение на русском</a></li><li><a href="/kelim/tichnut/sibuchiyut/ru/">Калькулятор сложности алгоритма: Big-O в зависимости от n</a></li><li><a href="/kelim/tichnut/simulator/ru/">Симулятор технического собеседования: код и вопросы</a></li><li><a href="/kelim/tichnut/sql/ru/">Тренажер SQL онлайн бесплатно: от SELECT до JOIN</a></li></ul></nav>
+
+<section class="founder-band no-print no-app" aria-labelledby="founder-h"><h2 id="founder-h">Почему здесь всё бесплатно</h2><p>Я Гилад Рахамим, инвалид ЦАХАЛа с тяжёлой боевой травмой (ПТСР). После ранения на войне даже простая повседневная жизнь стала мне трудна. С помощью Claude я построил себе небольшие инструменты, которые вернули мне повседневность. Когда я увидел, как это помогает, я решил открыть всё для всех: бесплатно, без ограничений, без регистрации, без рекламы. Проект добра (хесед), без цели наживы.</p><p>Я автор трёх книг (на иврите): <a class="gold" href="/kelim/chanut/sefer-halom-krav/">о боевой травме</a>, <a class="gold" href="/kelim/chanut/sefer-kesef-lezugot/en/">«Как жить как миллиардер с юных лет»</a> и <a class="gold" href="/kelim/chanut/hasuper-al-shebach/en/">«Супер внутри тебя»</a>.</p><p>В рамках проекта я создал более 30 приложений ради добра, бесплатных и без рекламы: 20 уже в Google Play, остальные на подходе.</p><p>Посмотреть всё: <a class="gold" href="/kelim/">все инструменты</a> · <a class="gold" href="/kelim/apps/">приложения</a> · <a class="gold" href="/kelim/chanut/en/">книги и магазин</a></p><p>Я делаю это один. Кто хочет поддержать и быть частью проекта, добро пожаловать: <a class="gold" href="/kelim/shutafim/en/">партнёры проекта</a>.</p><p>У меня не всегда есть силы отвечать, но каждое доброе слово я читаю, и оно укрепляет меня больше, чем вам кажется.</p><p class="follow-h">Подписка — это тоже партнёрство в проекте, и платить ничего не нужно</p><div class="follow-row"><a class="btn btn-line" href="https://www.youtube.com/channel/UCOvIQu0Ha6vUeegvR-vK6-Q?sub_confirmation=1" target="_blank" rel="noopener" data-founder="follow_youtube">YouTube</a><a class="btn btn-line" href="https://www.instagram.com/hakelim.gilad/" target="_blank" rel="noopener" data-founder="follow_instagram">Instagram</a><a class="btn btn-line" href="https://www.facebook.com/1394494510419888" target="_blank" rel="noopener" data-founder="follow_facebook">Facebook</a></div><div class="founder-btns"><a class="btn btn-gold" href="https://wa.me/972584049049?text=%D0%93%D0%B8%D0%BB%D0%B0%D0%B4%20%D0%A0%D0%B0%D1%85%D0%B0%D0%BC%D0%B8%D0%BC%2C%20%D1%8F%20%D0%B2%D0%BE%D1%81%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D0%BB%D1%81%D1%8F%28%D0%B0%D1%81%D1%8C%29%20%C2%AB%D0%A2%D0%BE%D0%BA%D0%B5%D0%BD%D1%8B%20%D0%B2%20%D1%81%D0%B5%D0%BA%D1%83%D0%BD%D0%B4%D1%83%C2%BB%20%D0%BD%D0%B0%20%D1%81%D0%B0%D0%B9%D1%82%D0%B5%20%D0%B8%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BC%D0%B5%D0%BD%D1%82%D0%BE%D0%B2%20%D0%B8%20%D1%85%D0%BE%D1%82%D0%B5%D0%BB%28%D0%B0%29%20%D1%81%D0%BA%D0%B0%D0%B7%D0%B0%D1%82%D1%8C%20%D1%81%D0%BF%D0%B0%D1%81%D0%B8%D0%B1%D0%BE.%20%D0%A2%D0%BE%2C%20%D1%87%D1%82%D0%BE%20%D1%82%D1%8B%20%D0%B4%D0%B5%D0%BB%D0%B0%D0%B5%D1%88%D1%8C%20%D0%B4%D0%BB%D1%8F%20%D0%B2%D1%81%D0%B5%D1%85%2C%20%D0%BF%D0%BE%D1%81%D0%BB%D0%B5%20%D0%B2%D1%81%D0%B5%D0%B3%D0%BE%20%D0%BF%D0%B5%D1%80%D0%B5%D0%B6%D0%B8%D1%82%D0%BE%D0%B3%D0%BE%2C%20%D1%82%D1%80%D0%BE%D0%B3%D0%B0%D0%B5%D1%82%20%D0%B8%20%D1%83%D0%BA%D1%80%D0%B5%D0%BF%D0%BB%D1%8F%D0%B5%D1%82%20%F0%9F%92%9A%20%28%23atar-tichnut_mehirut_ru%29" target="_blank" rel="noopener" data-founder="praise">💚 Отправить Гиладу Рахамиму доброе слово</a><a class="btn btn-line" href="/kelim/bakasha/?utm_source=founder" data-founder="bakasha">🛠 Не хватает инструмента? Я его сделаю</a></div><p class="founder-note">Не нужно ждать ответа. Ваше слово уже сделало своё дело 💚</p><p class="founder-gift">Каждый партнёр проекта, с любой суммой, получает от меня достойный подарок: напишите мне в WhatsApp слово <span lang="he" dir="rtl">שותף</span> (партнёр).</p><div class="founder-btns"><a class="btn btn-line" href="https://wa.me/972584049049?text=%D0%9F%D0%B0%D1%80%D1%82%D0%BD%D1%91%D1%80%20%F0%9F%92%9A%20%D0%AF%20%D0%BF%D1%80%D0%B8%D1%81%D0%BE%D0%B5%D0%B4%D0%B8%D0%BD%D1%8F%D1%8E%D1%81%D1%8C%20%D0%BA%20%D0%BF%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%83%20%D0%B8%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BC%D0%B5%D0%BD%D1%82%D0%BE%D0%B2%20%D0%BA%D0%B0%D0%BA%20%D0%BF%D0%B0%D1%80%D1%82%D0%BD%D1%91%D1%80%20%28%23shutaf-tichnut_mehirut_ru%29" target="_blank" rel="noopener" data-shutaf-wa="tichnut_mehirut_ru">🎁 Написать: партнёр</a></div></section>
+</main>
+<section class="fb no-print" id="fb"><div class="in"><p class="fb-q">Знаете того, кому это поможет? Отправьте ему эту страницу.</p><p><a class="btn btn-gold btn-sm" href="https://wa.me/?text=%D0%91%D0%B5%D1%81%D0%BF%D0%BB%D0%B0%D1%82%D0%BD%D1%8B%D0%B9%20%D0%B8%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BC%D0%B5%D0%BD%D1%82%2C%20%D0%B1%D0%B5%D0%B7%20%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D0%B8%20%D0%B8%20%D0%B1%D0%B5%D0%B7%20%D1%80%D0%B5%D0%BA%D0%BB%D0%B0%D0%BC%D1%8B%3A%20https%3A//hakelim.com/kelim/tichnut/mehirut/ru/" target="_blank" rel="noopener">💬 Отправить в WhatsApp</a></p><p class="fb-note"><a class="gold" href="https://wa.me/972584049049?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%2C%20%D0%93%D0%B8%D0%BB%D0%B0%D0%B4%20%D0%A0%D0%B0%D1%85%D0%B0%D0%BC%D0%B8%D0%BC%2C%20%D0%BF%D1%80%D0%B5%D0%B4%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%BF%D0%BE%20%D1%81%D0%B0%D0%B9%D1%82%D1%83%20%D0%B8%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BC%D0%B5%D0%BD%D1%82%D0%BE%D0%B2%3A%20" target="_blank" rel="noopener">Чего-то не хватает или непонятно? Напишите мне в WhatsApp</a></p></div></section>
+<footer class="site-foot ft"><div class="cols"><div><b>Контакты</b><a href="https://wa.me/972584049049?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%2C%20%D0%93%D0%B8%D0%BB%D0%B0%D0%B4%20%D0%A0%D0%B0%D1%85%D0%B0%D0%BC%D0%B8%D0%BC%2C%20%D1%8F%20%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D1%83%D1%8E%D1%81%D1%8C%20%D1%81%D0%B0%D0%B9%D1%82%D0%BE%D0%BC%20%D0%B8%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BC%D0%B5%D0%BD%D1%82%D0%BE%D0%B2%20%D0%B8%20%D1%85%D0%BE%D1%82%D0%B5%D0%BB%28%D0%B0%29%20%D0%BD%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%20%D0%B2%D0%B0%D0%BC%3A%20"><span dir="ltr" style="white-space:nowrap">058-404-9049</span> (WhatsApp)</a><a href="mailto:gilad4049@gmail.com">gilad4049@gmail.com</a></div><div><b>Ссылки</b><a href="/ru/">Все инструменты</a><a href="/kelim/" hreflang="he">Все бесплатные инструменты на иврите</a><a href="/kelim/ru/pratiut/">Конфиденциальность</a><a href="/kelim/ru/takanon/">Условия</a><a href="/kelim/ru/negishut/">Доступность</a></div></div><ul class="ft-promise"><li>✓ Бесплатно</li><li>✓ Без рекламы</li><li>✓ Без регистрации</li><li>✓ Работает на телефоне и компьютере</li></ul><div class="end"><span>Автор: Гилад Рахамим Авиад, инвалид ЦАХАЛа с тяжёлым боевым ПТСР. Проект добра (хесед), без цели получить прибыль.</span><span><a class="ft-up" href="#" data-ft="up">Наверх ↑</a></span></div></footer>
+<script src="/assets/hk/97e22785a5.js"></script>
+<div class="install-bar" id="install-bar" role="region" aria-label="Установка как приложения" hidden><span data-install-text>📲 Установите на главный экран, как приложение.</span><button class="btn btn-gold btn-sm" type="button" data-install>Установить</button><button class="x" type="button" data-install-close aria-label="Закрыть">×</button></div>
+<script src="/assets/kelim.js?v=e0e1da7b" defer></script>
+<script src="/assets/hk-ux.js?v=9e9e2b6c" defer></script>
+<script src="/assets/fx.js?v=e47e380f" defer></script>
+<script src="/assets/tichnut-data-ru.js?v=1759d62a" defer></script><script src="/assets/tichnut-mehirut-ru.js?v=0c355669" defer></script>
+</body>
+</html>

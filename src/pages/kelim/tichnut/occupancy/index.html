@@ -1,0 +1,74 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "tool": "tichnut_occupancy",
+ "title": "מחשבון CUDA Occupancy – כמה מה-GPU הקרנל שלכם מנצל | הכלים של גילעד רחמים",
+ "description": "מחשבון CUDA Occupancy: מזינים Compute Capability, threads בבלוק, רגיסטרים ו-shared memory, ורואים את ה-occupancy, מה מגביל אותו, ואיזה גודל בלוק הכי טוב.",
+ "og_title": "מחשבון CUDA Occupancy בדפדפן",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "כלים למתכנתים",
+   "/kelim/tichnut/"
+  ],
+  [
+   "CUDA Occupancy",
+   null
+  ]
+ ],
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><style>.tn-row{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}.tn-ltr{direction:ltr;text-align:left}.tn-big{margin-top:1rem;padding:1rem;border:1px solid var(--gold-soft);border-radius:14px;text-align:center;background:rgba(216,179,95,.07)}.tn-big b{display:block;font-family:var(--serif);font-size:2.8rem;color:var(--cream);line-height:1.1}.tn-big span{color:var(--body);font-size:.95rem}.oc-lims{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:.45rem;margin-top:.9rem}.oc-lims li{padding:.55rem .7rem;border:1px solid var(--line);border-radius:12px;color:var(--body);font-size:.92rem}.oc-lims li b{display:block;color:var(--parchment)}.oc-lims li.on{border-color:var(--gold);background:rgba(216,179,95,.1)}.oc-lims li.on b{color:var(--gold)}.oc-tip{margin-top:.8rem;color:var(--parchment)}.oc-chart{display:flex;align-items:flex-end;gap:2px;height:120px;margin-top:1rem;padding:.4rem;border:1px solid var(--line);border-radius:12px;direction:ltr}.oc-chart i{flex:1;background:var(--gold-soft);border-radius:2px 2px 0 0}.oc-chart i.me{background:var(--cta,var(--gold))}.oc-ax{display:flex;justify-content:space-between;direction:ltr;color:var(--muted);font-size:.8rem;margin-top:.2rem}</style><script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"מה זה occupancy ב-CUDA?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"היחס בין ה-warps שפעילים על ה-SM לבין המקסימום שהוא יכול להחזיק. יותר warps עוזרים להסתיר המתנה לזיכרון.\"}},{\"@type\":\"Question\",\"name\":\"מה מגביל את ה-occupancy?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"אחד משלושה: מספר ה-threads בבלוק, הרגיסטרים לכל thread, או ה-shared memory לבלוק. המחשבון מראה מי מהם עוצר.\"}},{\"@type\":\"Question\",\"name\":\"איזה גודל בלוק כדאי?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"המחשבון מציג גרף של כל הגדלים ומסמן את הטוב ביותר לנתונים שהזנתם. כדאי גם למדוד, כי זו לא תמיד הבחירה המהירה.\"}},{\"@type\":\"Question\",\"name\":\"זה עובד בטלפון?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"כן. הכול בדפדפן, בחינם ובלי הרשמה.\"}},{\"@type\":\"Question\",\"name\":\"מה גודל בלוק טוב ב-CUDA?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"בדרך כלל כפולה של 32, כמו 128 או 256. המחשבון מראה איזה גודל נותן את ה-occupancy הגבוה ביותר לכרטיס שלכם.\"}},{\"@type\":\"Question\",\"name\":\"הדף הזה בחינם?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"כן. הכול כאן בחינם, בלי הרשמה ובלי פרסומות.\"}}]}</script>",
+ "foot": "<script src=\"/assets/tichnut-data.js\" defer></script><script src=\"/assets/tichnut-occ.js\" defer></script>"
+} -->
+<header class="k-hero">
+  <h1>מחשבון CUDA Occupancy</h1>
+  <p class="sub">כמה מה-SM הקרנל שלכם באמת ממלא, מה עוצר אותו, ואיזה גודל בלוק כדאי. בלי אקסל, ישר מהטלפון.</p>
+</header>
+<div class="tool">
+  <form class="k-form" id="oc-form" novalidate>
+    <div class="field"><label for="oc-cc">Compute Capability (הדור של הכרטיס)</label><select id="oc-cc"></select></div>
+    <div class="tn-row">
+      <div class="field"><label for="oc-t">threads בבלוק</label><input id="oc-t" type="number" min="1" max="1024" step="32" class="tn-ltr"></div>
+      <div class="field"><label for="oc-r">רגיסטרים ל-thread</label><input id="oc-r" type="number" min="0" max="255" class="tn-ltr"></div>
+    </div>
+    <div class="field"><label for="oc-s">shared memory לבלוק (bytes)</label><input id="oc-s" type="number" min="0" step="1024" class="tn-ltr"></div>
+    <p class="note">את הרגיסטרים וה-shared memory מוצאים בפלט של <code>nvcc --resource-usage</code> או ב-Nsight Compute.</p>
+  </form>
+  <div class="tn-big"><b id="oc-pct">0%</b><span id="oc-sub"></span></div>
+  <ul class="oc-lims" id="oc-lims"></ul>
+  <p class="oc-tip" id="oc-tip"></p>
+  <div class="oc-chart" id="oc-chart" aria-hidden="true"></div>
+  <div class="oc-ax" aria-hidden="true"><span>32</span><span>threads בבלוק</span><span>1024</span></div>
+  <p class="note" id="oc-best"></p>
+  <div class="share-row">
+    <a class="btn btn-gold btn-sm" href="#" id="oc-wa" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> לשלוח את התוצאה</a>
+    <button class="btn btn-line btn-sm" type="button" id="oc-reset">לחזור לדוגמה</button>
+  </div>
+  <p class="disclaimer">occupancy גבוה לא תמיד אומר קרנל מהיר יותר. לפעמים 50% עם יותר רגיסטרים מנצח. המחשבון לפי הטבלאות של CUDA Programming Guide; למדידה אמיתית – Nsight Compute.</p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="מחשבון CUDA Occupancy בדפדפן, בלי האקסל של NVIDIA. בחינם:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> לשלוח את הכלי לחבר</a></div>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">מחשבון Occupancy ל-CUDA, בלי אקסל</h2>
+  <p>בוחרים את ה-Compute Capability של הכרטיס, כמה threads יש בבלוק, כמה רגיסטרים לכל thread וכמה shared memory לבלוק. המחשבון מראה כמה מה-SM הקרנל ממלא, מה מגביל אותו, ואיזה גודל בלוק נותן הכי הרבה.</p>
+  <h3>מאיפה לוקחים את המספרים</h3>
+  <p>את הרגיסטרים וה-shared memory מוצאים בפלט של nvcc --resource-usage או ב-Nsight Compute. החישוב לפי הטבלאות של CUDA Programming Guide, ומחליף את גיליון האקסל הישן של NVIDIA.</p>
+  <p>occupancy גבוה לא תמיד אומר קרנל מהיר יותר, ולפעמים 50% עם יותר רגיסטרים מנצח. למדידה אמיתית: Nsight Compute. ללמוד מההתחלה: <a class="gold" href="/kelim/tichnut/maslul/">מסלול לימוד GPU ו-CUDA</a>.</p>
+  <h3>מה זה Occupancy</h3>
+  <p>כל SM בכרטיס יכול להחזיק מספר מוגבל של warps בבת אחת. Occupancy הוא היחס בין ה-warps הפעילים למקסימום. כשיש הרבה warps, הכרטיס מסתיר את זמן ההמתנה לזיכרון: בזמן ש-warp אחד מחכה, אחר עובד.</p>
+  <h3>מה מגביל את הקרנל</h3>
+  <p>שלושה דברים: מספר ה-threads בבלוק, מספר הרגיסטרים לכל thread, וכמות ה-shared memory לבלוק. המחשבון מראה איזה מהם הוא צוואר הבקבוק, כדי שתדעו מה לשנות.</p>
+  <h3>איך משתמשים</h3>
+  <p>בוחרים את הדור של הכרטיס, ומזינים threads בבלוק, רגיסטרים ל-thread ו-shared memory לבלוק. מקבלים את אחוז ה-occupancy, מה מגביל אותו, ואיזה גודל בלוק נותן הכי הרבה. "לחזור לדוגמה" מחזיר את ערכי ההתחלה. החישוב רץ בדפדפן, בלי אקסל ובלי התקנה.</p>
+  <h3>בחינם, ובלי הרשמה</h3>
+  <p>אין כאן מנוי, אין גרסת פרימיום ואין פרסומות. הכלי בנוי כחסד, לכל מי שצריך אותו, ורץ בדפדפן שלכם. הדרך הכי טובה לעזור היא לשלוח את הקישור למי שזה יכול לחסוך לו זמן, או <a class="gold" href="/kelim/bakasha/">לספר לנו מה עוד חסר</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">שאלות ותשובות</h2>
+  <details><summary>מה זה occupancy ב-CUDA?</summary><p>היחס בין ה-warps שפעילים על ה-SM לבין המקסימום שהוא יכול להחזיק. יותר warps עוזרים להסתיר המתנה לזיכרון.</p></details>
+  <details><summary>מה מגביל את ה-occupancy?</summary><p>אחד משלושה: מספר ה-threads בבלוק, הרגיסטרים לכל thread, או ה-shared memory לבלוק. המחשבון מראה מי מהם עוצר.</p></details>
+  <details><summary>איזה גודל בלוק כדאי?</summary><p>המחשבון מציג גרף של כל הגדלים ומסמן את הטוב ביותר לנתונים שהזנתם. כדאי גם למדוד, כי זו לא תמיד הבחירה המהירה.</p></details>
+  <details><summary>זה עובד בטלפון?</summary><p>כן. הכול בדפדפן, בחינם ובלי הרשמה.</p></details>
+  <details><summary>מה גודל בלוק טוב ב-CUDA?</summary><p>בדרך כלל כפולה של 32, כמו 128 או 256. המחשבון מראה איזה גודל נותן את ה-occupancy הגבוה ביותר לכרטיס שלכם.</p></details>
+  <details><summary>הדף הזה בחינם?</summary><p>כן. הכול כאן בחינם, בלי הרשמה ובלי פרסומות.</p></details>
+</section>
+<!--/seo-txt-->

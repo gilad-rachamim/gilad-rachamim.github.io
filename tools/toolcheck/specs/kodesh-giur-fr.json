@@ -1,0 +1,23 @@
+{
+ "page": "/kodesh/giur/fr/",
+ "steps": [
+  {
+   "click": "input[data-k=\"s1\"]"
+  },
+  {
+   "click": "input[data-k=\"s2\"]"
+  }
+ ],
+ "expect": {
+  "selector": "#gr-pc",
+  "contains": "2 sur 7 (29%)"
+ },
+ "mock": [
+  {
+   "url": "*giur-shaal.gilad4049.workers.dev/*",
+   "json": {
+    "ok": true
+   }
+  }
+ ]
+}

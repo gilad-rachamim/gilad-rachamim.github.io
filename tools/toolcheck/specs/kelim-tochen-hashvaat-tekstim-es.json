@@ -1,0 +1,17 @@
+{
+ "page": "/kelim/tochen/hashvaat-tekstim/es/",
+ "steps": [
+  {
+   "select": "#g92-mode",
+   "value": "line"
+  },
+  {
+   "click": "body > main:nth-child(7) > section:nth-child(2) > div:nth-child(1) > div:nth-child(1) > div:nth-child(8) > button:nth-child(1)"
+  }
+ ],
+ "expect": {
+  "selector": "body > main:nth-child(7) > section:nth-child(2) > div:nth-child(1) > div:nth-child(1) > p:nth-child(9)",
+  "contains": "Líneas agregadas: 2 · Líneas eliminadas: 1"
+ },
+ "inherit": false
+}

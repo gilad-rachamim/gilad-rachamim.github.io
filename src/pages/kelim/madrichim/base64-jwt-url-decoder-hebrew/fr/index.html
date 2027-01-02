@@ -1,0 +1,47 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "watch_base64_jwt_url_decoder_hebrew_fr",
+ "title": "Décoder le Base64 en hébreu : collez votre texte",
+ "description": "Décoder le Base64 en hébreu : choisissez une action, collez le texte et voyez le résultat, y compris pour le JWT. Essayez-le.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\">",
+ "og_title": "Regarder : décoder le Base64 et le JWT en hébreu sans charabia",
+ "priority": "0.5",
+ "crumbs": [
+  [
+   "Guides vidéo",
+   "/kelim/madrichim/fr/"
+  ],
+  [
+   "Base64 et JWT",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Encoder et décoder le Base64, les URL et les jetons JWT</h1>
+  <p class="sub">La vidéo montre un convertisseur qui gère correctement l'hébreu et les emojis.</p>
+</header>
+<!--watch-demo:tichnut_base64-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Seulement deux étapes</h2>
+  <p>À partir de la seconde 10,5, la vidéo montre son utilisation. Choisissez l'une des cinq actions : encoder en Base64, décoder le Base64, encoder l'URL, décoder l'URL ou décoder le JWT. Collez le texte, et le résultat apparaît aussitôt dans son propre champ, sans cliquer sur un bouton de calcul. Vous pouvez le copier, l'effacer, ou inverser le sens pour vérifier que l'original revient à l'identique.</p>
+  <h2>Pourquoi l'hébreu casse dans les autres convertisseurs</h2>
+  <p>Le Base64 travaille sur des octets, pas sur des lettres. En UTF-8, une lettre hébraïque occupe deux octets et un emoji quatre, et un convertisseur qui saute cette étape renvoie des caractères étranges. Ici, cette conversion est faite en premier. Par exemple, le mot hébreu shalom représente huit octets, et le résultat est 16nXnNeV150=, comme dans les langages de programmation.</p>
+  <h2>URL et jetons</h2>
+  <p>L'encodage d'URL est nécessaire lorsqu'on met des espaces, de l'hébreu ou des caractères comme &amp; et ? dans un lien. Un jeton JWT comporte trois parties séparées par des points, et l'outil affiche proprement l'en-tête et la charge utile, avec la date d'expiration en hébreu.</p>
+  <p>Une erreur courante consiste à croire que le Base64 cache quelque chose. C'est un encodage, pas un chiffrement, et n'importe qui peut le décoder. Décoder un JWT ne vérifie pas non plus que la signature est authentique.</p>
+  <h2>Base64 standard et Base64URL</h2>
+  <p>L'encodage prend chaque groupe de trois octets, soit 24 bits, et le découpe en quatre groupes de six. Chaque groupe devient l'un des 64 caractères : lettres majuscules et minuscules, chiffres, plus et slash. C'est ainsi que le mot Man devient TWFu. Les deux derniers caractères de la liste posent problème dans les adresses web, c'est pourquoi existe une version appelée Base64URL qui utilise d'autres caractères. Ceux qui construisent des liens avec paramètres ou lisent des jetons la rencontreront souvent. Le même convertisseur gère aussi l'encodage d'URL, qui transforme une lettre hébraïque en une suite de signes pourcent et de chiffres.</p>
+  <p>C'est particulièrement utile aux développeurs qui vérifient la réponse d'un serveur, aux étudiants qui apprennent comment un texte est stocké en mémoire, et à toute personne ayant reçu une longue chaîne incompréhensible qui veut savoir ce qu'elle dit.</p>
+  <h2>Questions et réponses</h2>
+  <h3>Mon jeton est-il envoyé à un serveur ?</h3>
+  <p>Selon la page de l'outil, tout se passe dans votre navigateur, et rien n'est envoyé ni enregistré, y compris le jeton.</p>
+  <h3>Pourquoi le résultat est-il plus long que l'original ?</h3>
+  <p>Chaque groupe de trois octets devient quatre caractères, donc le texte encodé est environ un tiers plus long. Les signes = à la fin sont du remplissage.</p>
+  <h3>Comment vérifier que l'encodage a été fait correctement ?</h3>
+  <p>Cliquez pour inverser le sens : le résultat passe dans le champ de saisie et l'action s'inverse. Si vous retrouvez exactement le texte d'origine, tout est bon.</p>
+  <p>Essayez maintenant : <a class="gold" href="/kelim/tichnut/base64/fr/">Encoder et décoder du texte maintenant</a>.</p>
+</section>

@@ -1,0 +1,71 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "kombinatorika_en",
+ "title": "Combinatorics: Calculate Combinations and Permutations",
+ "description": "Combinatorics without confusion: a combinations, permutations and arrangements calculator with solution steps and examples. Calculate now.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/gal73h.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"What is the difference between a combination and a permutation?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"In a permutation and an arrangement order matters; in a combination it doesn't.\"}}, {\"@type\": \"Question\", \"name\": \"What is n choose k?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"The number of ways to choose k items out of n when order doesn't matter and without repetition.\"}}, {\"@type\": \"Question\", \"name\": \"Why does 0! equal 1?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Because there is exactly one way to arrange an empty collection, and this also keeps the formulas correct.\"}}, {\"@type\": \"Question\", \"name\": \"What happens when k is greater than n?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Without repetition there are no options, and the result is 0. With repetition it is possible.\"}}, {\"@type\": \"Question\", \"name\": \"Up to what number does the calculator work?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Up to 1000 for n and k, with an exact result.\"}}, {\"@type\": \"Question\", \"name\": \"How do you count permutations of a word?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"The factorial of the number of letters, divided by the factorial of the number of times each letter appears.\"}}, {\"@type\": \"Question\", \"name\": \"Is this suitable for the bagrut exam?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"It's a tool for checking and understanding. On the exam you need to show your work.\"}}, {\"@type\": \"Question\", \"name\": \"What is the multiplication principle?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"When choosing in stages, you multiply the number of options at each stage.\"}}, {\"@type\": \"Question\", \"name\": \"Is it really free?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. A chesed (kindness) project: free, unlimited, no sign-up and no ads.\"}}]}</script>",
+ "foot": "<script src=\"/assets/gal73h-en.js\" defer></script><script src=\"/assets/gal101i-en.js\" defer></script><link rel=\"stylesheet\" href=\"/assets/gal101i.css\">",
+ "og_title": "Combinatorics: Calculate Combinations and Permutations",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Tools for studying",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Combinatorics: Combinations and Permutations Calculator</h1>
+  <p class="chesed-line" style="background:#0a5cff;color:#fff;font-weight:700;border-radius:12px;padding:10px 14px;margin:10px 0;text-align:center">A chesed (kindness) project: free, unlimited, no sign-up and no ads. Plus hundreds more tools as a gift.</p>
+  <p class="sub">Answer two questions and get the formula and the result.</p>
+</header>
+
+<section class="k-sec g73" data-g73="gal101i">
+<div class="g73-card"><div class="g73-card" data-gal101i="kombi"><div class="g101i-grid"><div class="g101i-f"><label class="g73-l" for="g101i-nn">n: how many items there are</label><input id="g101i-nn" class="g73-in" type="number" inputmode="numeric" min="0" max="1000" step="1" value="5" data-gal101i-nn></div><div class="g101i-f"><label class="g73-l" for="g101i-kk">k: how many you choose</label><input id="g101i-kk" class="g73-in" type="number" inputmode="numeric" min="0" max="1000" step="1" value="3" data-gal101i-kk></div><div class="g101i-f"><label class="g73-l" for="g101i-order">Does order matter?</label><select id="g101i-order" class="g73-in" data-gal101i-order><option value="0">Doesn't matter</option><option value="1">Matters</option></select></div><div class="g101i-f"><label class="g73-l" for="g101i-rep">Is repetition allowed?</label><select id="g101i-rep" class="g73-in" data-gal101i-rep><option value="0">Without repetition</option><option value="1">With repetition</option></select></div></div><p class="g101i-big" data-gal101i-res aria-live="polite">10 options</p><ul class="g101i-steps" data-gal101i-steps><li>5! / (3! × 2!) = 10</li></ul><h2 class="g73-h">Permutations of a word</h2><div class="g101i-f"><label class="g73-l" for="g101i-word">Type a word</label><input id="g101i-word" class="g73-in" type="text" maxlength="100" value="אבבא" data-gal101i-word></div><p class="g101i-big" data-gal101i-wres aria-live="polite">6 different arrangements</p><p class="g101i-src" data-gal101i-wsteps>4! / (2! × 2!)</p></div></div>
+</section>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt">
+<h2>What is combinatorics</h2>
+  <p>Combinatorics is the branch of mathematics that counts possibilities without listing them all: how many passwords can be made, how many ways there are to line people up, how many committees can be chosen from a class. It is the basis of probability calculations: you divide the number of favorable cases by the total number of cases.</p>
+<h2>Two questions that decide it</h2>
+  <p>Before choosing a formula, ask two questions. First: does order matter? In a password, 12 and 21 are different; in a committee, "Dana and Yossi" and "Yossi and Dana" are the same committee. Second: can the same item be repeated? In a lock code you can pick the same digit twice; when choosing representatives you can't.</p><table class="g101i-t"><tr><th>Case</th><th>Formula</th><th>n=5, k=3</th></tr><tr><td>Order matters, with repetition</td><td>n^k</td><td>125</td></tr><tr><td>Order matters, without repetition</td><td>n! / (n−k)!</td><td>60</td></tr><tr><td>Order doesn't matter, without repetition</td><td>n! / (k!(n−k)!)</td><td>10</td></tr><tr><td>Order doesn't matter, with repetition</td><td>(n+k−1)! / (k!(n−1)!)</td><td>35</td></tr></table>
+<h2>What is a factorial</h2>
+  <p>n factorial, written n!, is the product of all the whole numbers from 1 to n. For example, 5! = 5 × 4 × 3 × 2 × 1 = 120. By definition, 0! = 1: there is one way to arrange an empty collection. Factorials grow very fast, and 20! is already greater than two billion billion. This calculator uses big integers, so the result is exact down to the last digit.</p>
+<h2>The multiplication principle and the addition principle</h2>
+  <p>When you choose one thing and then another, you multiply: 3 shirts and 4 pairs of pants give 12 outfits. When you choose either from one group or from another, you add: 3 meat dishes or 4 dairy dishes give 7 options for one dish. The words "and" and "or" in the question are the clue.</p>
+<h2>Permutations of a word with repeated letters</h2>
+  <p>How many ways can the letters of the word "ABBA" be arranged? If all four letters were different, there would be 24 arrangements. But swapping the two A's doesn't create a new word, and neither does swapping the two B's. So you divide: 4! / (2! × 2!) = 6. In the word field above, the tool counts the letters and shows the division.</p><p>Hebrew final-form letters are counted here as separate letters, and spaces are not counted.</p>
+<h2>Examples from the bagrut (matriculation) exams and from life</h2>
+  <ul><li>Podium: 8 runners, three places. Order matters, without repetition: 8 × 7 × 6 = 336.</li><li>A committee of 3 out of 10 students: 120.</li><li>A 4-digit code: 10^4 = 10,000.</li><li>3 scoops of ice cream from 5 flavors, when repetition is allowed and order doesn't matter: 35.</li></ul>
+<h2>Common mistakes</h2>
+  <p>The common mistake is multiplying when you need to divide by the internal arrangements. If you chose three representatives and none has a different role, divide by 3!. A second mistake: ignoring a condition in the question, such as "the first must be even". Start with the restricted position, then fill in the rest. And a third mistake: counting the same case twice when adding two overlapping groups.</p><p>When in doubt, solve the same question with small numbers and write out all the possibilities by hand.</p>
+<h2>Continue to probability</h2>
+  <p>After counting comes probability. Try the <a class="gold" href="/limudim/histabrut-mutnet/en/">conditional probability calculator</a>, or the <a class="gold" href="/limudim/pirouk-gormim/en/">prime factorization tool</a> when you need to reduce large fractions.</p>
+<h2>How to cancel factorials by hand</h2>
+  <p>You don't need to calculate the whole factorial. In 10! / 7!, all the factors from 7 down appear both on top and on the bottom and cancel out, leaving 10 × 9 × 8 = 720. So to choose 3 out of 10 when order doesn't matter, you divide 720 by 6 and get 120. This is how you can solve it on an exam even without a fancy calculator.</p><p>Another shortcut: choosing 8 out of 10 is like choosing which 2 to leave out. Both answers are 45. When k is close to n, replace it with n minus k.</p>
+<h2>Pascal's triangle</h2>
+  <p>The values of n choose k can be arranged in a triangle. Each row starts and ends with 1, and each number in the middle is the sum of the two numbers above it. The fourth row, counting from zero, is 1, 4, 6, 4, 1: there are 6 ways to choose 2 out of 4. The sum of each row is a power of 2, so a set of n items has 2^n subsets, including the empty one.</p>
+<h2>A sample question, step by step</h2>
+  <p>A class has 6 boys and 5 girls. How many committees of 4 students have exactly 2 girls? Choosing 2 girls out of 5 can be done in 10 ways. Choosing 2 boys out of 6 can be done in 15 ways. You need both, so you multiply: 150 committees.</p><p>What if the question says at least one girl? It's easier to count the opposite. All committees: 11 choose 4, which is 330. Committees with no girls: 6 choose 4, which is 15. The difference, 315, is the answer. Whenever a question says "at least one", it's worth checking this approach.</p>
+<h2>Arranging in a line and in a circle</h2>
+  <p>n people can be arranged in a line in n! ways. Around a round table, if rotating everyone counts as the same seating, fix one person in place and arrange the rest: (n−1)! ways. Five people have 120 arrangements in a line and 24 in a circle. And when two friends must sit next to each other, glue them into one unit, arrange, and then multiply by 2 for their internal order: in a line of five that's 4! × 2 = 48.</p>
+<h2>When is all this used</h2>
+  <p>Counting possibilities shows up far beyond the textbook. How many games are there in a league of 8 teams when every pair meets once? Choose 2 out of 8, which is 28. How many handshakes are there in a room with 10 people? 45. How many different codes does a 3-digit lock have? 1,000. In each of these questions, once you've answered whether order matters and whether there's repetition, the calculation itself is short.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>What is the difference between a combination and a permutation?</summary><p>In a permutation and an arrangement order matters; in a combination it doesn't.</p></details>
+  <details><summary>What is n choose k?</summary><p>The number of ways to choose k items out of n when order doesn't matter and without repetition.</p></details>
+  <details><summary>Why does 0! equal 1?</summary><p>Because there is exactly one way to arrange an empty collection, and this also keeps the formulas correct.</p></details>
+  <details><summary>What happens when k is greater than n?</summary><p>Without repetition there are no options, and the result is 0. With repetition it is possible.</p></details>
+  <details><summary>Up to what number does the calculator work?</summary><p>Up to 1000 for n and k, with an exact result.</p></details>
+  <details><summary>How do you count permutations of a word?</summary><p>The factorial of the number of letters, divided by the factorial of the number of times each letter appears.</p></details>
+  <details><summary>Is this suitable for the bagrut exam?</summary><p>It's a tool for checking and understanding. On the exam you need to show your work.</p></details>
+  <details><summary>What is the multiplication principle?</summary><p>When choosing in stages, you multiply the number of options at each stage.</p></details>
+  <details><summary>Is it really free?</summary><p>Yes. A chesed (kindness) project: free, unlimited, no sign-up and no ads.</p></details>
+</section>
+<!--/seo-txt-->

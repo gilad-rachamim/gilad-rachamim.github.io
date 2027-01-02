@@ -1,0 +1,22 @@
+{
+ "allow_console": [
+  "INFO: Created TensorFlow Lite"
+ ],
+ "page": "/kelim/shikum/shaot/pt/",
+ "steps": [
+  {
+   "fill": "#sh-emp-id",
+   "value": "Ana"
+  },
+  {
+   "fill": "#sh-wrk-id",
+   "value": "Ana"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "Número de identidade: Ana"
+ },
+ "inherit": false,
+ "timeout": 20
+}

@@ -1,0 +1,40 @@
+{
+ "page": "/kelim/machshev/kitzur-kishurim/bitly/es/",
+ "steps": [
+  {
+   "click": "#kz-tabs button[data-mode=\"many\"]"
+  },
+  {
+   "fill": "#kz-many-in",
+   "value": "https://uno.example.org/x\nhttps://dos.example.org/y"
+  },
+  {
+   "click": "#kz-many-go"
+  }
+ ],
+ "expect": {
+  "selector": "#kz-out .kz-table",
+  "contains": "s.hakelim.com/dos"
+ },
+ "mock": [
+  {
+   "url": "*s.hakelim.com/*",
+   "json": {
+    "results": [
+     {
+      "code": "uno",
+      "short": "https://s.hakelim.com/uno",
+      "key": "a",
+      "url": "https://uno.example.org/x"
+     },
+     {
+      "code": "dos",
+      "short": "https://s.hakelim.com/dos",
+      "key": "b",
+      "url": "https://dos.example.org/y"
+     }
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,29 @@
+{
+ "page": "/kelim/shchika/pt/",
+ "mock": [
+  {
+   "url": "*kelim-shaalot*/send*",
+   "json": {
+    "ok": true
+   }
+  },
+  {
+   "url": "*kelim-shaalot*/public*",
+   "json": {}
+  }
+ ],
+ "steps": [
+  {
+   "fill": "#sh-text",
+   "value": "Una pregunta de prueba para el formulario"
+  },
+  {
+   "click": "[data-shaalot] button[type=submit]"
+  }
+ ],
+ "expect": {
+  "selector": "[data-shaalot-done]",
+  "contains": "Sua mensagem foi enviada"
+ },
+ "inherit": false
+}

@@ -1,0 +1,26 @@
+{
+ "page": "/kodesh/shabat/nahariya/es/",
+ "steps": [
+  {
+   "select": "#sb-candle",
+   "value": "30"
+  },
+  {
+   "click": "#sb-more"
+  },
+  {
+   "click": "#sb-more"
+  },
+  {
+   "click": "#sb-more"
+  },
+  {
+   "click": "#sb-more"
+  }
+ ],
+ "expect": {
+  "selector": "#sb-weeks",
+  "matches": "(?s)^(?=.*\\t16:02\\t\\d\\d:\\d\\d\\t)(?=.*\\t\\d\\d:\\d\\d\\t(?:20:35|20:36)\\t)"
+ },
+ "timeout": 30
+}

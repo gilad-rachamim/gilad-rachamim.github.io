@@ -1,0 +1,14 @@
+{
+ "page": "/kodesh/yayin/pt/",
+ "inherit": false,
+ "steps": [
+  {
+   "click": "[data-pk-pick=\"Um não judeu tocou numa garrafa aberta\"]"
+  }
+ ],
+ "expect": {
+  "selector": "[data-pk=\"res\"]",
+  "matches": "\\S[\\s\\S]{60}"
+ },
+ "timeout": 30
+}

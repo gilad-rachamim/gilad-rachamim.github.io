@@ -1,0 +1,149 @@
+<!--meta {
+ "nav": "hachana",
+ "lang": "es",
+ "crumb_root": "Brit milá",
+ "tool": "mohel_kibudim_es",
+ "title": "Honores del brit milá: complete y envíe por WhatsApp",
+ "description": "Honores del brit milá desde su celular: kvater, sandak, brajot, cantos y zimún. Escriba los nombres y envíe la lista completa al mohel por WhatsApp.",
+ "head": "<style>.dock{display:none!important}.kb{display:grid;gap:1rem}.kb fieldset{min-width:0;margin:0;padding:1.05rem 1.1rem 1.15rem;border:1px solid rgba(201,165,92,.3);border-radius:16px;background:rgba(201,165,92,.03)}.kb legend{float:right;width:100%;padding:0;font-family:var(--serif);font-size:1.25rem;color:var(--gold)}.kb legend i{font-style:normal;color:var(--muted);margin-inline-end:.4rem}.kb legend+*{clear:both}.kb-sub{clear:both;color:var(--body);font-size:1rem;margin-top:.15rem}.kb-pair{clear:both;display:grid;grid-template-columns:3fr 2fr;gap:.6rem;margin-top:.75rem}.kb-two{display:grid;grid-template-columns:3fr 2fr;gap:.6rem}.kb-stack{clear:both;display:grid;gap:.85rem;margin-top:.75rem}.kb .field input{min-width:0;min-height:3rem}.kb-nusach{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}.kb-nusach label{display:flex;align-items:center;justify-content:center;min-height:2.9rem;margin:0;padding:.4rem;border:1px solid rgba(201,165,92,.35);border-radius:10px;font-weight:400;cursor:pointer}.kb-nusach input{position:absolute;width:1px;height:1px;min-height:0;padding:0;opacity:0}.kb-nusach label:has(input:checked){border-color:var(--gold);background:var(--cta,var(--gold));color:var(--ink);font-weight:600}.kb-nusach label:has(input:focus-visible){outline:2px solid var(--cream);outline-offset:2px}.kb-more{margin-top:.85rem}.kb .tip{margin:0}.kb-hint{color:var(--body);font-size:1rem;text-align:center;margin-top:.6rem}.kb-err{color:#f0b9a0;text-align:center;margin-top:.6rem}.kb-err:empty{display:none}</style>",
+ "foot": "<script src=\"/assets/kibudim-es.js\" defer></script>",
+ "og_title": "Formulario de honores del brit milá: envíelo por WhatsApp",
+ "priority": "0.5",
+ "crumbs": [
+  [
+   "Hojas del brit",
+   "/mohel/dapim/"
+  ],
+  [
+   "Formulario de honores",
+   null
+  ]
+ ],
+ "og_image": "og-dapim.jpg",
+ "no_cta": true
+} -->
+<header class="hero">
+  <span class="bsd"><span lang="he" dir="rtl">בס"ד</span></span>
+  <h1>Los honores en el brit milá</h1>
+  <!--לאישור--><p class="sub">Complételo de antemano y envíemelo por WhatsApp, así todo fluirá con alegría.</p>
+  <div class="rule" aria-hidden="true"></div>
+</header>
+<div class="wrap">
+  <form class="kb" id="kb-form" autocomplete="off">
+    <fieldset>
+      <legend>Datos del brit milá</legend>
+      <div class="kb-stack">
+        <div class="field"><label for="kb-parents">Nombre del padre y de la madre</label><input id="kb-parents" type="text" data-detail="Nombre del padre y de la madre"></div>
+        <div class="kb-two">
+          <div class="field"><label for="kb-date">Fecha del brit milá</label><input id="kb-date" type="date" data-detail="Fecha del brit milá"></div>
+          <div class="field"><label for="kb-time">Hora</label><input id="kb-time" type="time" data-detail="Hora"></div>
+        </div>
+        <div class="field"><label for="kb-place">Lugar del brit milá</label><input id="kb-place" type="text" data-detail="Lugar del brit milá"></div>
+        <div class="field">
+          <span class="label">Rito del brit milá</span>
+          <div class="kb-nusach">
+            <label><input type="radio" name="nusach" value="ספרדי">Sefardí</label>
+            <label><input type="radio" name="nusach" value="עדות המזרח">Edot Hamizraj</label>
+            <label><input type="radio" name="nusach" value="אשכנז">Ashkenazí</label>
+            <label><input type="radio" name="nusach" value="תימני">Yemenita</label>
+          </div>
+        </div>
+        <div class="field">
+          <span class="label">Equipo de sonido para el salón o la sinagoga</span>
+          <!--לאישור--><p class="kb-sub">No es obligatorio, pero aporta muchísimo.</p>
+          <div class="kb-nusach">
+            <label><input type="radio" name="amp" value="יש">Hay sonido</label>
+            <label><input type="radio" name="amp" value="אין">No hay sonido</label>
+          </div>
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset data-honor="Kvater">
+      <legend><i>1</i>Kvater</legend>
+      <!--לאישור--><p class="kb-sub">Lleva al bebé desde la madre hasta el público, según la costumbre de la familia. También se puede honrar a varias personas.</p>
+      <div class="kb-pair" data-pair>
+        <div class="field"><label for="kb-1-n">Nombre de la persona honrada</label><input id="kb-1-n" type="text" data-name></div>
+        <div class="field"><label for="kb-1-r">Parentesco</label><input id="kb-1-r" type="text" data-rel></div>
+      </div>
+      <button class="btn btn-line btn-sm kb-more" type="button" id="kb-add">Agregar otro kvater</button>
+    </fieldset>
+
+    <fieldset data-honor="Colocar al bebé en la silla de Eliahu">
+      <legend><i>2</i>Colocar al bebé en la silla de Eliahu</legend>
+      <div class="kb-pair" data-pair>
+        <div class="field"><label for="kb-2-n">Nombre de la persona honrada</label><input id="kb-2-n" type="text" data-name></div>
+        <div class="field"><label for="kb-2-r">Parentesco</label><input id="kb-2-r" type="text" data-rel></div>
+      </div>
+    </fieldset>
+
+    <fieldset data-honor="Tomar al bebé de la silla de Eliahu y entregarlo al padre">
+      <legend><i>3</i>Tomar al bebé de la silla de Eliahu y entregarlo al padre</legend>
+      <div class="kb-pair" data-pair>
+        <div class="field"><label for="kb-3-n">Nombre de la persona honrada</label><input id="kb-3-n" type="text" data-name></div>
+        <div class="field"><label for="kb-3-r">Parentesco</label><input id="kb-3-r" type="text" data-rel></div>
+      </div>
+    </fieldset>
+
+    <fieldset data-honor="Sandak">
+      <legend><i>4</i>Sandak</legend>
+      <!--לאישור--><p class="kb-sub">Se sienta en la silla de Eliahu y sostiene al bebé durante el brit milá.</p>
+      <div class="kb-pair" data-pair>
+        <div class="field"><label for="kb-4-n">Nombre de la persona honrada</label><input id="kb-4-n" type="text" data-name></div>
+        <div class="field"><label for="kb-4-r">Parentesco</label><input id="kb-4-r" type="text" data-rel></div>
+      </div>
+    </fieldset>
+
+    <fieldset data-honor="Sostener al bebé durante las bendiciones">
+      <legend><i>5</i>Sostener al bebé durante las brajot</legend>
+      <!--לאישור--><p class="kb-sub">Después del brit milá, cuando el bebé ya está envuelto (algunos lo acostumbran).</p>
+      <div class="kb-pair" data-pair>
+        <div class="field"><label for="kb-5-n">Nombre de la persona honrada</label><input id="kb-5-n" type="text" data-name></div>
+        <div class="field"><label for="kb-5-r">Parentesco</label><input id="kb-5-r" type="text" data-rel></div>
+      </div>
+    </fieldset>
+
+    <fieldset data-honor="Bendiciones sobre la copa y nombre del niño">
+      <legend><i>6</i>Brajot sobre la copa y anuncio del nombre</legend>
+      <!--לאישור--><p class="kb-sub">Puede pedirle al mohel que recite las brajot con una melodía tradicional.</p>
+      <div class="kb-pair" data-pair>
+        <div class="field"><label for="kb-6-n">Nombre de la persona honrada</label><input id="kb-6-n" type="text" data-name></div>
+        <div class="field"><label for="kb-6-r">Parentesco</label><input id="kb-6-r" type="text" data-rel></div>
+      </div>
+    </fieldset>
+
+    <fieldset data-honor="Cantos y piyutim">
+      <legend><i>7</i>Cantos y piyutim</legend>
+      <!--לאישור--><p class="kb-sub">Quién dirige el canto. También puede hacerse junto con el mohel.</p>
+      <div class="kb-pair" data-pair>
+        <div class="field"><label for="kb-7-n">Nombre de la persona honrada</label><input id="kb-7-n" type="text" data-name></div>
+        <div class="field"><label for="kb-7-r">Parentesco</label><input id="kb-7-r" type="text" data-rel></div>
+      </div>
+    </fieldset>
+
+    <fieldset data-honor="Palabras de Torá en la comida">
+      <legend><i>8</i>Palabras de Torá en la comida</legend>
+      <div class="kb-pair" data-pair>
+        <div class="field"><label for="kb-8-n">Nombre de la persona honrada</label><input id="kb-8-n" type="text" data-name></div>
+        <div class="field"><label for="kb-8-r">Parentesco</label><input id="kb-8-r" type="text" data-rel></div>
+      </div>
+    </fieldset>
+
+    <fieldset data-honor="Zimún en el Birkat Hamazón">
+      <legend><i>9</i>Zimún en Birkat Hamazón</legend>
+      <div class="kb-pair" data-pair>
+        <div class="field"><label for="kb-9-n">Nombre de la persona honrada</label><input id="kb-9-n" type="text" data-name></div>
+        <div class="field"><label for="kb-9-r">Parentesco</label><input id="kb-9-r" type="text" data-rel></div>
+      </div>
+    </fieldset>
+
+    <!--לאישור--><div class="tip"><b>Nota importante</b><p>Cuide que ningún familiar que tal vez espere un honor se sienta herido. Averigüe de antemano en la familia a quién se acostumbra dar el honor de sandak con el primer hijo, y así sucesivamente, para que todos estén felices 🙂</p></div>
+    <p class="note">Qué significa cada honor y quién es adecuado para él: <a class="gold" href="/mohel/hachana/sandak/">Sandak, kvater y los honores del brit milá (en hebreo)</a>.</p>
+
+    <div>
+      <button class="btn btn-gold btn-block" type="button" id="kb-send" data-kibudim-send><svg class="ic"><use href="#wa"/></svg> Enviar la lista por WhatsApp</button>
+      <p class="kb-err" id="kb-err" role="alert"></p>
+      <!--לאישור--><p class="kb-hint">Se abrirá WhatsApp con la lista completa. Solo falta tocar enviar allí.</p>
+    </div>
+  </form>
+</div>

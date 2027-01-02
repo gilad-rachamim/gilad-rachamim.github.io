@@ -1,0 +1,23 @@
+{
+ "page": "/kelim/tochen/chatimat-mail/gmail/pt/",
+ "steps": [
+  {
+   "upload": "#cm-logo-file",
+   "file": "fixtures/digits.png"
+  },
+  {
+   "select": "#cm-font",
+   "value": "tahoma"
+  },
+  {
+   "fill": "#cm-greet",
+   "value": "Ana"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "✓ Logo do arquivo escolhido."
+ },
+ "inherit": false,
+ "timeout": 20
+}

@@ -1,0 +1,15 @@
+{
+ "page": "/kelim/tochen/collage/pt/",
+ "steps": [
+  {
+   "upload": "#cl-file",
+   "file": "fixtures/digits.png"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "1 de 2 quadros completos"
+ },
+ "inherit": false,
+ "timeout": 20
+}

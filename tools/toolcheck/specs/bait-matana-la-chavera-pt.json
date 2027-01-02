@@ -1,0 +1,22 @@
+{
+ "allow_console": [
+  "INFO: Created TensorFlow Lite"
+ ],
+ "page": "/bait/matana/la-chavera/pt/",
+ "steps": [
+  {
+   "select": "#g101g-who",
+   "value": "b"
+  },
+  {
+   "select": "#g101g-bud",
+   "value": "1"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "Uma caixa \"para dias ruins\": c"
+ },
+ "inherit": false,
+ "timeout": 20
+}

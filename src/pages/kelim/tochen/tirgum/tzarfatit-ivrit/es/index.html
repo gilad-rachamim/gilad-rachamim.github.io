@@ -1,0 +1,147 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "es",
+ "crumb_root": "Herramientas gratis",
+ "tool": "tochen_tirgum_fr_he_es",
+ "title": "Traductor francés hebreo: traduzca gratis con audio",
+ "description": "Traductor de francés a hebreo y de hebreo a francés gratis: pegue, hable o tome una foto y escuche en voz alta. Úselo sin registro.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/tochen-tirgum.css\"><link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿Cómo traducir de francés a hebreo gratis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Pegue el texto en francés, hable en francés al micrófono o fotografíelo. La traducción al hebreo aparece de inmediato, gratis y sin registro.\"}}, {\"@type\": \"Question\", \"name\": \"¿Se puede traducir también de hebreo a francés?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Toque ⇄ para cambiar el sentido y escriba en hebreo.\"}}, {\"@type\": \"Question\", \"name\": \"¿Se puede traducir un documento PDF en francés?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Toque 📄 Documento y elija un PDF, Word o TXT. El texto se lee en el navegador y se traduce, y puede descargar la traducción como archivo de Word.\"}}, {\"@type\": \"Question\", \"name\": \"¿El traductor usa tu o vous?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"En un texto formal, el trato cortés (vous). Conviene revisar la respuesta traduciéndola de vuelta al hebreo antes de enviarla.\"}}, {\"@type\": \"Question\", \"name\": \"¿Se puede escuchar la traducción en francés?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí, con el botón 🔊, a velocidad normal, lenta o rápida.\"}}, {\"@type\": \"Question\", \"name\": \"¿El traductor de francés a hebreo es realmente gratis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. El traductor es gratis, sin registro y sin anuncios.\"}}, {\"@type\": \"Question\", \"name\": \"¿El traductor funciona también en el celular?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. La página funciona en el navegador del celular y de la computadora, y no hace falta instalar una aplicación. También puede hablar al micrófono y fotografiar texto.\"}}, {\"@type\": \"Question\", \"name\": \"¿Ustedes guardan mis traducciones?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"El historial de traducciones se guarda solo en su dispositivo. En Chrome de computadora la traducción misma también se hace dentro del equipo.\"}}, {\"@type\": \"Question\", \"name\": \"¿Puedo confiar en la traducción para un documento oficial?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"La traducción es buena para entender y escribirse. Para un documento legal, médico u oficial que se presenta o se firma se necesita un traductor profesional.\"}}]}</script>",
+ "foot": "<script src=\"/assets/tochen-tirgum-es.js\" defer></script>",
+ "og_title": "Traductor francés hebreo: traduzca gratis con audio",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Crear contenido",
+   "/kelim/tochen/es/"
+  ],
+  [
+   "Traductor de inglés a hebreo",
+   "/kelim/tochen/tirgum/es/"
+  ],
+  [
+   "Traducción de francés a hebreo",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Traductor de francés a hebreo y de hebreo a francés</h1>
+  <p class="sub">Un mensaje de la familia en Francia, una carta de un banco francés o una receta de la abuela: pegue, fotografíe o hable, y aparece la traducción. Toque ⇄ y responda en francés.</p>
+  <p class="tg-free">🔒 Gratis · sin registro · en Chrome de computadora la traducción se queda en su equipo</p>
+</header>
+<div class="tool tg" id="tg-app" data-from="fr" data-to="he" data-ex-src="Bonjour, nous arrivons à Tel Aviv jeudi soir. Pouvez-vous nous recommander un restaurant près de la plage ?" data-ex-out="שלום, אנחנו מגיעים לתל אביב ביום חמישי בערב. תוכלו להמליץ לנו על מסעדה ליד הים?">
+  <div class="tg-langs">
+    <label class="tg-l"><span class="sr">Traducir de</span><select id="tg-from" aria-label="Idioma de origen"></select></label>
+    <button type="button" class="tg-swap" id="tg-swap" aria-label="Intercambiar los idiomas" title="Intercambiar los idiomas">⇄</button>
+    <label class="tg-l"><span class="sr">Traducir a</span><select id="tg-to" aria-label="Idioma de la traducción"></select></label>
+  </div>
+
+  <div class="tg-panes">
+    <div class="tg-pane">
+      <textarea id="tg-src" class="tg-text" rows="6" placeholder="Escriba o pegue aquí un texto, toque el micrófono y hable, o fotografíe un letrero o una carta con 📷" aria-label="El texto a traducir"></textarea>
+      <div class="tg-bar">
+        <button type="button" class="tg-ic tg-mic" id="tg-mic" aria-pressed="false" title="Hablar en lugar de escribir">🎙️<span>Hablar</span></button>
+        <button type="button" class="tg-ic" id="tg-cam" title="Traducir desde una imagen o una foto">📷<span>Imagen</span></button><input type="file" id="tg-file" accept="image/*" hidden aria-hidden="true" tabindex="-1">
+        <button type="button" class="tg-ic" id="tg-doc" title="Traducir un documento: PDF, Word o TXT">📄<span>Documento</span></button><input type="file" id="tg-docfile" accept=".pdf,.docx,.txt,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain" hidden aria-hidden="true" tabindex="-1">
+        <button type="button" class="tg-ic" id="tg-voice" title="Traducir un mensaje de voz o una grabación">🎧<span>Grabación</span></button><input type="file" id="tg-voicefile" accept="audio/*,video/*,.opus,.ogg,.m4a,.mp3,.wav,.aac,.amr" hidden aria-hidden="true" tabindex="-1">
+        <button type="button" class="tg-ic" id="tg-say-src" title="Escuchar el original">🔊</button>
+        <button type="button" class="tg-ic" id="tg-clear" title="Borrar">✕</button>
+        <span class="tg-count" id="tg-count" aria-live="polite"></span>
+      </div>
+    </div>
+    <div class="tg-pane tg-outp">
+      <div id="tg-out" class="tg-text tg-result" role="region" aria-live="polite" tabindex="0" aria-label="La traducción"></div>
+      <div class="tg-bar">
+        <button type="button" class="tg-ic" id="tg-say" title="Escuchar la traducción">🔊<span>Escuchar</span></button>
+        <select id="tg-rate" class="tg-rate" aria-label="Velocidad de lectura"><option value="0.75">Lenta</option><option value="1" selected>Normal</option><option value="1.25">Rápida</option></select>
+        <button type="button" class="tg-ic" id="tg-copy" title="Copiar">📋<span>Copiar</span></button>
+        <button type="button" class="tg-ic" id="tg-word" title="Descargar la traducción como archivo de Word">⬇️<span>Word</span></button>
+        <a class="tg-ic tg-wa" id="tg-wa" href="#" target="_blank" rel="noopener" title="Enviar por WhatsApp"><svg class="ic"><use href="#wa"/></svg><span>WhatsApp</span></a>
+      </div>
+    </div>
+  </div>
+
+  <div class="tg-go-row">
+    <button type="button" class="btn btn-gold tg-go" id="tg-go">Traducir</button>
+    <span class="tg-status" id="tg-status" role="status"></span>
+  </div>
+  <div class="tg-dl" id="tg-dl" hidden>
+    <p id="tg-dl-t">Para traducir dentro de su computadora, Chrome descarga una sola vez el modelo de traducción de estos idiomas. Después es rápido y funciona también sin internet.</p>
+    <div class="tg-prog" aria-hidden="true"><i id="tg-prog"></i></div>
+  </div>
+  <p class="tg-engine" id="tg-engine"></p>
+
+  <div class="tg-tools">
+    <button type="button" class="tg-tab" data-tab="conv" aria-expanded="false">🗣️ Modo conversación</button>
+    <button type="button" class="tg-tab" data-tab="gl" aria-expanded="false">📖 Diccionario personal</button>
+    <button type="button" class="tg-tab" data-tab="hist" aria-expanded="false">🕘 Historial</button>
+    <button type="button" class="tg-tab" id="tg-big" aria-pressed="false">Aa Letra grande</button>
+  </div>
+
+  <section class="tg-box" id="tg-conv" hidden aria-label="Modo conversación">
+    <p class="note">Dos personas, dos idiomas, un celular. Cada quien toca su botón y habla, y la traducción se lee en voz alta para la otra persona.</p>
+    <div class="tg-conv-btns">
+      <button type="button" class="btn btn-gold" id="tg-conv-a">🎙️ <span id="tg-conv-a-l">Hebreo</span></button>
+      <button type="button" class="btn btn-line" id="tg-conv-b">🎙️ <span id="tg-conv-b-l">English</span></button>
+    </div>
+    <ol class="tg-conv-log" id="tg-conv-log"></ol>
+  </section>
+
+  <section class="tg-box" id="tg-gl" hidden aria-label="Diccionario personal">
+    <p class="note">Una palabra o expresión que a usted le importa que siempre se traduzca igual: el nombre de una empresa, un término profesional, un apodo. El traductor usará su traducción cada vez.</p>
+    <form class="tg-gl-add" id="tg-gl-form">
+      <input id="tg-gl-a" placeholder="En el original (por ejemplo: Board)" aria-label="La palabra en el original" required>
+      <input id="tg-gl-b" placeholder="Mi traducción (por ejemplo: junta directiva)" aria-label="La traducción preferida" required>
+      <button class="btn btn-gold btn-sm" type="submit">Agregar</button>
+    </form>
+    <ul class="tg-list" id="tg-gl-list"></ul>
+  </section>
+
+  <section class="tg-box" id="tg-hist" hidden aria-label="Historial">
+    <p class="note">Las últimas traducciones, guardadas solo en este dispositivo. Con un toque, una traducción vuelve a la pantalla.</p>
+    <ul class="tg-list" id="tg-hist-list"></ul>
+    <button type="button" class="btn btn-line btn-sm" id="tg-hist-clear">Borrar el historial</button>
+  </section>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">De francés a hebreo, para olim y familias</h2>
+  <p>Muchas familias en Israel se escriben con parientes en Francia, y los nuevos inmigrantes reciben cartas y documentos en francés. Este traductor traduce oraciones completas del francés a un hebreo natural, y con un toque en ⇄, del hebreo al francés, para responder.</p>
+  <h3>Responda en un francés cortés</h3>
+  <p>En francés hay una diferencia entre el trato personal (tu) y el trato cortés (vous). El traductor elige el trato cortés cuando el texto es formal. Para asegurarse, traduzca la respuesta de vuelta al hebreo antes de enviarla.</p>
+  <h3>Cartas y documentos de Francia</h3>
+  <p>¿Un documento PDF o Word de un banco, una oficina del gobierno o una escuela en Francia? Toque 📄 Documento y el texto se lee y se traduce. La traducción también se descarga como archivo de Word con un clic. Una carta impresa, fotografíela con 📷.</p>
+  <h3>Escuche la pronunciación</h3>
+  <p>Antes de llamar a un funcionario en Francia, escriba la frase en hebreo, tradúzcala al francés y toque 🔊 para escuchar cómo se dice. Puede bajar el ritmo eligiendo «Lenta».</p>
+  <h3>Todo queda con usted</h3>
+  <p>En Chrome de computadora la traducción se hace dentro del equipo y el texto no se envía a ningún servidor. El historial y el diccionario personal se guardan solo en su dispositivo, así que puede volver a la traducción de ayer.</p>
+  <h3>Para familias de Francia y la comunidad</h3>
+  <p>Muchas personas en Israel reciben documentos, mensajes y cartas en francés de su familia o de organismos en Francia. Pegue o fotografíe aquí el texto y reciba un hebreo claro. También en sentido contrario: escriba en hebreo y reciba francés para enviar. Para comprobar que la traducción dice lo que usted quiso decir, tradúzcala de vuelta con un toque.</p>
+  <h3>Cómo usarlo: traducir de francés a hebreo en tres pasos</h3>
+  <p>Escriba, pegue, dicte o fotografíe el texto en el cuadro de arriba. Revise que el idioma de origen y el de destino sean correctos; en esta página ya vienen configurados. La traducción aparece en el segundo cuadro, y desde allí puede copiarla, escucharla o enviarla por WhatsApp. Si algo no salió bien, corrija el original y vuelva a traducir.</p>
+  <h3>Todas las herramientas del traductor en una página</h3>
+  <p>Junto al cuadro de texto hay un micrófono para dictar y un botón 📷 para traducir desde una imagen o una foto. Junto a la traducción puede escucharla, copiarla y enviarla por WhatsApp. En el «Modo conversación» dos personas hablan, cada una en su idioma, y escuchan la traducción. En el «Diccionario personal» se guardan los términos y nombres que usted repite, para que siempre se traduzcan igual. Y el historial guarda las últimas traducciones solo en su dispositivo.</p>
+  <h3>Consejos para una traducción más precisa</h3>
+  <p>Escriba oraciones completas y cortas, con punto al final de cada una. Evite abreviaturas y jerga que solo entiende quien lo conoce. Conviene guardar en el diccionario personal los nombres de personas, empresas y lugares. Un texto largo es mejor traducirlo párrafo por párrafo, así es más fácil revisar cada parte. Y en un documento importante (un contrato, un documento médico u oficial), esta traducción ayuda a entender, pero para firmarlo o presentarlo se necesita un traductor profesional.</p>
+  <h3>Para quién es este traductor de francés a hebreo</h3>
+  <p>Para alumnos y universitarios, para nuevos inmigrantes (olim) y sus familias, para dueños de negocios que escriben a clientes y proveedores, para viajeros y para cualquiera que recibió un mensaje o documento en un idioma que no lee. Los botones, las explicaciones y los ejemplos de aquí están en español, así que no necesita saber inglés para usar el traductor.</p>
+  <h3>Privacidad, precio y límites</h3>
+  <p>El traductor es gratis, sin registro y sin anuncios. En Chrome de computadora la traducción se hace dentro del equipo y el texto no sale de él. En el celular hay una cuota diaria generosa. No hace falta instalar una aplicación: la página funciona en el navegador del celular y de la computadora, y puede guardarla en favoritos y volver a ella cada vez que la necesite.</p>
+  <h3>Más páginas de traducción</h3>
+  <p><a class="gold" href="/kelim/tochen/tirgum/es/">Traducción de inglés a hebreo</a> · <a class="gold" href="/kelim/tochen/tirgum/ivrit-anglit/es/">Traducción de hebreo a inglés</a> · <a class="gold" href="/kelim/tochen/tirgum/aravit-ivrit/es/">Traducción de árabe a hebreo</a> · <a class="gold" href="/kelim/tochen/tirgum/ivrit-aravit/es/">Traducción de hebreo a árabe</a> · <a class="gold" href="/kelim/tochen/tirgum/rusit-ivrit/es/">Traducción de ruso a hebreo</a> · <a class="gold" href="/kelim/tochen/tirgum/mitzlema/es/">Traductor con cámara</a> · <a class="gold" href="/kelim/tochen/tirgum/ivrit-rusit/es/">Traducción de hebreo a ruso</a> · <a class="gold" href="/kelim/tochen/tirgum/sfaradit-ivrit/es/">Traducción de español a hebreo</a> · <a class="gold" href="/kelim/tochen/tirgum/amharit-ivrit/es/">Traducción de amárico a hebreo</a> · <a class="gold" href="/kelim/tochen/tirgum/koli/es/">Traductor de voz</a> · <a class="gold" href="/kelim/tochen/tirgum/mismachim/es/">Traducción de documentos</a>. Y para transcribir una grabación antes de traducirla: <a class="gold" href="/kelim/tamlul/es/">herramienta de transcripción</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Preguntas y respuestas</h2>
+  <details><summary>¿Cómo traducir de francés a hebreo gratis?</summary><p>Pegue el texto en francés, hable en francés al micrófono o fotografíelo. La traducción al hebreo aparece de inmediato, gratis y sin registro.</p></details>
+  <details><summary>¿Se puede traducir también de hebreo a francés?</summary><p>Sí. Toque ⇄ para cambiar el sentido y escriba en hebreo.</p></details>
+  <details><summary>¿Se puede traducir un documento PDF en francés?</summary><p>Sí. Toque 📄 Documento y elija un PDF, Word o TXT. El texto se lee en el navegador y se traduce, y puede descargar la traducción como archivo de Word.</p></details>
+  <details><summary>¿El traductor usa tu o vous?</summary><p>En un texto formal, el trato cortés (vous). Conviene revisar la respuesta traduciéndola de vuelta al hebreo antes de enviarla.</p></details>
+  <details><summary>¿Se puede escuchar la traducción en francés?</summary><p>Sí, con el botón 🔊, a velocidad normal, lenta o rápida.</p></details>
+  <details><summary>¿El traductor de francés a hebreo es realmente gratis?</summary><p>Sí. El traductor es gratis, sin registro y sin anuncios.</p></details>
+  <details><summary>¿El traductor funciona también en el celular?</summary><p>Sí. La página funciona en el navegador del celular y de la computadora, y no hace falta instalar una aplicación. También puede hablar al micrófono y fotografiar texto.</p></details>
+  <details><summary>¿Ustedes guardan mis traducciones?</summary><p>El historial de traducciones se guarda solo en su dispositivo. En Chrome de computadora la traducción misma también se hace dentro del equipo.</p></details>
+  <details><summary>¿Puedo confiar en la traducción para un documento oficial?</summary><p>La traducción es buena para entender y escribirse. Para un documento legal, médico u oficial que se presenta o se firma se necesita un traductor profesional.</p></details>
+</section>
+<!--/seo-txt-->

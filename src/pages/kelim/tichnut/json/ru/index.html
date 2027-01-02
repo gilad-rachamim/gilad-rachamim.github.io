@@ -1,0 +1,79 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "ru",
+ "crumb_root": "Бесплатные инструменты",
+ "tool": "tichnut_json_ru",
+ "title": "Форматирование JSON онлайн: покажет место ошибки",
+ "description": "Форматирование JSON онлайн: вставьте код и получите аккуратные отступы, сжатие в строку, сортировку ключей и точное место ошибки. Бесплатно.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><style>.tn-code{width:100%;min-height:11rem;direction:ltr;text-align:left;font-family:ui-monospace,Consolas,monospace;font-size:.92rem;line-height:1.5;padding:.8rem;border:1px solid var(--line);border-radius:12px;background:rgba(0,0,0,.25);color:var(--parchment);resize:vertical;white-space:pre;overflow:auto;tab-size:2}pre.tn-code{min-height:4rem;max-height:28rem;margin-top:.6rem}.tn-btns{display:flex;flex-wrap:wrap;gap:.45rem;margin:.7rem 0}.tn-opts{display:flex;flex-wrap:wrap;gap:1rem;align-items:center;color:var(--body);font-size:.95rem}.tn-opts select{width:auto}.note.ok{color:#9fd39b}.note.bad{color:#f0a39b}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Как отформатировать JSON?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Вставьте JSON, выберите отступ и нажмите «Форматировать». Получите аккуратный результат и скопируйте его одним нажатием.\"}}, {\"@type\": \"Question\", \"name\": \"Как найти ошибку в JSON?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Вставьте и нажмите «Форматировать». Если есть ошибка, инструмент покажет строку, столбец и причину.\"}}, {\"@type\": \"Question\", \"name\": \"Можно ли сжать JSON в одну строку?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да. Кнопка «Сжать в одну строку» убирает все пробелы.\"}}, {\"@type\": \"Question\", \"name\": \"Отправляются ли данные на сервер?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Нет. Всё выполняется в браузере, и ничего не сохраняется.\"}}, {\"@type\": \"Question\", \"name\": \"Почему JSON не принимает запятую в конце?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Потому что стандарт JSON строже JavaScript: нет запятой после последнего элемента, нет комментариев, а кавычки только двойные.\"}}, {\"@type\": \"Question\", \"name\": \"Почему JSON не разрешает запятую в конце?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Стандарт JSON не допускает запятую после последнего элемента. JavaScript её принимает, а корректный JSON нет.\"}}, {\"@type\": \"Question\", \"name\": \"Можно ли писать комментарии в JSON-файле?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"В обычном стандарте нет. Комментарии вызовут ошибку, и инструмент покажет, где она.\"}}]}</script>",
+ "foot": "<script src=\"/assets/tichnut-data-ru.js\" defer></script><script src=\"/assets/tichnut-json-ru.js\" defer></script>",
+ "og_title": "Форматирование JSON онлайн: покажет место ошибки",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Инструменты для программистов",
+   "/kelim/tichnut/ru/"
+  ],
+  [
+   "Форматирование JSON",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Форматирование JSON онлайн: сжатие и поиск ошибок</h1>
+  <p class="sub">Вставьте, нажмите и получите аккуратный JSON. А если что-то сломано, увидите точно, где и почему.</p>
+</header>
+<div class="tool">
+  <label for="js-in" class="tn-opts">Ваш JSON</label>
+  <textarea id="js-in" class="tn-code" spellcheck="false" autocomplete="off" aria-describedby="js-msg"></textarea>
+  <div class="tn-opts">
+    <label><input type="checkbox" id="js-sort"> Сортировать ключи по алфавиту</label>
+    <label>Отступ <select id="js-ind"><option value="2">2 пробела</option><option value="4">4 пробела</option><option value="tab">Табуляция</option></select></label>
+  </div>
+  <div class="tn-btns">
+    <button class="btn btn-gold btn-sm" type="button" id="js-pretty">Форматировать</button>
+    <button class="btn btn-line btn-sm" type="button" id="js-min">Сжать в одну строку</button>
+    <button class="btn btn-line btn-sm" type="button" id="js-copy">Скопировать результат</button>
+    <button class="btn btn-line btn-sm" type="button" id="js-ex">Пример</button>
+    <button class="btn btn-line btn-sm" type="button" id="js-clear">Очистить</button>
+  </div>
+  <p class="note" id="js-msg" aria-live="polite"></p>
+  <pre class="tn-code" id="js-out"></pre>
+  <p class="disclaimer">JSON не покидает ваш браузер и нигде не сохраняется, так что можно вставлять и внутренние данные. И всё же API-ключи и пароли лучше не вставлять ни на каких сайтах.</p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Форматирование JSON, которое показывает строку с ошибкой. Работает только в браузере, бесплатно:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Отправить инструмент другу</a></div>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Форматирование и поиск ошибок JSON в браузере</h2>
+  <p>JSON – это формат, в котором программы и сайты передают данные. Когда он приходит одной длинной строкой, читать его невозможно. Вставьте его сюда, нажмите «Форматировать» и получите аккуратный вид с понятными отступами.</p>
+  <h3>Точно находит место ошибки</h3>
+  <p>Лишняя запятая, пропущенные кавычки или незакрытые скобки? Инструмент показывает строку и столбец ошибки и объясняет причину. Так вы исправите её за секунду, а не будете искать глазами.</p>
+  <h3>Форматировать, сжимать и сортировать</h3>
+  <p>Выберите отступ в 2 пробела, 4 пробела или табуляцию либо сожмите всё в одну строку. Можно также отсортировать ключи по алфавиту, это удобно при сравнении двух файлов.</p>
+  <h3>Данные не покидают компьютер</h3>
+  <p>JSON не отправляется ни на какой сервер и не сохраняется, поэтому можно вставлять и внутренние данные. И всё же API-ключи и пароли лучше не вставлять ни на каких сайтах. Ещё: <a class="gold" href="/kelim/tichnut/regex/ru/">Проверка Regex</a>.</p>
+  <p>Для кодирования и декодирования: <a class="gold" href="/kelim/tichnut/base64/ru/">конвертер Base64 с поддержкой иврита</a>, с URL-кодированием и декодированием JWT.</p>
+  <h3>Частые ошибки в JSON</h3>
+  <p>Запятая после последнего элемента, одинарные кавычки вместо двойных, ключ без кавычек и комментарии внутри файла. Всё это разрешено в JavaScript, но не в JSON, поэтому файл, который выглядит правильным, не проходит проверку. Инструмент отмечает строку и столбец проблемы.</p>
+  <h3>Конфиденциальность</h3>
+  <p>JSON не покидает компьютер. Форматирование и проверка выполняются в вашем браузере, поэтому можно вставить даже файл настроек или ответ API с внутренней информацией. Даже с большим файлом форматирование занимает секунду.</p>
+  <h3>Бесплатно и без регистрации</h3>
+  <p>Здесь нет подписки, премиум-версии и рекламы. Инструмент сделан как доброе дело (хесед) для всех, кому он нужен, и работает в вашем браузере. Лучший способ помочь – отправить ссылку тому, кому она сэкономит время, или <a class="gold" href="/kelim/bakasha/ru/">написать нам, чего ещё не хватает</a>.</p>
+  <h3>Какие ошибки находит проверка</h3>
+  <p>Запятая после последнего элемента списка или объекта, одинарные кавычки (') вместо двойных ("), ключ без кавычек, комментарии (// или /* */), не разрешённые в JSON, и незакрытые скобки. Инструмент отмечает строку и столбец ошибки и объясняет её, так что не нужно искать глазами по файлу в тысячу строк.</p>
+  <h3>Когда форматировать, а когда сжимать</h3>
+  <p>JSON с отступами удобно читать и проверять. JSON, сжатый в одну строку, экономит место при отправке и хранении. Сортировка ключей помогает сравнить две версии одного файла. А для токенов и кодирования есть <a class="gold" href="/kelim/tichnut/base64/ru/">конвертер Base64 и декодирование JWT</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Вопросы и ответы</h2>
+  <details><summary>Как отформатировать JSON?</summary><p>Вставьте JSON, выберите отступ и нажмите «Форматировать». Получите аккуратный результат и скопируйте его одним нажатием.</p></details>
+  <details><summary>Как найти ошибку в JSON?</summary><p>Вставьте и нажмите «Форматировать». Если есть ошибка, инструмент покажет строку, столбец и причину.</p></details>
+  <details><summary>Можно ли сжать JSON в одну строку?</summary><p>Да. Кнопка «Сжать в одну строку» убирает все пробелы.</p></details>
+  <details><summary>Отправляются ли данные на сервер?</summary><p>Нет. Всё выполняется в браузере, и ничего не сохраняется.</p></details>
+  <details><summary>Почему JSON не принимает запятую в конце?</summary><p>Потому что стандарт JSON строже JavaScript: нет запятой после последнего элемента, нет комментариев, а кавычки только двойные.</p></details>
+  <details><summary>Почему JSON не разрешает запятую в конце?</summary><p>Стандарт JSON не допускает запятую после последнего элемента. JavaScript её принимает, а корректный JSON нет.</p></details>
+  <details><summary>Можно ли писать комментарии в JSON-файле?</summary><p>В обычном стандарте нет. Комментарии вызовут ошибку, и инструмент покажет, где она.</p></details>
+</section>
+<!--/seo-txt-->

@@ -1,0 +1,62 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "ru",
+ "crumb_root": "Бесплатные инструменты",
+ "tool": "machshev_chatima_tosaf_lehitraot_ru",
+ "title": "Расширение удалено, чего не хватало?",
+ "description": "Расширение удалено, чего не хватало? Вы удалили «Инструменты Гилада Рахамима» из Chrome: нажмите один раз и напишите причину, чтобы я это исправил.",
+ "og_title": "Расширение удалено, чего не хватало?",
+ "priority": "0.1",
+ "crumbs": [
+  [
+   "Компьютер и телефон",
+   "/kelim/machshev/ru/"
+  ],
+  [
+   "Расширение для Chrome",
+   "/kelim/machshev/chatima/tosaf/ru/"
+  ],
+  [
+   "Расширение удалено",
+   null
+  ]
+ ],
+ "noindex": true
+} -->
+<header class="k-hero">
+  <h1>Расширение удалено, чего не хватало? Спасибо, что попробовали 🙏</h1>
+  <p class="sub">Одно нажатие: почему вы удалили? Это анонимно и помогает мне исправить то, что не работало.</p>
+</header>
+<section class="k-sec" aria-labelledby="why-h">
+  <h2 id="why-h">Почему вы удалили?</h2>
+  <div class="actions" id="why">
+    <button type="button" class="btn btn-line" data-why="not_working">Что-то не работало</button>
+    <button type="button" class="btn btn-line" data-why="too_much">Слишком много всего, путает</button>
+    <button type="button" class="btn btn-line" data-why="slow">Chrome стал тормозить</button>
+    <button type="button" class="btn btn-line" data-why="missing">Мне чего-то не хватает</button>
+    <button type="button" class="btn btn-line" data-why="privacy">Насторожили разрешения</button>
+    <button type="button" class="btn btn-line" data-why="temporary">Только на время / установлю снова</button>
+  </div>
+  <p id="thanks" role="status" aria-live="polite"></p>
+</section>
+<section class="k-sec" aria-labelledby="back-h">
+  <h2 id="back-h">Хотите рассказать подробнее или вернуться?</h2>
+  <div class="actions">
+    <a class="btn btn-gold" href="/kelim/bakasha/ru/?utm_source=tosaf_bye">💬 Написать мне, что исправить</a>
+    <a class="btn btn-line" href="https://chromewebstore.google.com/detail/ckjmijllmaoooihonpedfajaofhbegfg?utm_source=hakelim&amp;utm_medium=tosaf_bye" target="_blank" rel="noopener" data-store="tosaf_bye">🧩 Установить снова</a>
+  </div>
+  <p>Все инструменты на сайте продолжают работать и без расширения: <a class="gold" href="/kelim/">hakelim.com/kelim (на иврите)</a>.</p>
+</section>
+<script>
+(function () {
+  var ver = (location.search.match(/[?&]v=([\d.]+)/) || [])[1] || '';
+  document.querySelectorAll('#why [data-why]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      if (window.gtag) gtag('event', 'tosaf_uninstall', { reason: b.dataset.why, version: ver });
+      document.querySelectorAll('#why [data-why]').forEach(function (x) { x.disabled = true; x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      document.getElementById('thanks').textContent = 'Спасибо! ' + (b.dataset.why === 'missing' || b.dataset.why === 'not_working' ? 'Напишите, пожалуйста, что именно не так, – кнопка ниже.' : 'Это мне помогает.');
+    });
+  });
+})();
+</script>

@@ -1,0 +1,44 @@
+{
+ "page": "/kodesh/giur/mishpacha-melava/",
+ "inherit": false,
+ "mock": [
+  {
+   "url": "*giur-mishpacha.gilad4049.workers.dev/*",
+   "json": {
+    "total": 3,
+    "cities": [
+     [
+      "ירושלים",
+      3
+     ]
+    ],
+    "no": 7,
+    "tok": "x"
+   }
+  }
+ ],
+ "steps": [
+  {
+   "fill": "[data-mm-form] [name=\"fam\"]",
+   "value": "בדיקה"
+  },
+  {
+   "select": "[data-mm-cities]",
+   "value": "ירושלים"
+  },
+  {
+   "fill": "[data-mm-form] [name=\"phone\"]",
+   "value": "050-0000000"
+  },
+  {
+   "click": "[data-mm-form] [name=\"consent\"]"
+  },
+  {
+   "click": ".mm-send"
+  }
+ ],
+ "expect": {
+  "selector": "[data-mm-no]",
+  "contains": "משפחה מספר 7"
+ }
+}

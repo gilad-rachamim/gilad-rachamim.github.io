@@ -1,0 +1,14 @@
+{
+ "page": "/kodesh/birkot-hareiya/",
+ "steps": [
+  {
+   "fill": "input[data-pk=q]",
+   "value": "קשת"
+  }
+ ],
+ "expect": {
+  "selector": "[data-pk=res]",
+  "contains": "בלי שם ומלכות"
+ },
+ "timeout": 30
+}

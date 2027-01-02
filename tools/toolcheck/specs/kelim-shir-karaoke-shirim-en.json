@@ -1,0 +1,14 @@
+{
+ "page": "/kelim/shir/karaoke/shirim/en/",
+ "inherit": false,
+ "steps": [
+  {
+   "fill": "#ko-find",
+   "value": "alcantara"
+  }
+ ],
+ "expect": {
+  "selector": "#ko-count",
+  "matches": "Songs found: ?\\d+"
+ }
+}

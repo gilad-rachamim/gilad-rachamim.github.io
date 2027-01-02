@@ -1,0 +1,16 @@
+{
+ "page": "/kodesh/giur/mitzvot/",
+ "steps": [
+  {
+   "click": "input[data-k=\"shabat0\"]"
+  },
+  {
+   "click": "input[data-k=\"shabat1\"]"
+  }
+ ],
+ "expect": {
+  "selector": "#mz-pc",
+  "contains": "2 מתוך 33 (6%)"
+ },
+ "inherit": false
+}

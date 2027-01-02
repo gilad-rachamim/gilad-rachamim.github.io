@@ -1,0 +1,14 @@
+{
+ "page": "/bait/matkonim/ktzitzot-tuna/es/",
+ "steps": [
+  {
+   "fill": "[data-g73-n]",
+   "value": "25"
+  }
+ ],
+ "expect": {
+  "selector": "[data-items]",
+  "contains": "4¼ latas de atún (unos 160 g cada una), escurridas"
+ },
+ "inherit": false
+}

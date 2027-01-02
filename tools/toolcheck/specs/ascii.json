@@ -1,0 +1,14 @@
+{
+ "page": "/kelim/machshev/ascii/",
+ "steps": [
+  {
+   "fill": "#g110b-q",
+   "value": "65"
+  }
+ ],
+ "expect": {
+  "selector": "#g110b-count",
+  "contains": "2 תווים"
+ },
+ "timeout": 30
+}

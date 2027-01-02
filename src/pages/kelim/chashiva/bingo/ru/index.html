@@ -1,0 +1,149 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "ru",
+ "crumb_root": "Бесплатные инструменты",
+ "tool": "machol_bingo_ru",
+ "title": "Бинго для печати: генератор карточек бесплатно",
+ "description": "Бинго для печати: создайте 30 разных карточек в один клик – ваши слова, числа или готовая тема. Распечатайте и играйте, бесплатно.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/machol.css\"><link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Как сделать карточки бинго для печати?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Выберите бинго со словами или с числами, впишите слова (или выберите готовую тему), выберите размер поля и нужное число карточек и нажмите «Создать». Все карточки получаются разными. Нажмите «Распечатать» или «Файл PDF», причём можно выбрать 1, 2, 4 или 6 карточек на листе A4.\"}}, {\"@type\": \"Question\", \"name\": \"Сколько слов нужно для бинго 4 на 4?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Минимум 16, но чтобы карточки действительно различались, нужно 24 слова и больше. Для поля 5×5 со свободной клеткой нужно минимум 24 слова, рекомендуется 36. Для поля 3×3 со свободной клеткой нужно минимум 8, рекомендуется 12.\"}}, {\"@type\": \"Question\", \"name\": \"Можно сделать бинго по теме, не вписывая слова?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да. Выберите «По теме» и нажмите на готовую тему – Ханука, Пурим, Песах, животные, фрукты и овощи, тело человека, космос, Страна Израиля, профессии, английский и другие – и слова сразу появятся. Перед созданием карточек их можно удалять, менять и добавлять.\"}}, {\"@type\": \"Question\", \"name\": \"Как играть в бинго в классе?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Раздайте каждому ребёнку по карточке. Ведущий вытягивает пункт, называет его, и дети, у которых он есть, отмечают. Кто первым закроет строку, столбец или диагональ, кричит «Бинго» и побеждает. Можно продолжать до полной карточки. В словесном бинго на английском ведущий может называть перевод на русском, а дети ищут слово на английском.\"}}, {\"@type\": \"Question\", \"name\": \"Как проверить, что чьё-то бинго верное?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"На каждой карточке есть номер. В режиме ведущего введите номер и нажмите «Проверить» – инструмент покажет карточку, где отмечено всё, что уже выпало, и скажет, есть ли полная линия. Это работает и для напечатанных карточек, и для карточек в телефоне.\"}}, {\"@type\": \"Question\", \"name\": \"Генератор бесплатный? Можно раздавать карточки в классе?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да. Всё бесплатно, без регистрации и без рекламы, и можно печатать и раздавать сколько угодно – в классе, в детском саду, в молодёжном движении и дома. Списки сохраняются только в вашем телефоне или компьютере.\"}}]}</script>",
+ "foot": "<script src=\"/assets/machol-banks-ru.js\" defer></script><script src=\"/assets/machol-core-ru.js\" defer></script><script src=\"/assets/machol-bingo-ru.js\" defer></script>",
+ "og_title": "Генератор бинго – своя карточка каждому ребёнку, бесплатно",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Логические игры",
+   "/kelim/chashiva/ru/"
+  ],
+  [
+   "Генератор бинго",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Бинго для печати – генератор карточек бинго</h1>
+  <p class="sub">Напишите слова, выберите тему или играйте с числами – и получите свою карточку для каждого участника. Распечатайте, сохраните в PDF или отправьте ссылку, и каждый играет в телефоне. Бесплатно и без регистрации.</p>
+</header>
+<div class="tool" id="bg-app" data-k="w">
+  <div class="mc-from mc-sonly" id="bg-from" hidden>
+    <span>🎉 Вас пригласили играть в бинго</span><b id="bg-from-t">Бинго</b>
+    <p class="note">Это ваша карточка. Нажимайте на слово, когда ведущий его называет. Полная линия – по вертикали, горизонтали или диагонали – это бинго!</p>
+  </div>
+  <div class="mc-sonly" id="bg-player">
+    <div class="bg-show bg-mine" id="bg-mine"></div>
+    <div class="bg-yes" id="bg-yes" role="status" hidden></div>
+    <div class="mc-acts">
+      <button class="btn btn-line btn-sm" type="button" id="bg-clearm">Убрать отметки</button>
+      <button class="btn btn-line btn-sm" type="button" id="bg-newcard">Другая карточка</button>
+      <button class="btn btn-gold btn-sm" type="button" id="bg-own">🎲 Создать своё бинго</button>
+    </div>
+  </div>
+
+  <div class="mc-build">
+    <h2 class="mc-step"><b>1</b> Что будет на карточках?</h2>
+    <div class="mc-seg" id="bg-kind" role="radiogroup" aria-label="Вид бинго">
+      <button type="button" role="radio" data-k="w" aria-checked="true">🔤 Бинго со словами</button>
+      <button type="button" role="radio" data-k="n" aria-checked="false">🔢 Бинго с числами</button>
+    </div>
+    <div class="mc-box-ui bg-wonly" style="margin-top:.8rem"><div id="bg-words"></div></div>
+    <div class="mc-box-ui bg-nonly" style="margin-top:.8rem">
+      <div class="mc-opts">
+        <div class="field"><label for="bg-nfrom">С числа</label><input id="bg-nfrom" type="number" min="0" max="998" inputmode="numeric"></div>
+        <div class="field"><label for="bg-nto">До числа</label><input id="bg-nto" type="number" min="2" max="999" inputmode="numeric"></div>
+      </div>
+      <div class="mc-checks" id="bg-colsf"><label><input type="checkbox" id="bg-cols"> Классическое бинго: столбцы Б-И-Н-Г-О, у каждого столбца свой диапазон чисел</label></div>
+      <p class="note">Классика: от 1 до 75 на поле 5×5. Для малышей: от 1 до 20 на поле 3×3. Для таблицы умножения: в режиме слов пишите «6×7» и тому подобное.</p>
+    </div>
+
+    <h2 class="mc-step"><b>2</b> Карточки</h2>
+    <div class="mc-box-ui">
+      <div class="field"><span class="label" id="bg-size-l">Размер поля</span>
+        <div class="mc-seg" id="bg-size" role="radiogroup" aria-labelledby="bg-size-l">
+          <button type="button" role="radio" data-z="3">3×3 · для малышей</button>
+          <button type="button" role="radio" data-z="4">4×4</button>
+          <button type="button" role="radio" data-z="5">5×5 · классика</button>
+        </div>
+      </div>
+      <div class="mc-opts" style="margin-top:.8rem">
+        <div class="field"><label for="bg-cntn">Сколько карточек</label><input id="bg-cntn" type="number" min="1" max="200" inputmode="numeric"></div>
+        <div class="field"><label for="bg-per">Карточек на странице</label><select id="bg-per"><option value="1">1 – крупная</option><option value="2">2</option><option value="4">4</option><option value="6">6 – маленьких</option></select></div>
+        <div class="field"><label for="bg-title">Заголовок <span class="opt">(необязательно)</span></label><input id="bg-title" type="text" maxlength="50" placeholder="Бинго на Хануку, 3 класс"></div>
+        <div class="field" id="bg-freef"><label for="bg-ft">Свободная клетка в центре</label><input id="bg-ft" type="text" maxlength="14" placeholder="Бонус ★"></div>
+      </div>
+      <div class="mc-checks">
+        <label><input type="checkbox" id="bg-free"> Свободная клетка в центре (на поле 3×3 и 5×5)</label>
+        <label class="bg-wonly"><input type="checkbox" id="bg-em"> Маленькая картинка рядом со словом (для малышей)</label>
+        <label><input type="checkbox" id="bg-name"> Строка для имени</label>
+        <label><input type="checkbox" id="bg-callp"> Лист ведущего со всеми пунктами</label>
+        <label><input type="checkbox" id="bg-slips"> Бумажки для розыгрыша (вырезать)</label>
+      </div>
+    </div>
+    <button class="btn btn-gold btn-block mc-make" type="button" id="bg-make">🎉 Создать карточки бинго</button>
+  </div>
+  <p class="mc-msg mc-build" id="bg-need" aria-live="polite"></p>
+
+  <div class="mc-build" id="bg-out">
+    <h2 class="mc-step"><b>3</b> Карточки готовы</h2>
+    <p class="mc-sum" id="bg-sum"></p>
+    <div class="bg-show" id="bg-one"></div>
+    <div class="bg-nav"><button class="btn btn-line btn-sm" type="button" id="bg-prevc" aria-label="Предыдущая карточка">›</button><span id="bg-pos" aria-live="polite"></span><button class="btn btn-line btn-sm" type="button" id="bg-nextc" aria-label="Следующая карточка">‹</button></div>
+    <div class="mc-acts">
+      <button class="btn btn-gold btn-sm" type="button" id="bg-print">🖨️ Распечатать</button>
+      <button class="btn btn-line btn-sm" type="button" id="bg-pdf">📄 Файл PDF</button>
+      <button class="btn btn-line btn-sm" type="button" id="bg-send"><svg class="ic"><use href="#wa"/></svg> Каждому в свой телефон</button>
+      <button class="btn btn-line btn-sm" type="button" id="bg-copy">🔗 Скопировать ссылку</button>
+      <button class="btn btn-line btn-sm" type="button" id="bg-shuf">🔀 Другие карточки</button>
+    </div>
+
+    <h2 class="mc-step"><b>4</b> Режим ведущего: тянем и называем</h2>
+    <div class="mc-box-ui bg-caller">
+      <div class="bg-now" id="bg-now" aria-live="assertive"></div>
+      <p class="bg-cnt" id="bg-cnt"></p>
+      <div class="mc-acts" style="margin:0">
+        <button class="btn btn-gold" type="button" id="bg-next">🎲 Разыграть</button>
+        <button class="btn btn-line btn-sm" type="button" id="bg-say">🔊 Ещё раз</button>
+        <button class="btn btn-line btn-sm" type="button" id="bg-undo">↩ Отменить</button>
+        <button class="btn btn-line btn-sm" type="button" id="bg-again">Новая игра</button>
+      </div>
+      <div class="mc-checks" style="justify-content:center;margin:0"><label><input type="checkbox" id="bg-voice" checked> Читать вслух</label></div>
+      <ul class="bg-hist" id="bg-hist" aria-label="Что уже выпало"></ul>
+      <div class="bg-chk">
+        <div class="field"><label for="bg-chkn">Кто-то крикнул «Бинго»? Номер карточки:</label><input id="bg-chkn" type="number" min="1" max="2000" inputmode="numeric" placeholder="7"></div>
+        <button class="btn btn-line btn-sm" type="button" id="bg-chk">✓ Проверить карточку</button>
+      </div>
+      <div class="bg-chkout" id="bg-chkout" aria-live="polite"></div>
+    </div>
+
+    <h2 class="mc-step"><b>5</b> Так это будет выглядеть на странице</h2>
+    <div class="mc-prev" id="bg-prev"></div>
+  </div>
+
+  <p class="k-next mc-build">🧩 Другие генераторы: <a class="gold" href="/kelim/chashiva/tashbetz/ru/">Генератор кроссвордов</a> · <a class="gold" href="/kelim/chashiva/tifzoret/ru/">Генератор филвордов</a> · <a class="gold" href="/kelim/chashiva/tzviya-misparim/ru/">Раскраска по номерам</a></p>
+  <div class="share-row mc-build"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Бесплатный генератор бинго: своя карточка каждому ребёнку – слова, числа или тема. Распечатать или играть в телефоне:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Отправить инструмент другу</a></div>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Генератор бинго на русском: своя карточка каждому участнику</h2>
+  <p>Бинго – одна из самых простых игр на свете, поэтому она работает везде: в классе, в детском саду, на дне рождения, на семейном вечере, в клубе для пожилых и на праздниках. Каждый участник получает карточку с клетками, ведущий тянет и называет пункт за пунктом, а тот, кто закрыл линию – по горизонтали, вертикали или диагонали, – кричит «Бинго!». Честной игру делает то, что все карточки разные. Именно это делает для вас генератор: вы решаете, что будет на карточках, а он готовит 30 непохожих друг на друга карточек (или сколько нужно, до 200), разложенных по страницам для печати.</p>
+  <h3>Три способа подготовить слова</h3>
+  <p><b>Пишу сам(а):</b> Впишите свои слова, по одному в строке или через запятую, – лексику урока, имена детей в классе, примеры вроде «6×7». <b>По теме:</b> Напишите тему или нажмите на одну из готовых – Ханука, Пурим, Песах, животные, тело человека, космос, Страна Израиля, английский и другие – и сразу получите готовый список слов, который можно менять. <b>И то и другое:</b> Напишите несколько своих слов, а генератор дополнит остальное из выбранной вами темы.</p>
+  <h3>Бинго с числами 1–75 и словесное бинго для класса</h3>
+  <p>В классическом числовом бинго поле 5×5 со столбцами Б-И-Н-Г-О (по образцу B-I-N-G-O): у каждого столбца свой диапазон чисел, а в центре – свободная клетка. Для малышей подойдёт поле 3×3 с числами до 20 или словесное бинго с маленькой картинкой рядом с каждым словом. Важное правило: слов должно быть хотя бы в полтора раза больше, чем клеток (для поля 4×4 – 24 слова), иначе карточки слишком похожи и несколько детей соберут бинго одновременно. Генератор предупреждает, когда слов слишком мало.</p>
+  <h3>Лист ведущего, бумажки для розыгрыша и проверка карточки</h3>
+  <p>Вместе с карточками печатается лист ведущего со всеми пунктами и квадратиком для отметки, а ещё можно добавить страницу бумажек, которые вырезают и тянут из шапки. На каждой карточке напечатан номер. Когда кто-то кричит «Бинго», введите номер карточки в режиме ведущего и сразу увидите, есть ли у него на самом деле полная линия по тому, что уже выпало, – без споров. Режим ведущего также сам разыгрывает и читает вслух каждый пункт, на русском и на английском.</p>
+  <h3>Бинго в телефоне, без печати</h3>
+  <p>Нет принтера? Нажмите «Каждому в свой телефон» и отправьте ссылку в WhatsApp-группу класса или семьи. Каждый, кто откроет ссылку, получит свою карточку, отмечает касанием, а телефон сообщит, когда соберётся линия. Ведущий разыгрывает на своём экране – отлично подходит и для урока в Zoom, и для семьи, живущей в разных домах.</p>
+  <h3>Идеи для бинго</h3>
+  <p><a class="gold" href="/kelim/chashiva/bingo/yeladim/ru/">Бинго для детей с картинками</a> для детсада и класса, бинго к Хануке и праздникам, бинго на день рождения, бинго на английском для запоминания слов, бинго по таблице умножения, бинго «Найди друга, который…» в начале учебного года и бинго воспоминаний для бабушки и дедушки. Хотите ещё занятия из тех же слов? Сделайте из них <a class="gold" href="/kelim/chashiva/tifzoret/ru/">филворд для печати</a> или <a class="gold" href="/kelim/chashiva/tashbetz/ru/">свой кроссворд</a>, для розыгрышей есть <a class="gold" href="/kelim/chashiva/galgal/ru/">колесо удачи</a> и <a class="gold" href="/kelim/chashiva/hagrala/ru/">розыгрыш имён</a>, а для учителей есть ещё <a class="gold" href="/limudim/dapim/">генератор рабочих листов по математике (на иврите)</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Вопросы и ответы</h2>
+  <details><summary>Как сделать карточки бинго для печати?</summary><p>Выберите бинго со словами или с числами, впишите слова (или выберите готовую тему), выберите размер поля и нужное число карточек и нажмите «Создать». Все карточки получаются разными. Нажмите «Распечатать» или «Файл PDF», причём можно выбрать 1, 2, 4 или 6 карточек на листе A4.</p></details>
+  <details><summary>Сколько слов нужно для бинго 4 на 4?</summary><p>Минимум 16, но чтобы карточки действительно различались, нужно 24 слова и больше. Для поля 5×5 со свободной клеткой нужно минимум 24 слова, рекомендуется 36. Для поля 3×3 со свободной клеткой нужно минимум 8, рекомендуется 12.</p></details>
+  <details><summary>Можно сделать бинго по теме, не вписывая слова?</summary><p>Да. Выберите «По теме» и нажмите на готовую тему – Ханука, Пурим, Песах, животные, фрукты и овощи, тело человека, космос, Страна Израиля, профессии, английский и другие – и слова сразу появятся. Перед созданием карточек их можно удалять, менять и добавлять.</p></details>
+  <details><summary>Как играть в бинго в классе?</summary><p>Раздайте каждому ребёнку по карточке. Ведущий вытягивает пункт, называет его, и дети, у которых он есть, отмечают. Кто первым закроет строку, столбец или диагональ, кричит «Бинго» и побеждает. Можно продолжать до полной карточки. В словесном бинго на английском ведущий может называть перевод на русском, а дети ищут слово на английском.</p></details>
+  <details><summary>Как проверить, что чьё-то бинго верное?</summary><p>На каждой карточке есть номер. В режиме ведущего введите номер и нажмите «Проверить» – инструмент покажет карточку, где отмечено всё, что уже выпало, и скажет, есть ли полная линия. Это работает и для напечатанных карточек, и для карточек в телефоне.</p></details>
+  <details><summary>Генератор бесплатный? Можно раздавать карточки в классе?</summary><p>Да. Всё бесплатно, без регистрации и без рекламы, и можно печатать и раздавать сколько угодно – в классе, в детском саду, в молодёжном движении и дома. Списки сохраняются только в вашем телефоне или компьютере.</p></details>
+</section>
+<!--/seo-txt-->

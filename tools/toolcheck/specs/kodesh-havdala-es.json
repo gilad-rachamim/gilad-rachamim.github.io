@@ -1,0 +1,20 @@
+{
+ "page": "/kodesh/havdala/es/",
+ "inherit": false,
+ "steps": [
+  {
+   "click": "#kd-mode [data-m=\"he\"]"
+  }
+ ],
+ "expect": {
+  "selector": "#kd-mode [data-m=\"he\"][aria-pressed=\"true\"]",
+  "matches": "\\S\\S"
+ },
+ "mock": [
+  {
+   "url": "*i.ytimg.com/*",
+   "body": "",
+   "content_type": "image/jpeg"
+  }
+ ]
+}

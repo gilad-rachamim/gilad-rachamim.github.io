@@ -1,0 +1,88 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "pt",
+ "crumb_root": "Ferramentas grátis",
+ "tool": "eruim_matana_pt",
+ "title": "Calculadora de presente de casamento | Gilad Rachamim",
+ "description": "Quanto dar num casamento? Calculadora de presente por proximidade, local e dia, mesmo se você não puder ir, mais uma berachá para o cheque.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><style>.kd-safe{font-size:.92rem;color:var(--muted)}.kd-row{display:flex;flex-wrap:wrap;gap:.45rem;justify-content:center;align-items:center;margin:.6rem 0}.kd-row .btn{min-height:44px}.kd-box{margin-top:1rem;border:1px solid var(--line);border-radius:14px;padding:1rem;text-align:center}.kd-big{font-size:1.25rem;font-weight:800;color:var(--gold)}.sr-status{text-align:center;font-size:.95rem;margin:.2rem 0 .6rem;min-height:2.6em}.sr-status.warn{color:#f0a868}.sr-status.ok{color:#6fd28a}.kf{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:.55rem .8rem;margin:.4rem 0 .8rem}.kf label{display:block;font-weight:700;font-size:.93rem;margin-bottom:.2rem}.kf input,.kf select{width:100%;min-height:44px;box-sizing:border-box}.kpills{display:flex;flex-wrap:wrap;gap:.4rem;margin:.3rem 0}.kpills label{display:inline-flex;align-items:center;gap:.4rem;border:1px solid var(--line);border-radius:999px;padding:.45rem .8rem;min-height:44px;cursor:pointer}.kpills input{accent-color:var(--gold)}.ktab{width:100%;border-collapse:collapse;font-size:.95rem}.ktab th,.ktab td{border:1px solid var(--line);padding:.35rem .4rem;text-align:center}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Quanto é costume dar num casamento em 2026?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Cerca de ₪300–400 por pessoa para um amigo num salão comum, ₪250–300 para um colega ou conhecido, e ₪400–600 para um amigo próximo. É um costume, não uma regra.\"}}, {\"@type\": \"Question\", \"name\": \"Quanto dar quando se vai como casal?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"O dobro do valor por pessoa: geralmente ₪600–800 para um amigo, ₪800–1.200 para um amigo próximo.\"}}, {\"@type\": \"Question\", \"name\": \"Quanto dar num casamento para o qual você não vai?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Não é obrigatório, mas é costume enviar cerca de metade do que daria por uma pessoa, já que o casal não pagou sua refeição.\"}}, {\"@type\": \"Question\", \"name\": \"Quanto dar no casamento de um irmão?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Dentro da família próxima não existe um valor fixo: um ponto de partida é ₪600–1.200 por pessoa, e muitos irmãos combinam um valor juntos ou dão um presente grande em vez de dinheiro.\"}}, {\"@type\": \"Question\", \"name\": \"Por que dar um múltiplo de 18?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Na gematria, 18 é \\\"chai\\\" (vida), então muitas pessoas dão 360, 540 ou 720. Na ferramenta, você pode arredondar para um múltiplo de 18 com um toque.\"}}, {\"@type\": \"Question\", \"name\": \"Crianças entram na contagem do presente?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Normalmente como cerca de meio adulto. Muitos casamentos não convidam crianças – nesses casos, elas não são contadas.\"}}, {\"@type\": \"Question\", \"name\": \"Para quem você faz o cheque do casamento?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Para um ou para os dois noivos, conforme eles pediram. Se você não souber – pergunte aos pais, ou envie por Bit com uma bênção.\"}}]}</script>",
+ "foot": "<script src=\"/assets/eruim-matana-pt.js\" defer></script>",
+ "og_title": "Quanto dar num casamento? Calculadora de presente grátis",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Ferramentas para eventos",
+   "/kelim/eruim/pt/"
+  ],
+  [
+   "Calculadora de presente de casamento",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Calculadora de presente de casamento – quanto dar num casamento</h1>
+  <p class="sub">Proximidade, quantas pessoas vêm, tipo de local e quando – e você recebe uma faixa costumeira, com explicação e uma berachá pronta.</p>
+</header>
+
+<div class="tool" id="mt-tool">
+  <p class="kd-safe">Já vem um exemplo preenchido: um amigo, um casal, um salão comum numa noite de dia útil. Altere e o valor é atualizado.</p>
+  <form id="mt-form" autocomplete="off"><fieldset style="border:0;padding:0;margin:.5rem 0"><legend style="font-weight:700">Qual é a sua proximidade?</legend><div class="kpills"><label><input type="radio" name="mt-rel" value="work"> Colega / conhecido</label><label><input type="radio" name="mt-rel" value="friend" checked> Amigo</label><label><input type="radio" name="mt-rel" value="close"> Amigo próximo</label><label><input type="radio" name="mt-rel" value="cousin"> Primo, família extensa</label><label><input type="radio" name="mt-rel" value="family"> Irmão, tio ou tia, família próxima</label></div></fieldset><fieldset style="border:0;padding:0;margin:.5rem 0"><legend style="font-weight:700">Você vai ao casamento?</legend><div class="kpills"><label><input type="radio" name="mt-come" value="yes" checked> Vão</label><label><input type="radio" name="mt-come" value="no"> Não vou comparecer, enviando presente</label></div></fieldset><div class="kf"><div><label for="mt-ad">Número de adultos</label><input id="mt-ad" type="text" inputmode="numeric" value="2"></div><div><label for="mt-kids">Número de crianças</label><input id="mt-kids" type="text" inputmode="numeric" value="0"></div></div><fieldset style="border:0;padding:0;margin:.5rem 0"><legend style="font-weight:700">Que tipo de evento?</legend><div class="kpills"><label><input type="radio" name="mt-venue" value="lux"> Espaço de eventos sofisticado</label><label><input type="radio" name="mt-venue" value="reg" checked> Salão comum</label><label><input type="radio" name="mt-venue" value="modest"> Evento simples / sinagoga</label></div></fieldset><fieldset style="border:0;padding:0;margin:.5rem 0"><legend style="font-weight:700">Quando?</legend><div class="kpills"><label><input type="radio" name="mt-day" value="eve" checked> Dia de semana</label><label><input type="radio" name="mt-day" value="fri"> Sexta-feira ou meio-dia</label></div></fieldset><div class="kpills"><label><input type="checkbox" id="mt-chai"> Arredondar para múltiplo de 18 (chai)</label></div>
+  </form>
+  <div class="kd-box" aria-live="polite"><div class="kd-big" id="mt-big"></div><p id="mt-det"></p></div>
+  <div class="kd-box">
+    <b>Uma berachá para o cheque ou cartão</b>
+    <div class="kf"><div><label for="mt-names">Nomes do casal</label><input id="mt-names" type="text" value="נועה ואיתי"></div><div><label for="mt-from">De</label><input id="mt-from" type="text" value="משפחת כהן"></div></div>
+    <p id="mt-bless" aria-live="polite"></p>
+    <button class="btn btn-line" type="button" id="mt-copy">📋 Copiar a berachá</button> <span id="mt-msg" aria-live="polite"></span>
+  </div>
+  <p class="kd-safe">🔒 Tudo é calculado no seu navegador – nada é enviado.</p>
+  <p class="disclaimer">E o que escrever no cartão? <a class="gold" href="/kodesh/brachot/chatuna/pt/">Berachot de casamento</a></p>
+  <p class="disclaimer">Os valores refletem o costume comum, não uma regra. Cada um dá conforme as suas possibilidades e a sua relação com o casal.</p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Quanto dar num casamento? Uma calculadora gratuita de presente, com explicação: https://hakelim.com/kelim/eruim/matana-chatuna/" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envie a ferramenta para um amigo</a></div>
+  <nav class="gr-links" aria-label="Ferramentas relacionadas"><a href="/kelim/eruim/midat-tabaat/pt/">💍 Tamanho do anel</a> · <a href="/kelim/eruim/hazmana/">Criador de convites</a> · <a href="/kelim/eruim/hoshava/pt/">Mapa de mesas</a> · <a href="/kelim/eruim/hachana/pt/">Orçamento do evento</a> · <a href="/kelim/eruim/pt/">Todas as ferramentas de eventos</a></nav>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Calculadora de presente de casamento – como é calculado</h2>
+  <p>"Quanto devo dar?" é uma das perguntas mais comuns antes de um casamento, e não há uma única resposta certa. A calculadora apresenta uma faixa costumeira em vez de um número único, e mostra exatamente como chegou a ela: um valor base por convidado conforme a proximidade com o casal, multiplicado pelo tipo de evento, multiplicado pelo dia e horário, multiplicado pelo número de pessoas que comparecem (uma criança conta como cerca de metade). Assim você entende a lógica e decide por si onde ficar dentro da faixa. Grátis, sem cadastro e sem anúncios.</p>
+  <h2>Quanto dar num casamento, por proximidade</h2>
+  <div style="overflow-x:auto"><table class="ktab"><thead><tr><th>Proximidade</th><th>Por pessoa (salão comum, à noite)</th><th>Por casal</th></tr></thead><tbody>
+    <tr><td>Colega / conhecido</td><td>250–300 ₪</td><td>500–600 ₪</td></tr>
+    <tr><td>Amigo</td><td>300–400 ₪</td><td>600–800 ₪</td></tr>
+    <tr><td>Amigo próximo</td><td>400–600 ₪</td><td>800–1,200 ₪</td></tr>
+    <tr><td>Primo, família extensa</td><td>400–600 ₪</td><td>800–1,200 ₪</td></tr>
+    <tr><td>Irmão, tio ou tia – família próxima</td><td>600–1,200 ₪</td><td>₪1.200–2.400 ou mais</td></tr>
+  </tbody></table></div>
+  <p class="kd-safe">Os valores refletem o que é costume em Israel em 2026, com base na análise de calculadoras e artigos sobre o assunto. É um costume, não uma regra, e cada um dá conforme as suas possibilidades.</p>
+  <h2>Quanto dar num casamento para o qual você não vai</h2>
+  <p>Quem foi convidado e não vai não é obrigado a dar, mas é costume enviar um presente, geralmente cerca de metade do que daria por uma pessoa que comparece, já que o casal não pagou sua refeição. Escolha "Não vou comparecer" na ferramenta para obter o valor. Você pode transferir por Bit ou PayBox com uma berachá, ou enviar um cheque pelo correio.</p>
+  <h2>O que altera o valor</h2>
+  <ul>
+    <li><b>Tipo de evento</b> – num espaço de eventos sofisticado, costuma-se acrescentar cerca de 15%; num evento simples ou numa sinagoga, dá-se cerca de 20% a menos.</li>
+    <li><b>Dia e horário</b> – um casamento na sexta-feira ou ao meio-dia custa menos ao casal, por isso é costume dar um pouco menos.</li>
+    <li><b>Crianças</b> – uma criança geralmente conta como cerca de metade de um adulto.</li>
+    <li><b>O que eles deram a você</b> – se o casal foi ao seu casamento, é costume retribuir pelo menos o que deram, mais um pouco pelos anos que passaram.</li>
+  </ul>
+  <h2>Cheque de casamento – valor "chai" e uma berachá</h2>
+  <p>Muitas pessoas preferem dar um valor múltiplo de 18 ("chai"): 360, 540, 720, 1.080. Marque "Arredondar para múltiplo de 18" e a ferramenta faz o arredondamento para você. Emita o cheque para um ou ambos do casal (como pedirem), escreva o valor em números e por extenso, e a data. Abaixo do resultado há uma berachá pronta com os nomes do casal: copie para um cartão ou mensagem.</p>
+  <h2>Quanto dar no casamento de um irmão ou de um amigo próximo</h2>
+  <p>Na família próxima não há um "valor de referência": alguns dão um presente grande (algo para a casa, ajuda com um apartamento) em vez de dinheiro, e alguns irmãos combinam um valor juntos. A ferramenta sugere uma faixa ampla (₪600–1.200 por pessoa) apenas como ponto de partida. Para um amigo próximo, geralmente é mais do que para um amigo comum, e próximo do que ele deu a você.</p>
+  <h2>E se o dinheiro estiver apertado?</h2>
+  <p>Um presente menor com uma berachá sincera é melhor do que se endividar. Os casais lembram de quem comemorou com eles, não de quanto cada um colocou no envelope. Você também pode dar um presente pessoal: um álbum, uma pintura ou ajuda no dia do casamento.</p>
+  <h2>Mais ferramentas de casamento</h2>
+  <p><a href="/kelim/eruim/midat-tabaat/pt/">Tamanho do anel: meça na tela</a>, <a href="/kelim/eruim/hazmana/">Criador de convites</a>, <a href="/kelim/eruim/hoshava/pt/">Mapa de mesas</a>, <a href="/kelim/eruim/hachana/pt/">Orçamento e tarefas do evento</a> e <a href="/kelim/eruim/sfira/pt/">Contagem regressiva</a>. Está tudo em <a href="/kelim/eruim/pt/">Ferramentas para eventos e celebrações</a> – projeto de ferramentas de Gilad Rachamim: grátis, ilimitado, sem cadastro e sem anúncios.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Perguntas e respostas</h2>
+  <details><summary>Quanto é costume dar num casamento em 2026?</summary><p>Cerca de ₪300–400 por pessoa para um amigo num salão comum, ₪250–300 para um colega ou conhecido, e ₪400–600 para um amigo próximo. É um costume, não uma regra.</p></details>
+  <details><summary>Quanto dar quando se vai como casal?</summary><p>O dobro do valor por pessoa: geralmente ₪600–800 para um amigo, ₪800–1.200 para um amigo próximo.</p></details>
+  <details><summary>Quanto dar num casamento para o qual você não vai?</summary><p>Não é obrigatório, mas é costume enviar cerca de metade do que daria por uma pessoa, já que o casal não pagou sua refeição.</p></details>
+  <details><summary>Quanto dar no casamento de um irmão?</summary><p>Dentro da família próxima não existe um valor fixo: um ponto de partida é ₪600–1.200 por pessoa, e muitos irmãos combinam um valor juntos ou dão um presente grande em vez de dinheiro.</p></details>
+  <details><summary>Por que dar um múltiplo de 18?</summary><p>Na gematria, 18 é "chai" (vida), então muitas pessoas dão 360, 540 ou 720. Na ferramenta, você pode arredondar para um múltiplo de 18 com um toque.</p></details>
+  <details><summary>Crianças entram na contagem do presente?</summary><p>Normalmente como cerca de meio adulto. Muitos casamentos não convidam crianças – nesses casos, elas não são contadas.</p></details>
+  <details><summary>Para quem você faz o cheque do casamento?</summary><p>Para um ou para os dois noivos, conforme eles pediram. Se você não souber – pergunte aos pais, ou envie por Bit com uma bênção.</p></details>
+</section>
+<!--/seo-txt-->

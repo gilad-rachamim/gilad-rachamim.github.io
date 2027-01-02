@@ -1,0 +1,14 @@
+{
+ "page": "/bait/chayot/dag-zahav/ru/",
+ "inherit": false,
+ "steps": [
+  {
+   "click": "input[type=\"checkbox\"]"
+  }
+ ],
+ "expect": {
+  "selector": "[data-status]",
+  "matches": "\\d"
+ },
+ "timeout": 30
+}

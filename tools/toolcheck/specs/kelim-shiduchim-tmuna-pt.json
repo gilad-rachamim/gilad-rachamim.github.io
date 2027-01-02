@@ -1,0 +1,29 @@
+{
+ "page": "/kelim/shiduchim/tmuna/pt/",
+ "steps": [
+  {
+   "upload": "#st-file",
+   "file": "fixtures/rojo.png"
+  }
+ ],
+ "expect": {
+  "selector": "#st-msg",
+  "contains": "Nenhum rosto foi detectado"
+ },
+ "timeout": 120,
+ "heavy": [
+  {
+   "block": "*/vendor/mediapipe/*",
+   "error": {
+    "selector": "#st-msg",
+    "matches": "A detecção automática não carregou",
+    "matches_pt": "A detecção automática não carregou"
+   },
+   "within": 120
+  }
+ ],
+ "allow_console": [
+  "Created TensorFlow Lite"
+ ],
+ "inherit": false
+}

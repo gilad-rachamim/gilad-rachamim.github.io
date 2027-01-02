@@ -1,0 +1,19 @@
+{
+ "page": "/kelim/chashiva/tifzoret/pt/",
+ "steps": [
+  {
+   "click": "#tz-make"
+  }
+ ],
+ "expect": {
+  "selector": "#tz-sum",
+  "matches": "\\d+\\D+\\d+×\\d+"
+ },
+ "mock": [
+  {
+   "url": "*i.ytimg.com/*",
+   "json": {}
+  }
+ ],
+ "inherit": false
+}

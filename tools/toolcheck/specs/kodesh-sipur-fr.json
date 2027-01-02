@@ -1,0 +1,14 @@
+{
+ "page": "/kodesh/sipur/fr/",
+ "steps": [
+  {
+   "click": "#sp-new"
+  }
+ ],
+ "expect": {
+  "selector": "#sp-mine",
+  "matches": "^[A-Za-z0-9_-]{2,}$"
+ },
+ "timeout": 40,
+ "inherit": false
+}

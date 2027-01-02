@@ -1,0 +1,86 @@
+<!--meta {
+ "site": "kesef",
+ "nav": "minuyim",
+ "tool": "minuyim",
+ "title": "ניהול מנויים: כמה כל המנויים והאפליקציות עולים לי באמת | כלים לכסף",
+ "description": "ניהול מנויים ברשימה אחת: טלוויזיה, מוזיקה, אפליקציות, חדר כושר, ענן. רואים כמה זה בחודש ובשנה, מסמנים במה כמעט לא משתמשים, ורואים כמה חוסכים אם מבטלים. חינם, נשמר בטלפון.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"איך יודעים לאילו מנויים אני רשום?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"בדף פירוט האשראי של החודש האחרון רואים את כל החיובים הקבועים, גם את אלה ששכחתם.\"}},{\"@type\":\"Question\",\"name\":\"כמה אני מוציא על מנויים בשנה?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"רושמים את המנויים והמחירים, והכלי מחשב לבד: בחודש, בשנה ובעשר שנים.\"}},{\"@type\":\"Question\",\"name\":\"איך מקבלים תזכורת לפני שההנחה במנוי נגמרת?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"לוחצים ליד המנוי על כפתור התזכורת, בוחרים תאריך ומוסיפים ליומן. התזכורות מתחילות שבועיים לפני הסיום: פעם בשבוע, כל יומיים או כל יום, לבחירתכם.\"}},{\"@type\":\"Question\",\"name\":\"אפשר לייצא לאקסל?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"כן. כפתור \\\"לשמור לקובץ שנפתח באקסל\\\".\"}},{\"@type\":\"Question\",\"name\":\"הנתונים נשמרים אצלכם?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"לא. הם נשמרים רק בטלפון שלכם.\"}},{\"@type\":\"Question\",\"name\":\"הדף הזה בחינם?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"כן. הכול כאן בחינם, בלי הרשמה ובלי פרסומות.\"}},{\"@type\":\"Question\",\"name\":\"זה עובד גם בטלפון?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"כן. הדף נפתח בדפדפן של הטלפון ושל המחשב, ולא צריך להתקין שום דבר.\"}}]}</script>",
+ "og_title": "כמה זה עולה לי באמת – המנויים שלי",
+ "crumbs": [
+  [
+   "כמה זה עולה לי באמת",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>ניהול מנויים: כמה זה עולה לי באמת</h1>
+  <p class="sub">כל מנוי נראה קטן לבד. ביחד, לאורך שנה, זה כבר סכום. בואו נראה.</p>
+</header>
+
+<div class="tool" id="minuyim">
+  <section class="box" aria-labelledby="m-h">
+    <h2 id="m-h">המנויים שלי</h2>
+    <p class="note">לוחצים על שם כדי להוסיף מהר, וממלאים מחיר. אחר כך מסמנים כמה משתמשים בכל אחד. יש הנחה לזמן מוגבל? מוסיפים תאריך סיום ומקבלים תזכורת ביומן.</p>
+    <div class="chips" id="m-chips" aria-label="להוסיף מהר">
+      <button type="button">נטפליקס</button><button type="button">ספוטיפיי</button><button type="button">יוטיוב פרימיום</button><button type="button">דיסני+</button><button type="button">yes / HOT / סלקום tv</button><button type="button">אפל / iCloud</button><button type="button">גוגל וואן</button><button type="button">חדר כושר</button><button type="button">אמזון פריים</button><button type="button">אפליקציית ספרים</button><button type="button">עיתון</button><button type="button">שירותי ענן</button><button type="button">משחקים</button><button type="button">ChatGPT / Claude</button>
+    </div>
+    <div class="lrows" id="m-list"></div>
+    <button class="add" type="button" id="m-add">+ מנוי אחר</button>
+    <button class="add" type="button" id="m-import" hidden>להביא את החיובים החוזרים מ"סריקת דף פירוט אשראי"</button>
+  </section>
+
+  <section class="sum" aria-live="polite">
+    <div class="lbl">כל המנויים ביחד, בשנה</div>
+    <div class="big" id="m-year">₪0</div>
+    <div class="sub2" id="m-month">₪0 בחודש</div>
+    <div class="stats">
+      <div><b id="m-count">0</b><span>מנויים</span></div>
+      <div><b id="m-day">₪0</b><span>ליום</span></div>
+      <div><b id="m-10">₪0</b><span>בעשר שנים</span></div>
+    </div>
+  </section>
+
+  <section class="cancel-box" id="m-soon" aria-live="polite" hidden></section>
+
+  <section class="cancel-box" id="m-cancel" aria-live="polite" hidden></section>
+
+  <button class="big-btn" type="button" id="m-csv">לשמור לקובץ שנפתח באקסל</button>
+  <p class="saved" id="m-saved" role="status"></p>
+
+  <div class="local-note"><span class="ic2">🔒</span><span>נשמר רק בטלפון שלך. טיפ: בדף פירוט האשראי של החודש האחרון רואים את כל החיובים הקבועים, גם את אלה ששכחתם.</span></div>
+  <div class="data-acts"><button class="linkish" type="button" data-wipe="minuyim">למחוק מהטלפון</button></div>
+</div>
+
+<p class="not-advice"><b>זה מחשבון, לא ייעוץ.</b> מה לבטל, אתם מחליטים. הכלי רק מראה כמה כל דבר עולה.</p>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">כמה עולים כל המנויים שלי בשנה</h2>
+  <p>נטפליקס, ספוטיפיי, דיסני+, iCloud, חדר כושר, אפליקציה ששכחתם שנרשמתם אליה. כל מנוי לבד נראה קטן. ביחד, לאורך שנה, זה כבר סכום רציני.</p>
+  <h3>רושמים בלחיצה</h3>
+  <p>לוחצים על שם המנוי, ממלאים מחיר, וזהו. רואים כמה זה בחודש, בשנה, ליום ובעשר שנים. אפשר גם להביא את החיובים החוזרים מ<a class="gold" href="/kesef/ashrai/">סריקת דף פירוט האשראי</a>.</p>
+  <h3>במה כמעט לא משתמשים</h3>
+  <p>מסמנים כמה משתמשים בכל מנוי, ורואים כמה חוסכים אם מבטלים את מה שכמעט לא בשימוש. את הרשימה אפשר לשמור לקובץ שנפתח באקסל.</p>
+  <p>זה מחשבון, לא ייעוץ: מה לבטל, אתם מחליטים. הכול נשמר רק בטלפון שלכם.</p>
+  <h2>ניהול מנויים: למה קל לאבד שליטה</h2>
+  <p>למנוי נרשמים בדקה, והחיוב יורד כל חודש בלי לשאול. חודש ניסיון בחינם הופך למנוי קבוע, מחיר עולה בלי שמרגישים, ושירות שהפסקתם להשתמש בו ממשיך לחייב. זה נכון במיוחד למשפחה, שבה לכל אחד יש מנויים משלו. כשכל המנויים רשומים במקום אחד רואים את הסכום האמיתי: בחודש, בשנה, ואפילו בעשר שנים.</p>
+  <h3>איך עושים סדר</h3>
+  <p>פותחים את דף פירוט האשראי של החודש האחרון, ועוברים שורה אחרי שורה. כל חיוב שחוזר נכנס לרשימה. ליד כל מנוי מסמנים כמה באמת משתמשים בו. בסוף רואים כמה אפשר לחסוך אם מבטלים את מה שכמעט לא בשימוש. את הביטול עצמו עושים מול החברה, ואת הרשימה כדאי לבדוק שוב פעם בכמה חודשים. אפשר גם לשמור את הרשימה לקובץ שנפתח באקסל, ולהביא את החיובים החוזרים מסריקת דף פירוט האשראי.</p>
+  <h2>תזכורת לפני שמנוי או הנחה מסתיימים</h2>
+  <p>הנחה של שנה בטלוויזיה, בסלולר או באינטרנט נגמרת בשקט, והמחיר קופץ. ליד כל מנוי לוחצים על "להזכיר לי לפני שזה מסתיים", בוחרים תאריך, ורושמים את פרטי התוכנית וההנחה. כפתור אחד מוסיף ליומן גוגל, או ליומן של אייפון ואאוטלוק, תזכורת שחוזרת בשבועיים האחרונים, בשעה 10 בבוקר: פעם בשבוע, כל יומיים או כל יום כמו נודניק. כשהתאריך יוצא בשבת, התזכורות מוקדמות ליום שישי. התזכורת נשמרת ביומן שלכם, כך שהיא תופיע גם בלי להיכנס לדף.</p>
+  <h3>למה זה בחינם</h3>
+  <p>כלי שנועד לעזור לחסוך לא יכול להיות עוד מנוי. אין הרשמה, אין פרסומות, ולא צריך לחבר חשבון בנק או כרטיס אשראי: מקלידים לבד, והכול נשמר רק בטלפון שלכם.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">שאלות ותשובות</h2>
+  <details><summary>איך יודעים לאילו מנויים אני רשום?</summary><p>בדף פירוט האשראי של החודש האחרון רואים את כל החיובים הקבועים, גם את אלה ששכחתם.</p></details>
+  <details><summary>כמה אני מוציא על מנויים בשנה?</summary><p>רושמים את המנויים והמחירים, והכלי מחשב לבד: בחודש, בשנה ובעשר שנים.</p></details>
+  <details><summary>איך מקבלים תזכורת לפני שההנחה במנוי נגמרת?</summary><p>לוחצים ליד המנוי על "להזכיר לי לפני שזה מסתיים", בוחרים תאריך ומוסיפים ליומן. התזכורות מתחילות שבועיים לפני הסיום: פעם בשבוע, כל יומיים או כל יום, לבחירתכם.</p></details>
+  <details><summary>אפשר לייצא לאקסל?</summary><p>כן. כפתור "לשמור לקובץ שנפתח באקסל".</p></details>
+  <details><summary>הנתונים נשמרים אצלכם?</summary><p>לא. הם נשמרים רק בטלפון שלכם.</p></details>
+  <details><summary>הדף הזה בחינם?</summary><p>כן. הכול כאן בחינם, בלי הרשמה ובלי פרסומות.</p></details>
+  <details><summary>זה עובד גם בטלפון?</summary><p>כן. הדף נפתח בדפדפן של הטלפון ושל המחשב, ולא צריך להתקין שום דבר.</p></details>
+</section>
+<!--/seo-txt-->
+<aside class="sk-rec" style="max-width:720px;margin:24px auto;padding:16px 18px;border-radius:16px;background:#0b1c4a;color:#fff;text-align:center;line-height:1.6"><p style="margin:0 0 6px;font-size:1.2rem;font-weight:800;color:#ffe000">"הכול מפוזר ובלי פוקוס, והספר הזה מחבר את כל הנקודות"</p><p style="margin:0 0 10px;font-size:.9rem;color:#dfe8ff">אבישי אלנקרי, דוד המחבר · מנהל צוות פיתוח בביטוח ישיר</p><a href="/kesef/sefer-kesef/" data-kurs="sefer_kesef_tzitut_minuyim" style="display:inline-block;background:#ffe000;color:#111;font-weight:900;padding:10px 18px;border-radius:12px;text-decoration:none">לספר: איך לחיות כמו מיליארדרים מגיל צעיר – 18 ₪</a></aside>
+{{K:foot:כמה זה עולה לי באמת: כל המנויים ברשימה אחת, כמה בחודש ובשנה, ומה לבטל. כלי חינמי}}

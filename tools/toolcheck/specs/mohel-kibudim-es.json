@@ -1,0 +1,12 @@
+{
+ "page": "/mohel/kibudim/es/",
+ "steps": [
+  {
+   "click": "#kb-send"
+  }
+ ],
+ "expect": {
+  "selector": "#kb-err",
+  "contains": "Todavía no ha completado ningún dato."
+ }
+}

@@ -1,0 +1,15 @@
+{
+ "page": "/kelim/machshev/chibur-sirtonim/es/",
+ "steps": [
+  {
+   "upload": "#cb-file",
+   "file": "fixtures/video-shiur-short.webm"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "video-shiur-short.webm ·"
+ },
+ "inherit": false,
+ "timeout": 20
+}

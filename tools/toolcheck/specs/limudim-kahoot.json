@@ -1,0 +1,24 @@
+{
+ "page": "/limudim/kahoot/",
+ "steps": [
+  {
+   "click": "#kh-paste-demo"
+  },
+  {
+   "click": "#kh-paste-go"
+  }
+ ],
+ "expect": {
+  "download": {
+   "min_bytes": 500,
+   "starts": "PK"
+  }
+ },
+ "mock": [
+  {
+   "url": "*i.ytimg.com/*",
+   "body": "",
+   "content_type": "image/jpeg"
+  }
+ ]
+}

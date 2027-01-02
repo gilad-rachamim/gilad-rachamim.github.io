@@ -1,0 +1,124 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "es",
+ "crumb_root": "Herramientas gratis",
+ "tool": "machshev_kitzur_url_es",
+ "title": "Acortar URL gratis y sin registro: pruébelo",
+ "description": "Acortar URL gratis: convierta una dirección web (URL) larga en una corta con nombre propio, QR y conteo de clics. Sin registro ni anuncios. Pruébelo.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/machshev-kitzur.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿Qué diferencia hay entre dirección, enlace y URL?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"En la práctica es lo mismo. La URL es la dirección de una página en internet, y un enlace es una dirección en la que se puede hacer clic.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cómo se acorta una dirección web?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Péguela en el campo de arriba y haga clic en \\\"Acortar\\\". Recibirá una dirección corta para copiar y compartir.\"}}, {\"@type\": \"Question\", \"name\": \"¿Se puede ver adónde lleva una dirección corta?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Agregue + al final de la dirección corta y verá una vista previa con la dirección completa.\"}}, {\"@type\": \"Question\", \"name\": \"¿Hay límite de longitud de la dirección?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí, hasta 2,000 caracteres. Una dirección más larga no se acepta.\"}}, {\"@type\": \"Question\", \"name\": \"¿Qué direcciones no se aceptan?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Direcciones IP, servidor local, enlaces ya acortados, archivos ejecutables y sitios marcados como maliciosos.\"}}, {\"@type\": \"Question\", \"name\": \"¿La dirección corta vence?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. Funciona hasta que la borre.\"}}, {\"@type\": \"Question\", \"name\": \"¿Se pueden acortar varias direcciones a la vez?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí, hasta 20, en la pestaña \\\"Varios enlaces\\\".\"}}, {\"@type\": \"Question\", \"name\": \"¿Hay que registrarse?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. La herramienta es gratis, sin registro y sin anuncios.\"}}]}</script>",
+ "foot": "<script src=\"/assets/vendor/qrcodejs/qrcode-1.0.0.min.js\" integrity=\"sha512-CNgIRecGo7nphbeZ04Sc13ka07paqdeTu0WR1IM4kNcpmBAUSHSQX0FslNhTDadL4O5SAGapGt4FodqL8My0mA==\" crossorigin=\"anonymous\" referrerpolicy=\"no-referrer\" defer></script><script src=\"/assets/machshev-kitzur-es.js\" defer></script>",
+ "og_title": "Acortar URL gratis y sin registro: pruébelo",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Computadora y celular",
+   "/kelim/machshev/es/"
+  ],
+  [
+   "Acortar enlaces",
+   "/kelim/machshev/kitzur-kishurim/es/"
+  ],
+  [
+   "Acortar URL",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Acortar URL gratis y sin registro</h1>
+  <p class="sub">Pegue una dirección larga y reciba una corta que puede enviar, imprimir y revisar adónde lleva antes de hacer clic.</p>
+</header>
+<div class="tool" id="kz-app" data-mode="one">
+  <p class="kz-safe">🔗 Gratis, sin registro, sin anuncios y sin límite. El enlace corto no caduca, y puede ver cuántos hicieron clic.</p>
+  <div class="tabs" id="kz-tabs" role="tablist">
+    <button type="button" role="tab" data-mode="one" aria-selected="true">Un enlace</button>
+    <button type="button" role="tab" data-mode="many" aria-selected="false">Varios enlaces</button>
+    <button type="button" role="tab" data-mode="wa" aria-selected="false">WhatsApp</button>
+  </div>
+  <p id="kz-live" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)"></p>
+
+  <div class="kz-pane" data-pane="one">
+    <form id="kz-form" novalidate>
+      <label for="kz-url">Pegue aquí el enlace largo</label>
+      <div class="kz-row"><input id="kz-url" type="url" dir="ltr" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://..."><button type="button" class="btn btn-line btn-sm" id="kz-paste">Pegar</button></div>
+      <label for="kz-alias">Nombre propio para el enlace (opcional)</label>
+      <div class="kz-row"><span>s.hakelim.com/</span><input id="kz-alias" type="text" dir="ltr" maxlength="30" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Ej.: menu"></div>
+      <p class="kz-hint" id="kz-alias-msg" aria-live="polite"></p>
+      <button type="submit" class="btn btn-gold kz-go" id="kz-go">Acortar el enlace</button>
+    </form>
+  </div>
+
+  <div class="kz-pane" data-pane="many" hidden>
+    <form id="kz-many-form" novalidate>
+      <label for="kz-many-in">Un enlace por línea (hasta 20)</label>
+      <textarea id="kz-many-in" dir="ltr" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://...&#10;https://..."></textarea>
+      <button type="submit" class="btn btn-gold kz-go" id="kz-many-go">Acortar todos</button>
+    </form>
+  </div>
+
+  <div class="kz-pane" data-pane="wa" hidden>
+    <form id="kz-wa-form" novalidate>
+      <label for="kz-wa-phone">Número de teléfono de WhatsApp</label>
+      <input id="kz-wa-phone" type="tel" dir="ltr" inputmode="tel" autocomplete="off" placeholder="050-1234567">
+      <label for="kz-wa-msg">Mensaje preparado (opcional)</label>
+      <textarea id="kz-wa-msg" autocomplete="off" placeholder="Hola, quisiera más información sobre..."></textarea>
+      <label for="kz-wa-alias">Nombre propio para el enlace (opcional)</label>
+      <input id="kz-wa-alias" type="text" dir="ltr" maxlength="30" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Ej.: whatsapp-ron">
+      <button type="submit" class="btn btn-gold kz-go" id="kz-wa-go">Crear enlace corto de WhatsApp</button>
+    </form>
+  </div>
+
+  <p class="kz-err" id="kz-err" role="alert" hidden></p>
+  <div id="kz-out"></div>
+
+  <section id="kz-mine" hidden>
+    <h2 class="kz-h2">Mis enlaces</h2>
+    <p class="kz-hint">La lista se guarda solo en este navegador. Para administrar desde otro dispositivo use el «enlace de administración» de cada tarjeta.</p>
+    <div id="kz-list"></div>
+  </section>
+
+  <details class="kz-rep">
+    <summary>Denunciar un enlace corto peligroso o engañoso</summary>
+    <form id="kz-rep-form" novalidate>
+      <label for="kz-rep-code">El enlace corto que quiere denunciar</label>
+      <input id="kz-rep-code" type="text" dir="ltr" autocomplete="off" placeholder="s.hakelim.com/...">
+      <button type="submit" class="btn btn-line btn-sm" style="margin-top:.6rem">Enviar denuncia</button>
+      <p class="kz-hint" id="kz-rep-msg" aria-live="polite"></p>
+    </form>
+  </details>
+  <p class="note"><a href="/esek/qr/es/">¿Necesita un código QR con colores y logo? →</a></p>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Qué es acortar URL y cómo hacerlo</h2>
+  <p>La dirección de internet, o URL, es lo que aparece en la barra del navegador. Las direcciones de artículos, productos y publicaciones a veces son líneas largas con signos y códigos. Acortar URL crea una dirección corta que lleva a la misma página, así que es fácil enviarla, dictarla e imprimirla. Pegue la dirección larga en el campo de arriba, haga clic en acortar y reciba una con la forma s.hakelim.com/código. Gratis, sin registro y sin anuncios.</p>
+  <h3>Qué hay dentro de una dirección web</h3>
+  <p>Una dirección se compone de varias partes: el protocolo, como https; el nombre del sitio, como hakelim.com; la ruta a la página; y a veces, después de un signo de interrogación, parámetros como el origen de la visita. Las direcciones de campañas suelen ser largas por los parámetros. La dirección corta los conserva todos, y el navegador recibe la dirección completa al hacer clic.</p>
+  <h3>Cuándo conviene acortar una dirección</h3>
+  <p>Cuando la dirección vaya impresa, como en una tarjeta, un cartel o un volante. Cuando se vaya a decir en voz alta, en una clase o conferencia. Cuando haya límite de caracteres. Y cada vez que quiera medir cuántos hicieron clic. No conviene acortar una dirección que ya es corta ni una que lleva a un lugar sensible.</p>
+  <h3>Cómo saber adónde lleva una dirección corta</h3>
+  <p>El problema de las direcciones cortas es que no se ve el destino. Con nosotros agregue + al final de la dirección corta, por ejemplo s.hakelim.com/nombre+, y verá una vista previa con la dirección completa, sin entrar. Conviene usarlo también con enlaces que recibe en mensajes de desconocidos.</p>
+  <h3>Qué direcciones no se pueden acortar</h3>
+  <p>No se aceptan direcciones IP, servidores locales, direcciones con usuario y contraseña, enlaces ya acortados en otro servicio ni archivos ejecutables. Los sitios marcados como maliciosos en un servicio de filtrado no se acortan. La dirección debe empezar con http o https y tener hasta 2,000 caracteres.</p>
+  <h3>Acortar direcciones de varios sitios a la vez</h3>
+  <p>En la pestaña "Varios enlaces" puede pegar hasta 20 direcciones, una por línea. Recibe una tabla con la original y la corta, y puede copiarlas todas juntas. Sirve para quien prepara una lista de fuentes, un informe o un boletín.</p>
+  <h3>Editar la dirección después de acortar</h3>
+  <p>La dirección corta no queda ligada para siempre al destino. Si movió la página a otra dirección, "Editar destino" lo actualiza y la dirección corta, ya impresa o enviada, sigue funcionando. Solo necesita el "enlace de gestión" guardado en su lista.</p>
+  <h3>Qué se guarda al acortar una dirección</h3>
+  <p>Se guardan la dirección, el código y el conteo de clics por día. La dirección IP no se guarda tal cual, solo cifrada para limitar la frecuencia. Los detalles están en <a href="/kelim/pratiut/es/">la página de privacidad</a>.</p>
+  <p>La herramienta completa está en <a href="/kelim/machshev/kitzur-kishurim/es/">Acortador de enlaces</a>. Para redes sociales hay <a href="/kelim/machshev/kitzur-kishurim/link/es/">acortar enlace</a>, y para WhatsApp hay <a href="/kelim/machshev/kitzur-kishurim/whatsapp/es/">acortar un enlace de WhatsApp</a>. Para un código QR de la dirección: <a href="/esek/qr/es/">crear QR</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Preguntas y respuestas</h2>
+  <details><summary>¿Qué diferencia hay entre dirección, enlace y URL?</summary><p>En la práctica es lo mismo. La URL es la dirección de una página en internet, y un enlace es una dirección en la que se puede hacer clic.</p></details>
+  <details><summary>¿Cómo se acorta una dirección web?</summary><p>Péguela en el campo de arriba y haga clic en "Acortar". Recibirá una dirección corta para copiar y compartir.</p></details>
+  <details><summary>¿Se puede ver adónde lleva una dirección corta?</summary><p>Sí. Agregue + al final de la dirección corta y verá una vista previa con la dirección completa.</p></details>
+  <details><summary>¿Hay límite de longitud de la dirección?</summary><p>Sí, hasta 2,000 caracteres. Una dirección más larga no se acepta.</p></details>
+  <details><summary>¿Qué direcciones no se aceptan?</summary><p>Direcciones IP, servidor local, enlaces ya acortados, archivos ejecutables y sitios marcados como maliciosos.</p></details>
+  <details><summary>¿La dirección corta vence?</summary><p>No. Funciona hasta que la borre.</p></details>
+  <details><summary>¿Se pueden acortar varias direcciones a la vez?</summary><p>Sí, hasta 20, en la pestaña "Varios enlaces".</p></details>
+  <details><summary>¿Hay que registrarse?</summary><p>No. La herramienta es gratis, sin registro y sin anuncios.</p></details>
+</section>
+<!--/seo-txt-->

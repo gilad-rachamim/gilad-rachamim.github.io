@@ -1,0 +1,39 @@
+{
+ "page": "/kodesh/kartis-mohel/pt/",
+ "inherit": false,
+ "steps": [
+  {
+   "fill": "#km-name",
+   "value": "Moshe Cohen"
+  },
+  {
+   "fill": "#km-phone",
+   "value": "050-0000000"
+  },
+  {
+   "click": "#km-form [type=submit]"
+  }
+ ],
+ "expect": {
+  "selector": "#km-kind",
+  "matches": "Este é o link curto"
+ },
+ "mock": [
+  {
+   "url": "*kartis.gilad4049.workers.dev*",
+   "json": {
+    "k": "AbC1234"
+   }
+  }
+ ],
+ "heavy": [
+  {
+   "block": "*kartis.gilad4049.workers.dev*",
+   "error": {
+    "selector": "#km-kind",
+    "matches_pt": "o servidor não respondeu"
+   },
+   "within": 30
+  }
+ ]
+}

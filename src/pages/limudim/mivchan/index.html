@@ -1,0 +1,88 @@
+<!--meta {
+ "site": "limudim",
+ "nav": "mivchan",
+ "tool": "mivchan",
+ "title": "תוכנית למידה למבחן בחינם: לוח יומי לפי תאריך, ליומן | כלים ללימודים",
+ "description": "תוכנית למידה למבחן: מתכנן למידה למבחן, בחינם: כותבים את תאריך המבחן ואת הנושאים, ומקבלים תוכנית לימוד יום אחרי יום, עם ימי חזרה כללית בסוף.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"איך בונים תוכנית למידה למבחן?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"כותבים את תאריך המבחן ואת הנושאים, בוחרים כמה זמן לומדים ביום, והמתכנן מחלק את החומר לימים ומשאיר ימי חזרה בסוף.\"}},{\"@type\":\"Question\",\"name\":\"אפשר להכניס את התוכנית ליומן?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"כן. מורידים קובץ אחד, והיומן של גוגל, של האייפון או של אאוטלוק מוסיף את כל ימי הלימוד עם תזכורת.\"}},{\"@type\":\"Question\",\"name\":\"מה עושים אם פספסתי יום?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"משנים את התאריכים ובונים את התוכנית שוב. הסימונים של מה שכבר נלמד נשמרים.\"}},{\"@type\":\"Question\",\"name\":\"אפשר בלי לימוד בשבת?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"כן. מסמנים \\\"בלי לימוד בשבת\\\", ואפשר גם בלי שישי.\"}},{\"@type\":\"Question\",\"name\":\"כמה זמן לפני מבחן להתחיל ללמוד?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"תלוי בכמות החומר. לבגרות או למבחן גדול כדאי להתחיל שבועיים-שלושה לפני, עם ימי חזרה בסוף.\"}},{\"@type\":\"Question\",\"name\":\"הדף הזה בחינם?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"כן. הכול כאן בחינם, בלי הרשמה ובלי פרסומות.\"}}]}</script>",
+ "og_title": "מתכנן למידה למבחן – חינם",
+ "crumbs": [
+  [
+   "מתכנן למבחן",
+   null
+  ]
+ ],
+ "foot": "<script src=\"/assets/hitkadmut.js\" defer></script>"
+} -->
+<header class="k-hero no-print">
+  <h1>מתכנן למידה למבחן</h1>
+  <p class="sub">כמה נושאים, כמה ימים, ומה לומדים היום. התוכנית מחלקת את החומר, ומשאירה ימים לחזרה לפני המבחן.</p>
+</header>
+
+<div class="tool">
+  <div class="panel no-print" id="mv-plans-wrap" hidden>
+    <div class="field"><label for="mv-plans">המבחנים שלי</label><select id="mv-plans"></select></div>
+    <div class="btns"><button class="btn btn-line btn-sm" type="button" id="mv-newplan">+ מבחן חדש</button><button class="linkish" type="button" id="mv-del">למחוק את התוכנית</button></div>
+  </div>
+
+  <div id="mv-out" hidden style="margin-top:1.2rem">
+    <p class="hk-strip no-print" data-hk="mivchan" data-goal="5" data-tool="mivchan" data-what="לימוד" hidden></p>
+    <div class="sum-box" id="mv-sum"></div>
+    <div id="mv-hk" class="no-print" hidden></div>
+    <div class="btns c no-print" style="margin-top:1rem"><button class="btn btn-gold btn-sm" type="button" id="mv-ics">להכניס ליומן (קובץ ics)</button><button class="btn btn-line btn-sm" type="button" id="mv-print">להדפיס / PDF</button></div>
+    <p class="ios-tip no-print" id="mv-tip" hidden>הקובץ ירד. פותחים אותו, והיומן (גוגל, אייפון או אאוטלוק) מציע להוסיף את כל ימי הלימוד, עם תזכורת 5 דקות לפני. ביומן גוגל במחשב: הגדרות ← ייבוא.</p>
+    <table class="plan" style="margin-top:1rem"><tbody id="mv-table"></tbody></table>
+    <p class="note no-print" style="margin-top:.8rem">מסמנים ✓ בכל יום שלמדת. פספסת יום? זה קורה. אפשר לשנות את התאריכים ולבנות שוב, והסימונים נשמרים.</p>
+  </div>
+
+  <form class="panel no-print" id="mv-form" novalidate>
+    <div class="field"><label for="mv-name">איזה מבחן?</label><input id="mv-name" type="text" maxlength="50" placeholder="למשל: בגרות באנגלית, מבחן ברבנות בהלכות שבת"></div>
+    <div class="row2">
+      <div class="field"><label for="mv-date">תאריך המבחן</label><input id="mv-date" type="date" required></div>
+      <div class="field"><label for="mv-start">מתחילים ללמוד ב</label><input id="mv-start" type="date"></div>
+    </div>
+    <div class="field"><label for="mv-topics">הנושאים, שורה לכל נושא <span class="opt">(אפשר להדביק מהסילבוס)</span></label>
+      <textarea id="mv-topics" placeholder="זמנים בעבר&#10;אוצר מילים יחידה 1&#10;הבנת הנקרא&#10;כתיבת חיבור"></textarea></div>
+    <div class="row2">
+      <div class="field"><label for="mv-rev">ימי חזרה כללית לפני המבחן</label><select id="mv-rev"><option value="0">בלי</option><option value="1">יום אחד</option><option value="2" selected>יומיים</option><option value="3">3 ימים</option><option value="4">4 ימים</option><option value="5">5 ימים</option></select></div>
+      <div class="field"><label for="mv-mins">כמה דקות ביום?</label><select id="mv-mins"><option value="30">חצי שעה</option><option value="45">45 דקות</option><option value="60" selected>שעה</option><option value="90">שעה וחצי</option><option value="120">שעתיים</option><option value="180">3 שעות</option></select></div>
+    </div>
+    <div class="row2">
+      <div class="field"><label for="mv-time">באיזו שעה ביומן?</label><input id="mv-time" type="time" value="18:00"></div>
+      <div class="checks" style="align-self:end"><label><input type="checkbox" id="mv-shabbat" checked> בלי לימוד בשבת</label><label><input type="checkbox" id="mv-fri"> גם בלי שישי</label></div>
+    </div>
+    <button class="btn btn-gold btn-block big" type="submit">לבנות לי תוכנית</button>
+    <p class="status" id="mv-st" role="status"></p>
+  </form>
+
+  <div class="local-note no-print"><span>🔒</span><span>התוכנית נשמרת רק בטלפון הזה.</span></div>
+  <div class="share-row no-print"><a class="btn btn-gold btn-sm" href="#" data-share-tool="wa" data-text="מתכנן למידה למבחן בחינם: תאריך ונושאים, ומקבלים תוכנית יומית ליומן" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> לשלוח לחבר בווטסאפ</a></div>
+  <p class="disclaimer no-print">רוצים לזכור את החומר? <a class="gold" href="/limudim/kartisiot/">כרטיסיות חזרה</a> · ללמוד בריכוז? <a class="gold" href="/limudim/timer/">טיימר למידה</a></p>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">איך בונים תוכנית למידה למבחן</h2>
+  <p>הרבה תלמידים יודעים מה צריך ללמוד, ולא יודעים ממה להתחיל. המתכנן מתאים לתלמידי תיכון לפני בגרות, לסטודנטים בתקופת מבחנים, ולהורים שרוצים לעזור לילד לחלק את החומר במקום ללמוד הכול בלילה האחרון.</p>
+  <h3>איך משתמשים</h3>
+  <p>כותבים איזה מבחן זה, מה התאריך שלו, ומתי מתחילים ללמוד. כותבים את הנושאים, שורה לכל נושא, ואפשר להדביק אותם ישר מהסילבוס. בוחרים כמה ימי חזרה כללית רוצים לפני המבחן, כמה זמן לומדים ביום, מחצי שעה ועד שלוש שעות, ובאיזו שעה. אפשר לסמן שלא לומדים בשבת, וגם לא בשישי. לוחצים "לבנות לי תוכנית", ומקבלים לוח: מה לומדים בכל יום.</p>
+  <h3>ליומן ולהדפסה</h3>
+  <p>את התוכנית אפשר להדפיס או לשמור כ-PDF. אפשר גם להוריד קובץ אחד שמכניס את כל ימי הלימוד ליומן של גוגל, של האייפון או של אאוטלוק, עם תזכורת חמש דקות לפני. אפשר לנהל כמה מבחנים במקביל.</p>
+  <h3>כשמפספסים יום</h3>
+  <p>מסמנים וי בכל יום שלמדתם. פספסתם יום? זה קורה לכולם. משנים את התאריכים ובונים שוב, והסימונים נשמרים. התוכנית נשמרת רק בטלפון, בחינם ובלי הרשמה. כדי לזכור את החומר יש כרטיסיות חזרה, וכדי ללמוד בריכוז יש טיימר למידה.</p>
+  <h3>איך בונים תוכנית למידה למבחן</h3>
+  <p>מתחילים מהסוף: כמה ימים יש עד המבחן, ואילו נושאים צריך לדעת. מחלקים את הנושאים לימים, שמים את הקשים בהתחלה כשיש יותר כוח, ומשאירים לפחות יום-יומיים לחזרה כללית ולפתרון מבחנים קודמים. יום של למידה עדיף כשהוא מחולק לפרקים של 25–45 דקות עם הפסקות קצרות. לתרגול עצמי יש <a class="gold" href="/limudim/kartisiot/">כרטיסיות חזרה</a>, ולזמני הלמידה <a class="gold" href="/limudim/timer/">טיימר</a>.</p>
+  <h3>יום חזרה בסוף</h3>
+  <p>היום האחרון לפני המבחן – רק חזרה.</p>
+  <p>לפני המבחן אפשר לשחק <a class="gold" href="/limudim/kahoot/">קהוט מוכן</a> לכל הכיתה.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">שאלות ותשובות</h2>
+  <details><summary>איך בונים תוכנית למידה למבחן?</summary><p>כותבים את תאריך המבחן ואת הנושאים, בוחרים כמה זמן לומדים ביום, והמתכנן מחלק את החומר לימים ומשאיר ימי חזרה בסוף.</p></details>
+  <details><summary>אפשר להכניס את התוכנית ליומן?</summary><p>כן. מורידים קובץ אחד, והיומן של גוגל, של האייפון או של אאוטלוק מוסיף את כל ימי הלימוד עם תזכורת.</p></details>
+  <details><summary>מה עושים אם פספסתי יום?</summary><p>משנים את התאריכים ובונים את התוכנית שוב. הסימונים של מה שכבר נלמד נשמרים.</p></details>
+  <details><summary>אפשר בלי לימוד בשבת?</summary><p>כן. מסמנים "בלי לימוד בשבת", ואפשר גם בלי שישי.</p></details>
+  <details><summary>כמה זמן לפני מבחן להתחיל ללמוד?</summary><p>תלוי בכמות החומר. לבגרות או למבחן גדול כדאי להתחיל שבועיים-שלושה לפני, עם ימי חזרה בסוף.</p></details>
+  <details><summary>הדף הזה בחינם?</summary><p>כן. הכול כאן בחינם, בלי הרשמה ובלי פרסומות.</p></details>
+</section>
+<!--/seo-txt-->

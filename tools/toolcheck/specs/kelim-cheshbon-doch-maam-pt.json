@@ -1,0 +1,22 @@
+{
+ "page": "/kelim/cheshbon/doch-maam/pt/",
+ "inherit": false,
+ "steps": [
+  {
+   "fill": "#mm-tot",
+   "value": "1180"
+  },
+  {
+   "fill": "#mm-who",
+   "value": "Fornecedor de teste"
+  },
+  {
+   "click": "#mm-add-btn"
+  }
+ ],
+ "expect": {
+  "selector": "#mm-msg",
+  "matches": "Adicionada|foi salva"
+ },
+ "timeout": 30
+}

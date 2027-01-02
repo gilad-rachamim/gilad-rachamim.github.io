@@ -1,0 +1,41 @@
+{
+ "allow_console": [
+  "INFO: Created TensorFlow Lite"
+ ],
+ "page": "/bait/mismachim/tzavaa/pt/",
+ "steps": [
+  {
+   "fill": "#g73-name",
+   "value": "Ana"
+  },
+  {
+   "fill": "#g73-tz",
+   "value": "Ana"
+  },
+  {
+   "fill": "#g73-addr",
+   "value": "Ana"
+  },
+  {
+   "fill": "#g73-heirs",
+   "value": "Ana\nBruno\nCarla\nDavid"
+  },
+  {
+   "fill": "#g73-sub",
+   "value": "Ana"
+  },
+  {
+   "fill": "#g73-wish",
+   "value": "Ana\nBruno\nCarla\nDavid"
+  },
+  {
+   "click": "#main > section:nth-child(2) > div:nth-child(1) > div:nth-child(13) > button:nth-child(1)"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "A minuta está pronta. Para ter"
+ },
+ "inherit": false,
+ "timeout": 20
+}

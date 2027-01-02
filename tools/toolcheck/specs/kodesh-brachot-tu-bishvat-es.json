@@ -1,0 +1,17 @@
+{
+ "page": "/kodesh/brachot/tu-bishvat/es/",
+ "steps": [
+  {
+   "select": "#g88-new",
+   "value": "זית"
+  },
+  {
+   "click": "body > main:nth-child(7) > section:nth-child(2) > div:nth-child(1) > div:nth-child(1) > div:nth-child(6) > button:nth-child(3)"
+  }
+ ],
+ "expect": {
+  "selector": "body > main:nth-child(7) > section:nth-child(2) > div:nth-child(1) > div:nth-child(1) > div:nth-child(5)",
+  "contains": "Seleccione al menos un alimento."
+ },
+ "inherit": false
+}

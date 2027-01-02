@@ -1,0 +1,284 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "es",
+ "crumb_root": "Herramientas gratis",
+ "tool": "kehila_trempim_es",
+ "title": "Aventones cerca de usted: busque o publique gratis",
+ "description": "Aventones solidarios: los conductores publican su viaje, incluso una semana antes o fijo, y los pasajeros ven quién pasa cerca. Pida lugar gratis.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/kehila.css\"><link rel=\"stylesheet\" href=\"/assets/kehila-trempim.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿Cuánto cuesta un aventón?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"El conductor elige gratis o una participación en la gasolina a razón de 1 shekel por km, hasta 1.5 veces. Hay una calculadora por distancia.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cuándo se muestra mi teléfono?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Solo después de que usted aprueba un aventón, o se lo aprueban.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cómo se entra?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Con la cuenta de Google, con un toque y sin contraseña.\"}}, {\"@type\": \"Question\", \"name\": \"¿Es un servicio de transporte?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. Conecta a personas que viajan de todos modos. La participación es solo en los gastos de gasolina.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cómo recibo una notificación cuando alguien pasa por mi camino?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Busque un aventón y, si todavía no hay quien viaje, presione “Avísenme”. Cuando un conductor publique un viaje que pasa cerca de usted, le llegará una notificación al celular.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cómo se instala Aventones en el celular?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"En Android presione “Instalar” en la página. En iPhone: botón Compartir en Safari, “Agregar a pantalla de inicio”, y después ábralo desde la pantalla y active las notificaciones. Gratis y sin tienda de aplicaciones.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cómo se publica un viaje?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Presione “Publicar un viaje”, escriba desde dónde, a dónde y cuándo, o diga el viaje en voz alta. También puede guardar un horario fijo.\"}}, {\"@type\": \"Question\", \"name\": \"¿Hay que registrarse para ver los viajes?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. El tablero abierto del barrio funciona gratis y sin registro: nombre de pila, zona, hora y lugares. Solo para publicar un viaje o pedir un aventón se entra con la cuenta de Google, con un toque.\"}}, {\"@type\": \"Question\", \"name\": \"¿Quién puede usar Aventones?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Solo mayores de 18 años. Cada quien viaja bajo su propia responsabilidad, y el conductor siempre decide si lleva a alguien.\"}}]}</script>",
+ "foot": "<script src=\"https://accounts.google.com/gsi/client\" async defer></script><script src=\"/assets/kehila-trempim-es.js\" defer></script>",
+ "og_title": "Aventones cerca de usted: busque o publique gratis",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Herramientas para la comunidad y la sinagoga",
+   "/kelim/kehila/es/"
+  ],
+  [
+   "Aventones",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Aventones en el barrio: ¿quién pasa hoy cerca de usted?</h1>
+  <p class="sub">Usted viaja de todos modos y tiene un lugar libre en el auto. Alguien del barrio necesita justo ese camino. Publique el viaje una sola vez y el sitio se lo muestra a quien está en la ruta por la que usted pasa. Se ahorra gasolina, hay menos autos en la calle y se hace un jésed.</p>
+  <div class="tp-stats" id="tp-stats" aria-live="polite"></div>
+</header>
+
+<div class="tool">
+  <!-- נסיעה אחת מקישור ששיתפו (?r=) -->
+  <section class="kh-sec tp-one" id="tp-one" hidden></section>
+
+  <!-- האפליקציה: חיפוש ופרסום פתוחים לכולם; כניסה רק כשמבקשים, מפרסמים או שומרים -->
+  <section id="tp-app">
+    <div class="tp-me" id="tp-me" hidden></div>
+    <div class="tp-rank" id="tp-rank" hidden></div>
+    <div class="tp-cert" id="tp-cert" hidden>
+      <canvas id="tp-cert-canvas" width="1200" height="1500" aria-label="Diploma de agradecimiento"></canvas>
+      <div class="acts"><button class="btn btn-gold btn-sm" type="button" id="tp-cert-share">Compartir en WhatsApp</button><button class="btn btn-line btn-sm" type="button" id="tp-cert-dl">Descargar imagen</button><button class="btn btn-line btn-sm" type="button" id="tp-cert-x">Cerrar</button></div>
+    </div>
+
+    <form class="k-form" id="tp-profile" novalidate hidden>
+      <b class="tp-title">Ya casi empezamos</b>
+      <p class="kh-hint">El teléfono se muestra solo después de que usted aprueba un aventón (o se lo aprueban), para que puedan hablar por WhatsApp.</p>
+      <div class="kh-two">
+        <div class="field"><label for="pf-name">Nombre</label><input id="pf-name" type="text" maxlength="40" autocomplete="name"></div>
+        <div class="field"><label for="pf-phone">Teléfono (WhatsApp)</label><input id="pf-phone" type="tel" maxlength="14" inputmode="tel" placeholder="050-0000000" autocomplete="tel"></div>
+      </div>
+      <div class="field"><label for="pf-paybox">Enlace de PayBox <span class="opt">(para conductores, opcional. Bit funciona con el teléfono)</span></label><input id="pf-paybox" type="text" maxlength="200" placeholder="https://payboxapp.page.link/..." dir="ltr"></div>
+      <details class="tp-rules"><summary>Las reglas, en breve</summary>
+        <ul>
+          <li>Solo mayores de 18 años.</li>
+          <li>El pago es una participación en los gastos de gasolina, según un tarifario fijo (1 shekel por km, hasta 1.5 veces). No es un servicio de transporte pagado.</li>
+          <li>Taxi compartido: se viaja en un taxi autorizado con taxímetro y se reparte lo que marca. Quien lo pide no gana nada. No es un servicio pagado de transporte de pasajeros.</li>
+          <li>El conductor decide si lleva a alguien, y si es gratis o con participación.</li>
+          <li>Envíe a un familiar con quién viaja y cuándo. ¿Algo no le dio buena espina? No suba y repórtelo.</li>
+          <li>El sitio conecta a las personas y no se hace responsable del viaje en sí. Cada quien conduce y viaja bajo su propia responsabilidad.</li>
+        </ul>
+        <p><a href="/kelim/kehila/trempim/pratiut/es/" target="_blank">Privacidad y condiciones de uso completas</a></p>
+      </details>
+      <label class="tp-check"><input type="checkbox" id="pf-board" checked> Mostrar mi nombre de pila en el cuadro de honor</label>
+      <label class="tp-check"><input type="checkbox" id="pf-agree"> Soy mayor de 18 años y acepto las reglas</label>
+      <button class="btn btn-gold" type="submit">Guardar y empezar</button>
+      <p class="res" id="pf-msg" aria-live="polite"></p>
+    </form>
+
+    <div id="tp-main">
+      <div id="tp-push-slot"></div>
+      <div class="kh-chips tp-tabs" role="tablist">
+        <button type="button" data-tab="ride" class="on">🙋 Busco aventón</button>
+        <button type="button" data-tab="drive">🚗 Publicar un viaje</button>
+        <button type="button" data-tab="inbox">📬 Solicitudes <span class="tp-badge" id="tp-badge" hidden></span></button>
+      </div>
+
+      <!-- טרמפיסט -->
+      <section class="tp-pane" data-pane="ride">
+        <form class="k-form" id="rd-form" novalidate>
+          <div class="field tp-ac"><label for="rd-from">¿Dónde lo recogen?</label>
+            <div class="tp-row"><input id="rd-from" type="text" autocomplete="off" placeholder="Calle y número, ciudad"><button class="btn btn-line btn-sm" type="button" id="rd-here">Mi ubicación</button></div></div>
+          <div class="field tp-ac"><label for="rd-to">¿A dónde?</label><input id="rd-to" type="text" autocomplete="off" placeholder="Calle, lugar o ciudad"></div>
+          <div class="field"><span class="label">¿Cuándo?</span>
+            <div class="kh-chips" id="rd-when"><button type="button" data-w="today" class="on">Hoy</button><button type="button" data-w="tomorrow">Mañana</button><button type="button" data-w="week">Toda la semana</button></div></div>
+          <div class="field"><span class="label">¿Cuánto está dispuesto a caminar hasta el punto de encuentro?</span>
+            <div class="kh-chips" id="rd-radius"><button type="button" data-r="1">Hasta 1 km</button><button type="button" data-r="2" class="on">Hasta 2 km</button><button type="button" data-r="4">Hasta 4 km</button></div></div>
+          <button class="btn btn-gold" type="submit">¿Quién pasa por mi camino?</button>
+          <p class="res" id="rd-msg" aria-live="polite"></p>
+        </form>
+        <div id="rd-list" class="kh-sec"></div>
+        <div id="rd-wants" class="kh-sec tp-mywants" hidden></div>
+      </section>
+
+      <!-- נהג -->
+      <section class="tp-pane" data-pane="drive" hidden>
+        <div class="tp-fast">
+          <button class="btn btn-gold" type="button" id="dr-now">🚗 Salgo ahora</button>
+          <div class="tp-say field">
+            <button class="btn btn-line" type="button" id="dr-mic">🎙️ Decir el viaje en voz alta</button>
+            <ul class="tp-say-list" id="dr-say-list" hidden aria-live="polite">
+              <li data-k="when"><b>¿Cuándo?</b> Hoy, mañana, el jueves o “todos los días”</li>
+              <li data-k="time"><b>¿A qué hora?</b> “A las siete y media”, “a las 17:30” o “ahora”</li>
+              <li data-k="from"><b>¿Desde dónde?</b> “Desde Kiryat Moshe” <span>(Si no lo dice: desde su ubicación)</span></li>
+              <li data-k="to"><b>¿A dónde?</b> “A Tel Aviv”, “a la calle Yafo 20 en Jerusalén”</li>
+              <li data-k="seats" class="opt"><b>¿Cuántos lugares?</b> “Dos lugares” <span>(opcional)</span></li>
+              <li data-k="free" class="opt"><b>¿Gratis?</b> “Gratis” o “en taxi” <span>(opcional)</span></li>
+            </ul>
+            <div class="tp-row"><input id="dr-say" type="text" maxlength="200" placeholder="O escriba: mañana a las 7:30 de Kiryat Moshe a Tel Aviv"><button class="btn btn-line btn-sm" type="button" id="dr-say-go">Llenar</button></div>
+          </div>
+          <div id="dr-again"></div>
+        </div>
+        <div class="kh-note tp-cal"><span><b>Desde el calendario y Waze:</b> Sus viajes ya están en Google Calendar, y desde allí Waze los planifica. Importe la próxima semana y convierta cada evento en un aventón con un toque.</span><button class="btn btn-line btn-sm" type="button" id="dr-cal">Importar del calendario</button></div>
+        <div id="dr-cal-list"></div>
+        <div class="kh-note tp-cal"><span><b>¿El calendario no está ordenado?</b> Escriba una sola vez los viajes fijos de la semana y entran al calendario (y de allí a Waze) y a los aventones.</span><a class="btn btn-line btn-sm" href="/kelim/kehila/trempim/luz/es/">Mi horario fijo</a></div>
+        <form class="k-form" id="dr-form" novalidate>
+          <div class="field"><span class="label">¿Cómo viaja?</span>
+            <div class="kh-chips tp-mode" id="dr-mode"><button type="button" data-m="car" class="on">🚗 En mi auto</button><button type="button" data-m="taxi">🚕 En taxi, ¿quién se une?</button></div></div>
+          <p class="kh-hint" id="dr-taxi-hint" hidden>¿Va a tomar un taxi de todos modos? Publíquelo aquí y quien esté en el camino se une y reparte con usted el taxímetro. Se viaja en un taxi autorizado y se paga al taxista según el taxímetro.</p>
+          <div class="field tp-ac"><label for="dr-from">Sale de...</label>
+            <div class="tp-row"><input id="dr-from" type="text" autocomplete="off" placeholder="Calle y número, ciudad"><button class="btn btn-line btn-sm" type="button" id="dr-here">Mi ubicación</button></div></div>
+          <div class="field tp-ac"><label for="dr-to">Va a...</label><input id="dr-to" type="text" autocomplete="off" placeholder="Calle, lugar o ciudad"></div>
+          <div class="field"><span class="label">¿Cuándo?</span>
+            <div class="kh-chips" id="dr-kind"><button type="button" data-k="once" class="on">Una vez</button><button type="button" data-k="regular">Viaje fijo</button></div></div>
+          <div class="kh-two">
+            <div class="field" id="dr-date-f"><label for="dr-date">Fecha</label><input id="dr-date" type="date"></div>
+            <div class="field"><label for="dr-time">Hora de salida</label><input id="dr-time" type="time" value="07:30"></div>
+          </div>
+          <div class="field" id="dr-days-f" hidden><span class="label">¿Qué días?</span>
+            <div class="kh-chips" id="dr-days"><button type="button" data-d="0" class="on">Dom</button><button type="button" data-d="1" class="on">Lun</button><button type="button" data-d="2" class="on">Mar</button><button type="button" data-d="3" class="on">Mié</button><button type="button" data-d="4" class="on">Jue</button><button type="button" data-d="5">Vie</button></div></div>
+          <div class="kh-two" id="dr-car-f">
+            <div class="field"><label for="dr-seats">Lugares libres</label><select id="dr-seats"><option>1</option><option>2</option><option selected>3</option><option>4</option></select></div>
+            <div class="field"><label for="dr-rate">Participación en la gasolina</label><select id="dr-rate"><option value="0">Gratis, como mitzvá</option><option value="1" selected>Tarifario: 1 shekel por km</option><option value="1.2">1.2 ₪ por km</option><option value="1.5">1.5 ₪ por km (el tope)</option></select></div>
+          </div>
+          <div id="dr-taxi-f" hidden>
+            <div class="field"><label for="dr-tseats">¿Cuántos pueden unirse?</label><select id="dr-tseats"><option value="1">Uno</option><option value="2">Hasta 2</option><option value="3" selected>Hasta 3</option></select></div>
+            <div class="field"><span class="label">¿Cómo se reparte el taxímetro?</span>
+              <div class="kh-chips" id="dr-split"><button type="button" data-s="equal" class="on">En partes iguales</button><button type="button" data-s="km">Según los km de cada uno</button></div>
+              <p class="kh-hint" id="dr-split-hint">Todos los que van en el taxi pagan la misma cantidad.</p></div>
+          </div>
+          <div class="field"><label for="dr-note">Nota <span class="opt">(opcional)</span></label><input id="dr-note" type="text" maxlength="200" placeholder="Recojo en la entrada del barrio, sin fumar"></div>
+          <div class="res" id="dr-route" aria-live="polite"></div>
+          <button class="btn btn-gold" type="submit" id="dr-go">Calcular la ruta y publicar</button>
+          <p class="res" id="dr-msg" aria-live="polite"></p>
+        </form>
+        <div class="kh-sec"><h2>Mis viajes</h2><div id="dr-list"></div></div>
+      </section>
+
+      <!-- בקשות -->
+      <section class="tp-pane" data-pane="inbox" hidden>
+        <div class="kh-sec"><h2>Piden unirse a mi viaje</h2><div id="ib-driver"></div></div>
+        <div class="kh-sec"><h2>Las solicitudes que envié</h2><div id="ib-rider"></div></div>
+      </section>
+
+      <details class="k-form tp-idea"><summary>¿Tiene una idea para mejorar el proyecto?</summary>
+        <div class="field"><label for="id-text">¿Qué le ayudaría?</label><textarea id="id-text" maxlength="800" placeholder="Por ejemplo: una notificación en el celular cuando alguien pide unirse"></textarea></div>
+        <button class="btn btn-gold btn-sm" type="button" id="id-send">Enviar a Gilad Rachamim</button>
+        <p class="res" id="id-msg" aria-live="polite"></p>
+      </details>
+    </div>
+  </section>
+
+  <!-- לוח פתוח: מי נוסע בקרוב ומי מחפש, בלי הרשמה -->
+  <section class="kh-sec tp-open" id="tp-open" hidden>
+    <h2>🚗 Quién viaja pronto</h2>
+    <p class="kh-hint">Viajes abiertos del barrio, sin registro: nombre de pila, zona, hora y lugares. La dirección exacta y el teléfono se muestran solo después de que el conductor aprueba.</p>
+    <div id="op-rides"></div>
+    <div id="op-wants"></div>
+  </section>
+
+  <!-- להתקין בטלפון: אנדרואיד בלחיצה, אייפון ב-3 צעדים -->
+  <div class="kh-note tp-install" data-install-wrap hidden>
+    <span><b>📲 Aventones del barrio en el celular:</b> Un ícono en la pantalla, se abre con un toque, y una notificación cuando alguien pide unirse o cuando aprueban su solicitud.</span>
+    <button class="btn btn-gold btn-sm" type="button" data-install>Instalar</button>
+    <p class="ios-tip tp-ios" id="ios-tip" hidden><b>En iPhone, 3 pasos:</b> 1. Abra la página en Safari. 2. Presione el botón Compartir <b>⬆︎</b> en la parte de abajo. 3. Elija “Agregar a pantalla de inicio” y presione “Agregar”. Después abra “Aventones” desde la pantalla y active las notificaciones.</p>
+  </div>
+
+  <!-- כניסה: רק כשמבקשים טרמפ, מפרסמים נסיעה או שומרים "להודיע לי" -->
+  <section id="tp-guest">
+    <div class="k-form tp-login" id="tp-login-box">
+      <b class="tp-title">Entrar con un solo toque</b>
+      <p class="tp-why" id="tp-login-why" hidden></p>
+      <p class="kh-hint">Se puede buscar y ver quién viaja sin iniciar sesión. Para pedir un aventón o publicar un viaje se entra con la cuenta de Google, sin contraseña. Así cada uno queda identificado y su teléfono se muestra solo a quien usted aprobó.</p>
+      <div id="tp-gbtn" class="tp-gbtn"></div>
+      <p class="res" id="tp-login-msg" aria-live="polite"></p>
+    </div>
+    <div class="tp-how">
+
+      <div><b>1</b><span><strong>Conductor</strong> Publica a dónde va y cuándo, incluso con una semana de anticipación o “cada mañana a las 7:30”.</span></div>
+
+      <div><b>2</b><span><strong>Pasajero</strong> Ve quién pasa cerca, cuánto cuesta, y envía una solicitud: gratis o con participación en la gasolina.</span></div>
+
+      <div><b>3</b><span><strong>El conductor decide.</strong> Después de la aprobación se abren WhatsApp, Bit o PayBox, y la navegación en Waze hasta el punto de encuentro.</span></div>
+
+      <div><b>🚕</b><span><strong>Viajo en taxi, ¿quién se une?</strong> ¿Va a tomar un taxi de todos modos? Publíquelo y hasta 3 personas en el camino se unen y reparten el taxímetro. Todos pagan menos.</span></div>
+
+    </div>
+
+  </section>
+
+  <!-- מחשבון מחיר: פתוח לכולם -->
+
+  <details class="k-form tp-calc" id="tp-calc">
+
+    <summary>¿Cuánto cuesta un aventón? Calculadora por distancia</summary>
+
+    <div class="field tp-ac"><label for="tc-from">¿Desde dónde?</label><input id="tc-from" type="text" autocomplete="off" placeholder="Calle y número, ciudad"></div>
+
+    <div class="field tp-ac"><label for="tc-to">¿A dónde?</label><input id="tc-to" type="text" autocomplete="off" placeholder="Calle, lugar o ciudad"></div>
+
+    <button class="btn btn-gold btn-sm" type="button" id="tc-go">Calcular</button>
+
+    <div class="res" id="tc-res" aria-live="polite"></div>
+
+  </details>
+
+
+
+  <!-- לוח כבוד: פתוח לכולם -->
+
+  <section class="kh-sec tp-board" id="tp-board" hidden>
+
+    <h2>🏅 Cuadro de honor del mes</h2>
+
+    <p class="kh-hint">Los conductores que más dieron este mes: viajes fijos, aventones aprobados y comentarios cálidos. Solo nombre de pila.</p>
+
+    <ol id="tp-board-list"></ol>
+
+    <details class="tp-ladder"><summary>¿Cómo se sube de nivel?</summary>
+
+      <ul>
+
+        <li><b>🥉 Conductor de jésed</b> – 3 viajes fijos activos. Insignia junto al nombre en la búsqueda y un diploma digital de agradecimiento.</li>
+
+        <li><b>🥈 Conductor constante</b> – 6 viajes activos, o 10 aventones aprobados. Aparece primero en los resultados de búsqueda.</li>
+
+        <li><b>🥇 Pilar</b> – 10 viajes activos, o 30 aventones. Un diploma impreso que se envía a casa.</li>
+
+        <li><b>💎 Embajador del barrio</b> – para quien trajo a 5 conductores que publicaron un viaje, con su enlace personal de invitación.</li>
+
+      </ul>
+
+      <p class="kh-hint">Un viaje fijo se considera <b>activo</b> después de dos semanas abierto, o cuando alguien se unió. Puntos: publicar un viaje 2 (fijo 5), viaje activo 15, aventón aprobado 10 (gratis 15), comentario cálido de 5 estrellas 5.</p>
+
+    </details>
+
+  </section>
+
+
+
+  <p class="kh-hint tp-luz-link">¿Va cada semana a los mismos lugares? <a href="/kelim/kehila/trempim/luz/es/">Mi horario fijo</a>: una sola vez, y de allí al calendario, a Waze y a los aventones.</p>
+
+
+
+  <p class="disclaimer">El proyecto conecta a conductores y pasajeros. El pago es una participación en los gastos de gasolina según la distancia, no un transporte pagado. En el taxi compartido se viaja en un taxi autorizado y se reparte lo que marca el taxímetro; el precio del taxi en el sitio es un cálculo aproximado según la tarifa del Ministerio de Transporte, y manda el taxímetro. Cada quien conduce y viaja bajo su propia responsabilidad. Solo mayores de 18 años. Las direcciones pasan al mapa abierto (OpenStreetMap) para calcular la ruta, y el teléfono se muestra solo después de la aprobación. <a href="/kelim/kehila/trempim/pratiut/es/">Privacidad y condiciones de uso</a></p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Proyecto comunitario de aventones: los conductores publican el viaje y los pasajeros ven quién pasa cerca. Gratis o con una participación justa en la gasolina. Cuanta más gente se une, mejor funciona:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Difundir en el grupo del barrio</a></div>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Aventones en el barrio, con participación justa en la gasolina</h2>
+  <p>El conductor publica a dónde va y cuándo, incluso con una semana de anticipación o un viaje fijo como “cada mañana a las 7:30”. El pasajero ve quién pasa cerca, cuánto cuesta, y envía una solicitud: gratis o con participación en la gasolina. El conductor decide.</p>
+  <h3>Después de la aprobación</h3>
+  <p>se abren WhatsApp, Bit o PayBox, y la navegación en Waze hasta el punto de encuentro. El teléfono se muestra solo después de la aprobación. ¿Toma un taxi de todos modos? Publíquelo y hasta 3 personas se unen y reparten el taxímetro.</p>
+  <p>La participación en la gasolina es según un tarifario fijo, no un servicio de transporte pagado. Solo mayores de 18 años, y cada quien viaja bajo su propia responsabilidad. ¿Viaja cada semana? <a class="gold" href="/kelim/kehila/trempim/luz/es/">Mi horario fijo</a>. Las reglas: <a class="gold" href="/kelim/kehila/trempim/pratiut/es/">Privacidad y condiciones de uso</a>.</p>
+  <h3>Para quien busca aventón</h3>
+  <p>Presione “Busco aventón”, elija dónde lo recogen y a dónde, para hoy, mañana o toda la semana, y cuánto está dispuesto a caminar hasta el punto de encuentro. Vea quién pasa por el camino y a qué hora sale, y envíe una solicitud, gratis o con participación en la gasolina. Su número de teléfono se muestra al conductor solo después de que aprueba, y entonces se abren WhatsApp y la navegación hasta el punto de encuentro.</p>
+  <h3>Para quien viaja</h3>
+  <p>Presione “Publicar un viaje” y escriba desde dónde, a dónde y cuándo. También puede decir el viaje en voz alta, importarlo del calendario o guardar un horario fijo. Las solicitudes llegan a “Solicitudes” y el conductor aprueba o rechaza según le convenga. Un viaje fijo, como ir cada mañana al trabajo, se publica una sola vez.</p>
+  <h3>Participación en la gasolina según la distancia</h3>
+  <p>Hay una calculadora por distancia: escriba desde dónde y a dónde, y vea la participación en la gasolina según el tarifario. Es un tarifario fijo, no el precio de un transporte pagado. Siempre se puede pedir gratis, y el conductor decide.</p>
+  <h3>¿Cuánto cuesta?</h3>
+  <p>Nada. El proyecto es gratis y sin registro: el tablero abierto, quién viaja pronto y quién busca, se ve sin ninguna cuenta. Para publicar un viaje o pedir un aventón se entra con un toque con la cuenta de Google, sin contraseña y sin formulario. El sitio se hizo como un jésed, sin anuncios. Si la herramienta le ayudó, envíela a un amigo. Y si le falta algo, <a class="gold" href="/kelim/bakasha/es/">escríbanos qué herramienta crear</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Preguntas y respuestas</h2>
+  <details><summary>¿Cuánto cuesta un aventón?</summary><p>El conductor elige gratis o una participación en la gasolina a razón de 1 shekel por km, hasta 1.5 veces. Hay una calculadora por distancia.</p></details>
+  <details><summary>¿Cuándo se muestra mi teléfono?</summary><p>Solo después de que usted aprueba un aventón, o se lo aprueban.</p></details>
+  <details><summary>¿Cómo se entra?</summary><p>Con la cuenta de Google, con un toque y sin contraseña.</p></details>
+  <details><summary>¿Es un servicio de transporte?</summary><p>No. Conecta a personas que viajan de todos modos. La participación es solo en los gastos de gasolina.</p></details>
+  <details><summary>¿Cómo recibo una notificación cuando alguien pasa por mi camino?</summary><p>Busque un aventón y, si todavía no hay quien viaje, presione “Avísenme”. Cuando un conductor publique un viaje que pasa cerca de usted, le llegará una notificación al celular.</p></details>
+  <details><summary>¿Cómo se instala Aventones en el celular?</summary><p>En Android presione “Instalar” en la página. En iPhone: botón Compartir en Safari, “Agregar a pantalla de inicio”, y después ábralo desde la pantalla y active las notificaciones. Gratis y sin tienda de aplicaciones.</p></details>
+  <details><summary>¿Cómo se publica un viaje?</summary><p>Presione “Publicar un viaje”, escriba desde dónde, a dónde y cuándo, o diga el viaje en voz alta. También puede guardar un horario fijo.</p></details>
+  <details><summary>¿Hay que registrarse para ver los viajes?</summary><p>No. El tablero abierto del barrio funciona gratis y sin registro: nombre de pila, zona, hora y lugares. Solo para publicar un viaje o pedir un aventón se entra con la cuenta de Google, con un toque.</p></details>
+  <details><summary>¿Quién puede usar Aventones?</summary><p>Solo mayores de 18 años. Cada quien viaja bajo su propia responsabilidad, y el conductor siempre decide si lleva a alguien.</p></details>
+</section>
+<!--/seo-txt-->

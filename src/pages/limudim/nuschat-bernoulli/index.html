@@ -1,0 +1,68 @@
+<!--meta {
+  "site": "kelim",
+  "nav": "tchumim",
+  "tool": "limudim_nuschat_bernoulli",
+  "title": "נוסחת ברנולי: חשבו הסתברות בינומית עם דרך",
+  "description": "נוסחת ברנולי במחשבון: הקלידו n, k ו-p וקבלו הסתברות. עקבו אחר הדרך ובדקו גם לפחות ולכל היותר הצלחות.",
+  "og_title": "נוסחת ברנולי: חשבו הסתברות בינומית עם דרך",
+  "priority": "0.8",
+  "crumbs": [
+    [
+      "לימודים",
+      "/limudim/"
+    ],
+    [
+      "נוסחת ברנולי",
+      null
+    ]
+  ],
+  "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/gal49.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"מהי נוסחת ברנולי?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"P(X = k) = C(n,k) · p^k · (1 − p)^(n − k), הסיכוי לבדיוק k הצלחות ב־n ניסיונות.\"}}, {\"@type\": \"Question\", \"name\": \"מה זה C(n,k)?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"מספר הדרכים לבחור k מקומות מתוך n: ‏n עצרת חלקי k עצרת כפול (n−k) עצרת.\"}}, {\"@type\": \"Question\", \"name\": \"איך מחשבים לפחות הצלחה אחת?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"מחסרים מ־1 את הסיכוי לאפס הצלחות: 1 − (1 − p)^n.\"}}, {\"@type\": \"Question\", \"name\": \"אפשר להשתמש בשליפה בלי החזרה?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"לא. הסיכוי משתנה משליפה לשליפה, ולכן התנאי של סיכוי קבוע אינו מתקיים.\"}}, {\"@type\": \"Question\", \"name\": \"מה ההבדל בין ניסוי ברנולי להתפלגות בינומית?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"ניסוי ברנולי הוא ניסוי אחד עם שתי תוצאות. ההתפלגות הבינומית סופרת הצלחות ב־n ניסויים כאלה.\"}}, {\"@type\": \"Question\", \"name\": \"מה התוחלת והשונות?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"התוחלת n·p והשונות n·p·(1 − p).\"}}, {\"@type\": \"Question\", \"name\": \"עד איזה n המחשבון מחשב?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"עד 1000 ניסיונות.\"}}, {\"@type\": \"Question\", \"name\": \"האם זו משוואת ברנולי?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"לא. משוואת ברנולי שייכת לפיזיקה של זורמים, ונוסחת ברנולי להסתברות.\"}}]}</script>",
+  "foot": "<script src=\"/assets/gal49b.js\" defer></script>"
+} -->
+<header class="k-hero">
+  <h1>נוסחת ברנולי: מחשבון הסתברות בינומית</h1>
+  <p class="chesed-line" style="background:#0a5cff;color:#fff;font-weight:700;border-radius:12px;padding:10px 14px;margin:10px 0;text-align:center">מיזם חסד: בחינם, בלי הגבלה, בלי הרשמה ובלי פרסומות. ועוד מאות כלים במתנה.</p>
+  <p class="sub">כותבים מספר ניסיונות, מספר הצלחות וסיכוי, ומקבלים תשובה, דרך פתרון ותרשים.</p>
+</header>
+
+<section class="k-sec g49" data-g49="bern">
+<div class="g49-card"><style>.g49-card input[type=date]{width:11em}.g49-card h2{font-size:1.15rem;color:#14213d;text-align:center;margin:14px 0 4px}.g49-steps{text-align:start;line-height:1.9;padding-inline-start:1.4em;overflow-wrap:anywhere}.g49-card .g49-ltr{max-width:100%;overflow-wrap:anywhere}.g49-barc{width:40%;text-align:start}.g49-barc i{display:block;height:14px;background:#0a3fb5;border-radius:4px;min-width:1px}.g49-card .g49-hit td{background:#ffe9a8}.seo-txt li a.gold{display:inline-block;min-height:24px}.seo-txt .g49-ltr{max-width:100%;overflow-x:auto;vertical-align:bottom}.seo-txt table{width:100%;border-collapse:collapse;text-align:center}.seo-txt th,.seo-txt td{border:1px solid #8ea0c4;padding:6px 3px}</style><p class="g49-note">דוגמה: 10 ניסיונות, 3 הצלחות, סיכוי 0.2 בכל ניסיון</p><div class="g49-fields"><label class="g49-f">מספר ניסיונות n<input class="g49-in" type="text" inputmode="numeric" dir="ltr" data-g49-n value="10"></label><label class="g49-f">מספר הצלחות k<input class="g49-in" type="text" inputmode="numeric" dir="ltr" data-g49-k value="3"></label><label class="g49-f">סיכוי להצלחה p<input class="g49-in" type="text" inputmode="text" dir="ltr" data-g49-p value="0.2"></label></div><div class="g49-btns"><button type="button" class="g49-b g49-main" data-g49-go>חשבו הסתברות</button></div><div class="g49-out" data-g49-out role="status" aria-live="polite">ההסתברות לבדיוק 3 הצלחות: <span class="g49-ltr">0.2013</span><br>לפחות 3: <span class="g49-ltr">0.3222</span><br>לכל היותר 3: <span class="g49-ltr">0.8791</span></div><div data-g49-steps><p class="g49-note"><span class="g49-ltr">C(10,3) · 0.2^3 · 0.8^7 = 120 · 0.008 · 0.2097 = 0.2013</span></p></div><div class="g49-scroll" data-g49-tab></div></div>
+</section>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt">
+<h2>נוסחת ברנולי: ההסתברות לבדיוק k הצלחות</h2>
+  <p>נוסחת ברנולי מחשבת את הסיכוי לקבל <strong>בדיוק k הצלחות</strong> מתוך n ניסיונות זהים ובלתי תלויים, כשבכל ניסיון סיכוי ההצלחה הוא p:</p><p><span class="g49-ltr">P(X = k) = C(n,k) · p^k · (1 − p)^(n − k)</span></p><div class="g49-scroll"><table class="g36-table"><tr><th scope="col">סימון</th><th scope="col">משמעות</th></tr><tr><td><span class="g49-ltr">n</span></td><td>מספר הניסיונות</td></tr><tr><td><span class="g49-ltr">k</span></td><td>מספר ההצלחות שמבקשים</td></tr><tr><td><span class="g49-ltr">p</span></td><td>הסיכוי להצלחה בניסיון אחד</td></tr><tr><td><span class="g49-ltr">1 − p</span></td><td>הסיכוי לכישלון, מסומן לעיתים q</td></tr><tr><td><span class="g49-ltr">C(n,k)</span></td><td>המקדם הבינומי, <span class="g49-ltr">n! / (k!·(n−k)!)</span></td></tr></table></div><p>המקדם <span class="g49-ltr">C(n,k)</span> סופר בכמה סדרים שונים אפשר לשבץ את k ההצלחות בין n הניסיונות. החזקות נותנות את הסיכוי של סדר אחד מסוים, ומכפילים בכמות הסדרים. ללא המקדם תקבלו רק את הסיכוי לסדר אחד, וזו הטעות הנפוצה ביותר.</p>
+<h2>למה הנוסחה נכונה: כל האפשרויות בשלושה ניסיונות</h2>
+  <p>נניח שקלעי זורק 3 פעמים לסל וקולע בכל זריקה בסיכוי p. נסמן קליעה ב־ק והחטאה ב־ה. יש בסך הכול 8 רצפים אפשריים. כדי לקבל בדיוק שתי קליעות מתאימים שלושה מהם: ק ק ה, ק ה ק ו־ה ק ק. לכל אחד מהשלושה אותו סיכוי, <span class="g49-ltr">p² · (1 − p)</span>, כי כפל אינו תלוי בסדר. לכן הסיכוי הוא <span class="g49-ltr">3 · p² · (1 − p)</span>, והמספר 3 הוא בדיוק <span class="g49-ltr">C(3,2)</span>.</p><div class="g49-scroll"><table class="g36-table"><tr><th scope="col">מספר קליעות</th><th scope="col">רצפים</th><th scope="col">הסתברות כש־p = 0.5</th></tr><tr><td>0</td><td>ה ה ה</td><td><span class="g49-ltr">1/8</span></td></tr><tr><td>1</td><td>ק ה ה, ה ק ה, ה ה ק</td><td><span class="g49-ltr">3/8</span></td></tr><tr><td>2</td><td>ק ק ה, ק ה ק, ה ק ק</td><td><span class="g49-ltr">3/8</span></td></tr><tr><td>3</td><td>ק ק ק</td><td><span class="g49-ltr">1/8</span></td></tr></table></div><p>המספרים 1, 3, 3, 1 הם שורה במשולש פסקל. בארבעה ניסיונות השורה היא 1, 4, 6, 4, 1, ובחמישה 1, 5, 10, 10, 5, 1. כשאין מחשבון, אפשר לקרוא משם את המקדם עבור n קטן. סכום ההסתברויות בכל הטבלה הוא תמיד 1, וזו בדיקה טובה.</p>
+<h2>מתי משתמשים בנוסחה: ארבעה תנאים</h2>
+  <ul><li><strong>מספר ניסיונות קבוע מראש.</strong> יודעים את n לפני שמתחילים.</li><li><strong>שתי תוצאות בלבד.</strong> הצלחה או כישלון, למשל עץ או לא עץ, נכון או שגוי.</li><li><strong>סיכוי קבוע.</strong> p זהה בכל ניסיון.</li><li><strong>אי תלות.</strong> התוצאה של ניסיון אחד לא משפיעה על הבאים.</li></ul><p>שליפה מכד <strong>בלי החזרה</strong> אינה מקיימת את התנאים, כי הסיכוי משתנה אחרי כל שליפה. שליפה עם החזרה כן מקיימת אותם. ההצלחה היא פשוט מה שסופרים: אם שואלים כמה מוצרים פגומים, אז פגם הוא ההצלחה.</p>
+<h2>איך פותרים שאלה צעד אחר צעד</h2>
+  <p><strong>שאלה:</strong> מטילים מטבע הוגן 10 פעמים. מה הסיכוי לקבל עץ בדיוק 5 פעמים?</p><ul><li>מזהים: <span class="g49-ltr">n = 10, k = 5, p = 0.5</span>.</li><li>מקדם: <span class="g49-ltr">C(10,5) = 252</span>.</li><li>חזקות: <span class="g49-ltr">0.5^5 · 0.5^5 = 1/1024</span>.</li><li>תוצאה: <span class="g49-ltr">252 / 1024 ≈ 0.2461</span>.</li></ul><p>שימו לב: אף שחמש הוא התוצאה הסבירה ביותר, מקבלים אותה רק בערך ברבע מהמקרים. נסו בעצמכם <a class="gold" href="/kelim/chashiva/matbea/">להטיל מטבע</a> ולספור.</p>
+<h2>לפחות, לכל היותר והמשלים</h2>
+  <p>כששואלים <strong>לפחות k</strong> מחברים את ההסתברויות מ־k עד n. כששואלים <strong>לכל היותר k</strong> מחברים מ־0 עד k. ברוב השאלות קצר יותר לחשב את המאורע המשלים ולהחסיר מ־1.</p><p><strong>דוגמה:</strong> מטילים קובייה 4 פעמים. מה הסיכוי שיצא 6 לפחות פעם אחת? המשלים הוא אף 6: <span class="g49-ltr">(5/6)^4 ≈ 0.4823</span>, ולכן התשובה <span class="g49-ltr">1 − 0.4823 = 0.5177</span>.</p><div class="g49-scroll"><table class="g36-table"><tr><th scope="col">ניסוח בשאלה</th><th scope="col">מה מחשבים</th></tr><tr><td>בדיוק 3</td><td><span class="g49-ltr">P(3)</span></td></tr><tr><td>לפחות 3</td><td><span class="g49-ltr">1 − P(0) − P(1) − P(2)</span></td></tr><tr><td>לכל היותר 3</td><td><span class="g49-ltr">P(0) + P(1) + P(2) + P(3)</span></td></tr><tr><td>יותר מ־3</td><td><span class="g49-ltr">1 − P(X ≤ 3)</span></td></tr><tr><td>פחות מ־3</td><td><span class="g49-ltr">P(0) + P(1) + P(2)</span></td></tr></table></div><p>להטלות אמיתיות יש <a class="gold" href="/kelim/chashiva/kubiya/">קובייה וירטואלית</a>.</p>
+<h2>עוד דוגמאות עם תשובות</h2>
+  <ul><li>מבחן אמריקאי בן 10 שאלות, 4 אפשרויות בכל שאלה, מנחשים הכול. הסיכוי לענות נכון על 6 לפחות: <span class="g49-ltr">≈ 0.0197</span>.</li><li>מוצר פגום בסיכוי 0.05, בודקים 20. הסיכוי שיהיה לפחות אחד פגום: <span class="g49-ltr">1 − 0.95^20 ≈ 0.6415</span>.</li><li>קלעי שקולע בסיכוי 0.9 זורק 5 פעמים. הסיכוי ללפחות 4 קליעות: <span class="g49-ltr">≈ 0.9185</span>.</li><li>קובייה 6 פעמים, בדיוק פעמיים 6: <span class="g49-ltr">≈ 0.2009</span>.</li><li>8 הטלות מטבע, כולן עץ: <span class="g49-ltr">0.5^8 ≈ 0.0039</span>.</li></ul><p>הקלידו את הנתונים של כל דוגמה במחשבון ובדקו שהגעתם לאותה תוצאה. אפשר להזין את p כשבר, למשל <span class="g49-ltr">1/6</span>, או כאחוז, למשל <span class="g49-ltr">20%</span>.</p>
+<h2>שאלה הפוכה: כמה ניסיונות צריך</h2>
+  <p>לפעמים נתון הסיכוי ומבקשים את n. <strong>שאלה:</strong> כמה פעמים צריך להטיל קובייה כדי שהסיכוי לקבל 6 לפחות פעם אחת יעלה על 90 אחוז? כותבים את אי השוויון <span class="g49-ltr">1 − (5/6)^n > 0.9</span>, כלומר <span class="g49-ltr">(5/6)^n < 0.1</span>.</p><p>מוציאים לוגריתם משני האגפים. הלוגריתם של מספר קטן מ־1 הוא שלילי, ולכן כשמחלקים בו הופכים את כיוון אי השוויון: <span class="g49-ltr">n > ln 0.1 / ln(5/6) ≈ 12.63</span>. מספר הניסיונות שלם, ולכן התשובה היא 13. אפשר לבדוק במחשבון: עם 12 הטלות, לפחות 1, מקבלים כ־0.888, ועם 13 כ־0.907.</p>
+<h2>תוחלת, שונות והתפלגות בינומית</h2>
+  <p>מספר ההצלחות X מתפלג <strong>בינומית</strong>. התוחלת, כלומר הממוצע לאורך זמן, היא <span class="g49-ltr">n·p</span>. השונות היא <span class="g49-ltr">n·p·(1 − p)</span> וסטיית התקן היא השורש שלה. בדוגמה שבראש הדף התוחלת היא 2 והשונות 1.6.</p><p>הטבלה שמתחת למחשבון מציגה את ההתפלגות סביב k שבחרתם. ההתפלגות סימטרית רק כאשר <span class="g49-ltr">p = 0.5</span>. כש־p קטן היא נוטה לערכים נמוכים, וכש־p גדול לערכים גבוהים. הערך הסביר ביותר נמצא ליד <span class="g49-ltr">(n + 1)·p</span>.</p><p>להרחבה בנושאי פיזור ראו <a class="gold" href="/limudim/stiyat-teken/">מחשבון סטיית תקן</a> ו<a class="gold" href="/limudim/memutza/">מחשבון ממוצע</a>.</p>
+<h2>טעויות נפוצות ובדיקת התשובה</h2>
+  <p>לפני שמוסרים את התשובה בדקו: האם היא בין 0 ל־1? האם p הוא באמת הסיכוי לאירוע שסופרים? האם שכחתם את המקדם? האם קראתם נכון את המילים לפחות ולכל היותר? בשאלה עם שני שלבים, למשל כמה תלמידים מתוך קבוצה עמדו בתנאי שחושב קודם, מחשבים תחילה את p ורק אחר כך מציבים אותו בנוסחה.</p><p>על דף הבחינה כתבו את n, k ו־p בשורה נפרדת, אחר כך את ההצבה, ורק בסוף את המספר. כך אפשר לקבל ניקוד על הדרך גם אם נפלה טעות חישוב. עגלו לארבע ספרות רק בתשובה הסופית.</p>
+<h2>חיפשתם את משוואת ברנולי בפיזיקה?</h2>
+  <p>משוואת ברנולי היא עניין אחר, מתורת הזורמים. היא קושרת בין לחץ, מהירות וגובה בזורם אידיאלי: <span class="g49-ltr">P + ½ρv² + ρgh = const</span>. כאשר הזורם מאיץ בצינור אופקי, הלחץ יורד. שתי הנוסחאות נקראות על שם בני משפחת ברנולי, משפחת מתמטיקאים משווייץ: ההסתברותית על שם יעקב, והמשוואה בזורמים על שם דניאל. נוסחאות נוספות בפיזיקה נמצאות ב<a class="gold" href="/limudim/nuschaot-fizika/">דף נוסחאות פיזיקה</a>.</p>
+<h2>עוד כלי מתמטיקה</h2>
+  <ul><li><a class="gold" href="/limudim/kefel-mekutzar/">נוסחאות הכפל המקוצר</a></li><li><a class="gold" href="/limudim/nuschaot-trigo/">נוסחאות טריגו</a></li><li><a class="gold" href="/limudim/stiyat-teken/">סטיית תקן</a></li><li><a class="gold" href="/limudim/memutza/">ממוצע</a></li><li><a class="gold" href="/limudim/mispar-akrai/">מספר אקראי</a></li><li><a class="gold" href="/limudim/machshevon/">מחשבון מדעי</a></li><li><a class="gold" href="/limudim/matematika/">תרגול במתמטיקה</a></li></ul>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">שאלות ותשובות</h2>
+  <details><summary>מהי נוסחת ברנולי?</summary><p>P(X = k) = C(n,k) · p^k · (1 − p)^(n − k), הסיכוי לבדיוק k הצלחות ב־n ניסיונות.</p></details>
+  <details><summary>מה זה C(n,k)?</summary><p>מספר הדרכים לבחור k מקומות מתוך n: ‏n עצרת חלקי k עצרת כפול (n−k) עצרת.</p></details>
+  <details><summary>איך מחשבים לפחות הצלחה אחת?</summary><p>מחסרים מ־1 את הסיכוי לאפס הצלחות: 1 − (1 − p)^n.</p></details>
+  <details><summary>אפשר להשתמש בשליפה בלי החזרה?</summary><p>לא. הסיכוי משתנה משליפה לשליפה, ולכן התנאי של סיכוי קבוע אינו מתקיים.</p></details>
+  <details><summary>מה ההבדל בין ניסוי ברנולי להתפלגות בינומית?</summary><p>ניסוי ברנולי הוא ניסוי אחד עם שתי תוצאות. ההתפלגות הבינומית סופרת הצלחות ב־n ניסויים כאלה.</p></details>
+  <details><summary>מה התוחלת והשונות?</summary><p>התוחלת n·p והשונות n·p·(1 − p).</p></details>
+  <details><summary>עד איזה n המחשבון מחשב?</summary><p>עד 1000 ניסיונות.</p></details>
+  <details><summary>האם זו משוואת ברנולי?</summary><p>לא. משוואת ברנולי שייכת לפיזיקה של זורמים, ונוסחת ברנולי להסתברות.</p></details>
+</section>
+<!--/seo-txt-->

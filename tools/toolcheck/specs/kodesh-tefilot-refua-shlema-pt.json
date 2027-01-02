@@ -1,0 +1,15 @@
+{
+ "page": "/kodesh/tefilot/refua-shlema/pt/",
+ "inherit": false,
+ "steps": [
+  {
+   "fill": "[data-g48-n]",
+   "value": "Ester"
+  }
+ ],
+ "expect": {
+  "selector": "[data-g48-sheet]",
+  "contains": "Ester"
+ },
+ "timeout": 60
+}

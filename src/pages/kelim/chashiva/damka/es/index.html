@@ -1,0 +1,74 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "es",
+ "crumb_root": "Herramientas gratis",
+ "tool": "chashiva_damka_es",
+ "title": "Damas online gratis: juegue solo o con un amigo",
+ "description": "Damas online gratis, sin anuncios ni registro: juegue contra la computadora en tres niveles, con un amigo por WhatsApp o de a dos en un teléfono.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/chashiva.css\"><link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿Es obligatorio comer en las damas?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Si puede comer, debe hacerlo. La ficha que está obligada a comer se marca en rojo.\"}}, {\"@type\": \"Question\", \"name\": \"¿Qué hace la dama en las damas?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"El peón que llega al otro lado se convierte en dama. La dama \\\"vuela\\\": se mueve y come en diagonal a cualquier distancia, hacia adelante y hacia atrás.\"}}, {\"@type\": \"Question\", \"name\": \"¿Se puede jugar damas contra la computadora?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí, en tres niveles: fácil, medio y difícil.\"}}, {\"@type\": \"Question\", \"name\": \"¿Hay que registrarse?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. Se juega gratis, sin registro, y la partida se guarda en el celular.\"}}, {\"@type\": \"Question\", \"name\": \"¿En las damas es obligatorio comer?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"En las damas más comunes en Israel, sí: cuando hay una captura posible, debe hacerla. Así funciona también en el juego de aquí.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cómo una ficha se convierte en dama?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Cuando llega a la última fila del lado del rival. La dama se mueve y come a lo largo de toda la diagonal, hacia adelante y hacia atrás.\"}}]}</script>",
+ "foot": "<script src=\"/assets/chashiva-es.js\" defer></script><script src=\"/assets/chashiva-damka-es.js\" defer></script>",
+ "og_title": "Damas online gratis: juegue solo o con un amigo",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Juegos mentales",
+   "/kelim/chashiva/es/"
+  ],
+  [
+   "Damas",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Damas online gratis</h1>
+  <p class="sub">El juego que todos conocemos desde la infancia. Contra la computadora, contra un amigo por WhatsApp (cada uno juega cuando le conviene), o dos en un solo celular.</p>
+</header>
+<div class="tool">
+  <div class="ch-tabs" id="dm-tabs" role="tablist"><button type="button" role="tab" data-m="bot" aria-selected="true">🤖 Contra la computadora</button><button type="button" role="tab" data-m="friend" aria-selected="false">📨 Con un amigo por WhatsApp</button><button type="button" role="tab" data-m="phone" aria-selected="false">📱 Dos en un celular</button></div>
+  <p class="ch-weekline" id="ch-weekline"></p>
+  <div class="ch-vsbanner" id="ch-vsbanner" hidden></div>
+  <div id="dm-botopts"><div class="ch-chips" id="dm-levels"></div></div>
+  <div id="dm-fropts" hidden><p class="ch-hint">Cada jugada se envía al amigo en un enlace. Él responde cuando le conviene, y su enlace le devuelve a usted el tablero.</p><div class="ch-chips"><button type="button" id="dm-fr-me"><span lang="he" dir="rtl">⚪</span> Empiezo yo (blancas)</button><button type="button" id="dm-fr-them"><span lang="he" dir="rtl">⚫</span> Que empiece mi amigo</button></div></div>
+  <div class="ch-bar"><span id="dm-status"></span><span id="dm-capt"></span></div>
+  <div class="bg-board dm-board" id="dm-board" dir="ltr" aria-label="Tablero de damas"></div>
+  <div class="ch-tools"><button type="button" id="dm-undo"><span lang="he" dir="rtl">↶</span> Deshacer jugada</button><button type="button" id="dm-flip" hidden>🔄 Girar el tablero en cada turno</button><button type="button" id="dm-new">🎲 Nueva partida</button></div>
+  <p class="ch-msg" id="dm-msg" aria-live="polite"></p>
+  <div id="dm-send"></div>
+  <div id="dm-win"></div>
+  <details class="ch-how"><summary>¿Cómo se juega?</summary><ul>
+    <li>Toque una ficha y luego la casilla a la que va. Los puntos muestran adónde puede moverse.</li>
+    <li>El peón avanza un paso en diagonal. Come saltando por encima de una ficha del rival, hacia adelante y también hacia atrás.</li>
+    <li><b>Comer es obligatorio.</b> La ficha que está obligada a comer se marca en rojo. Después de comer, si puede volver a comer, siga en el mismo turno (toque cada salto).</li>
+    <li>El peón que llega al otro lado se convierte en dama 👑. La dama "vuela": se mueve y come en diagonal a cualquier distancia.</li>
+    <li>Gana quien come todas las fichas del rival o lo deja sin jugadas.</li>
+    <li><b>Con un amigo por WhatsApp:</b> Haga su jugada, envíe el enlace y el amigo responde con un enlace nuevo. Una victoria al día cuenta para la racha y para el desafío semanal.</li>
+  </ul></details>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Damas gratis, con las reglas más comunes en Israel</h2>
+  <p>Las damas son un juego que todos conocemos desde la infancia y que aun así exige mucho pensamiento. Sirven para niños que aprenden a planear por adelantado, para padres que quieren jugar con ellos y para amigos que juegan a distancia por WhatsApp.</p>
+  <h3>Las reglas de las damas en breve</h3>
+  <p>Se juega en un tablero de 8×8, cada jugador tiene 12 fichas y empiezan las blancas. El peón avanza un paso en diagonal. Come saltando por encima de una ficha del rival, hacia adelante y también hacia atrás. Comer es obligatorio. Después de comer, si puede volver a comer, sigue en el mismo turno: eso es comer en cadena. El peón que llega al otro lado del tablero se convierte en dama. La dama "vuela": se mueve y come en diagonal a cualquier distancia. Gana quien come todas las fichas del rival o lo deja sin jugadas.</p>
+  <h3>Cómo jugar aquí</h3>
+  <p>Toque una ficha y los puntos muestran adónde puede ir. La ficha que está obligada a comer se marca en rojo, para que no se le pase. Al comer en cadena, toque cada salto en su orden. Contra la computadora hay tres niveles, fácil, medio y difícil, y puede deshacer una jugada. Con un amigo por WhatsApp, haga su jugada, envíe el enlace y el amigo responde con un enlace nuevo cuando le conviene.</p>
+  <h3>Algunos consejos</h3>
+  <p>Mantenga llena la última fila todo lo que pueda, para que al rival le cueste llegar a coronar. Antes de cada jugada, revise si deja una ficha que pueda ser comida. Como comer es obligatorio, a veces puede obligar al rival a comer y tenderle una trampa. En un solo celular puede girar el tablero en cada turno. Todo gratis y sin registro.</p>
+  <h3>Las reglas de las damas en breve</h3>
+  <p>Cada jugador empieza con 12 fichas en las casillas oscuras y mueve una ficha una casilla en diagonal hacia adelante. Una ficha come saltando por encima de una del rival a una casilla vacía, y en las damas más comunes en Israel comer es obligatorio: si puede comer, debe hacerlo. Después de comer puede seguir comiendo en el mismo turno (comer en cadena). La ficha que llega a la última fila del rival se convierte en dama, y la dama se mueve a lo largo de toda la diagonal. Gana quien come todas las fichas del rival o lo deja sin jugadas.</p>
+  <h3>Consejos para principiantes</h3>
+  <p>Mantenga llena la última fila el mayor tiempo posible, para que al rival le cueste llegar a tener una dama. Es mejor jugar en el centro del tablero y no enviar una ficha sola hacia adelante: una ficha aislada es un blanco fácil. Y antes de cada jugada revise que no lo obligue a regalarle una captura al rival.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Preguntas y respuestas</h2>
+  <details><summary>¿Es obligatorio comer en las damas?</summary><p>Sí. Si puede comer, debe hacerlo. La ficha que está obligada a comer se marca en rojo.</p></details>
+  <details><summary>¿Qué hace la dama en las damas?</summary><p>El peón que llega al otro lado se convierte en dama. La dama "vuela": se mueve y come en diagonal a cualquier distancia, hacia adelante y hacia atrás.</p></details>
+  <details><summary>¿Se puede jugar damas contra la computadora?</summary><p>Sí, en tres niveles: fácil, medio y difícil.</p></details>
+  <details><summary>¿Hay que registrarse?</summary><p>No. Se juega gratis, sin registro, y la partida se guarda en el celular.</p></details>
+  <details><summary>¿En las damas es obligatorio comer?</summary><p>En las damas más comunes en Israel, sí: cuando hay una captura posible, debe hacerla. Así funciona también en el juego de aquí.</p></details>
+  <details><summary>¿Cómo una ficha se convierte en dama?</summary><p>Cuando llega a la última fila del lado del rival. La dama se mueve y come a lo largo de toda la diagonal, hacia adelante y hacia atrás.</p></details>
+</section>
+<!--/seo-txt-->

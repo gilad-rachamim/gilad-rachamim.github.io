@@ -1,0 +1,87 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "avoda_misrot_fr",
+ "title": "Suivi des candidatures : où et quand j’ai envoyé mon CV | Les outils de Gilad Rachamim",
+ "description": "Suivi des candidatures : entreprise, poste, date d’envoi, source, statut et prochaine étape, réunis en une liste simple enregistrée sur le téléphone.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/avoda.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Comment suivre les CV que j’ai envoyés ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Notez chaque poste avec la date, l’intitulé et le statut, puis mettez à jour quand on vous recontacte. Avec cet outil, cela prend une demi-minute par poste.\"}}, {\"@type\": \"Question\", \"name\": \"Peut-on recevoir un rappel pour revenir vers un poste ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Écrivez la prochaine étape et une date, puis ajoutez un rappel dans Google Agenda.\"}}, {\"@type\": \"Question\", \"name\": \"Peut-on envoyer la liste ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui, par WhatsApp ou par copier-coller, par exemple à un conseiller en emploi.\"}}, {\"@type\": \"Question\", \"name\": \"La liste est-elle conservée chez vous ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Non. Elle reste uniquement sur votre téléphone.\"}}, {\"@type\": \"Question\", \"name\": \"Comment ne pas oublier où j’ai envoyé mon CV ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Notez chaque poste avec la date, le statut et la prochaine étape. La liste montre ce qui attend une réponse et ce qu’il faut faire.\"}}, {\"@type\": \"Question\", \"name\": \"Cette page est-elle gratuite ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Tout est gratuit, sans inscription et sans publicité.\"}}]}</script>",
+ "foot": "<script src=\"/assets/avoda-misrot-fr.js\" defer></script>",
+ "og_title": "Suivi des candidatures – ne perdez aucune piste",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Travail et recherche d’emploi",
+   "/kelim/avoda/fr/"
+  ],
+  [
+   "Suivi des candidatures",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Suivi des candidatures : où j’ai envoyé mon CV</h1>
+  <p class="sub">« Est-ce que j’ai postulé là-bas ? Quand ? Qui m’a parlé ? » Chaque candidature est notée ici en deux lignes, avec son statut et la prochaine étape. Quand on vous appelle, tout est sous vos yeux.</p>
+</header>
+<div class="tool">
+  <div class="av-note" id="mi-demo" hidden><span>Ceci est un exemple, pour voir à quoi cela ressemble. Dès que vous ajouterez un premier poste, l’exemple sera supprimé.</span><button class="btn btn-line btn-sm" type="button" id="mi-demo-x">Supprimer l’exemple</button></div>
+  <form class="k-form" id="mi-form" novalidate>
+    <div class="av-two">
+      <div class="field"><label for="mi-at">Où ? <span class="opt">(l’entreprise ou le lieu)</span></label><input id="mi-at" type="text" maxlength="60" placeholder="Usine, magasin, bureau…"></div>
+      <div class="field"><label for="mi-role">Quel poste ?</label><input id="mi-role" type="text" maxlength="60" placeholder="Magasinier"></div>
+    </div>
+    <div class="av-two">
+      <div class="field"><label for="mi-date">Quand ai-je envoyé ?</label><input id="mi-date" type="date"></div>
+      <div class="field"><label for="mi-st">Quel statut ?</label><select id="mi-st"></select></div>
+    </div>
+    <div class="field"><label for="mi-src">Comment ai-je connu l’offre ? <span class="opt">(facultatif)</span></label><input id="mi-src" type="text" maxlength="60">
+      <div class="av-chips" id="mi-chips"><button type="button">Site d’offres d’emploi</button><button type="button">Recommandation d’un ami</button><button type="button">Groupe WhatsApp</button><button type="button">Service de l’emploi</button><button type="button">Panneau ou annonce</button><button type="button">Candidature spontanée</button></div></div>
+    <div class="field"><label for="mi-who">Contact <span class="opt">(facultatif)</span></label><input id="mi-who" type="text" maxlength="60" placeholder="Sarit, ressources humaines, 08-0000000"></div>
+    <div class="field"><label for="mi-note">Notes <span class="opt">(facultatif)</span></label><textarea id="mi-note" maxlength="500" placeholder="On m’a demandé une recommandation de mon ancien emploi"></textarea></div>
+    <div class="av-two">
+      <div class="field"><label for="mi-next">Prochaine étape <span class="opt">(facultatif)</span></label><input id="mi-next" type="text" maxlength="120" placeholder="Appeler pour demander s’ils l’ont reçu"></div>
+      <div class="field"><label for="mi-due">Pour quand ? <span class="opt">(facultatif)</span></label><input id="mi-due" type="date"></div>
+    </div>
+    <button class="btn btn-gold" type="submit">Ajouter à la liste</button>
+    <p class="res" id="mi-msg" aria-live="polite"></p>
+  </form>
+  <div class="av-sum" id="mi-sum"></div>
+  <section class="av-sec" id="mi-wait-s"><h2>À traiter</h2><div id="mi-wait"></div></section>
+  <section class="av-sec"><h2>Tous les postes</h2><div id="mi-list"></div></section>
+  <div class="av-tools">
+    <a class="btn btn-gold btn-sm" href="#" id="mi-wa" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envoyer toute la liste</a>
+    <button class="btn btn-line btn-sm" type="button" id="mi-copy">Copier</button>
+  </div>
+  <p class="disclaimer">La liste aide à se souvenir et à s’organiser. Elle ne donne aucun conseil sur les salaires ni sur les droits des salariés. Si vous êtes en réadaptation professionnelle, demandez à votre référent. Tout reste enregistré uniquement sur ce téléphone.</p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Suivi des candidatures : où j’ai envoyé mon CV, quand, quel statut et quelle prochaine étape. Gratuit, enregistré sur le téléphone :" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envoyer l’outil à un ami</a></div>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Tableau de suivi des CV que j’ai envoyés</h2>
+  <p>En cherchant du travail, on envoie des dizaines de CV, et au bout d’une semaine on ne sait plus à qui. On vous appelle, et vous n’avez aucune idée du poste dont il s’agit. Ici, chaque candidature tient en deux lignes, avec son statut et la prochaine étape.</p>
+  <h3>Ce qu’on note</h3>
+  <p>Où, quel poste, la date d’envoi et la source de l’offre (site d’emploi, ami, groupe WhatsApp, service de l’emploi). Ensuite on met à jour le statut : envoyée, recontacté, entretien, en attente de réponse, embauché.</p>
+  <h3>À traiter</h3>
+  <p>Les postes avec une prochaine étape et une date limite apparaissent en haut, sous « À traiter », et vous pouvez ajouter un rappel dans Google Agenda. Quand on appelle, tout est sous vos yeux.</p>
+  <p>Pour votre recherche d’emploi, voir aussi : <a class="gold" href="/kelim/avoda/korot/fr/">CV gratuit (en hébreu)</a>. La liste ne donne aucun conseil sur les salaires ni sur les droits des salariés, et reste uniquement sur le téléphone.</p>
+  <h3>Mode d’emploi</h3>
+  <p>Pour chaque poste, notez où, quel poste, quand vous avez envoyé, le statut et comment vous l’avez connu. Vous pouvez ajouter un contact, des notes et la prochaine étape avec une date limite, par exemple « appeler pour vérifier » avant jeudi. La liste est enregistrée sur le téléphone.</p>
+  <h3>Quand on vous rappelle</h3>
+  <p>Une recruteuse appelle : « Vous avez postulé chez nous pour... ? » Ouvrez la liste, trouvez l’entreprise et voyez aussitôt le poste, la date d’envoi et vos notes. La conversation commence du bon pied.</p>
+  <h3>Conseils pour la recherche d’emploi</h3>
+  <p>Si une candidature reste sans réponse, il est utile de relancer au bout d’une semaine à dix jours. Gardez une copie du CV envoyé pour chaque poste. Et observez d’où viennent les réponses : si les recommandations d’amis apportent plus d’entretiens que les sites d’emploi, investissez là.</p>
+  <h3>Pourquoi c’est gratuit</h3>
+  <p>Les outils de Gilad Rachamim sont créés comme un acte de bienfaisance : sans paiement, sans publicité et sans inscription, pour que chacun puisse s’en servir. Pour aider, envoyez la page à un ami à qui elle peut servir. Il vous manque un outil ? Vous pouvez <a class="gold" href="/kelim/bakasha/fr/">demander un nouvel outil (en hébreu)</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions fréquentes</h2>
+  <details><summary>Comment suivre les CV que j’ai envoyés ?</summary><p>Notez chaque poste avec la date, l’intitulé et le statut, puis mettez à jour quand on vous recontacte. Avec cet outil, cela prend une demi-minute par poste.</p></details>
+  <details><summary>Peut-on recevoir un rappel pour revenir vers un poste ?</summary><p>Oui. Écrivez la prochaine étape et une date, puis ajoutez un rappel dans Google Agenda.</p></details>
+  <details><summary>Peut-on envoyer la liste ?</summary><p>Oui, par WhatsApp ou par copier-coller, par exemple à un conseiller en emploi.</p></details>
+  <details><summary>La liste est-elle conservée chez vous ?</summary><p>Non. Elle reste uniquement sur votre téléphone.</p></details>
+  <details><summary>Comment ne pas oublier où j’ai envoyé mon CV ?</summary><p>Notez chaque poste avec la date, le statut et la prochaine étape. La liste montre ce qui attend une réponse et ce qu’il faut faire.</p></details>
+  <details><summary>Cette page est-elle gratuite ?</summary><p>Oui. Tout est gratuit, sans inscription et sans publicité.</p></details>
+</section>
+<!--/seo-txt-->

@@ -1,0 +1,27 @@
+# אישורי הגעה ולוח מעקב למחולל ההזמנות לכל אירוע (/kelim/eruim/hazmana/) – Cloudflare Worker + KV (חינמי).
+# נפרד משרת הברית של המוהל (tools/rsvp-worker). כל פריסה רק אחרי "כן" של גילעד.
+# פריסה:        cd tools/eruim-rsvp-worker && npx wrangler deploy
+# בדיקה מקומית: npx wrangler dev --local --port 8788      (KV מדומה, בלי לגעת בנתונים אמיתיים)
+name = "eruim-rsvp"
+main = "eruim-rsvp.js"
+compatibility_date = "2026-09-01"
+workers_dev = true
+# כתובת תחת hakelim.com (Custom Domain): ברשתות מסוננות workers.dev נחסם לפעמים.
+# workers_dev נשאר פעיל – הדף מנסה קודם את rsvp.hakelim.com ואז את הכתובת הישנה.
+routes = [{ pattern = "rsvp.hakelim.com", custom_domain = true }]
+
+[[kv_namespaces]]
+binding = "ERSVP"
+id = "836f9929e3324c268c4e8cf221cadf0b"
+
+# רשימת המוזמנים המשותפת: Durable Object לכל אירוע (SQLite, מסלול חינמי)
+[[durable_objects.bindings]]
+name = "GUESTS"
+class_name = "GuestList"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["GuestList"]
+
+[vars]
+EXTRA_ORIGINS = ""

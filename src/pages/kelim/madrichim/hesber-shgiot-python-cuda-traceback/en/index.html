@@ -1,0 +1,53 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "watch_hesber_shgiot_python_cuda_traceback_en",
+ "title": "Python or CUDA Error Explained, Try It Free",
+ "description": "Python or CUDA error crashed your code? Paste the whole error message, click Explain, and learn in Hebrew what happened and what to check. Try it free.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\">",
+ "og_title": "Watch: Understanding Python or CUDA errors in Hebrew",
+ "priority": "0.5",
+ "crumbs": [
+  [
+   "Video guides",
+   "/kelim/madrichim/en/"
+  ],
+  [
+   "Error explainer",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Python or CUDA error explained in plain Hebrew</h1>
+  <p class="sub">The video shows how to paste an error and get an explanation and what to check.</p>
+</header>
+<!--watch-demo:tichnut_shgiot-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Three steps</h2>
+  <p>The video shows the solution to that wall of red text in English. Copy the entire error message, including the lines above it, paste it and click "Explain". You'll get, in plain Hebrew, what happened, which file and line in your code, what to check and an example fix.</p>
+  <h2>How to read the error yourself</h2>
+  <p>In Python you read from the bottom up. The last line says what happened, and the lines above it show the path through the code. The important file is usually the last one in the list that belongs to you and not to a library, and the tool highlights that line.</p>
+  <p>That's why a common mistake is pasting only the last line. Paste the whole traceback from the first line.</p>
+  <h2>Errors the tool recognizes</h2>
+  <p>Among others: CUDA out of memory, mixing cuda and cpu in the same operation, NoneType, No module named and index out of range. For example, when a package isn't found, you may have installed it into a different Python, so install with python -m pip install.</p>
+  <p>Another trap: a = a.sort leaves a empty, because the sort happens in place and returns None. When the graphics card runs out of memory, there's a link to a VRAM calculator.</p>
+  <h2>Privacy, and two more common errors</h2>
+  <p>The explanations come from a fixed dictionary in your browser. Your code and error aren't sent anywhere, not even to AI. When the tool doesn't recognize an error, it says so and doesn't make up an explanation.</p>
+  <p>When IndexError appears, you asked for an item that doesn't exist: in a list of 5 items the last index is 4, not 5. When a TypeError about adding str and int appears, you joined text with a number, and you can wrap the number in str or use an f-string.</p>
+  <p>After fixing it, run the code again. If a different error appears, paste the new one in full, because sometimes one fix reveals the next problem. A button that clears the box lets you start over.</p>
+  <p>If you work with a graphics card, you'll also find on the page a link to a GPU command generator.</p>
+  <p>This way you also learn to read errors yourself next time, without copying them again.</p>
+  <h2>Questions and answers</h2>
+  <h3>Are there examples to try?</h3>
+  <p>Yes, click one of the common errors below the box to see an example.</p>
+  <h3>Can I send the explanation?</h3>
+  <p>Yes, there's a button for sending the explanation, to a teammate for example.</p>
+  <h3>Does it cost money?</h3>
+  <p>No. There's no subscription, premium tier or ads.</p>
+  <h3>What do I paste if the error is very long?</h3>
+  <p>All of it, from the first line to the last. The tool finds your file and line in it.</p>
+  <p>Try it now: <a class="gold" href="/kelim/tichnut/shgiot/en/">Explain my error</a>.</p>
+</section>

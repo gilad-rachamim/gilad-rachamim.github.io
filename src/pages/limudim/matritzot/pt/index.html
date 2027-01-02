@@ -1,0 +1,57 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "pt",
+ "crumb_root": "Ferramentas grátis",
+ "tool": "matritzot_pt",
+ "title": "Calculadora de Matrizes com Explicações Passo a Passo",
+ "description": "Calculadora de matrizes com explicações: multiplique, some, subtraia, transponha, calcule o determinante e a inversa, passo a passo. Calcule agora.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/gal73h.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Quando duas matrizes podem ser multiplicadas?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Quando o número de colunas da primeira é igual ao número de linhas da segunda.\"}}, {\"@type\": \"Question\", \"name\": \"Por que aparece que não existe inversa?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"O determinante é zero, o que significa que uma linha é combinação das outras. Confira se você digitou todas as células corretamente.\"}}, {\"@type\": \"Question\", \"name\": \"Posso digitar frações?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim, no formato 3/4, além de decimais e negativos. O resultado é mostrado como fração reduzida.\"}}, {\"@type\": \"Question\", \"name\": \"Qual é o tamanho máximo?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"5 linhas e 5 colunas em cada matriz.\"}}, {\"@type\": \"Question\", \"name\": \"A vezes B é igual a B vezes A?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Normalmente não. Troque os valores e você verá a diferença.\"}}, {\"@type\": \"Question\", \"name\": \"O que é a matriz identidade?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Uma matriz quadrada com 1 na diagonal principal e 0 em todas as outras células. Multiplicar por ela não altera a matriz.\"}}, {\"@type\": \"Question\", \"name\": \"É mesmo grátis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. Um projeto de chéssed (bondade): grátis, ilimitado, sem cadastro e sem anúncios.\"}}]}</script>",
+ "foot": "<script src=\"/assets/gal73h-pt.js\" defer></script><script src=\"/assets/gal92b-pt.js\" defer></script><link rel=\"stylesheet\" href=\"/assets/gal92b.css\">",
+ "og_title": "Calculadora de Matrizes com Explicações Passo a Passo",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Estudos",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Calculadora de matrizes</h1>
+  <p class="chesed-line" style="background:#0a5cff;color:#fff;font-weight:700;border-radius:12px;padding:10px 14px;margin:10px 0;text-align:center">Um projeto de chéssed (bondade): grátis, ilimitado, sem cadastro e sem anúncios. E centenas de outras ferramentas de presente.</p>
+  <p class="sub">Escolha uma operação, preencha as células e veja o resultado e o método.</p>
+</header>
+
+<section class="k-sec g73" data-g73="gal92b">
+<div class="g73-card"><div class="g73-card" data-gal92b="matrix"><label class="g73-l" for="g92-op">Qual operação?</label><select id="g92-op" class="g73-in" data-gal92b-op><option value="mul">Multiplicar A × B</option><option value="add">Somar A + B</option><option value="sub">Subtrair A − B</option><option value="t">Transposta de A</option><option value="det">Determinante de A</option><option value="inv">Inversa de A</option></select><div class="g92-mats"><div class="g92-mat"><b>Matriz A</b><div class="g92-size"><select aria-label="Número de linhas de A" data-gal92b-ar><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option></select> linhas × <select aria-label="Número de colunas de A" data-gal92b-ac><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option></select> colunas</div><div class="g92-scroll"><table class="g92-grid" data-gal92b-a></table></div></div><div class="g92-mat" data-gal92b-bbox><b>Matriz B</b><div class="g92-size"><select aria-label="Número de linhas de B" data-gal92b-br><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option></select> linhas × <select aria-label="Número de colunas de B" data-gal92b-bc><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option></select> colunas</div><div class="g92-scroll"><table class="g92-grid" data-gal92b-b></table></div></div></div><div class="g73-btns"><button type="button" class="g73-b g73-main" data-gal92b-go>Calcular</button><button type="button" class="g73-b" data-gal92b-clear>Limpar as células</button></div><p class="g73-status" data-gal92b-msg aria-live="polite"></p><div data-gal92b-result aria-live="polite"></div><h2 class="g73-h">O método, passo a passo</h2><ol class="g92-steps" data-gal92b-steps></ol></div></div>
+</section>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt">
+<h2>Multiplicação de matrizes: linha vezes coluna</h2>
+  <p>A multiplicação de matrizes não é a multiplicação célula por célula. Para encontrar o elemento da linha i e coluna j do resultado, pegue a linha i da primeira matriz e a coluna j da segunda, multiplique-os par a par na ordem e some os produtos. Por isso a multiplicação só está definida quando o número de colunas de A é igual ao número de linhas de B. Se A é 2 por 3 e B é 3 por 4, o resultado é 2 por 4.</p><p>Este é o exemplo que aparece na calculadora quando você a abre:</p><div class="g92-scroll"><table class="g92-table"><tr><th>Célula do resultado</th><th>Cálculo</th><th>Valor</th></tr><tr><td>Linha 1, coluna 1</td><td><bdi dir="ltr">2·1 + 1·4</bdi></td><td>6</td></tr><tr><td>Linha 1, coluna 2</td><td><bdi dir="ltr">2·0 + 1·2</bdi></td><td>2</td></tr><tr><td>Linha 2, coluna 1</td><td><bdi dir="ltr">5·1 + 3·4</bdi></td><td>17</td></tr><tr><td>Linha 2, coluna 2</td><td><bdi dir="ltr">5·0 + 3·2</bdi></td><td>6</td></tr></table></div><p>Observe que a ordem importa: geralmente A vezes B é diferente de B vezes A, e às vezes apenas um dos dois produtos está definido.</p>
+<h2>Soma, subtração e transposta</h2>
+  <p>Você só pode somar e subtrair duas matrizes do mesmo tamanho, e isso é feito célula por célula. A transposta troca linhas por colunas: o elemento que estava na linha 2, coluna 3 passa para a linha 3, coluna 2, e uma matriz 2 por 3 se torna 3 por 2. Uma matriz igual à sua própria transposta é chamada simétrica. A transposta de um produto é igual ao produto das transpostas na ordem inversa, e você pode verificar isso facilmente aqui.</p>
+<h2>Como calcular um determinante</h2>
+  <p>O determinante é um único número associado a uma matriz quadrada. Para uma matriz 2 por 2, a fórmula é ad menos bc. Para tamanhos maiores, a calculadora escalona a matriz: zera tudo abaixo da diagonal principal e depois multiplica os elementos da diagonal. Subtrair um múltiplo de uma linha de outra não altera o determinante, e trocar duas linhas inverte seu sinal.</p><p>Um determinante igual a zero significa que as linhas são dependentes entre si, e uma matriz assim não tem inversa.</p>
+<h2>Inversa de matriz por eliminação de Gauss-Jordan</h2>
+  <p>A inversa de A é a matriz que, multiplicada por A, resulta na matriz identidade. Para encontrá-la, escreva A ao lado da matriz identidade e faça operações com as linhas nas duas juntas até o lado de A virar a identidade. O que se forma do outro lado é a inversa. Cada operação aparece aqui com a matriz que resulta dela, para você comparar com a solução do seu caderno e descobrir exatamente onde errou.</p><p>Depois de obter uma inversa, você pode conferir: copie o resultado para B, escolha a multiplicação e verifique se o resultado é a identidade.</p>
+<h2>Frações, decimais e números negativos</h2>
+  <p>Em cada célula você pode digitar um número inteiro, um número negativo, um decimal como 0,5 ou uma fração como 2/3. O cálculo usa frações exatas, sem arredondamento, então um terço continua sendo 1/3 e não vira 0,333. Isso é especialmente útil para conferir exercícios de álgebra linear. O tamanho máximo é 5 por 5, o que cobre a maioria dos exercícios resolvidos à mão. Tudo roda no seu navegador, e nenhum número é enviado para um servidor.</p>
+<h2>Como usar a calculadora para praticar</h2>
+  <p>Para aprender em vez de apenas copiar a resposta, primeiro resolva o exercício você mesmo no papel. Depois, digite as mesmas matrizes, clique em "Calcular" e compare linha por linha. Se os resultados forem diferentes, procure o primeiro passo em que você se desviou. Erros comuns são um sinal de menos esquecido, trocar linhas por colunas e esquecer de inverter o sinal depois de trocar linhas. No celular, você pode rolar matrizes largas para os lados.</p>
+<h2>Mais ferramentas de matemática</h2>
+  <p><a class="gold" href="/limudim/mishvaa-ribuit/pt/">Equação do segundo grau</a> · <a class="gold" href="/limudim/poter/pt/">Resolvedor de exercícios</a> · <a class="gold" href="/limudim/stiyat-teken/pt/">Desvio padrão</a> · <a class="gold" href="/limudim/memutza/pt/">Média</a> · <a class="gold" href="/limudim/matematika/">Matemática</a> · <a class="gold" href="/limudim/pt/">Todas as ferramentas de estudo</a></p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Perguntas e respostas</h2>
+  <details><summary>Quando duas matrizes podem ser multiplicadas?</summary><p>Quando o número de colunas da primeira é igual ao número de linhas da segunda.</p></details>
+  <details><summary>Por que aparece que não existe inversa?</summary><p>O determinante é zero, o que significa que uma linha é combinação das outras. Confira se você digitou todas as células corretamente.</p></details>
+  <details><summary>Posso digitar frações?</summary><p>Sim, no formato 3/4, além de decimais e negativos. O resultado é mostrado como fração reduzida.</p></details>
+  <details><summary>Qual é o tamanho máximo?</summary><p>5 linhas e 5 colunas em cada matriz.</p></details>
+  <details><summary>A vezes B é igual a B vezes A?</summary><p>Normalmente não. Troque os valores e você verá a diferença.</p></details>
+  <details><summary>O que é a matriz identidade?</summary><p>Uma matriz quadrada com 1 na diagonal principal e 0 em todas as outras células. Multiplicar por ela não altera a matriz.</p></details>
+  <details><summary>É mesmo grátis?</summary><p>Sim. Um projeto de chéssed (bondade): grátis, ilimitado, sem cadastro e sem anúncios.</p></details>
+</section>
+<!--/seo-txt-->

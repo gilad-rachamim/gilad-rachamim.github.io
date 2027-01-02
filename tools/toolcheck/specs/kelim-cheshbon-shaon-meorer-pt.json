@@ -1,0 +1,17 @@
+{
+ "steps": [
+  {
+   "fill": "body > main:nth-child(7) > section:nth-child(2) > div:nth-child(2) > label:nth-child(1) > input:nth-child(1)",
+   "value": "10:30"
+  },
+  {
+   "click": "body > main:nth-child(7) > section:nth-child(2) > div:nth-child(3) > button:nth-child(1)"
+  }
+ ],
+ "inherit": false,
+ "page": "/kelim/cheshbon/shaon-meorer/pt/",
+ "expect": {
+  "selector": "body > main:nth-child(7) > section:nth-child(2) > p:nth-child(5)",
+  "contains": "Vai tocar às"
+ }
+}

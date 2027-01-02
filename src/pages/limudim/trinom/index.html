@@ -1,0 +1,72 @@
+<!--meta {
+  "site": "kelim",
+  "nav": "tchumim",
+  "tool": "trinom",
+  "title": "מחשבון טרינום: פירוק טרינום עם דרך מלאה, בחינם",
+  "description": "מחשבון טרינום שמראה את הדרך: כותבים a, b ו-c ומקבלים פירוק לגורמים, שורשים ובדיקה. כולל תרגילים אקראיים בשתי רמות. בחינם, בלי הרשמה ופרסומות.",
+  "og_title": "מחשבון טרינום: פירוק טרינום עם דרך מלאה, בחינם",
+  "priority": "0.8",
+  "crumbs": [
+    [
+      "בית",
+      "/"
+    ],
+    [
+      "לימודים",
+      "/limudim/"
+    ]
+  ],
+  "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/gal73h.css\"><link rel=\"stylesheet\" href=\"/assets/gal74h.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"מה ההבדל בין פירוק טרינום לפתרון משוואה?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"בפירוק כותבים את הביטוי כמכפלה. בפתרון משוואה משווים את המכפלה לאפס ומוצאים את x.\"}}, {\"@type\": \"Question\", \"name\": \"אפשר לפרק כל טרינום?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"לא. כשהדיסקרימיננטה שלילית אין פירוק במספרים ממשיים.\"}}, {\"@type\": \"Question\", \"name\": \"ומה כשאין איבר b או c?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"כותבים 0. אם c הוא 0 מוציאים x כגורם משותף.\"}}, {\"@type\": \"Question\", \"name\": \"המחשבון מקבל שברים?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"כותבים מספרים שלמים. עם שברים מכפילים קודם את כל הביטוי במכנה המשותף.\"}}, {\"@type\": \"Question\", \"name\": \"איך בודקים תשובה?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"פותחים את הסוגריים ומשווים איבר איבר לביטוי המקורי.\"}}, {\"@type\": \"Question\", \"name\": \"זה באמת בחינם?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"כן. מיזם חסד: בחינם, בלי הגבלה, בלי הרשמה ובלי פרסומות.\"}}]}</script>",
+  "foot": "<script src=\"/assets/gal73h.js\" defer></script><script src=\"/assets/gal74h.js\" defer></script><script src=\"/assets/gal77.js\" defer></script><script src=\"/assets/gal86.js\" defer></script><link rel=\"stylesheet\" href=\"/assets/gal86.css\">"
+} -->
+<header class="k-hero">
+  <h1>מחשבון טרינום</h1>
+  <p class="chesed-line" style="background:#0a5cff;color:#fff;font-weight:700;border-radius:12px;padding:10px 14px;margin:10px 0;text-align:center">מיזם חסד: בחינם, בלי הגבלה, בלי הרשמה ובלי פרסומות. ועוד מאות כלים במתנה.</p>
+  <p class="sub">כותבים שלושה מספרים ומקבלים פירוק עם כל השלבים, ואז מתרגלים לבד.</p>
+</header>
+
+<section class="k-sec g73" data-g73="trinom">
+<div class="g73-card"><div class="g86-abc"><div><label class="g73-l" for="g86-a">a (לפני x²)</label><input id="g86-a" class="g73-in" data-g86-a type="number" step="1" value="1"></div><div><label class="g73-l" for="g86-b">b (לפני x)</label><input id="g86-b" class="g73-in" data-g86-b type="number" step="1" value="5"></div><div><label class="g73-l" for="g86-c">c (חופשי)</label><input id="g86-c" class="g73-in" data-g86-c type="number" step="1" value="6"></div></div><div class="g73-btns"><button type="button" class="g73-b g73-main" data-g86-run>פרקו את הטרינום</button><button type="button" class="g73-b" data-g86-copy>העתיקו פתרון</button></div><p class="g73-status" data-g86-status aria-live="polite"></p><h2 class="g73-h">תרגול</h2><p class="g86-quiz" data-g86-quiz></p><p><label><input type="checkbox" data-g86-hard> רמה קשה (a גדול מ-1)</label></p><div class="g73-btns"><button type="button" class="g73-b g73-main" data-g86-new>תרגיל חדש</button><button type="button" class="g73-b" data-g86-reveal disabled>הראו פתרון</button></div><div data-g86-out aria-live="polite"></div></div>
+</section>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt">
+<h2>מהו טרינום</h2>
+  <p>טרינום הוא ביטוי של שלושה איברים, בדרך כלל ax²+bx+c. לפרק טרינום פירושו לכתוב אותו כמכפלה של שני סוגריים, למשל x²+5x+6 שווה ל-(x+2)(x+3). הפירוק מקצר שברים אלגבריים, פותר משוואות ריבועיות ועוזר בחקירת פונקציות.</p>
+<h2>שיטת סכום ומכפלה, כש-a שווה 1</h2>
+  <ol><li>מחפשים שני מספרים שמכפלתם c.</li><li>מתוכם בוחרים את הזוג שסכומו b.</li><li>כותבים (x+המספר הראשון)(x+המספר השני).</li><li>פותחים סוגריים ובודקים.</li></ol>
+<h2>איך קוראים את הסימנים</h2>
+  <table class="g36-table"><tr><th scope="col">c</th><th scope="col">b</th><th scope="col">סימני שני המספרים</th></tr><tr><td>חיובי</td><td>חיובי</td><td>שניהם חיוביים</td></tr><tr><td>חיובי</td><td>שלילי</td><td>שניהם שליליים</td></tr><tr><td>שלילי</td><td>חיובי</td><td>שונים, הגדול בערכו חיובי</td></tr><tr><td>שלילי</td><td>שלילי</td><td>שונים, הגדול בערכו שלילי</td></tr></table>
+<h2>כש-a שונה מ-1: פירוק האיבר האמצעי</h2>
+  <p>מחפשים שני מספרים שמכפלתם a·c וסכומם b. בתרגיל 2x²+7x+3 המכפלה היא 6 והסכום 7, ולכן המספרים 6 ו-1. כותבים 2x²+6x+x+3, מוציאים גורם משותף מכל זוג: 2x(x+3)+1(x+3), ומקבלים (2x+1)(x+3).</p>
+<h2>לפני הכול: גורם משותף</h2>
+  <p>אם כל האיברים מתחלקים באותו מספר, מוציאים אותו קודם. כך 3x²+15x+18 הופך ל-3(x²+5x+6), ומשם קל להמשיך. שוכחים את הצעד הזה ומתקבל פירוק חלקי.</p>
+<h2>הקשר לדיסקרימיננטה</h2>
+  <p>הדיסקרימיננטה היא b²−4ac. כשהיא ריבוע שלם, השורשים הם מספרים שלמים או שברים, והפירוק נקי. כשהיא חיובית ואינה ריבוע, יש שורשים עם שורש ריבועי. כשהיא שלילית, אין פירוק בתחום המספרים הממשיים.</p>
+<h2>שלוש נוסחאות שכדאי לזהות</h2>
+  <table class="g36-table"><tr><th scope="col">צורה</th><th scope="col">פירוק</th><th scope="col">דוגמה</th></tr><tr><td>a²−b²</td><td>(a−b)(a+b)</td><td>x²−9 = (x−3)(x+3)</td></tr><tr><td>a²+2ab+b²</td><td>(a+b)²</td><td>x²+6x+9 = (x+3)²</td></tr><tr><td>a²−2ab+b²</td><td>(a−b)²</td><td>x²−10x+25 = (x−5)²</td></tr></table>
+<h2>טעויות נפוצות</h2>
+  <ul><li>סימן שגוי כשמעבירים את השורש לסוגריים: שורש 2 נותן (x−2).</li><li>שוכחים את המקדם a לפני הסוגריים.</li><li>לא בודקים בפתיחת סוגריים.</li><li>מוותרים על גורם משותף בהתחלה.</li></ul>
+<h2>איך מתרגלים</h2>
+  <p>לוחצים על "תרגיל חדש", פותרים במחברת, ורק אחר כך לוחצים "הראו פתרון". מתחילים ברמה הרגילה, ועוברים לרמה הקשה אחרי כמה תשובות נכונות ברצף. עשר דקות ביום עדיפות על שעה פעם בשבוע.</p>
+<h2>למורים והורים</h2>
+  <p>אפשר להקרין תרגיל בכיתה ולתת לתלמידים להציע זוג מספרים לפני שמגלים. הפתרון מוצג שלב אחר שלב, כך שתלמיד שנתקע רואה איפה הדרך מתפצלת. הדף עובד בטלפון ואינו שומר שום פרט.</p>
+<h2>דוגמה מלאה עם סימן שלילי</h2>
+  <p>בתרגיל x²−2x−15 מחפשים שני מספרים שמכפלתם −15 וסכומם −2. הזוגות של 15 הם 1 ו-15, 3 ו-5. כדי לקבל סכום −2 לוקחים 3 ו-5 עם הסימן השלילי על ה-5: 3 ועוד −5. לכן התשובה (x+3)(x−5).</p><p>בדיקה: x²−5x+3x−15, ומתקבל x²−2x−15.</p>
+<h2>מתי משתמשים בפירוק</h2>
+  <p>בצמצום שבר אלגברי: מפרקים מונה ומכנה ומצמצמים גורם משותף, ובודקים שהמכנה המקורי אינו אפס. בפתרון משוואה: מכפלה שווה לאפס רק אם אחד הגורמים אפס. בציור פרבולה: הפירוק מראה היכן היא חוצה את ציר x.</p>
+<h2>טיפ לבחינה</h2>
+  <p>אם אחרי דקה לא מצאתם זוג מספרים, מחשבים דיסקרימיננטה. אם היא לא ריבוע שלם, אין פירוק עם מספרים שלמים, ועוברים לנוסחת השורשים. כך לא מבזבזים זמן על חיפוש שאין לו תשובה.</p>
+<h2>עוד כלים במתמטיקה</h2>
+  <p><a class="gold" href="/limudim/mishvaa-ribuit/">משוואה ריבועית</a> · <a class="gold" href="/limudim/kefel-mekutzar/">כפל מקוצר</a> · <a class="gold" href="/limudim/pirouk-gormim/">פירוק לגורמים ראשוניים</a> · <a class="gold" href="/limudim/machshevon/">מחשבון מדעי</a> · <a class="gold" href="/limudim/">כלים ללימודים</a></p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">שאלות ותשובות</h2>
+  <details><summary>מה ההבדל בין פירוק טרינום לפתרון משוואה?</summary><p>בפירוק כותבים את הביטוי כמכפלה. בפתרון משוואה משווים את המכפלה לאפס ומוצאים את x.</p></details>
+  <details><summary>אפשר לפרק כל טרינום?</summary><p>לא. כשהדיסקרימיננטה שלילית אין פירוק במספרים ממשיים.</p></details>
+  <details><summary>ומה כשאין איבר b או c?</summary><p>כותבים 0. אם c הוא 0 מוציאים x כגורם משותף.</p></details>
+  <details><summary>המחשבון מקבל שברים?</summary><p>כותבים מספרים שלמים. עם שברים מכפילים קודם את כל הביטוי במכנה המשותף.</p></details>
+  <details><summary>איך בודקים תשובה?</summary><p>פותחים את הסוגריים ומשווים איבר איבר לביטוי המקורי.</p></details>
+  <details><summary>זה באמת בחינם?</summary><p>כן. מיזם חסד: בחינם, בלי הגבלה, בלי הרשמה ובלי פרסומות.</p></details>
+</section>
+<!--/seo-txt-->

@@ -1,0 +1,123 @@
+<!--meta {
+ "site": "limudim",
+ "nav": "kartisiot",
+ "lang": "ru",
+ "crumb_root": "Бесплатные инструменты",
+ "tool": "kartisiot_ru",
+ "title": "Карточки для запоминания онлайн: замена Quizlet",
+ "description": "Карточки для запоминания онлайн бесплатно и без регистрации: вставьте по строке вопрос и ответ (можно из Excel) и повторяйте с интервалами.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Что такое интервальное повторение?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Метод учёбы, при котором известная карточка возвращается через всё большее время, а неизвестная – быстро. Так тренируют в основном трудное.\"}}, {\"@type\": \"Question\", \"name\": \"Как добавить много слов сразу?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Вставьте список, по строке на карточку, с разделителем между вопросом и ответом: дефис, двоеточие, равно или таб из Excel. Можно выбрать и свой разделитель.\"}}, {\"@type\": \"Question\", \"name\": \"Можно поделиться колодой с друзьями?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да. «Поделиться ссылкой» создаёт ссылку, и открывший её получает свою копию карточек. Ваш прогресс не отправляется.\"}}, {\"@type\": \"Question\", \"name\": \"Где хранятся карточки?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Только в вашем телефоне или компьютере. Можно сохранить резервную копию в файл и восстановить из неё.\"}}, {\"@type\": \"Question\", \"name\": \"Сколько времени в день нужно заниматься?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Большинству учеников хватает десяти минут в день. Важнее заниматься каждый день, чем много за один раз.\"}}, {\"@type\": \"Question\", \"name\": \"Можно перенести список из Excel или Google Таблиц?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да. Скопируйте два столбца, вопрос и ответ, и вставьте. Разделитель-таб определяется сам.\"}}, {\"@type\": \"Question\", \"name\": \"Эта страница бесплатная?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да. Всё здесь бесплатно, без регистрации и без рекламы.\"}}, {\"@type\": \"Question\", \"name\": \"Работает ли это на телефоне?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да. Страница открывается в браузере телефона и компьютера, ничего устанавливать не нужно.\"}}]}</script>",
+ "foot": "<script src=\"/assets/hitkadmut-ru.js\" defer></script>",
+ "og_title": "Умные карточки для повторения – бесплатно",
+ "priority": "0.6",
+ "crumbs": [
+  [
+   "Карточки для повторения",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Карточки для запоминания онлайн: умное повторение</h1>
+  <p class="sub">Вставьте вопросы и ответы и занимайтесь несколько минут в день. Что вы уже знаете, возвращается реже, а трудное – чаще.</p>
+</header>
+
+<div class="tool">
+  <div class="share-box" id="fc-incoming" hidden>
+    <b id="fc-in-t" style="color:var(--cream);font-family:var(--serif);font-size:1.2rem"></b>
+    <span class="note" id="fc-in-ex"></span>
+    <div class="btns"><button class="btn btn-gold" type="button" id="fc-in-add">Добавить себе</button><button class="btn btn-line btn-sm" type="button" id="fc-in-no">Не сейчас</button></div>
+  </div>
+  <div id="fc-home">
+    <p class="hk-strip" data-hk="kartisiot" data-goal="5" data-tool="kartisiot" data-what="Повторение" hidden></p>
+    <div class="panel">
+      <div class="field"><label for="fc-deck">Колода</label><select id="fc-deck"></select></div>
+      <div class="btns"><button class="btn btn-line btn-sm" type="button" id="fc-new">+ Новая колода</button><button class="btn btn-line btn-sm" type="button" id="fc-ren">Переименовать</button><button class="linkish" type="button" id="fc-delete">Удалить колоду</button></div>
+      <div class="stat3"><div><b id="fc-n-due">0</b><span>На сегодня</span></div><div><b id="fc-n-all">0</b><span>В колоде</span></div><div><b id="fc-n-known">0</b><span>Уже знаю</span></div></div>
+      <button class="btn btn-gold btn-block big" type="button" id="fc-start">Начать повторение</button>
+      <div class="btns c"><button class="btn btn-line btn-sm" type="button" id="fc-all">Тренировать всю колоду</button><button class="btn btn-line btn-sm" type="button" id="fc-share">🔗 Поделиться ссылкой</button></div>
+      <div class="share-box" id="fc-share-box" hidden>
+        <b style="color:var(--cream)">Ссылка на колоду готова</b>
+        <span class="note" id="fc-share-n"></span>
+        <input type="text" id="fc-share-url" readonly aria-label="Ссылка на колоду">
+        <div class="btns"><a class="btn btn-gold btn-sm" id="fc-share-wa" href="#" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Отправить в WhatsApp</a><button class="btn btn-line btn-sm" type="button" id="fc-share-copy">Скопировать ссылку</button></div>
+        <span class="note">Тот, кто нажмёт на ссылку, получит собственную копию карточек. Ваш прогресс не отправляется, и карточки не проходят ни через какой сервер: они внутри самой ссылки.</span>
+      </div>
+      <label class="checks"><span style="display:flex;gap:.5rem;align-items:center"><input type="checkbox" id="fc-rev"> Перевернуть: показывать ответ и спрашивать, какой был вопрос</span></label>
+    </div>
+
+    <div class="panel">
+      <h2>Добавить карточки</h2>
+      <div class="field"><label for="fc-text">По строке на карточку: вопрос, разделитель, ответ</label>
+        <textarea id="fc-text" placeholder="apple - яблоко Что такое мукце? - вещь, которую нельзя брать в руки в шаббат 2+2 = 4"></textarea></div>
+      <div class="row2">
+        <div class="field"><label for="fc-sep">Разделитель</label><select id="fc-sep">
+          <option value="auto">Определить автоматически</option><option value="dash">Дефис ( - )</option><option value="colon">Двоеточие ( : )</option><option value="eq">Равно ( = )</option><option value="tab">Таб (из Excel или Google Таблиц)</option><option value="pipe">Черта ( | )</option><option value="semi">Точка с запятой ( ; )</option><option value="custom">Другой…</option></select></div>
+        <div class="field" id="fc-sep-c-wrap" hidden><label for="fc-sep-c">Мой разделитель</label><input id="fc-sep-c" type="text" maxlength="5" placeholder="Например: &gt;&gt;"></div>
+      </div>
+      <button class="btn btn-gold" type="button" id="fc-add">Добавить в колоду</button>
+      <p class="status" id="fc-add-st" role="status"></p>
+      <details><summary>Все карточки в колоде (<span id="fc-list-n">0</span>)</summary><ul class="clist" id="fc-list" style="margin-top:.6rem"></ul></details>
+    </div>
+
+    <details class="panel"><summary>Как это работает?</summary>
+      <p>Каждая карточка лежит в одной из шести «коробок». Когда вы её знаете, она поднимается на коробку выше, и следующее повторение отодвигается: завтра, через 3 дня, неделю, две недели, месяц. Если не знаете, она возвращается в начало и появляется снова в том же круге. Так вы тренируете в основном трудное и помните долго. Метод называется «интервальное повторение».</p>
+      <p>Совет: для английских слов кнопка 🔊 произносит слово. На компьютере пробел показывает ответ, 1 = знал, 2 = не знал.</p>
+    </details>
+  </div>
+
+  <div id="fc-play" hidden>
+    <div id="fc-cardbox">
+      <div class="fmeta"><span id="fc-pos"></span><button class="say" type="button" id="fc-say" aria-label="Произнести">🔊</button></div>
+      <div class="fcard" style="margin-top:.5rem" aria-live="polite"><div><div class="q" id="fc-q"></div><div class="a" id="fc-a" hidden></div></div></div>
+      <div class="btns" style="margin-top:1rem"><button class="btn btn-gold btn-block big" type="button" id="fc-show">Показать ответ</button></div>
+      <div class="btns" id="fc-judge" hidden style="margin-top:1rem"><button class="btn btn-ok big" type="button" id="fc-yes">Знал ✓</button><button class="btn btn-no big" type="button" id="fc-no">Не знал</button></div>
+      <p style="text-align:center;margin-top:1rem"><button class="linkish" type="button" id="fc-stop">Остановиться и вернуться к колодам</button></p>
+    </div>
+    <div id="fc-end" class="sum-box" hidden style="text-align:center">
+      <div class="big-n" id="fc-end-t"></div>
+      <p id="fc-end-n"></p>
+      <div class="btns c" style="margin-top:1rem"><button class="btn btn-gold" type="button" id="fc-back">Вернуться к колодам</button><button class="btn btn-line" type="button" id="fc-again">Ещё круг по всему</button></div>
+      <div id="fc-hk" hidden></div>
+    </div>
+  </div>
+
+  <div class="local-note"><span>🔒</span><span>Карточки хранятся только в этом телефоне. Никто их не видит, даже я.</span></div>
+  <div class="data-acts"><button class="linkish" type="button" id="fc-copy">Скопировать колоду как текст (отправить другу)</button><button class="linkish" type="button" id="fc-export">Сохранить резервную копию в файл</button><label class="linkish" style="cursor:pointer">Восстановить из файла<input type="file" id="fc-import" accept=".json,application/json" hidden></label></div>
+  <div class="share-row"><a class="btn btn-gold btn-sm" href="#" data-share-tool="wa" data-text="Умные карточки для повторения бесплатно: вставьте вопросы и ответы и тренируйтесь с интервальным повторением" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Отправить другу в WhatsApp</a></div>
+  <p class="disclaimer"><a class="gold" href="/limudim/ru/">Все инструменты для учёбы</a> · бесплатно · без регистрации</p>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Карточки для повторения, которые помогают запомнить надолго</h2>
+  <p>Карточки подходят всем, кому нужно много запоминать: английские слова, понятия по истории и биологии, формулы, имена и даты. Они хороши для учеников от начальной школы до студентов и для родителей, которые помогают ребёнку готовиться к контрольной.</p>
+  <h3>Как пользоваться</h3>
+  <p>Создайте колоду и вставьте по строке на карточку: вопрос, разделитель и ответ, например apple - яблоко. Разделитель определяется сам, и столбцы, скопированные из Excel или Google Таблиц, тоже работают. Затем нажмите «Начать повторение». Видите вопрос, думаете и открываете ответ. Знали? Карточка вернётся через несколько дней. Не знали? Она вернётся ещё в этом же круге и снова завтра.</p>
+  <h3>Что такое интервальное повторение</h3>
+  <p>Каждая карточка лежит в одной из шести коробок. Каждый раз, когда вы её знаете, она поднимается на коробку выше и следующее повторение отодвигается: завтра, через три дня, неделю, две недели, месяц. Так тренируют в основном трудное, и нескольких минут в день достаточно, чтобы помнить долго. Для английского есть кнопка, произносящая слово, а на компьютере можно тренироваться с клавиатуры.</p>
+  <h3>Родителям и учителям</h3>
+  <p>Учительница может составить колоду слов для класса и отправить её ссылкой, и каждый ученик получит свою копию. Родители могут составить с ребёнком колоду к ближайшей контрольной и заниматься по пять минут каждый вечер. Можно открыть несколько колод, по одной на каждый предмет, и переворачивать колоду, чтобы видеть ответ и спрашивать, какой был вопрос. Карточки хранятся только в телефоне, и никто их не видит, даже я. Можно сохранить резервную копию в файл. Всё бесплатно и без регистрации.</p>
+  <h3>Сколько карточек в день</h3>
+  <p>Десять-двадцать новых в день плюс повторения, которые назначает инструмент. Лучше десять минут каждый день, чем час перед контрольной. Кто добавляет сто карточек за один день, через несколько дней получит сразу большую гору повторений. Небольшой постоянный темп делает ежедневное повторение коротким и приятным. Когда до контрольной остаётся неделя, можно нажать «Тренировать всю колоду» и пройти всё, в том числе то, чей срок ещё не пришёл.</p>
+  <h3>И для английского на багрут</h3>
+  <p>Вставьте список слов от учителя: английское слово, дефис и перевод. Кнопка озвучивания произносит слово, так что вы учите и его звучание. Стоит тренироваться и наоборот: отметить «Перевернуть», видеть перевод и стараться вспомнить английское слово. Это труднее, и именно поэтому это укрепляет память. Когда слова закрепились, можно поупражняться в игре против друга в <a class="gold" href="/limudim/krav-anglit/ru/">дуэли по английской лексике</a>.</p>
+  <h3>Как написать хорошую карточку</h3>
+  <p>Хорошая карточка спрашивает об одном. «Что сделал Герцль в 1897 году?» лучше, чем «Расскажите о сионизме». Короткий ответ легко проверить: знал или не знал. Большую тему разбейте на несколько маленьких карточек, в каждой ясный вопрос. Для формул пишите в вопросе, когда формула применяется, а в ответе – саму формулу. И важно быть честным: если ответ вспомнился только наполовину, нажмите «Не знал». Карточка вернётся быстро, а это именно то, что нужно.</p>
+  <h3>Карточки для запоминания онлайн или бумажные</h3>
+  <p>Бумажные карточки работают, но нужно самому помнить, какую и когда повторить. Здесь это делает инструмент: каждый день он показывает только то, чему пришёл срок, и хранит порядок. Не нужно регистрироваться, нет рекламы, и карточки не покидают устройство. Кто составляет план подготовки к контрольной, может включить ежедневное повторение в <a class="gold" href="/limudim/mivchan/ru/">план подготовки к экзамену</a>.</p>
+  <p>Для повторения в классе: <a class="gold" href="/limudim/kahoot/ru/">игра в стиле Kahoot</a> – готовая викторина по теме.</p>
+<p><a class="gold" href="/limudim/milim-be-ot/ru/">Слова по буквам для 1 класса</a></p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Вопросы и ответы</h2>
+  <details><summary>Что такое интервальное повторение?</summary><p>Метод учёбы, при котором известная карточка возвращается через всё большее время, а неизвестная – быстро. Так тренируют в основном трудное.</p></details>
+  <details><summary>Как добавить много слов сразу?</summary><p>Вставьте список, по строке на карточку, с разделителем между вопросом и ответом: дефис, двоеточие, равно или таб из Excel. Можно выбрать и свой разделитель.</p></details>
+  <details><summary>Можно поделиться колодой с друзьями?</summary><p>Да. «Поделиться ссылкой» создаёт ссылку, и открывший её получает свою копию карточек. Ваш прогресс не отправляется.</p></details>
+  <details><summary>Где хранятся карточки?</summary><p>Только в вашем телефоне или компьютере. Можно сохранить резервную копию в файл и восстановить из неё.</p></details>
+  <details><summary>Сколько времени в день нужно заниматься?</summary><p>Большинству учеников хватает десяти минут в день. Важнее заниматься каждый день, чем много за один раз.</p></details>
+  <details><summary>Можно перенести список из Excel или Google Таблиц?</summary><p>Да. Скопируйте два столбца, вопрос и ответ, и вставьте. Разделитель-таб определяется сам.</p></details>
+  <details><summary>Эта страница бесплатная?</summary><p>Да. Всё здесь бесплатно, без регистрации и без рекламы.</p></details>
+  <details><summary>Работает ли это на телефоне?</summary><p>Да. Страница открывается в браузере телефона и компьютера, ничего устанавливать не нужно.</p></details>
+</section>
+<!--/seo-txt-->

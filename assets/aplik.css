@@ -1,0 +1,13 @@
+.ax{max-width:720px;margin-inline:auto;text-align:center}
+.ax p{color:var(--body);line-height:1.7}
+.ax-big{font-size:1.25rem}
+.ax-big strong{font-family:var(--serif);font-size:1.7rem;color:var(--parchment)}
+.ax-list{list-style:none;margin:0 0 1rem;padding:14px 16px;background:var(--bg-2);border:1px solid var(--line);border-radius:16px;text-align:start}
+.ax-list li{padding:.45rem 0}
+.ax-row{display:flex;justify-content:space-between;gap:.8rem;flex-wrap:wrap;color:var(--parchment)}
+.ax-bar{height:10px;border:1px solid var(--line);border-radius:6px;overflow:hidden;margin-top:.3rem}
+.ax-bar i{display:block;height:100%;background:#c9a46a}
+.ax fieldset{border:1px solid var(--line);border-radius:14px;margin:0 0 .8rem;padding:.5rem .8rem;display:flex;flex-wrap:wrap;gap:.3rem 1.1rem;justify-content:center}
+.ax legend{color:var(--parchment);font-weight:700;padding:0 .4rem}
+.ax label{display:inline-flex;align-items:center;gap:.4rem;min-height:44px;cursor:pointer;color:var(--parchment)}
+.ax-answer{background:var(--bg-2);border:2px solid var(--line);border-radius:14px;padding:.9rem;color:var(--parchment)!important;font-weight:700}

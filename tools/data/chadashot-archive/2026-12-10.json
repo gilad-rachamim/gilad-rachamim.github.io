@@ -1,0 +1,371 @@
+{
+ "day": "2026-12-10",
+ "editions": [
+  {
+   "name": "בוקר",
+   "time": "07:00",
+   "at": "2026-12-10T05:00:50.869Z",
+   "mode": "summary",
+   "date": {
+    "he": "ל׳ כסלו תשפ״ז",
+    "day": "חמישי"
+   },
+   "sections": {
+    "main": [
+     {
+      "text": "ממשלת ישראל ה-38 בראשות גדי איזנקוט צפויה לעלות לאישור הכנסת, כאשר פורסם הרכב הממשלה הכולל 25 שרים לצד חלוקת התפקידים וההסכמים הקואליציוניים.",
+      "sources": [
+       {
+        "name": "כיכר השבת",
+        "link": "https://www.kikar.co.il/haredim/eisenkot-government-haredi-split-vote"
+       },
+       {
+        "name": "סרוגים",
+        "link": "https://www.srugim.co.il/101018411-רגע-לפני-תמונת-המצב-לקראת-השבעת-הממשלה"
+       },
+       {
+        "name": "מעריב",
+        "link": "https://www.maariv.co.il/news/politics/article-1397121"
+       }
+      ]
+     },
+     {
+      "text": "נשיא ארצות הברית טראמפ התייחס למאמצים למנוע מאיראן להשיג נשק גרעיני, בעוד ראש הסוכנות הבינלאומית לאנרגיה אטומית הזהיר מאי-חידוש הפיקוח על מלאי האורניום המועשר.",
+      "sources": [
+       {
+        "name": "ערוץ 14",
+        "link": "https://www.c14.co.il/article/1836036/"
+       },
+       {
+        "name": "ערוץ 7",
+        "link": "https://www.inn.co.il/flashes/1144884"
+       },
+       {
+        "name": "ynet",
+        "link": "https://www.ynet.co.il/news/article/bjle9uvgml"
+       }
+      ]
+     },
+     {
+      "text": "צה״ל תגבר כוחות והעלה את רמת הכוננות ביישובים ברמת הגולן בעקבות אינדיקציה ביטחונית וחשש לחדירה באזור.",
+      "sources": [
+       {
+        "name": "מעריב",
+        "link": "https://www.maariv.co.il/news/military/article-1397128"
+       },
+       {
+        "name": "ynet",
+        "link": "https://www.ynet.co.il/news/article/rySmlHDlme"
+       },
+       {
+        "name": "כיפה",
+        "link": "https://www.kipa.co.il/%D7%97%D7%93%D7%A9%D7%95%D7%AA/1238492-0/"
+       }
+      ]
+     },
+     {
+      "text": "מזג האוויר מוסיף להיות קר מהרגיל עם גשמים בצפון ובחוף ושלג בחרמון, ובסוף השבוע צפויה התחממות והתבהרות הדרגתית.",
+      "sources": [
+       {
+        "name": "כיכר השבת",
+        "link": "https://www.kikar.co.il/israel-news/north-snow-thunderstorms-flood-risk-forecast"
+       },
+       {
+        "name": "וואלה",
+        "link": "https://www.walla.co.il/news/israel/383965392"
+       },
+       {
+        "name": "ynet",
+        "link": "https://www.ynet.co.il/news/article/sjjabipxxg"
+       }
+      ]
+     },
+     {
+      "text": "הסנאט בארצות הברית לא הצליח לקדם את הצעת החוק למניעת השבתת הממשל הפדרלי, לאחר שבית הנבחרים כבר אישר את הארכת המימון.",
+      "sources": [
+       {
+        "name": "ערוץ 14",
+        "link": "https://www.c14.co.il/article/1836012/"
+       },
+       {
+        "name": "ערוץ 7",
+        "link": "https://www.inn.co.il/flashes/1144882"
+       },
+       {
+        "name": "ynet",
+        "link": "https://www.ynet.co.il/news/article/h1c4cvde7g"
+       }
+      ]
+     }
+    ],
+    "haredi": [
+     {
+      "text": "האדמו״ר מבעלזא הנחה את חבר הכנסת אליקים שטארק להצביע נגד הקמת הממשלה החדשה.",
+      "sources": [
+       {
+        "name": "כיכר השבת",
+        "link": "https://www.kikar.co.il/haredim-news/belz-rebbe-shtark-vote-against-government"
+       },
+       {
+        "name": "בחדרי חרדים",
+        "link": "https://www.bhol.co.il/news/1746989"
+       }
+      ]
+     },
+     {
+      "text": "בבני ברק התקיימה הלוויית הגאון רבי צבי אליקים פדידה זצ״ל, ראש מוסדות 'היכל צבי - אור גאון'.",
+      "sources": [
+       {
+        "name": "בחדרי חרדים",
+        "link": "https://www.bhol.co.il/news/1746978"
+       }
+      ]
+     },
+     {
+      "text": "לפי דיווח בכיכר השבת, יו״ר יהדות התורה טען כי סוכם על חילופים בתפקיד היועץ המשפטי לממשלה, אך בצה״ל הבהירו כי אין בידיהם ידיעה על כך.",
+      "sources": [
+       {
+        "name": "כיכר השבת",
+        "link": "https://www.kikar.co.il/haredim/asher-liberman-deal-attorney-general"
+       }
+      ]
+     }
+    ],
+    "economy": [
+     {
+      "text": "רפורמה שמקדמים באוצר וברשות המסים כוללת צעדים שעלולים להשפיע על תשלומי המס של מעמד הביניים והשכבות החלשות, על רקע נתונים שלפיהם פחות מחצית מהעובדים משלמים מס הכנסה.",
+      "sources": [
+       {
+        "name": "גלובס",
+        "link": "https://www.globes.co.il/news/article.aspx?did=1001566958"
+       }
+      ]
+     }
+    ],
+    "good": []
+   }
+  },
+  {
+   "name": "צהריים",
+   "time": "13:38",
+   "at": "2026-12-10T11:38:35.736Z",
+   "mode": "summary",
+   "date": {
+    "he": "ל׳ כסלו תשפ״ז",
+    "day": "חמישי"
+   },
+   "sections": {
+    "main": [
+     {
+      "text": "כנסת ישראל מתכנסת היום להשבעת הממשלה ה-38 בראשות גדי איזנקוט, שתמנה 25 שרים ב-24 משרדים. הקבינט המדיני-ביטחוני החדש יצומצם לשמונה חברים בלבד, בראשות איזנקוט.",
+      "sources": [
+       {
+        "name": "גלובס",
+        "link": "https://www.globes.co.il/news/article.aspx?did=1001567003"
+       },
+       {
+        "name": "מעריב",
+        "link": "https://www.maariv.co.il/news/politics/article-1397294"
+       },
+       {
+        "name": "ערוץ 7",
+        "link": "https://www.inn.co.il/flashes/1144938"
+       }
+      ]
+     },
+     {
+      "text": "מספר חברי כנסת הודיעו כי יצביעו נגד הקמת הממשלה או ייעדרו מההצבעה, וביניהם ראש הממשלה לשעבר נפתלי בנט, שביקר את ההסכמים הקואליציוניים.",
+      "sources": [
+       {
+        "name": "סרוגים",
+        "link": "https://www.srugim.co.il/101018474-קרע-נוסף-לפני-ההשבעה-החכ-של-איזנקוט"
+       },
+       {
+        "name": "JDN",
+        "link": "https://www.jdn.co.il/news/2783412/"
+       },
+       {
+        "name": "בחדרי חרדים",
+        "link": "https://www.bhol.co.il/news/1747047"
+       }
+      ]
+     },
+     {
+      "text": "מזכיר המדינה האמריקאי מרקו רוביו התייחס למצב בעזה והצהיר כי אם חמאס לא יתפרק מנשקו, תפרוץ שוב מלחמה.",
+      "sources": [
+       {
+        "name": "ערוץ 14",
+        "link": "https://www.c14.co.il/article/1836316/"
+       }
+      ]
+     },
+     {
+      "text": "השר היוצא לביטחון לאומי איתמר בן גביר ערך טקס פרידה ממשרדו והשאיר למחליפו יאיר גולן תמונה עם אזהרה בנוגע לתנאי כליאת המחבלים.",
+      "sources": [
+       {
+        "name": "JDN",
+        "link": "https://www.jdn.co.il/news/2783436/"
+       },
+       {
+        "name": "ערוץ 7",
+        "link": "https://www.inn.co.il/flashes/1144934"
+       },
+       {
+        "name": "בחדרי חרדים",
+        "link": "https://www.bhol.co.il/news/1747034"
+       }
+      ]
+     },
+     {
+      "text": "שר הביטחון היוצא ישראל כ״ץ טען כי מחליפו המיועד אביגדור ליברמן סירב לקיים עמו פגישת חפיפה וטקס חילופי תפקידים.",
+      "sources": [
+       {
+        "name": "כיפה",
+        "link": "https://www.kipa.co.il/%D7%97%D7%93%D7%A9%D7%95%D7%AA/1238533-0/"
+       },
+       {
+        "name": "ynet",
+        "link": "https://www.ynet.co.il/news/article/ske117w00lxl"
+       },
+       {
+        "name": "בחדרי חרדים",
+        "link": "https://www.bhol.co.il/news/1747043"
+       }
+      ]
+     }
+    ],
+    "haredi": [
+     {
+      "text": "לפי דיווח באתר בחדרי חרדים, חבר הכנסת יצחק פינדרוס נפגש עם בנימין נתניהו בניסיון למנוע את תמיכתו בממשלה המתגבשת, ובשיחות סגורות העריך כי ההסכמים הקואליציוניים הם זמניים בלבד.",
+      "sources": [
+       {
+        "name": "בחדרי חרדים",
+        "link": "https://www.bhol.co.il/news/1747040"
+       }
+      ]
+     },
+     {
+      "text": "בקריית גת נערך מעמד תורני לציון השלמת שבעה מחזורי לימוד מלאים של התלמוד הבבלי על ידי בחורי הישיבות בעיר.",
+      "sources": [
+       {
+        "name": "JDN",
+        "link": "https://www.jdn.co.il/j_world/2783443/"
+       }
+      ]
+     }
+    ],
+    "economy": [],
+    "good": []
+   }
+  },
+  {
+   "name": "ערב",
+   "time": "20:00",
+   "at": "2026-12-10T18:00:57.298Z",
+   "mode": "summary",
+   "date": {
+    "he": "ל׳ כסלו תשפ״ז",
+    "day": "חמישי"
+   },
+   "sections": {
+    "main": [
+     {
+      "text": "מליאת הכנסת התכנסה להשבעת ממשלת ישראל ה-38 בראשות גדי איזנקוט, לאחר דיון סוער שכלל קריאות ביניים והוצאת חברי כנסת מהאולם.",
+      "sources": [
+       {
+        "name": "JDN",
+        "link": "https://www.jdn.co.il/gallery/2783975/"
+       },
+       {
+        "name": "בחדרי חרדים",
+        "link": "https://www.bhol.co.il/news/1747074"
+       }
+      ]
+     },
+     {
+      "text": "ראש הממשלה המיועד גדי איזנקוט הציג את קווי היסוד של ממשלתו, התחייב לקדם מתווה גיוס חדש, והודיע על כוונה להקים ועדת חקירה ממלכתית לטבח שבעה באוקטובר.",
+      "sources": [
+       {
+        "name": "כיכר השבת",
+        "link": "https://www.kikar.co.il/israel-news/eisenkot-speech-promises-historic-draft-law"
+       },
+       {
+        "name": "JDN",
+        "link": "https://www.jdn.co.il/news/2783971/"
+       },
+       {
+        "name": "בחדרי חרדים",
+        "link": "https://www.bhol.co.il/news/1747077"
+       }
+      ]
+     },
+     {
+      "text": "ראש הממשלה היוצא בנימין נתניהו נאם במליאה, תקף בחריפות את הממשלה החדשה והתחייב לתמוך בהשלמת המערכה נגד איראן גם מספסלי האופוזיציה.",
+      "sources": [
+       {
+        "name": "כיפה",
+        "link": "https://www.kipa.co.il/%D7%97%D7%93%D7%A9%D7%95%D7%AA/1238569-0/"
+       },
+       {
+        "name": "אמס",
+        "link": "https://www.emess.co.il/radio/1979849"
+       },
+       {
+        "name": "בחדרי חרדים",
+        "link": "https://www.bhol.co.il/news/1747081"
+       }
+      ]
+     },
+     {
+      "text": "בית המשפט העליון דחה את העתירות שדרשו לעכב את השבעת הממשלה או לחשוף את ההסכמים, ובכך סלל את הדרך להקמתה.",
+      "sources": [
+       {
+        "name": "אמס",
+        "link": "https://www.emess.co.il/radio/1979848"
+       },
+       {
+        "name": "JDN",
+        "link": "https://www.jdn.co.il/news/2783967/"
+       }
+      ]
+     },
+     {
+      "text": "לפי דיווח בערוץ 14, מנכ״ל סבא״א אמר כי הסוכנות איבדה את המעקב אחרי כ-440.9 קילוגרם אורניום מועשר לרמה של עד 60% באיראן.",
+      "sources": [
+       {
+        "name": "ערוץ 14",
+        "link": "https://www.c14.co.il/article/1837743/"
+       }
+      ]
+     }
+    ],
+    "haredi": [
+     {
+      "text": "מועצת חכמי התורה של ש״ס הורתה לחברי הכנסת של התנועה להצביע נגד הקמת הממשלה החדשה.",
+      "sources": [
+       {
+        "name": "אמס",
+        "link": "https://www.emess.co.il/radio/1979864"
+       },
+       {
+        "name": "כיכר השבת",
+        "link": "https://www.kikar.co.il/israel-news/shas-council-votes-against-government"
+       }
+      ]
+     },
+     {
+      "text": "יו״ר אגודת ישראל יצחק גולדקנופף הגן במליאה על ההצטרפות לממשלה והבהיר כי הפעולה נעשתה בשליחות גדולי ישראל.",
+      "sources": [
+       {
+        "name": "בחדרי חרדים",
+        "link": "https://www.bhol.co.il/news/1747089"
+       }
+      ]
+     }
+    ],
+    "economy": [],
+    "good": []
+   }
+  }
+ ]
+}

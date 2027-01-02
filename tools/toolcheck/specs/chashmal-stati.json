@@ -1,0 +1,14 @@
+{
+ "page": "/limudim/chashmal-stati/",
+ "steps": [
+  {
+   "select": "#g110c-b",
+   "value": "1"
+  }
+ ],
+ "expect": {
+  "selector": ".g110c-out",
+  "contains": "סימנים שווים: הכדורים דוחים זה את זה. עו"
+ },
+ "timeout": 30
+}

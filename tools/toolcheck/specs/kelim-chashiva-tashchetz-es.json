@@ -1,0 +1,13 @@
+{
+ "page": "/kelim/chashiva/tashchetz/es/",
+ "steps": [
+  {
+   "click": "body > main:nth-child(7) > div:nth-child(2) > div:nth-child(1) > button:nth-child(1)"
+  }
+ ],
+ "expect": {
+  "selector": "#ts-time",
+  "contains": "0:02"
+ },
+ "inherit": false
+}

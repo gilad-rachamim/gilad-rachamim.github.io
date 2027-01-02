@@ -1,0 +1,121 @@
+<!--meta {
+ "site": "kodesh",
+ "nav": "rabanim",
+ "lang": "fr",
+ "crumb_root": "Outils juifs",
+ "tool": "tefillin_ir_fr",
+ "title": "Horaires des téfilines à Haïfa : misheyakir et coucher | Consultez",
+ "description": "Horaires des téfilines à Haïfa : misheyakir et coucher du soleil du jour, tableau annuel complet, compte à rebours et rappels. Gratuit, sans inscription. Consultez les horaires.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/kodesh-shabat.css\"><link rel=\"stylesheet\" href=\"/assets/boker.css\"><link rel=\"stylesheet\" href=\"/assets/kodesh-tefillin.css\"><style>.tf-tbl-wrap{overflow-x:auto}.tf-tbl{width:100%;border-collapse:collapse;font-size:.88rem;text-align:center}.tf-tbl th,.tf-tbl td{padding:.35rem .2rem;border-bottom:1px solid rgba(212,176,98,.25)}.tf-tbl th{color:var(--gold)}.tf-tbl caption{caption-side:bottom;padding-top:.5rem;font-size:.85rem}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"À partir de quelle heure peut-on mettre les téfilines à Haïfa aujourd'hui ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Le 26 novembre 2026, à Haïfa, on peut les mettre à partir de misheyakir, à 05h25, et selon certaines autorités halakhiques contemporaines à partir de 05h23. Pour tout autre jour à Haïfa, un tableau est disponible sur cette page.\"}}, {\"@type\": \"Question\", \"name\": \"Jusqu'à quelle heure peut-on mettre les téfilines à Haïfa ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Jusqu'au coucher du soleil à Haïfa : le 26 novembre 2026 à 16h34, et sur l'année entre 16h33 et 19h52.\"}}, {\"@type\": \"Question\", \"name\": \"Quand misheyakir est-il le plus tôt et le plus tard à Haïfa ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Le plus tôt à Haïfa est le 14 juin 2027 à 04h30. Le plus tard est le 30 octobre 2027 à 06h03.\"}}, {\"@type\": \"Question\", \"name\": \"Combien de temps a-t-on pour mettre les téfilines à Haïfa un jour d'hiver court ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"De misheyakir au coucher du soleil, Haïfa compte 10 heures et 55 minutes le jour le plus court de l'année (21 décembre 2026, de 05h42 à 16h37), et 15 heures et 20 minutes le jour le plus long (21 juin 2027, de 04h31 à 19h51).\"}}, {\"@type\": \"Question\", \"name\": \"En quoi les horaires des téfilines à Haïfa diffèrent-ils de Jérusalem ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Fin juin, misheyakir à Haïfa est 3 minutes avant Jérusalem, et le coucher du soleil à Haïfa est 4 minutes après Jérusalem. Fin décembre, misheyakir à Haïfa est 3 minutes après Jérusalem, et le coucher du soleil à Haïfa est deux minutes avant Jérusalem.\"}}, {\"@type\": \"Question\", \"name\": \"Comment obtenir un rappel pour les téfilines selon les horaires de Haïfa ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Dans l'outil, appuyez sur « Calendrier sur six mois pour Haïfa » et ouvrez le fichier sur votre téléphone. Chaque rappel est calculé à partir du coucher du soleil de ce jour-là à Haïfa, gratuitement et sans inscription.\"}}]}</script>",
+ "foot": "<script src=\"/assets/vendor/hebcal-bundle/hebcal-core-6.14.7.min.js\" data-hebcal defer></script><script src=\"/assets/kodesh-tefillin-fr.js\" defer></script>",
+ "og_title": "Horaires des téfilines à Haïfa",
+ "priority": "0.6",
+ "crumbs": [
+  [
+   "Mettre les téfilines, pas à pas",
+   "/kodesh/tefillin/fr/"
+  ],
+  [
+   "Haïfa",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Horaires des téfilines à Haïfa : à partir de quand et jusqu'à quand</h1>
+  <p class="sub">Misheyakir et coucher du soleil du jour à Haïfa, temps restant, rappel et tableau annuel complet. Gratuit, sans inscription ni publicité.</p>
+</header>
+<div class="tool tf-card" id="tf" data-place="32.79,34.99" data-name="Haïfa">
+  <div class="tf-status" id="tf-status" aria-live="polite"><b>Vérification du coucher du soleil à Haïfa…</b></div>
+  <div class="tf-times" id="tf-times"></div>
+  <button type="button" class="tf-done" id="tf-done">J'ai mis les téfilines ✓</button>
+  <button type="button" class="tf-ptur" id="tf-ptur">J'étais dispensé aujourd'hui</button>
+  <p class="tf-toast" id="tf-toast" aria-live="polite" hidden></p>
+  <div class="tf-week" id="tf-week" aria-label="La semaine passée. Touchez un jour passé : j'ai mis les téfilines / j'étais dispensé"></div>
+  <p class="tf-streak" id="tf-streak"></p>
+  <div class="tf-game" id="tf-game">
+    <div class="tf-lvl"><span class="tf-pts" id="tf-pts">0</span><span>Pointillé</span><b id="tf-lvl">Première étape</b></div>
+    <div class="tf-bar" aria-hidden="true"><i id="tf-bar"></i></div>
+    <p class="tf-next" id="tf-next"></p>
+    <p class="tf-cheer" id="tf-cheer"></p>
+  </div>
+  <div class="tf-place">
+    <label for="tf-city">Le lieu :</label>
+    <select id="tf-city"></select>
+    <button type="button" class="btn btn-sm btn-line" id="tf-gps">📍 Ma position</button>
+  </div>
+  <p class="tf-msg" id="tf-gps-msg"></p>
+  <div class="tf-row"><label for="tf-before">Rappel avant le coucher du soleil à Haïfa</label>
+    <select id="tf-before"><option value="15">15 minutes</option><option value="30">30 minutes</option><option value="45">45 minutes</option><option value="60">Heure</option><option value="90">Une heure et demie</option></select></div>
+  <div class="tf-btns">
+    <button type="button" class="btn btn-gold" id="tf-ics">📅 Calendrier sur six mois pour Haïfa</button>
+    <button type="button" class="btn btn-line" id="tf-notif">🔔 Activer les notifications du téléphone</button>
+  </div>
+  <p class="tf-msg" id="tf-ics-msg"></p>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Horaires des téfilines à Haïfa aujourd'hui, 26 novembre 2026</h2>
+  <p>À Haïfa aujourd'hui, on peut mettre les téfilines à partir de <bdi>05:25</bdi> (misheyakir) jusqu'à <bdi>16:34</bdi> (coucher du soleil), et le lever du soleil à Haïfa est à <bdi>06:19</bdi>. Selon certaines autorités halakhiques contemporaines (66 minutes proportionnelles avant le lever du soleil), le moment à Haïfa commence à <bdi>05:23</bdi>, et quiconque souhaite s'appuyer sur cet avis doit interroger son rav.</p>
+  <h3>Tableau annuel des horaires des téfilines pour Haïfa</h3>
+  <div class="tf-tbl-wrap" tabindex="0" role="region" aria-label="Tableau des horaires des téfilines à Haïfa"><table class="tf-tbl">
+  <caption>Horaires des téfilines à Haïfa, de décembre 2026 à novembre 2027, heure d'Israël (heure d'été incluse).</caption>
+  <thead><tr><th scope="col">Date</th><th scope="col">Tôt*</th><th scope="col">Misheyakir</th><th scope="col">Lever du soleil</th><th scope="col">Coucher du soleil</th><th scope="col">Étoiles</th></tr></thead>
+  <tbody>
+<tr><th scope="row">1er décembre</th><td>05:28</td><td>05:29</td><td>06:24</td><td>16:33</td><td>17:13</td></tr>
+<tr><th scope="row">15 décembre</th><td>05:39</td><td>05:39</td><td>06:34</td><td>16:35</td><td>17:15</td></tr>
+<tr><th scope="row">1er janvier</th><td>05:47</td><td>05:47</td><td>06:42</td><td>16:44</td><td>17:24</td></tr>
+<tr><th scope="row">15 janvier</th><td>05:46</td><td>05:48</td><td>06:42</td><td>16:56</td><td>17:35</td></tr>
+<tr><th scope="row">1er février</th><td>05:36</td><td>05:42</td><td>06:35</td><td>17:12</td><td>17:50</td></tr>
+<tr><th scope="row">15 février</th><td>05:23</td><td>05:31</td><td>06:23</td><td>17:25</td><td>18:02</td></tr>
+<tr><th scope="row">1er mars</th><td>05:05</td><td>05:17</td><td>06:08</td><td>17:36</td><td>18:13</td></tr>
+<tr><th scope="row">15 mars</th><td>04:45</td><td>05:00</td><td>05:50</td><td>17:47</td><td>18:24</td></tr>
+<tr><th scope="row">1er avril</th><td>05:19</td><td>05:37</td><td>06:28</td><td>18:59</td><td>19:36</td></tr>
+<tr><th scope="row">15 avril</th><td>04:59</td><td>05:18</td><td>06:10</td><td>19:09</td><td>19:47</td></tr>
+<tr><th scope="row">1er mai</th><td>04:39</td><td>04:58</td><td>05:53</td><td>19:21</td><td>20:00</td></tr>
+<tr><th scope="row">15 mai</th><td>04:25</td><td>04:44</td><td>05:41</td><td>19:31</td><td>20:12</td></tr>
+<tr><th scope="row">1er juin</th><td>04:15</td><td>04:33</td><td>05:32</td><td>19:42</td><td>20:25</td></tr>
+<tr><th scope="row">15 juin</th><td>04:12</td><td>04:30</td><td>05:31</td><td>19:49</td><td>20:32</td></tr>
+<tr><th scope="row">1er juillet</th><td>04:16</td><td>04:34</td><td>05:35</td><td>19:52</td><td>20:34</td></tr>
+<tr><th scope="row">15 juillet</th><td>04:24</td><td>04:43</td><td>05:42</td><td>19:49</td><td>20:31</td></tr>
+<tr><th scope="row">1er août</th><td>04:37</td><td>04:56</td><td>05:53</td><td>19:38</td><td>20:19</td></tr>
+<tr><th scope="row">15 août</th><td>04:49</td><td>05:08</td><td>06:03</td><td>19:25</td><td>20:04</td></tr>
+<tr><th scope="row">1er septembre</th><td>05:03</td><td>05:22</td><td>06:14</td><td>19:05</td><td>19:42</td></tr>
+<tr><th scope="row">15 septembre</th><td>05:15</td><td>05:32</td><td>06:23</td><td>18:46</td><td>19:23</td></tr>
+<tr><th scope="row">1er octobre</th><td>05:28</td><td>05:43</td><td>06:33</td><td>18:25</td><td>19:01</td></tr>
+<tr><th scope="row">15 octobre</th><td>05:41</td><td>05:52</td><td>06:43</td><td>18:07</td><td>18:44</td></tr>
+<tr><th scope="row">1er novembre</th><td>04:57</td><td>05:05</td><td>05:57</td><td>16:49</td><td>17:27</td></tr>
+<tr><th scope="row">15 novembre</th><td>05:12</td><td>05:16</td><td>06:09</td><td>16:38</td><td>17:17</td></tr>
+  </tbody></table></div>
+  <p class="note">* Tôt : selon certaines autorités halakhiques contemporaines. Le tableau de Haïfa est calculé au niveau de la mer.</p>
+  <h3>Comment les horaires à Haïfa évoluent au fil de l'année</h3>
+  <p>Misheyakir à Haïfa varie entre <bdi>04:30</bdi> (14 juin 2027) et <bdi>06:03</bdi> (30 octobre 2027). Le coucher du soleil le plus tôt à Haïfa est à <bdi>16:33</bdi> (4 décembre 2026), et le plus tardif à <bdi>19:52</bdi> (30 juin 2027). Le jour le plus court, Haïfa compte 10 heures et 55 minutes (21 décembre 2026, de 05h42 à 16h37), et le jour le plus long 15 heures et 20 minutes (21 juin 2027, de 04h31 à 19h51).</p>
+  <p>Le lever du soleil à Haïfa évolue aussi : le plus tôt est à <bdi>05:31</bdi> (6 juin 2027) et le plus tardif est à <bdi>06:55</bdi> (30 octobre 2027). Ceux qui prient vatikin (au lever du soleil) à Haïfa mettent les téfilines avant le lever du soleil, à partir de misheyakir, et peuvent trouver les deux heures pour chaque période dans le tableau de Haïfa.</p>
+  <p>Tsèt hakochavim (tombée de la nuit) à Haïfa aujourd'hui, 26 novembre 2026, est à <bdi>17:13</bdi>. Les horaires de Haïfa se mettent à jour chaque jour dans l'outil, en haut de la page, où vous pouvez aussi choisir un autre lieu ou votre propre position.</p>
+  <h3>Haïfa : localisation et coucher du soleil</h3>
+  <p>Haïfa s'étend du bord de mer jusqu'à la crête du Carmel, à une altitude d'environ 450 mètres dans les quartiers hauts. Une personne qui vit haut sur le Carmel voit le soleil se coucher dans la mer plus tard que celle qui vit dans la ville basse, mais le tableau ici calcule au niveau de la mer, comme la plupart des calendriers.</p>
+  <h3>Haïfa et Jérusalem</h3>
+  <p>En été, le 21 juin 2027, misheyakir à Haïfa est 3 minutes avant Jérusalem, et le coucher du soleil à Haïfa est 4 minutes après Jérusalem. En hiver, le 21 décembre 2026, misheyakir à Haïfa est 3 minutes après Jérusalem, et le coucher du soleil à Haïfa est deux minutes avant Jérusalem.</p>
+  <h3>Villes proches de Haïfa</h3>
+  <ul>
+    <li><a href="/kodesh/tefillin/fr/akko/">Horaires des téfilines à Akko</a> : environ 18 km de Haïfa, misheyakir <bdi>05:25</bdi> et coucher du soleil <bdi>16:33</bdi></li>
+    <li><a href="/kodesh/tefillin/fr/nahariya/">Horaires des téfilines à Nahariya</a> : environ 27 km de Haïfa, misheyakir <bdi>05:25</bdi> et coucher du soleil <bdi>16:33</bdi></li>
+    <li><a href="/kodesh/tefillin/fr/karmiel/">Horaires des téfilines à Karmiel</a> : environ 32 km de Haïfa, misheyakir <bdi>05:24</bdi> et coucher du soleil <bdi>16:32</bdi></li>
+    <li><a href="/kodesh/tefillin/fr/afula/">Horaires des téfilines à Afula</a> : environ 34 km de Haïfa, misheyakir <bdi>05:23</bdi> et coucher du soleil <bdi>16:33</bdi></li>
+  </ul>
+  <p><a href="/kodesh/tefillin/fr/">L'ordre complet pour mettre les téfilines</a> · <a href="/kodesh/zmanim/haifa/fr/">Zmanim d'aujourd'hui à Haïfa</a> · <a href="/kodesh/shabat/haifa/fr/">Allumage des bougies de Chabbat à Haïfa</a></p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions et réponses</h2>
+  <details><summary>À partir de quelle heure peut-on mettre les téfilines à Haïfa aujourd'hui ?</summary><p>Le 26 novembre 2026, à Haïfa, on peut les mettre à partir de misheyakir, à 05h25, et selon certaines autorités halakhiques contemporaines à partir de 05h23. Pour tout autre jour à Haïfa, un tableau est disponible sur cette page.</p></details>
+  <details><summary>Jusqu'à quelle heure peut-on mettre les téfilines à Haïfa ?</summary><p>Jusqu'au coucher du soleil à Haïfa : le 26 novembre 2026 à 16h34, et sur l'année entre 16h33 et 19h52.</p></details>
+  <details><summary>Quand misheyakir est-il le plus tôt et le plus tard à Haïfa ?</summary><p>Le plus tôt à Haïfa est le 14 juin 2027 à 04h30. Le plus tard est le 30 octobre 2027 à 06h03.</p></details>
+  <details><summary>Combien de temps a-t-on pour mettre les téfilines à Haïfa un jour d'hiver court ?</summary><p>De misheyakir au coucher du soleil, Haïfa compte 10 heures et 55 minutes le jour le plus court de l'année (21 décembre 2026, de 05h42 à 16h37), et 15 heures et 20 minutes le jour le plus long (21 juin 2027, de 04h31 à 19h51).</p></details>
+  <details><summary>En quoi les horaires des téfilines à Haïfa diffèrent-ils de Jérusalem ?</summary><p>Fin juin, misheyakir à Haïfa est 3 minutes avant Jérusalem, et le coucher du soleil à Haïfa est 4 minutes après Jérusalem. Fin décembre, misheyakir à Haïfa est 3 minutes après Jérusalem, et le coucher du soleil à Haïfa est deux minutes avant Jérusalem.</p></details>
+  <details><summary>Comment obtenir un rappel pour les téfilines selon les horaires de Haïfa ?</summary><p>Dans l'outil, appuyez sur « Calendrier sur six mois pour Haïfa » et ouvrez le fichier sur votre téléphone. Chaque rappel est calculé à partir du coucher du soleil de ce jour-là à Haïfa, gratuitement et sans inscription.</p></details>
+</section>
+<!--/seo-txt-->
+<section class="k-sec" aria-labelledby="tf-other-h">
+  <h2 id="tf-other-h">Horaires des téfilines dans d'autres villes</h2>
+  <nav class="sb-chips" aria-label="Horaires des téfilines dans d'autres villes"><a href="/kodesh/tefillin/fr/yerushalaim/">Jérusalem</a><a href="/kodesh/tefillin/fr/tel-aviv/">Tel Aviv</a><a href="/kodesh/tefillin/fr/haifa/" aria-current="page">Haïfa</a><a href="/kodesh/tefillin/fr/beer-sheva/">Beer-Chéva</a><a href="/kodesh/tefillin/fr/petah-tikva/">Petah Tikva</a><a href="/kodesh/tefillin/fr/rishon-lezion/">Rishon LeZion</a><a href="/kodesh/tefillin/fr/netanya/">Netanya</a><a href="/kodesh/tefillin/fr/ashdod/">Ashdod</a><a href="/kodesh/tefillin/fr/bnei-brak/">Bné Brak</a><a href="/kodesh/tefillin/fr/holon/">Holon</a><a href="/kodesh/tefillin/fr/ramat-gan/">Ramat Gan</a><a href="/kodesh/tefillin/fr/bat-yam/">Bat Yam</a><a href="/kodesh/tefillin/fr/rehovot/">Rehovot</a><a href="/kodesh/tefillin/fr/ashkelon/">Achkelon</a><a href="/kodesh/tefillin/fr/beit-shemesh/">Beit Chemech</a><a href="/kodesh/tefillin/fr/modiin/">Modiin</a><a href="/kodesh/tefillin/fr/herzliya/">Herzliya</a><a href="/kodesh/tefillin/fr/kfar-saba/">Kfar Saba</a><a href="/kodesh/tefillin/fr/raanana/">Ra'anana</a><a href="/kodesh/tefillin/fr/hadera/">Hadera</a><a href="/kodesh/tefillin/fr/lod/">Lod</a><a href="/kodesh/tefillin/fr/ramla/">Ramla</a><a href="/kodesh/tefillin/fr/kiryat-gat/">Kiryat Gat</a><a href="/kodesh/tefillin/fr/dimona/">Dimona</a><a href="/kodesh/tefillin/fr/eilat/">Eilat</a><a href="/kodesh/tefillin/fr/hevron/">Hébron et Kiryat Arba</a><a href="/kodesh/tefillin/fr/tveria/">Tibériade</a><a href="/kodesh/tefillin/fr/tzfat/">Safed</a><a href="/kodesh/tefillin/fr/afula/">Afoula</a><a href="/kodesh/tefillin/fr/akko/">Acre</a><a href="/kodesh/tefillin/fr/nahariya/">Nahariya</a><a href="/kodesh/tefillin/fr/karmiel/">Karmiel</a><a href="/kodesh/tefillin/fr/kiryat-shmona/">Kiryat Shmona</a></nav>
+</section>

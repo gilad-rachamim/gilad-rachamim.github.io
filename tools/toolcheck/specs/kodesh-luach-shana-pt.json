@@ -1,0 +1,13 @@
+{
+ "page": "/kodesh/luach-shana/pt/",
+ "steps": [
+  {
+   "select": "#ls-range",
+   "value": "year"
+  }
+ ],
+ "expect": {
+  "selector": "#ls-out",
+  "contains": "Jejum de Ester"
+ }
+}

@@ -1,0 +1,41 @@
+{
+ "allow_console": [
+  "INFO: Created TensorFlow Lite"
+ ],
+ "page": "/mohel/hazmana/en/",
+ "steps": [
+  {
+   "select": "#hz-form > fieldset:nth-child(2) > div:nth-child(3) > div:nth-child(2) > select:nth-child(1)",
+   "value": "mincha"
+  },
+  {
+   "fill": "#hz-pl",
+   "value": "Ana"
+  },
+  {
+   "fill": "#hz-ad",
+   "value": "Ana"
+  },
+  {
+   "fill": "#hz-par",
+   "value": "Ana"
+  },
+  {
+   "fill": "#hz-fam",
+   "value": "Ana"
+  },
+  {
+   "fill": "#hz-gp",
+   "value": "Ana"
+  },
+  {
+   "click": "#hz-form > fieldset:nth-child(1) > div:nth-child(2) > label:nth-child(2) > input:nth-child(1)"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "Zeved Habat Invitation – Free,"
+ },
+ "inherit": false,
+ "timeout": 20
+}

@@ -1,0 +1,18 @@
+{
+ "page": "/limudim/nefach-galil/pt/",
+ "steps": [
+  {
+   "fill": "[data-r]",
+   "value": "2"
+  },
+  {
+   "fill": "[data-h]",
+   "value": "5"
+  }
+ ],
+ "expect": {
+  "selector": "[data-out]",
+  "matches": "62[.,]83"
+ },
+ "inherit": false
+}

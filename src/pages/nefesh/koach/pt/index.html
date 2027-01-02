@@ -1,0 +1,118 @@
+<!--meta {
+ "site": "nefesh",
+ "nav": "koach",
+ "lang": "pt",
+ "crumb_root": "Ferramentas grátis",
+ "tool": "koach_pt",
+ "title": "Medidor de Energia – Quanta Energia Hoje, o Que Adiar",
+ "description": "Medidor de Energia: marque sua energia hoje de 1 a 5, escolha o que pode esperar, sem culpa. Compartilhe por link com seu parceiro(a). Grátis.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"O que é o Medidor de Energia?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Uma forma simples de marcar quanta energia você tem hoje, de 1 a 5, e escolher o que pode esperar. No fim da semana você vê um gráfico.\"}}, {\"@type\": \"Question\", \"name\": \"Como compartilhar com meu parceiro(a)?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Envie um link pelo WhatsApp. A pessoa vê sua semana e o que está sendo adiado hoje, sem conta e sem aplicativo.\"}}, {\"@type\": \"Question\", \"name\": \"Você guarda as informações?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Não. Fica no seu celular e, ao compartilhar, só dentro do link.\"}}, {\"@type\": \"Question\", \"name\": \"O que dá para adiar em um dia sem energia?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Coisas que também podem ser feitas amanhã: responder mensagens, um encontro, recados, papelada. Na ferramenta você escolhe o que está sendo adiado hoje, sem culpa. Comida, bebida e remédios receitados pelo seu médico não se adiam.\"}}, {\"@type\": \"Question\", \"name\": \"Como explicar para minha família que hoje não tenho energia?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Envie o link. A família vê sua semana e o que está sendo adiado hoje, e a página também tem algumas palavras para ajudar a família a entender como apoiar.\"}}, {\"@type\": \"Question\", \"name\": \"Isso substitui a terapia?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Não. É uma ferramenta do dia a dia que ajuda você a se ouvir e a compartilhar. O gráfico pode ajudar em uma conversa com médico ou terapeuta, mas não os substitui.\"}}, {\"@type\": \"Question\", \"name\": \"E se houver muitos dias sem energia?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Vale a pena conversar com seu médico de família ou com um profissional. Você também pode entrar em contato com o ERAN pelo telefone 1201. Em emergência – MDA 101.\"}}]}</script>",
+ "og_title": "Medidor de Energia – quanta energia hoje",
+ "priority": "0.6",
+ "crumbs": [
+  [
+   "Medidor de energia",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Medidor de energia</h1>
+  <p class="sub">Há dias em que você tem energia e dias em que não tem. Quando sabe quanta tem hoje, fica mais fácil escolher e deixar ir.</p>
+</header>
+
+<div class="tool" id="koach">
+  <section class="shared-view" id="k-shared" hidden aria-live="polite" style="margin-bottom:1.4rem">
+    <h2 id="k-shared-h" style="font-family:var(--serif);color:var(--cream);font-size:1.35rem"></h2>
+    <div class="chart" id="k-shared-chart" style="margin-top:.7rem"></div>
+    <p id="k-shared-today" style="margin-top:.7rem;color:var(--parchment)"></p>
+    <p class="note" style="margin-top:.6rem">Como ajudar: em dias de 1 ou 2, menos perguntas e menos planos. Você pode oferecer uma coisa concreta ("Eu faço as compras hoje", "Eu levo as crianças") e estar por perto. Não precisa resolver nada; só estar presente já basta. <a class="gold" href="/nefesh/mishpacha/#zug">Saiba mais sobre isso</a></p>
+  </section>
+
+  <div class="panel lead-form">
+    <div class="field"><span class="label">Quanta energia eu tenho hoje?</span>
+      <div class="scale" id="k-scale" role="group" aria-label="Quanta energia, de 1 a 5">
+        <button type="button" data-v="1" aria-pressed="false"><b>1</b><span>Raramente</span></button>
+        <button type="button" data-v="2" aria-pressed="false"><b>2</b><span>Pouco</span></button>
+        <button type="button" data-v="3" aria-pressed="false"><b>3</b><span>Média</span></button>
+        <button type="button" data-v="4" aria-pressed="false"><b>4</b><span>Bom</span></button>
+        <button type="button" data-v="5" aria-pressed="false"><b>5</b><span>Muito</span></button>
+      </div>
+      <p id="k-advice" style="color:var(--parchment);min-height:1.5em"></p>
+    </div>
+    <div id="k-step2" hidden>
+      <div class="field"><span class="label">O que posso adiar hoje?</span>
+        <div class="chips" id="k-defer">
+          <label><input type="checkbox" value="סידורים"> Recados</label>
+          <label><input type="checkbox" value="טלפונים"> Ligações</label>
+          <label><input type="checkbox" value="לענות להודעות"> Responder mensagens</label>
+          <label><input type="checkbox" value="ניקיון"> Limpeza</label>
+          <label><input type="checkbox" value="בישול"> Cozinhar</label>
+          <label><input type="checkbox" value="אירוע או מפגש"> Um evento ou encontro</label>
+          <label><input type="checkbox" value="ניירת"> Papelada</label>
+          <label><input type="checkbox" value="עבודה או לימודים"> Trabalho ou estudos</label>
+        </div></div>
+      <div class="field" style="margin-top:.7rem"><label for="k-other">Mais alguma coisa? <span class="opt">(opcional)</span></label><input id="k-other" type="text" maxlength="60"></div>
+      <button class="big-btn" type="button" id="k-save" style="margin-top:.9rem">Salvar hoje</button>
+      <p class="saved" id="k-saved" role="status"></p>
+    </div>
+  </div>
+
+  <section style="margin-top:1.4rem">
+    <h2 style="font-family:var(--serif);color:var(--cream);font-size:1.35rem;text-align:center">Minha semana</h2>
+    <div class="chart" id="k-chart" style="margin-top:.6rem"></div>
+  </section>
+
+  <section class="edit-box" style="margin-top:1.2rem">
+    <p style="font-weight:700;color:var(--cream)">Compartilhe com seu parceiro(a)</p>
+    <p class="note">Envie um link pelo WhatsApp e a pessoa verá seu gráfico semanal e o que pode esperar hoje. Sem conta, sem aplicativo. Sempre que quiser atualizar, é só enviar de novo.</p>
+    <div class="field" style="margin-top:.5rem"><label for="k-name">Seu nome, como a pessoa vai ver <span class="opt">(opcional)</span></label><input id="k-name" type="text" maxlength="30"></div>
+    <a class="btn btn-gold btn-block" href="#" id="k-share" target="_blank" rel="noopener" style="margin-top:.7rem"><svg class="ic"><use href="#wa"/></svg> Enviar minha semana</a>
+  </section>
+
+  <div class="local-note"><span class="ic2">🔒</span><span>Salvo somente no seu celular. Ao compartilhar, a semana vai dentro do próprio link, e só quem recebe pode ver.</span></div>
+  <div class="data-acts"><button class="linkish" type="button" data-export="koach" data-name="Medidor de energia">Salvar uma cópia em um arquivo</button><button class="linkish" type="button" data-wipe="koach,koach-name">Apagar do celular</button></div>
+</div>
+
+{{N:help}}
+<p class="shutaf no-print" style="margin:1.4rem auto 0;text-align:center;font-size:.95rem;color:var(--muted)">Direitos de veteranos com deficiência das FDI – <a class="gold" href="https://shikum.app/nechei-tzahal" target="_blank" rel="noopener">no Shikum App</a>, o site do nosso parceiro.</p>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Medidor de Energia: quanta energia tenho hoje?</h2>
+  <p>Marque quanta energia você tem hoje, de 1 (quase nenhuma) a 5 (muita), e escolha o que pode esperar hoje sem culpa: responder mensagens, um evento ou encontro, trabalho ou estudos. No fim da semana você verá um gráfico. Grátis, sem cadastro e sem anúncios.</p>
+  <h3>Por que medir a energia</h3>
+  <p>Muitas vezes acordamos com a mesma lista, não importa quanta energia temos. Em um dia bom isso funciona. Em um dia difícil termina em sensação de fracasso. Quando você para um momento e pergunta "Quanta eu tenho hoje?", pode encaixar o dia na sua energia, e não o contrário. Isto não é um teste nem um diagnóstico. É só uma forma de ouvir a si mesmo.</p>
+  <h3>O que cada número pode significar</h3>
+  <ul>
+    <li><b>1 – Quase nenhuma:</b> Um dia para o básico. Comer, beber, descansar. Todo o resto pode esperar.</li>
+    <li><b>2 – Um pouco:</b> Uma coisa pequena, e nada mais. Escolha-a com antecedência.</li>
+    <li><b>3 – Média:</b> Você pode fazer algumas coisas, com pausas.</li>
+    <li><b>4 – Boa:</b> Um dia em que dá para avançar, sem acumular tudo nele.</li>
+    <li><b>5 – Muita:</b> Aproveite, e guarde um pouco de energia para amanhã também.</li>
+  </ul>
+  <h3>Adiar sem culpa</h3>
+  <p>Adiar algo não é desistir. Recados, papelada e ligações podem esperar até amanhã. Na ferramenta você marca o que está sendo adiado hoje, e isso ajuda a deixar ir: fica anotado, não será esquecido e você não precisa carregar na cabeça. O que normalmente não se adia: comida e bebida, remédios receitados pelo seu médico e pedir ajuda quando precisar.</p>
+  <h3>Ver sua semana</h3>
+  <p>O gráfico semanal mostra coisas difíceis de perceber por dentro. Talvez os domingos sejam sempre difíceis. Talvez sua energia caia depois de uma noite mal dormida. Talvez ela até suba depois de encontrar amigos. Não há conclusões médicas aqui, apenas um quadro que você pode levar para uma conversa com quem o apoia.</p>
+  <h3>Compartilhe com seu parceiro(a)</h3>
+  <p>Envie um link pelo WhatsApp e a pessoa verá seu gráfico semanal e o que pode esperar hoje. Sem conta e sem aplicativo. Assim você não precisa explicar tudo de novo todas as manhãs, e a pessoa sabe sem precisar perguntar. A página que ela abre também tem algumas palavras sobre como ajudar em dias de pouca energia: menos perguntas, uma coisa concreta e estar por perto.</p>
+  <h3>Sua privacidade</h3>
+  <p>Tudo fica salvo somente no seu celular. Ao compartilhar, a semana vai dentro do próprio link, e só quem recebe pode ver. Você pode salvar uma cópia em um arquivo ou apagar tudo do celular com um toque.</p>
+  <h3>Quando buscar ajuda</h3>
+  <p>O Medidor de Energia é uma ferramenta do dia a dia, não um tratamento. Se houver muitos dias seguidos de 1 e 2, se estiver difícil funcionar ou se surgirem pensamentos difíceis, não fique sozinho com isso. Converse com seu médico de família ou com um profissional de saúde mental. O ERAN, primeiros socorros emocionais, atende por telefone no 1201. Em emergência, ligue imediatamente para o MDA no 101.</p>
+  <h3>Mais pequenas ferramentas do dia a dia</h3>
+  <p>Em um dia de pouca energia, <a class="gold" href="/nefesh/hayom/pt/">O mais importante hoje</a> ajuda você a escolher apenas uma coisa. Para ajudar sua família a entender, há <a class="gold" href="/nefesh/mishpacha/">Explicando para a família</a>. E para um momento especialmente difícil há <a class="gold" href="/nefesh/rega/">Um momento difícil</a>: respiração, suas próprias palavras e linhas de apoio.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Perguntas e respostas</h2>
+  <details><summary>O que é o Medidor de Energia?</summary><p>Uma forma simples de marcar quanta energia você tem hoje, de 1 a 5, e escolher o que pode esperar. No fim da semana você vê um gráfico.</p></details>
+  <details><summary>Como compartilhar com meu parceiro(a)?</summary><p>Envie um link pelo WhatsApp. A pessoa vê sua semana e o que está sendo adiado hoje, sem conta e sem aplicativo.</p></details>
+  <details><summary>Você guarda as informações?</summary><p>Não. Fica no seu celular e, ao compartilhar, só dentro do link.</p></details>
+  <details><summary>O que dá para adiar em um dia sem energia?</summary><p>Coisas que também podem ser feitas amanhã: responder mensagens, um encontro, recados, papelada. Na ferramenta você escolhe o que está sendo adiado hoje, sem culpa. Comida, bebida e remédios receitados pelo seu médico não se adiam.</p></details>
+  <details><summary>Como explicar para minha família que hoje não tenho energia?</summary><p>Envie o link. A família vê sua semana e o que está sendo adiado hoje, e a página também tem algumas palavras para ajudar a família a entender como apoiar.</p></details>
+  <details><summary>Isso substitui a terapia?</summary><p>Não. É uma ferramenta do dia a dia que ajuda você a se ouvir e a compartilhar. O gráfico pode ajudar em uma conversa com médico ou terapeuta, mas não os substitui.</p></details>
+  <details><summary>E se houver muitos dias sem energia?</summary><p>Vale a pena conversar com seu médico de família ou com um profissional. Você também pode entrar em contato com o ERAN pelo telefone 1201. Em emergência – MDA 101.</p></details>
+</section>
+<!--/seo-txt-->
+{{N:foot:Medidor de Energia: quanta energia hoje, o que pode esperar e compartilhamento com seu parceiro(a). Uma ferramenta grátis}}
+{{N:join}}

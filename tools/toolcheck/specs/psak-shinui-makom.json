@@ -1,0 +1,14 @@
+{
+ "page": "/kodesh/shinui-makom/",
+ "steps": [
+  {
+   "fill": "input[data-pk=q]",
+   "value": "יצאתי למרפסת"
+  }
+ ],
+ "expect": {
+  "selector": "[data-pk=res]",
+  "contains": "הרב"
+ },
+ "timeout": 30
+}

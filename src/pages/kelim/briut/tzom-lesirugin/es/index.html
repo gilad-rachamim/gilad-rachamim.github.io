@@ -1,0 +1,172 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "es",
+ "crumb_root": "Herramientas gratis",
+ "tool": "briut_tzom_lesirugin_es",
+ "title": "Ayuno intermitente: temporizador 16:8 y registro – pruébelo",
+ "description": "Ayuno intermitente: temporizador 16:8 exacto, con agua e historial, modo de Shabat y días de ayuno, ejemplo completo y página para el médico. Pruébelo ahora.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/tzom-lesirugin.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿Qué es el ayuno intermitente 16:8?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Es una forma de dividir el día de 24 horas: 16 horas sin comer y 8 horas en las que se come. Por ejemplo, una última comida a las 20:00 y una primera comida al día siguiente a las 12:00. El temporizador de la página cuenta las horas por usted.\"}}, {\"@type\": \"Question\", \"name\": \"¿Qué puedo beber durante el ayuno?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"En general se acepta beber agua, así como té y café sin azúcar ni leche. Si tomó un medicamento que debe tomarse con comida, o un médico le indicó otra cosa, sus indicaciones tienen prioridad.\"}}, {\"@type\": \"Question\", \"name\": \"¿Para quién no es adecuado el ayuno intermitente?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Según Maccabi Healthcare Services, no se recomienda para niños, adolescentes, mujeres embarazadas, personas con diabetes tratada con insulina ni personas con trastornos alimentarios. Agregamos: si está amamantando, tiene bajo peso, toma medicamentos de forma regular o tiene enfermedad cardíaca o renal, no empiece sin consultar a un médico.\"}}, {\"@type\": \"Question\", \"name\": \"¿El temporizador sigue contando cuando cierro la página?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. La hora de inicio se guarda, y el tiempo transcurrido se calcula a partir de ella cada vez que vuelve a abrir la página. No es necesario mantener la página abierta.\"}}, {\"@type\": \"Question\", \"name\": \"¿Recibiré un recordatorio cuando termine el ayuno?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No hay una alerta confiable cuando la página está cerrada, porque no tenemos un servidor para enviarla. En su lugar, puede descargar un archivo de recordatorio (ICS) y agregarlo al calendario de su teléfono, y el calendario le avisará.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cómo se cuenta la racha?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Cada día en que se completa un ayuno suma a la racha. Un día sin cumplir no la reinicia, y un día libre, un día de enfermedad o detenerse porque no se sentía bien no cuentan como días perdidos.\"}}, {\"@type\": \"Question\", \"name\": \"¿Qué hago en Shabat y en días de ayuno?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Active el modo de Shabat y días de ayuno. Los shabatot y ayunos públicos no interrumpen su racha, y después puede ingresar las horas de inicio y fin. En un día de ayuno público no se agrega ningún ayuno intermitente.\"}}, {\"@type\": \"Question\", \"name\": \"¿Dónde se guardan los datos?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Solo en el navegador de su dispositivo. No hay cuenta, y no se envían a ningún lugar datos de horas, peso ni agua. Para no perderlos, descargue de vez en cuando un archivo de copia de seguridad.\"}}]}</script>",
+ "foot": "<script src=\"/assets/tzom-lesirugin-es.js\" defer></script>",
+ "og_title": "Ayuno intermitente – temporizador gratis, pruébelo ahora",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Salud",
+   "/kelim/briut/es/"
+  ],
+  [
+   "Ayuno intermitente",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Ayuno intermitente: temporizador y registro gratis</h1>
+  <p class="sub">Elija 12:12, 14:10, 16:8, 18:6 o sus propias horas, toque cuando termine de comer y vea cuánto tiempo falta. Sin registro, sin anuncios – pruébelo.</p>
+</header>
+
+<div class="tool" id="tz-app">
+  <section class="tz-clock" aria-labelledby="tz-label">
+    <p class="tz-label" id="tz-label">Ejemplo: un ayuno 16:8 a mitad de camino</p>
+    <p class="tz-time" id="tz-time" role="timer" aria-label="Tiempo desde que empezó el ayuno">11:30:00</p>
+    <p id="tz-of">De 16 horas</p>
+    <div class="tz-bar" id="tz-bar" role="progressbar" aria-label="Progreso del ayuno" aria-valuemin="0" aria-valuemax="100" aria-valuenow="72"><i id="tz-fill" style="width:72%"></i></div>
+    <p id="tz-sub">Última comida a las 20:00; ahora son las 07:30 y la ventana de alimentación abre a las 12:00. Esto es solo una demostración.</p>
+    <p class="tz-alert" id="tz-over" role="alert" hidden></p>
+    <div class="tz-btns" style="justify-content:center">
+      <button type="button" class="tz-main" id="tz-start" hidden>Empecé el ayuno</button>
+      <button type="button" class="tz-main" id="tz-end" hidden>Listo, estoy comiendo</button>
+      <button type="button" class="tz-warn" id="tz-unwell" hidden>Lo detuve porque no me sentía bien</button>
+      <button type="button" id="tz-cancel" hidden>Cancelar sin guardar</button>
+    </div>
+    <div id="tz-when-wrap" hidden><label for="tz-when" id="tz-when-label">Hora de inicio, si no es ahora</label><input type="datetime-local" id="tz-when"></div>
+    <p class="tz-msg" id="tz-msg" role="status" aria-live="polite"></p>
+    <div class="tz-alert" id="tz-help" tabindex="-1" hidden>
+      <p><b>Qué bueno que se detuvo.</b> Coma y beba algo, siéntese o acuéstese, y no conduzca hasta que se sienta mejor. En caso de desmayo, confusión, dolor de pecho o debilidad intensa, llame de inmediato al Magen David Adom al 101. Si esto vuelve a ocurrir, consulte con un médico antes de volver a ayunar.</p>
+    </div>
+  </section>
+
+  <fieldset id="tz-gate">
+    <legend>Antes de su primer ayuno: verificación de seguridad</legend>
+    <p>Marque todo lo que le corresponda.</p>
+    <label class="tz-check"><input type="checkbox" name="tz-risk"> <span>Estoy embarazada</span></label><label class="tz-check"><input type="checkbox" name="tz-risk"> <span>Estoy amamantando</span></label><label class="tz-check"><input type="checkbox" name="tz-risk"> <span>Tengo diabetes, o me trato con insulina o con un medicamento que baja el azúcar en sangre</span></label><label class="tz-check"><input type="checkbox" name="tz-risk"> <span>Tengo, o he tenido, un trastorno alimentario</span></label><label class="tz-check"><input type="checkbox" name="tz-risk"> <span>Soy menor de 18 años</span></label><label class="tz-check"><input type="checkbox" name="tz-risk"> <span>Tengo bajo peso</span></label><label class="tz-check"><input type="checkbox" name="tz-risk"> <span>Tomo medicamentos de forma regular</span></label><label class="tz-check"><input type="checkbox" name="tz-risk"> <span>Tengo enfermedad cardíaca o enfermedad renal</span></label>
+    <p class="tz-alert" id="tz-stop" role="alert" hidden>No comience el ayuno intermitente sin la aprobación de su médico. Consúltelo con su médico y, mientras tanto, coma como de costumbre.</p>
+    <label class="tz-check"><input type="checkbox" id="tz-none"> <span>Lo he leído y ninguno de estos casos me aplica</span></label>
+    <button type="button" class="tz-main" id="tz-pass" disabled>Continuar al temporizador</button>
+  </fieldset>
+
+  <fieldset>
+    <legend>Plan (horas de ayuno : horas de alimentación)</legend>
+    <div class="tz-plans"><label><input type="radio" name="tz-plan" value="12"> 12:12</label><label><input type="radio" name="tz-plan" value="14"> 14:10</label><label><input type="radio" name="tz-plan" value="16" checked> 16:8</label><label><input type="radio" name="tz-plan" value="18"> 18:6</label><label><input type="radio" name="tz-plan" id="tz-plan-custom" value="custom"> Otro</label></div>
+    <div id="tz-custom-wrap" hidden><label for="tz-custom">¿Cuántas horas de ayuno? (hasta 24)</label><input type="number" id="tz-custom" min="1" max="24" step="0.5" inputmode="decimal" value="13"></div>
+    <label class="tz-check"><input type="checkbox" id="tz-shabbat"> <span>Modo Shabat y días de ayuno (no rompe la racha)</span></label>
+    <p class="tz-small" id="tz-heb"></p>
+    <div class="tz-btns"><button type="button" id="tz-ics">📅 Recordatorio en el calendario</button></div>
+    <p class="tz-small">No hay una alerta confiable cuando la página está cerrada. Un archivo de calendario (ICS) es la forma de recibir un recordatorio.</p>
+  </fieldset>
+
+  <section aria-labelledby="tz-ev-h">
+    <h2 id="tz-ev-h">Tengo un evento esta noche</h2>
+    <label for="tz-event">¿Hasta qué hora comerá en el evento?</label>
+    <input type="time" id="tz-event">
+    <p id="tz-event-out" aria-live="polite"></p>
+    <button type="button" id="tz-event-ics" disabled>Recordatorios basados en el evento</button>
+  </section>
+
+  <section aria-labelledby="tz-hist-h">
+    <h2 id="tz-hist-h">Historial y racha</h2>
+    <p id="tz-stats"><b>Ejemplo: una racha de 2 días.</b></p>
+    <ul class="tz-list" id="tz-hist"></ul>
+    <button type="button" id="tz-rest" hidden>Día libre / estoy enfermo hoy</button>
+  </section>
+
+  <section aria-labelledby="tz-water-h">
+    <h2 id="tz-water-h">Registro de agua</h2>
+    <p id="tz-water" aria-live="polite">0 vasos hoy</p>
+    <div class="tz-btns"><button type="button" id="tz-wplus">+ Vaso de agua</button><button type="button" id="tz-wminus">- Quitar un vaso</button></div>
+  </section>
+
+  <section aria-labelledby="tz-kg-h">
+    <h2 id="tz-kg-h">Peso (opcional)</h2>
+    <label for="tz-kg">Peso de hoy en kg</label>
+    <input type="number" id="tz-kg" min="30" max="300" step="0.1" inputmode="decimal" autocomplete="off">
+    <div class="tz-btns"><button type="button" id="tz-wadd">Guardar pesaje</button></div>
+    <ul class="tz-list" id="tz-wlist"></ul>
+    <p class="tz-small">Solo registro: sin meta de pérdida de peso y sin puntajes.</p>
+  </section>
+
+  <section aria-labelledby="tz-data-h">
+    <h2 id="tz-data-h">Respaldo, impresión y eliminación</h2>
+    <div class="tz-btns"><button type="button" id="tz-print-btn">🖨️ Resumen para su médico</button><button type="button" id="tz-export">⬇️ Descargar copia de seguridad</button><button type="button" class="tz-warn" id="tz-wipe">Eliminar todo</button></div>
+    <label for="tz-import">Cargar un archivo de respaldo</label>
+    <input type="file" id="tz-import" accept=".json,application/json">
+    <p class="tz-small">Todo se guarda solo en su navegador. Si borra los datos de navegación, se eliminan; en iPhone, un sitio que no se abre durante mucho tiempo también puede perder datos. Agréguelo a su pantalla de inicio y descargue un respaldo.</p>
+  </section>
+  <noscript><p>Para usar el temporizador, debe habilitar JavaScript en su navegador.</p></noscript>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt">
+<h2>Ayuno intermitente: qué es realmente</h2>
+<p>El ayuno intermitente es una forma de dividir el tiempo entre comer y descansar de la comida. En la versión diaria más común, usted fija una ventana de alimentación y no come fuera de ella. El método responde a la pregunta de <b>cuándo</b> come, y no reemplaza la pregunta de qué come. El temporizador de esta página es una herramienta para contar horas y llevar registros. No promete pérdida de peso, no promete cambios en los análisis de sangre y no reemplaza a un médico ni a un nutricionista.</p>
+<p>Si busca una alternativa a aplicaciones como Zero o BodyFast, aquí encontrará lo básico: temporizador, planes, historial, racha, agua y peso, directamente en su navegador. No requiere instalación, cuenta ni pago para un plan personalizado.</p>
+
+<h2>Ayuno 16:8, 14:10, 12:12 o 18:6: cuál es la diferencia</h2>
+<table class="tz-t"><thead><tr><th scope="col">Programa</th><th scope="col">Horas de ayuno</th><th scope="col">Ejemplo de ventana de alimentación</th></tr></thead><tbody>
+<tr><td>12:12</td><td>12</td><td>08:00 a 20:00</td></tr>
+<tr><td>14:10</td><td>14</td><td>10:00 a 20:00</td></tr>
+<tr><td>16:8</td><td>16</td><td>12:00 a 20:00</td></tr>
+<tr><td>18:6</td><td>18</td><td>12:00 a 18:00</td></tr>
+</tbody></table>
+<p>12:12 se parece a la rutina de muchas personas: cena, la noche y el desayuno. A medida que el primer número crece, la ventana de alimentación se acorta y es más difícil hacer comidas completas dentro de ella. No hay un plan "mejor". Puede empezar con uno corto, ver cómo se siente y decidir después. Con la opción "Otro" puede fijar cualquier número de horas de hasta 24.</p>
+
+<h2>Cómo usar el temporizador</h2>
+<ol>
+<li>Complete la verificación de seguridad. Es obligatoria antes de su primer ayuno.</li>
+<li>Elija un plan y toque "Empecé el ayuno" cuando termine su última comida.</li>
+<li>¿Olvidó tocar el botón? Ingrese la hora real en el campo de hora de inicio.</li>
+<li>Cuando vuelva a comer, toque "Listo", y el ayuno se registrará en su historial como completo o parcial.</li>
+</ol>
+
+<h2>Ayuno intermitente: para quién no es adecuado</h2>
+<p>Según <a class="gold" href="https://www.maccabi4u.co.il/maccabi_circles/healthy-and-tasty/intermittent_fasting/" target="_blank" rel="noopener">Maccabi Healthcare Services</a> (actualizado en mayo de 2026), el ayuno intermitente no se recomienda para niños, adolescentes, mujeres embarazadas, personas con diabetes tratada con insulina y personas con trastornos alimentarios; quien tome insulina o medicamentos que bajan el azúcar en sangre necesita supervisión médica estrecha.</p>
+<p>Además, y por precaución, quien esté amamantando, tenga bajo peso, tome medicamentos de forma regular o tenga enfermedad cardíaca o renal también debe consultar a un médico antes de empezar. No cambie por su cuenta los horarios de sus medicamentos para ajustarlos al temporizador.</p>
+
+<h2>Cuándo detenerse de inmediato</h2>
+<ul><li>Mareo, temblores o sudor frío</li><li>Desmayo o confusión</li><li>Dolor de pecho o pulso irregular</li><li>Debilidad inusual o dolor de cabeza intenso</li><li>Pensamientos intrusivos sobre la comida, o atracones después del ayuno</li></ul>
+<p>En estos casos, coma y beba, y si es grave, llame al 101. El botón "Lo detuve porque no me sentía bien" guarda esto en su historial sin afectar su racha, así que no hay motivo para forzarse solo por un número.</p>
+
+<h2>Ayuno intermitente en Shabat, festividades y días de ayuno públicos</h2>
+<p>El Shabat y las festividades giran en torno a comidas festivas, así que tienen prioridad sobre cualquier temporizador. Cuando marca "Modo Shabat y días de ayuno", un Shabat que pasó sin ayuno no cuenta como día perdido. Si no usa su teléfono en Shabat, ingrese la hora de inicio o de fin después de que termine el Shabat. La página usa el calendario hebreo para identificar el Ayuno de Guedalías, Yom Kipur, el Diez de Tevet, el Ayuno de Ester, el Diecisiete de Tamuz y Tishá BeAv, incluidas las postergaciones, y muestra el próximo ayuno. Puede marcar otras festividades como "día libre". En un día de ayuno, no agregue horas de ayuno intermitente, y el día anterior lo mejor es comer y beber como de costumbre.</p>
+
+<h2>Un evento, boda o comida tardía</h2>
+<p>Una boda por la noche no tiene por qué arruinar su plan. Ingrese la hora en que comerá por última vez, y la página calcula cuándo terminará el ayuno que empieza en ese momento y le permite descargar recordatorios para el calendario. Si el ayuno de ese día resulta más corto, se registra como parcial, y un día así no reinicia su racha.</p>
+
+<h2>Una racha tolerante en lugar de presión</h2>
+<p>Muchos contadores se reinician después de un solo día. Aquí se perdona un día sin cumplir, y solo dos días seguidos sin ayuno y sin marca detienen el conteo. Marque un día libre o de enfermedad con un toque. El objetivo es ver un hábito a lo largo del tiempo, no ayunar a cualquier costo.</p>
+
+<h2>Agua, café y té durante el ayuno</h2>
+<p>El contador registra los vasos de agua por día. No tiene una meta única para todos, porque las necesidades varían según el peso, el calor y la actividad; para un cálculo aproximado, puede usar la <a class="gold" href="/kelim/briut/mayim/es/">calculadora de agua</a>. El té y el café sin azúcar ni leche suelen aceptarse durante el ayuno, mientras que una bebida endulzada o una sopa ya cuentan como comida para la mayoría de las personas que practican el método.</p>
+
+<h2>Una página de resumen para su médico o nutricionista</h2>
+<p>El botón "Resumen para su médico" reúne, en su dispositivo, una página para imprimir o guardar como PDF: sus ayunos de los últimos 30 días, las veces que se detuvo porque no se sentía bien, y los vasos de agua y pesajes si los ingresó. Así la conversación parte de datos y no de la memoria. La página no se envía a nadie.</p>
+
+<h2>Privacidad, respaldo y uso en el dispositivo</h2>
+<p>Todo lo que escribe se queda en su navegador. Las horas, el peso y las respuestas de la verificación de seguridad no se envían. Las estadísticas de visitas del sitio cuentan el uso de la herramienta, sin los valores. Para pasar a otro teléfono, descargue un archivo de respaldo y cárguelo allí; la verificación de seguridad se realiza de nuevo en cada dispositivo. No hay sincronización automática, ni compatibilidad con relojes inteligentes, ni conexión con datos de salud.</p>
+
+<h2>Más herramientas de salud</h2>
+<ul><li><a class="gold" href="/kelim/briut/mayim/es/">Cuánta agua beber al día</a></li><li><a class="gold" href="/kelim/briut/bmi/es/">Calculadora de IMC</a></li><li><a class="gold" href="/kelim/briut/kaloriot/es/">Calculadora de calorías</a></li><li><a class="gold" href="/kelim/briut/shena/es/">Calculadora de sueño</a></li><li><a class="gold" href="/kelim/briut/tizkorot/es/">Recordatorios de salud</a></li><li><a class="gold" href="/kelim/briut/es/">Todas las herramientas de salud</a></li></ul>
+<p class="tz-small">Esta es información general y no un consejo médico. Fuente de la lista de personas para quienes no se recomienda: Maccabi Healthcare Services. Verificado el 26 de diciembre de 2026.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Preguntas y respuestas sobre el ayuno intermitente</h2>
+  <details><summary>¿Qué es el ayuno intermitente 16:8?</summary><p>Es una forma de dividir el día de 24 horas: 16 horas sin comer y 8 horas en las que se come. Por ejemplo, una última comida a las 20:00 y una primera comida al día siguiente a las 12:00. El temporizador de la página cuenta las horas por usted.</p></details>
+  <details><summary>¿Qué puedo beber durante el ayuno?</summary><p>En general se acepta beber agua, así como té y café sin azúcar ni leche. Si tomó un medicamento que debe tomarse con comida, o un médico le indicó otra cosa, sus indicaciones tienen prioridad.</p></details>
+  <details><summary>¿Para quién no es adecuado el ayuno intermitente?</summary><p>Según Maccabi Healthcare Services, no se recomienda para niños, adolescentes, mujeres embarazadas, personas con diabetes tratada con insulina ni personas con trastornos alimentarios. Agregamos: si está amamantando, tiene bajo peso, toma medicamentos de forma regular o tiene enfermedad cardíaca o renal, no empiece sin consultar a un médico.</p></details>
+  <details><summary>¿El temporizador sigue contando cuando cierro la página?</summary><p>Sí. La hora de inicio se guarda, y el tiempo transcurrido se calcula a partir de ella cada vez que vuelve a abrir la página. No es necesario mantener la página abierta.</p></details>
+  <details><summary>¿Recibiré un recordatorio cuando termine el ayuno?</summary><p>No hay una alerta confiable cuando la página está cerrada, porque no tenemos un servidor para enviarla. En su lugar, puede descargar un archivo de recordatorio (ICS) y agregarlo al calendario de su teléfono, y el calendario le avisará.</p></details>
+  <details><summary>¿Cómo se cuenta la racha?</summary><p>Cada día en que se completa un ayuno suma a la racha. Un día sin cumplir no la reinicia, y un día libre, un día de enfermedad o detenerse porque no se sentía bien no cuentan como días perdidos.</p></details>
+  <details><summary>¿Qué hago en Shabat y en días de ayuno?</summary><p>Active el modo de Shabat y días de ayuno. Los shabatot y ayunos públicos no interrumpen su racha, y después puede ingresar las horas de inicio y fin. En un día de ayuno público no se agrega ningún ayuno intermitente.</p></details>
+  <details><summary>¿Dónde se guardan los datos?</summary><p>Solo en el navegador de su dispositivo. No hay cuenta, y no se envían a ningún lugar datos de horas, peso ni agua. Para no perderlos, descargue de vez en cuando un archivo de copia de seguridad.</p></details>
+</section>

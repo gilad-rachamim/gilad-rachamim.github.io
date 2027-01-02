@@ -1,0 +1,45 @@
+{
+ "page": "/kodesh/tahara/fr/",
+ "steps": [
+  {
+   "fill": "#tm-start",
+   "value": "2026-03-15"
+  },
+  {
+   "select": "#tm-method",
+   "value": "morocco"
+  },
+  {
+   "fill": "#tm-hefsek",
+   "value": "2026-03-15"
+  },
+  {
+   "fill": "#tv-last",
+   "value": "2026-03-15"
+  },
+  {
+   "select": "#tv-last-onah",
+   "value": "night"
+  },
+  {
+   "fill": "#tv-prev",
+   "value": "2026-03-15"
+  },
+  {
+   "select": "#tv-prev-onah",
+   "value": "night"
+  },
+  {
+   "select": "#tv-method",
+   "value": "morocco"
+  },
+  {
+   "click": "#tm-reset"
+  }
+ ],
+ "expect": {
+  "selector": "#tv-out",
+  "contains": "À partir des règles commencées : Nuit : le soir du samedi 14"
+ },
+ "inherit": false
+}

@@ -1,0 +1,33 @@
+{
+ "page": "/kelim/tochen/ktav-yad/yafa/",
+ "steps": [
+  {
+   "click": "#ky-tab-type"
+  },
+  {
+   "fill": "#ky-name",
+   "value": "Israel"
+  },
+  {
+   "click": "#ky-png"
+  }
+ ],
+ "expect": {
+  "download": {
+   "min_bytes": 500,
+   "starts": "PNG"
+  }
+ },
+ "mock": [
+  {
+   "url": "*i.ytimg.com/*",
+   "body": "",
+   "content_type": "image/jpeg"
+  },
+  {
+   "url": "*gilad-rachamim.github.io/hakelim-media/*",
+   "body": "",
+   "content_type": "image/jpeg"
+  }
+ ]
+}

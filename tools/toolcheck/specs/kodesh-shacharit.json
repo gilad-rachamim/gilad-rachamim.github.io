@@ -1,0 +1,14 @@
+{
+ "page": "/kodesh/shacharit/",
+ "steps": [
+  {
+   "fill": "[data-pk=\"q\"]",
+   "value": "הציבור בישתבח"
+  }
+ ],
+ "expect": {
+  "selector": "[data-pk=\"res\"]",
+  "contains": "הרב"
+ },
+ "inherit": false
+}

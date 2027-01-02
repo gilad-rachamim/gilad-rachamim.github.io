@@ -1,0 +1,14 @@
+{
+ "page": "/kodesh/zmanim/beit-shemesh/es/",
+ "steps": [
+  {
+   "fill": "#zm-date",
+   "value": "2027-03-12"
+  }
+ ],
+ "expect": {
+  "selector": "#zm-res",
+  "matches": "(?s)^(?=.*Viernes, 3 Adar II 5787)(?=.*Alba \\(alot hashájar\\)\\s+04:42)(?=.*Salida del sol \\(netz\\)\\s+05:54)(?=.*Fin del horario del Shemá\\s+Maguén Avraham: 08:16\\s+08:52)(?=.*Mediodía \\(jatzot\\)\\s+(?:11:49|11:50))(?=.*Puesta del sol\\s+17:45)(?=.*Salida de las estrellas\\s+18:21)(?=.*Shabat Parashá Pekudei)(?=.*17:15\\s+Encendido de velas, viernes\\s+\\(30 min antes)(?=.*18:23\\s+Salida de Shabat)"
+ },
+ "timeout": 30
+}

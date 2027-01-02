@@ -1,0 +1,119 @@
+<!--meta {
+ "site": "limudim",
+ "nav": "machshevon",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "poter_en",
+ "title": "Equation Solver for Bagrut Math – See Every Step | Gilad Rachamim's tools",
+ "description": "Equation solver for Bagrut math: type, photograph or say your 3-, 4- or 5-unit question and get full worked steps, part by part, with formulas.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/vendor/katex/katex.min.css\"><link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Can I photograph the question?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. You can photograph the question from the page, type it or say it aloud.\"}}, {\"@type\": \"Question\", \"name\": \"Are the solutions always correct?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Not always. The solver uses artificial intelligence, so every solution is checked twice and gets a mark: ✓ Checked, or ⚠️ Worth checking with your teacher.\"}}, {\"@type\": \"Question\", \"name\": \"How long does it take to get a solution?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"A long question takes from one minute to a few minutes, because it is solved and then checked. Keep your screen on.\"}}, {\"@type\": \"Question\", \"name\": \"Is the solver free?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes, free and with no sign-up. There is a free daily quota, and when it runs out you can try again later.\"}}, {\"@type\": \"Question\", \"name\": \"How many questions can I ask a day?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Up to 12 questions a day per device, so the service stays free for everyone.\"}}, {\"@type\": \"Question\", \"name\": \"May I use the solver during the Bagrut?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. Phones are forbidden in the Bagrut, and only a non-graphing scientific calculator is allowed. The solver is meant for studying at home.\"}}, {\"@type\": \"Question\", \"name\": \"Does the solver suit 3, 4 and 5 units?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Choose at the top of the tool how many units you study, and enter the question.\"}}, {\"@type\": \"Question\", \"name\": \"What if my answer differs from the solver’s?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Go through the full solution and look for the step where the two paths split. If the solution is marked “Worth checking with your teacher”, ask your teacher.\"}}, {\"@type\": \"Question\", \"name\": \"Does it work on a phone too?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. The page opens in the browser of your phone or computer, and there is nothing to install.\"}}]}</script>",
+ "foot": "<script src=\"/assets/vendor/katex/katex.min.js\"></script><script src=\"/assets/limudim-poter-en.js\"></script>",
+ "og_title": "Equation Solver – Bagrut math questions with full worked steps",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Bagrut calculator",
+   "/limudim/machshevon/en/"
+  ],
+  [
+   "Equation Solver",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Equation solver for Bagrut math, with full worked steps</h1>
+  <p class="sub">Enter a question, even the hardest one, and get a full solution like in your notebook: part by part, with the formula, substitution, calculation and answer. Every solution is checked twice before it reaches you.</p>
+</header>
+
+<div class="tool" id="pt-app">
+  <div class="cx-exam" role="note">
+    <b>For studying, not for exams.</b> Here you learn how to solve, and then solve on your own. In the Bagrut only a scientific calculator is allowed, <b>not a graphing one</b>, and phones are forbidden.      The solver uses artificial intelligence. It is very good but not perfect, so every solution is checked and gets a mark: <b>✓ Checked</b> or <b>⚠️ Worth checking with your teacher</b>.
+  </div>
+
+  <div class="panel" id="pt-in">
+    <div class="cx-lv" role="group" aria-label="How many units I study">
+      <span>I study:</span><button type="button" data-lv="3">3 units</button><button type="button" data-lv="4">4 units</button><button type="button" data-lv="5" class="on">5 units</button>
+    </div>
+    <label for="pt-q" class="pt-lbl">The question</label>
+    <textarea id="pt-q" rows="6" placeholder="Type or paste the question, with all its parts. For example: Given the function f(x) = x·ln(2x). a. Find the domain. b. Find the extreme points and determine their type."></textarea>
+    <div class="pt-topics" role="group" aria-label="Examples by topic">
+      <span>You can ask about anything. An example for each topic:</span>
+      <button type="button" data-ex="rakevet">🚆 Motion and trains</button><button type="button" data-ex="ahuzim">% Percentages and interest</button><button type="button" data-ex="mashik">📈 Function analysis and tangents</button><button type="button" data-ex="shetach">▱ Area and integrals</button><button type="button" data-ex="sidra">🔢 Sequences</button><button type="button" data-ex="hastabrut">🎲 Probability</button><button type="button" data-ex="trigo">📐 Trigonometry</button><button type="button" data-ex="avoda">🛠 Work and rate</button>
+    </div>
+    <div class="pt-tools">
+      <label class="btn pt-photo" for="pt-file">📷 Photo of the question</label>
+      <input type="file" id="pt-file" accept="image/*" hidden>
+      <button type="button" class="btn pt-mic" id="pt-mic" aria-pressed="false">🎤 Say it aloud</button>
+    </div>
+    <div class="pt-img" id="pt-img" hidden>
+      <img id="pt-imgp" alt="Photo of the question">
+      <button type="button" class="linkish" id="pt-imgx">Remove the photo</button>
+    </div>
+    <p class="note" id="pt-mic-note" hidden></p>
+    <button type="button" class="btn btn-gold pt-go" id="pt-go">Solve with full steps</button>
+    <p class="note pt-demo">Want to see what it looks like? <button type="button" class="linkish" id="pt-demo">Example: a question from the summer 2024 Bagrut (4 units)</button></p>
+  </div>
+
+  <div class="pt-wait" id="pt-wait" hidden aria-live="polite">
+    <div class="pt-spin" aria-hidden="true"></div>
+    <p id="pt-stage">Reading the question…</p>
+    <ol class="pt-stages" id="pt-stages">
+      <li data-s="0">Reading the question</li>
+      <li data-s="1">Solving part by part</li>
+      <li data-s="2">The calculator substitutes and checks the calculations</li>
+      <li data-s="3">A second checker solves again and compares</li>
+    </ol>
+    <p class="note">A long question takes from one minute to a few minutes. It is worth the wait, because that is how the check stays thorough. Keep your screen on.</p>
+  </div>
+
+  <p class="pt-err" id="pt-err" role="alert" hidden></p>
+
+  <div id="pt-out" aria-live="polite"></div>
+
+  <details class="panel pt-how">
+    <summary><b>How does the solver check itself?</b></summary>
+    <ol class="cx-steps">
+      <li><b>First solver</b> Writes a full solution, and for each part also checks in calculator notation: substituting the solution into the equation, a derivative, an integral.</li>
+      <li><b>The calculator</b> Runs the checks itself, with numbers, without AI. For example: it substitutes the x that was found and checks that the result is 0, or tests the derivative at several points.</li>
+      <li><b>Second checker</b> Solves the question again independently and compares the answer to each part.</li>
+      <li>If something does not add up, the solver gets the notes and checks again. Only when everything agrees does it show <b>✓ Checked</b>.</li>
+    </ol>
+    <p class="note">We tested the solver on 12 questions from the summer 2024 and summer 2025 Bagrut exams, at 3, 4 and 5 units (word problems, calculus, exponential and logarithmic functions, trigonometry, vectors, complex numbers and analytic geometry). The solver received a photo of each question and reached the correct answer in every part. Still, even “Checked” is not a guarantee. If you got a different answer, that is a good chance to ask your teacher.</p>
+  </details>
+
+  <p class="note pt-priv">No details are kept about who asked. A solution that passed the check (✓) is saved under the question itself, so that whoever asks it again gets it immediately. A daily counter is also kept, so the service stays free for everyone: up to 12 questions a day per device. Want to solve it yourself, with every step checked? <a class="gold" href="/limudim/machberet/">The Notebook (Hebrew)</a> checks every line and gives hints. Want to practice without AI? <a class="gold" href="/limudim/machshevon/en/">The Bagrut calculator</a> solves equations with steps, and <a class="gold" href="/limudim/maslul/">My Track (Hebrew)</a> drills you step by step.</p>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">An equation solver for Bagrut math, for studying at home</h2>
+  <p>The solver was built for students preparing for the math Bagrut at 3, 4 or 5 units who are stuck on a whole question: a motion problem, function analysis, probability, sequences or trigonometry. Type the question, photograph it from the page or say it aloud, and get a solution like in your notebook: for each part the formula, substitution, calculation and answer.</p>
+  <h3>How the solver checks itself</h3>
+  <p>The solver uses artificial intelligence, so it does not simply trust itself. The calculator substitutes the answers and checks the calculations numerically, and a second checker solves the question again and compares. A solution that passes every check gets ✓ Checked, and if something did not work out you will see ⚠️ Worth checking with your teacher. A long question takes from one minute to a few minutes. There is a free daily quota, and sometimes the solver is busy and asks you to try again later.</p>
+  <h3>How to learn well with a solver</h3>
+  <p>It is best to try on your own first, and only then open the solution and compare. Once you understand, solve a similar question without help. The solver is meant for studying, not for exams: phones are forbidden in the Bagrut, and only a non-graphing scientific calculator is allowed.</p>
+  <h3>For parents and teachers</h3>
+  <p>A parent who does not remember the material can go through the solution with their child step by step and ask why each step is correct. Teachers can use the solver to prepare a solution to a question from an old exam, checking it themselves before handing it out. Want to see how it looks before trying? The page has a full example, a question from the summer 2024 Bagrut at 4 units, with all its parts.</p>
+  <h3>Checking a solution you wrote</h3>
+  <p>Solved it yourself and want to know if you were right? Enter the question and compare your answer with the answer to each part. If they differ, go through the full solution and find where the two paths split: usually it is a sign error, substituting into the wrong formula, or forgetting the domain. If you want every line you write checked, you will find that in the <a class="gold" href="/limudim/machberet/">Notebook (Hebrew)</a>, which gives a hint instead of the answer.</p>
+  <h3>Which questions can you solve</h3>
+  <p>You can ask about any topic in the syllabus: motion and work problems, percentages and interest, arithmetic and geometric sequences, probability, trigonometry, function analysis with derivatives and tangents, and areas using integrals. At 5 units also vectors, complex numbers and analytic geometry. Under the question box there is an example for each topic, and tapping it fills in a sample question.</p>
+  <h3>How to enter a question so it gets solved well</h3>
+  <p>Most important: enter the whole question, with all the data and all the parts, because part b usually relies on the answer to part a. For a photo, keep the page flat and well lit, and get the whole question in the frame. When typing, write powers with ^, for example x^2, and square roots as sqrt. And choose above how many units you study, so the method fits your material.</p>
+  <h3>Bagrut math equation solver for exam preparation</h3>
+  <p>In the weeks before the Bagrut, many students work through past exams. The solver helps here: solve a question from the exam on your own, then enter the ones you got stuck on and learn the method. It is a good idea to return to the same question a day or two later and solve it again without help. That way you see whether the method really sank in. The service is free, with no sign-up and no ads, with a daily quota per device.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>Can I photograph the question?</summary><p>Yes. You can photograph the question from the page, type it or say it aloud.</p></details>
+  <details><summary>Are the solutions always correct?</summary><p>Not always. The solver uses artificial intelligence, so every solution is checked twice and gets a mark: ✓ Checked, or ⚠️ Worth checking with your teacher.</p></details>
+  <details><summary>How long does it take to get a solution?</summary><p>A long question takes from one minute to a few minutes, because it is solved and then checked. Keep your screen on.</p></details>
+  <details><summary>Is the solver free?</summary><p>Yes, free and with no sign-up. There is a free daily quota, and when it runs out you can try again later.</p></details>
+  <details><summary>How many questions can I ask a day?</summary><p>Up to 12 questions a day per device, so the service stays free for everyone.</p></details>
+  <details><summary>May I use the solver during the Bagrut?</summary><p>No. Phones are forbidden in the Bagrut, and only a non-graphing scientific calculator is allowed. The solver is meant for studying at home.</p></details>
+  <details><summary>Does the solver suit 3, 4 and 5 units?</summary><p>Yes. Choose at the top of the tool how many units you study, and enter the question.</p></details>
+  <details><summary>What if my answer differs from the solver’s?</summary><p>Go through the full solution and look for the step where the two paths split. If the solution is marked “Worth checking with your teacher”, ask your teacher.</p></details>
+  <details><summary>Does it work on a phone too?</summary><p>Yes. The page opens in the browser of your phone or computer, and there is nothing to install.</p></details>
+</section>
+<!--/seo-txt-->

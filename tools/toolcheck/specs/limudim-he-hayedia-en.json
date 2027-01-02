@@ -1,0 +1,13 @@
+{
+ "page": "/limudim/he-hayedia/en/",
+ "steps": [
+  {
+   "click": "#g110e-hbtns button >> nth=0"
+  }
+ ],
+ "expect": {
+  "selector": "#g110e-hmsg",
+  "contains": "Vowels:"
+ },
+ "timeout": 30
+}

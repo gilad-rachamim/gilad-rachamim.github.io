@@ -1,0 +1,158 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "pt",
+ "crumb_root": "Ferramentas grátis",
+ "tool": "kishur_babio_pt",
+ "title": "Link na Bio: página de links grátis, crie a sua agora",
+ "description": "Link na bio: uma página pessoal com botões de WhatsApp, Bit e Waze que você baixa como um único arquivo. Grátis para criar, com prévia ao vivo. Crie a sua agora.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/nosim.css\"><link rel=\"stylesheet\" href=\"/assets/kishur-babio.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"O que é um link na bio no Instagram?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"É o link que aparece no seu perfil, abaixo da descrição curta (a bio). É onde os seguidores podem tocar para sair do Instagram e ir a um site, ao WhatsApp ou a uma página de links. Por isso tantas publicações dizem \\\"link na bio\\\".\"}}, {\"@type\": \"Question\", \"name\": \"Como adiciono um link na bio no Instagram?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No aplicativo: vá ao seu perfil, toque em Editar perfil, escolha Links e depois Adicionar link externo. Cole o endereço completo e salve. Os nomes dos menus podem variar um pouco entre versões.\"}}, {\"@type\": \"Question\", \"name\": \"Como coloco um link na bio no TikTok?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No seu perfil, toque em Editar perfil e procure o campo de link ou site. O campo não está aberto a todas as contas. Se ele não aparecer, verifique os termos do TikTok para saber o que a sua conta precisa.\"}}, {\"@type\": \"Question\", \"name\": \"Onde fica salva a página que eu criei?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Com você. Clique em \\\"Baixar a página\\\" e você recebe um único arquivo index.html. Não hospedamos as páginas dos usuários, então você publica o arquivo na sua própria hospedagem grátis, como o Netlify Drop ou o GitHub Pages.\"}}, {\"@type\": \"Question\", \"name\": \"Preciso me cadastrar?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Não para esta ferramenta. Para publicar o arquivo online, você precisa de uma conta no serviço de hospedagem escolhido: o GitHub exige conta, e no Netlify você precisa vincular o site a uma conta para que ele continue no ar.\"}}, {\"@type\": \"Question\", \"name\": \"Como atualizo um link depois de publicar?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Altere aqui no formulário, que fica salvo como rascunho no seu navegador, baixe um arquivo novo e envie-o para o mesmo site. O endereço na sua bio continua o mesmo. Também é uma boa ideia salvar um arquivo de backup, para atualizar a partir de outro dispositivo.\"}}, {\"@type\": \"Question\", \"name\": \"Como o modo Shabat sabe que é Shabat?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"A página final calcula o pôr do sol na cidade que você escolheu e oculta os botões que você marcou, desde o número de minutos definido antes do pôr do sol na sexta-feira até o número de minutos definido depois do pôr do sol no Shabat. O cálculo é aproximado, feriados judaicos não estão incluídos e ele depende do relógio do dispositivo.\"}}, {\"@type\": \"Question\", \"name\": \"Minhas informações são enviadas para vocês?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Não. O nome, os números, os links e a imagem ficam no seu navegador. Só contamos eventos gerais, como \\\"download\\\", sem nenhum valor que você digitou.\"}}, {\"@type\": \"Question\", \"name\": \"Posso criar uma página em inglês?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. Escolha inglês como idioma da página, e a página final é montada da esquerda para a direita, com os textos fixos em inglês. O texto dos botões você escreve por conta própria.\"}}, {\"@type\": \"Question\", \"name\": \"É grátis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. Grátis, sem limite de número de botões, sem cadastro e sem anúncios. Um projeto de chéssed (bondade), sem fins lucrativos.\"}}]}</script>",
+ "foot": "<script src=\"/assets/vendor/qrcodejs/qrcode-1.0.0.min.js\" defer></script><script src=\"/assets/kishur-babio-pt.js\" defer></script>",
+ "og_title": "Link na bio: a sua própria página de links",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Criar conteúdo",
+   "/kelim/tochen/pt/"
+  ],
+  [
+   "Link na bio",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Link na bio</h1>
+  <p class="sub">Crie uma página pessoal de links com prévia ao vivo, baixe um único arquivo e publique de graça. WhatsApp, telefone, Waze, Bit e salvar contato.</p>
+</header>
+
+<div class="tool" id="kb-tool">
+<div id="kb">
+  <noscript><p>Esta ferramenta precisa de JavaScript para funcionar.</p></noscript>
+  <p class="kb-note">O formulário está preenchido com um exemplo (os números nele não são reais). Altere os dados ou clique em "Começar em branco" no final do formulário.</p>
+
+  <section class="k-form" aria-labelledby="kb-h1">
+    <h2 id="kb-h1">1. Seus dados</h2>
+    <div class="field"><label for="kb-name">Nome ou nome do negócio</label><input id="kb-name" type="text" maxlength="80"></div>
+    <div class="field"><label for="kb-bio">Uma ou duas linhas sobre você</label><textarea id="kb-bio" maxlength="300" rows="2"></textarea></div>
+    <div class="field"><label for="kb-img">Foto de perfil (opcional)</label><input id="kb-img" type="file" accept="image/*"></div>
+    <div><button type="button" class="btn btn-line btn-sm" id="kb-img-del" hidden>Remover foto</button></div>
+    <div class="ns-grid2">
+      <div class="field"><label for="kb-theme">Tema de cores</label><select id="kb-theme"></select></div>
+      <div class="field"><label for="kb-lang">Idioma da página</label><select id="kb-lang"><option value="he">Hebraico, da direita para a esquerda</option><option value="en">English, left to right</option></select></div>
+    </div>
+  </section>
+
+  <section class="k-form" aria-labelledby="kb-h2">
+    <h2 id="kb-h2">2. Botões</h2>
+    <ul class="kb-items" id="kb-items"></ul>
+    <button type="button" class="btn btn-gold" id="kb-add">+ Adicionar botão</button>
+  </section>
+
+  <section class="k-form" aria-labelledby="kb-h3">
+    <h2 id="kb-h3">3. Shabat, horário de funcionamento e contagem regressiva</h2>
+    <details>
+      <summary>Shabat e horário de funcionamento</summary>
+      <p class="kb-note">Afeta apenas os botões que você configurar como "Oculto no Shabat" ou com horário de funcionamento. Os horários seguem o horário de Israel, e os feriados de Yom Tov não estão incluídos.</p>
+      <div class="field"><label for="kb-city">Cidade para calcular o pôr do sol</label><select id="kb-city"></select></div>
+      <div class="ns-grid2">
+        <div class="field"><label for="kb-before">Minutos antes do pôr do sol na sexta-feira</label><input id="kb-before" type="text" inputmode="numeric" maxlength="2"></div>
+        <div class="field"><label for="kb-after">Minutos depois do pôr do sol no Shabat</label><input id="kb-after" type="text" inputmode="numeric" maxlength="2"></div>
+      </div>
+      <h3>Horário de funcionamento (vazio = fechado)</h3>
+      <div class="kb-hours" id="kb-hours"></div>
+    </details>
+    <details>
+      <summary>Contagem regressiva para um evento</summary>
+      <div class="field"><label for="kb-cdtitle">Nome do evento</label><input id="kb-cdtitle" type="text" maxlength="80" placeholder="Abertura das inscrições"></div>
+      <div class="field"><label for="kb-cdat">Data e hora</label><input id="kb-cdat" type="datetime-local"></div>
+    </details>
+    <label class="check"><input type="checkbox" id="kb-credit"><span>Adicionar um pequeno link para esta ferramenta no final da página</span></label>
+  </section>
+
+  <section class="k-form" aria-labelledby="kb-h4">
+    <h2 id="kb-h4">4. Como a página vai ficar</h2>
+    <iframe class="kb-frame" id="kb-frame" title="Prévia da página de links" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox allow-downloads"></iframe>
+    <button type="button" class="btn btn-gold btn-block" id="kb-download">⬇ Baixar a página (index.html)</button>
+    <p id="kb-status" role="status" class="kb-note"></p>
+    <div class="kb-row">
+      <button type="button" class="btn btn-line btn-sm" id="kb-export">Salvar arquivo de backup</button>
+      <label class="kb-note" for="kb-import">Carregar arquivo de backup:</label><input id="kb-import" type="file" accept=".json,application/json">
+      <button type="button" class="btn btn-line btn-sm" id="kb-new">Começar em branco</button>
+      <button type="button" class="btn btn-line btn-sm" id="kb-example">Restaurar o exemplo</button>
+    </div>
+  </section>
+
+  <section class="k-form" aria-labelledby="kb-h5">
+    <h2 id="kb-h5">5. Publique e gere um QR code</h2>
+    <h3>O jeito rápido: Netlify Drop</h3>
+    <ol>
+      <li>Crie uma nova pasta no seu computador e coloque nela o arquivo index.html.</li>
+      <li>Acesse <a href="https://app.netlify.com/drop" target="_blank" rel="noopener">app.netlify.com/drop</a> e arraste a pasta para a janela.</li>
+      <li>Cadastre-se de graça e vincule o site à sua conta. Sem isso, ele fica protegido por uma senha temporária e é excluído após um curto período.</li>
+      <li>Copie o endereço que você recebeu e cole na sua bio.</li>
+    </ol>
+    <h3>O jeito permanente: GitHub Pages</h3>
+    <ol>
+      <li>Abra uma conta em <a href="https://github.com/" target="_blank" rel="noopener">GitHub</a> e crie um repositório público chamado <span dir="ltr">username.github.io</span>, usando o seu nome de usuário.</li>
+      <li>Escolha Add file e depois Upload files, envie o index.html e salve (Commit changes).</li>
+      <li>Em Settings, na aba Pages, escolha Deploy from a branch, selecione a branch main e salve.</li>
+      <li>Aguarde até dez minutos. A página ficará em <span dir="ltr">https://username.github.io</span>.</li>
+    </ol>
+    <div class="field"><label for="kb-url">Cole aqui o endereço da página que você publicou</label><input id="kb-url" type="url" dir="ltr" placeholder="https://"></div>
+    <div class="kb-row">
+      <button type="button" class="btn btn-gold btn-sm" id="kb-qr-make">Criar QR code</button>
+      <button type="button" class="btn btn-line btn-sm" id="kb-qr-save" hidden>Baixar o código como imagem</button>
+    </div>
+    <div id="kb-qr" role="img" aria-label="QR code da página de links"></div>
+  </section>
+
+  <nav class="gr-links" aria-label="Ferramentas relacionadas"><a href="/kelim/tochen/bio-instagram/pt/">✍️ Bio do Instagram</a> · <a href="/kelim/tochen/kishur-wa/pt/">🔗 Link do WhatsApp</a> · <a href="/esek/qr/pt/">▦ Gerador de QR code</a> · <a href="/esek/tmunat-profil/pt/">🖼️ Foto de perfil</a> · <a href="/kelim/tochen/moda/">📣 Panfleto</a> · <a href="/mapa/">Mapa do site</a></nav>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Link na bio: crie uma página de links grátis:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envie esta ferramenta para um amigo</a></div>
+</div>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Link na bio: uma página para todos os seus links</h2>
+  <p>A maioria das redes sociais tem pouco espaço para links, e dentro de uma publicação um endereço web geralmente não é clicável. Por isso as pessoas escrevem "link na bio" e mandam os seguidores para o perfil. Quando há mais de um destino, você coloca no seu perfil o endereço de uma pequena página que reúne todos eles: agendamento de horário, uma conversa no WhatsApp, um catálogo, a localização do seu negócio. Aqui você monta essa página, vê o resultado enquanto digita e baixa um arquivo que é seu.</p>
+  <h2>Linktree grátis: qual é a diferença</h2>
+  <p>O Linktree é o serviço mais conhecido nessa área. Segundo <a href="https://linktr.ee/s/pricing" target="_blank" rel="noopener">a página de preços dele</a>, em 26 de dezembro de 2026, até o plano grátis inclui links ilimitados, design básico e estatísticas básicas de visualização. Lá você abre uma conta, e a página fica hospedada no Linktree. Aqui a abordagem é diferente: não existe conta conosco, e você recebe um arquivo HTML que pode enviar para qualquer hospedagem e levar de um lugar para outro.</p>
+  <p>A diferença vale nos dois sentidos. Esta ferramenta não tem estatísticas de visitas nem edição direta do site publicado: cada alteração exige baixar o arquivo e enviá-lo de novo. Se você quer estatísticas e vendas dentro da página, vai preferir um serviço gerenciado. Se quer uma página simples em hebraico que não depende de uma conta com ninguém e não custa nada, aqui você encontra o que precisa.</p>
+  <h2>Como montar a página</h2>
+  <h3>Nome, descrição e foto</h3>
+  <p>Escreva um nome que as pessoas reconheçam e uma linha dizendo o que elas ganham com você. A foto é recortada em quadrado, reduzida e incorporada ao arquivo, então você não precisa hospedá-la separadamente. Não tem foto pronta? Você pode criar uma <a href="/esek/tmunat-profil/pt/">foto de perfil redonda</a>. Procurando frases para a descrição? Há <a href="/kelim/tochen/bio-instagram/pt/">centenas de ideias de bio para o Instagram</a>.</p>
+  <h3>Quais botões adicionar</h3>
+  <p>Comece pela ação que você mais quer que aconteça e leve-a para o topo com as setas. Quatro a seis botões claros são melhores que uma lista longa, embora aqui não haja limite. Um texto como "Agende um horário" diz mais que "Clique aqui".</p>
+  <h3>WhatsApp com mensagem pronta</h3>
+  <p>No botão do WhatsApp você informa um número e uma mensagem, e quem clicar cai em uma conversa com o texto já digitado. A pessoa ainda precisa enviá-lo por conta própria. Precisa apenas do link, sem a página inteira? Há um <a href="/kelim/tochen/kishur-wa/pt/">gerador de link do WhatsApp</a>.</p>
+  <h3>Telefone, e-mail, Waze e Bit</h3>
+  <p>O botão de telefone abre o discador, e o botão de e-mail abre uma nova mensagem. Para o Waze, digite um endereço comum ou cole um link de compartilhamento do aplicativo. Para o Bit, você pode colar um link de pagamento copiado do aplicativo ou digitar um número de telefone, e então o clique copia o número. Não informe dados de cartão de crédito nem de conta bancária em nenhum campo.</p>
+  <h3>Salvar contato</h3>
+  <p>O botão de contato baixa um vCard com o nome e o número de telefone e, se você tiver adicionado um botão de e-mail, também o endereço de e-mail. O comportamento varia entre celulares e no navegador interno do Instagram, então vale testar depois de publicar.</p>
+  <h3>Shabat, horário de funcionamento e contagem regressiva</h3>
+  <p>Para cada botão você pode definir quando ele aparece. Um negócio que não atende no Shabat pode ocultar os botões de WhatsApp e telefone, e os visitantes veem uma saudação de Shabat Shalom no lugar. Você também pode mostrar um botão só durante o horário de funcionamento, e outro, como um formulário de contato, só quando estiver fechado. Antes de um evento, adicione uma contagem regressiva que se atualiza a cada segundo.</p>
+  <h2>Como colocar o link no seu perfil</h2>
+  <h3>No Instagram</h3>
+  <p>Depois que a página estiver no ar, vá ao seu perfil, toque em Editar perfil, escolha Links e adicione um link externo. O Instagram permite adicionar vários links (até cinco, segundo guias que consultamos em 26 de dezembro de 2026). Se esses forem todos os seus destinos, talvez você nem precise de uma página. Uma página compensa quando você tem mais, quando quer ordem e design, ou quando o mesmo endereço aparece em várias redes.</p>
+  <h3>No TikTok, nas assinaturas e em material impresso</h3>
+  <p>O mesmo endereço funciona para o seu perfil no TikTok, sua página comercial no Facebook, seu status do WhatsApp e sua <a href="/kelim/tochen/chatimat-mail/pt/">assinatura de e-mail</a>. Para uma placa, cartão de visita ou embalagem, cole o endereço no passo cinco e baixe um QR code. Para outros códigos, como o de uma rede Wi-Fi, há um <a href="/esek/qr/pt/">gerador de QR code</a>.</p>
+  <h2>Privacidade e segurança</h2>
+  <p>A página é montada inteiramente no seu navegador. Nenhum nome, número, link ou imagem é enviado ao nosso servidor, e o rascunho fica salvo apenas no seu dispositivo. O arquivo final permite apenas links https, tel e mailto (além do cartão de contato que a própria ferramenta cria), e qualquer texto que você escrever aparece como texto, não como código. Lembre-se de que tudo na página fica visível para quem tiver o endereço, então inclua apenas números e endereços que você se sente à vontade para publicar.</p>
+  <h2>Grátis, sem cadastro</h2>
+  <p>Esta ferramenta faz parte do projeto de ferramentas de Gilad Rachamim: grátis, ilimitada, sem cadastro e sem anúncios. Um projeto de chesed (bondade), sem fins lucrativos. Mais ferramentas para negócios e redes sociais: <a href="/kelim/tochen/moda/">Criar um anúncio</a>, <a href="/kelim/tochen/wa/pt/">Formatar texto para WhatsApp</a> E as outras  <a href="/kelim/tochen/pt/">ferramentas de conteúdo</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Perguntas e respostas</h2>
+  <details><summary>O que é um link na bio no Instagram?</summary><p>É o link que aparece no seu perfil, abaixo da descrição curta (a bio). É onde os seguidores podem tocar para sair do Instagram e ir a um site, ao WhatsApp ou a uma página de links. Por isso tantas publicações dizem "link na bio".</p></details>
+  <details><summary>Como adiciono um link na bio no Instagram?</summary><p>No aplicativo: vá ao seu perfil, toque em Editar perfil, escolha Links e depois Adicionar link externo. Cole o endereço completo e salve. Os nomes dos menus podem variar um pouco entre versões.</p></details>
+  <details><summary>Como coloco um link na bio no TikTok?</summary><p>No seu perfil, toque em Editar perfil e procure o campo de link ou site. O campo não está aberto a todas as contas. Se ele não aparecer, verifique os termos do TikTok para saber o que a sua conta precisa.</p></details>
+  <details><summary>Onde fica salva a página que eu criei?</summary><p>Com você. Clique em "Baixar a página" e você recebe um único arquivo index.html. Não hospedamos as páginas dos usuários, então você publica o arquivo na sua própria hospedagem grátis, como o Netlify Drop ou o GitHub Pages.</p></details>
+  <details><summary>Preciso me cadastrar?</summary><p>Não para esta ferramenta. Para publicar o arquivo online, você precisa de uma conta no serviço de hospedagem escolhido: o GitHub exige conta, e no Netlify você precisa vincular o site a uma conta para que ele continue no ar.</p></details>
+  <details><summary>Como atualizo um link depois de publicar?</summary><p>Altere aqui no formulário, que fica salvo como rascunho no seu navegador, baixe um arquivo novo e envie-o para o mesmo site. O endereço na sua bio continua o mesmo. Também é uma boa ideia salvar um arquivo de backup, para atualizar a partir de outro dispositivo.</p></details>
+  <details><summary>Como o modo Shabat sabe que é Shabat?</summary><p>A página final calcula o pôr do sol na cidade que você escolheu e oculta os botões que você marcou, desde o número de minutos definido antes do pôr do sol na sexta-feira até o número de minutos definido depois do pôr do sol no Shabat. O cálculo é aproximado, feriados judaicos não estão incluídos e ele depende do relógio do dispositivo.</p></details>
+  <details><summary>Minhas informações são enviadas para vocês?</summary><p>Não. O nome, os números, os links e a imagem ficam no seu navegador. Só contamos eventos gerais, como "download", sem nenhum valor que você digitou.</p></details>
+  <details><summary>Posso criar uma página em inglês?</summary><p>Sim. Escolha inglês como idioma da página, e a página final é montada da esquerda para a direita, com os textos fixos em inglês. O texto dos botões você escreve por conta própria.</p></details>
+  <details><summary>É grátis?</summary><p>Sim. Grátis, sem limite de número de botões, sem cadastro e sem anúncios. Um projeto de chéssed (bondade), sem fins lucrativos.</p></details>
+</section>
+<!--/seo-txt-->

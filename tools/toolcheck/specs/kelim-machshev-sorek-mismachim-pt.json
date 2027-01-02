@@ -1,0 +1,23 @@
+{
+ "page": "/kelim/machshev/sorek-mismachim/pt/",
+ "steps": [
+  {
+   "upload": "#g87-cam",
+   "file": "fixtures/digits.png"
+  },
+  {
+   "upload": "#g87-pick",
+   "file": "fixtures/digits.png"
+  },
+  {
+   "select": "#g87-mode",
+   "value": "bw"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "Página adicionada"
+ },
+ "inherit": false,
+ "timeout": 20
+}

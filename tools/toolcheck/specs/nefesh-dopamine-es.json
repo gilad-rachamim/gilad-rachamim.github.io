@@ -1,0 +1,32 @@
+{
+ "page": "/nefesh/dopamine/es/",
+ "inherit": false,
+ "steps": [
+  {
+   "click": "input[type=radio][value=\"3\"] >> nth=0"
+  },
+  {
+   "click": "input[type=radio][value=\"3\"] >> nth=1"
+  },
+  {
+   "click": "input[type=radio][value=\"3\"] >> nth=2"
+  },
+  {
+   "click": "input[type=radio][value=\"3\"] >> nth=3"
+  },
+  {
+   "click": "input[type=radio][value=\"3\"] >> nth=4"
+  },
+  {
+   "click": "input[type=radio][value=\"3\"] >> nth=5"
+  },
+  {
+   "click": "[data-gal91-go]"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "18 de 18"
+ },
+ "timeout": 30
+}

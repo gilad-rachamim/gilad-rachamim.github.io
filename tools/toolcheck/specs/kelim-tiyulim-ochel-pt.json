@@ -1,0 +1,22 @@
+{
+ "page": "/kelim/tiyulim/ochel/pt/",
+ "steps": [
+  {
+   "fill": "#oc-adults",
+   "value": "5"
+  },
+  {
+   "fill": "#oc-kids",
+   "value": "0"
+  },
+  {
+   "fill": "#oc-days",
+   "value": "3"
+  }
+ ],
+ "expect": {
+  "selector": "#oc-list",
+  "matches": "[ÁA]gua \\(3 litros por adulto (e )?por dia\\)\\s*45 litros"
+ },
+ "inherit": false
+}

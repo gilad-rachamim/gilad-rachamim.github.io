@@ -1,0 +1,76 @@
+<!--meta {
+ "site": "limudim",
+ "nav": "mivchan",
+ "lang": "pt",
+ "crumb_root": "Ferramentas grátis",
+ "tool": "limudim_bagrut_pt",
+ "title": "Calculadora de média do bagrut com bônus | Gilad Rachamim",
+ "description": "Qual é a sua média do bagrut? Digite suas notas e unidades e veja sua média ponderada, com ou sem pontos de bônus.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/limudim-bagrut.css\"><link rel=\"stylesheet\" href=\"/assets/chashiva-klasi.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Como você calcula uma média ponderada do bagrut?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Multiplique cada nota pelo número de unidades, some tudo e divida pelo total de unidades.\"}}, {\"@type\": \"Question\", \"name\": \"Quanto de bônus você ganha por 5 unidades?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Geralmente 25 pontos, e frequentemente 35 para matemática de 5 unidades. Cada instituição decide por conta própria.\"}}, {\"@type\": \"Question\", \"name\": \"Você ganha bônus com uma nota baixa?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"O bônus geralmente é concedido somente para notas de 60 em diante.\"}}, {\"@type\": \"Question\", \"name\": \"Quantas unidades você precisa para o certificado de bagrut?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Pelo menos 21 unidades, incluindo as matérias obrigatórias e pelo menos uma matéria de 5 unidades.\"}}, {\"@type\": \"Question\", \"name\": \"Os dados são salvos?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Somente no seu dispositivo, então você não precisará digitar de novo.\"}}, {\"@type\": \"Question\", \"name\": \"Como calcular a média do bagrut para a universidade?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Cada universidade calcula de um jeito um pouco diferente: quais matérias contam e quanto bônus é dado. A calculadora aqui mostra a média comum e a média com os bônus aceitos, e você deve conferir o cálculo final no site da escola.\"}}, {\"@type\": \"Question\", \"name\": \"A média do bagrut pode passar de 100?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. Com bônus em matérias de 4 e 5 unidades, a média de admissão pode passar de 100.\"}}, {\"@type\": \"Question\", \"name\": \"Dá para melhorar uma nota do bagrut depois do ensino médio?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. Você pode refazer a prova como candidato externo e depois atualizar a nota na calculadora.\"}}, {\"@type\": \"Question\", \"name\": \"Quais matérias entram na média?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"A média comum inclui todas as matérias do seu certificado. Para a admissão na universidade, cada escola define a sua própria lista.\"}}, {\"@type\": \"Question\", \"name\": \"É grátis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim, grátis e sem cadastro.\"}}]}</script>",
+ "foot": "<script src=\"/assets/limudim-bagrut-pt.js\" defer></script>",
+ "og_title": "Qual é a sua média do bagrut?",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Média do bagrut",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Calculadora de média do Bagrut</h1>
+  <p class="sub">Matéria, unidades e nota, e a média ponderada é atualizada enquanto você digita. Tanto sem bônus quanto com o bônus comum.</p>
+</header>
+
+<div class="tool" id="bagrut">
+<div class="bg-head" aria-hidden="true"><span>Disciplina</span><span>Unidades</span><span>Sião</span><span></span></div>
+  <div id="bg-rows"></div>
+  <div class="bg-btns"><button class="btn btn-line btn-sm" type="button" id="bg-add">+ Matéria</button><button class="btn btn-line btn-sm" type="button" id="bg-reset">Redefinir para a lista padrão</button></div>
+  <div class="res" id="bg-res" aria-live="polite" hidden></div>
+  <p class="bg-bonus">O bônus comum: 4 unidades +12,5, 5 unidades +25, e 5 unidades em matemática +35. Somente para notas de 60 em diante.</p>
+  <nav class="gr-links" aria-label="Mais ferramentas de estudo"><a href="/limudim/teoria/pt/">🚗 Teste teórico de direção</a> · <a href="/limudim/haklada/pt/">⌨️ Digitação com os dez dedos</a> · <a href="/limudim/memutza-bagrut/pt/">🎓 Média do bagrut</a> · <a href="/limudim/pt/">Todas as ferramentas de estudo</a> · <a href="/mapa/">Mapa do site</a></nav>
+  <p class="disclaimer">⚠️ Apenas uma estimativa. Cada instituição de ensino calcula médias e bônus por suas próprias regras, então sempre consulte os requisitos de admissão da instituição.</p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Calculadora de média do bagrut:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envie a ferramenta para um amigo</a></div>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+<h2 id="seo-h">Como calcular sua média do bagrut</h2>
+  <p>A média do bagrut (exame de matrícula israelense) é uma média ponderada: cada nota conta de acordo com o número de unidades de estudo. Multiplique cada nota pelas suas unidades, some tudo e divida pelo total de unidades. Assim, uma matéria de 5 unidades tem peso cinco vezes maior que uma de 1 unidade. A calculadora faz isso enquanto você digita.</p>
+  <h3>Exemplo</h3>
+  <p>Matemática, 4 unidades, com nota 90, e inglês, 5 unidades, com nota 80: 90 vezes 4 é 360, e 80 vezes 5 é 400. Juntas, isso dá 760, dividido por 9 unidades, resultando em média de 84,44.</p>
+  <h3>Pontos de bônus</h3>
+  <p>A maioria das universidades acrescenta um bônus para matérias de nível avançado: geralmente 25 pontos para 5 unidades, 12,5 para 4 unidades, e frequentemente 35 para matemática de 5 unidades. O bônus é concedido somente para notas de 60 em diante. Mas cada instituição define suas próprias regras, às vezes incluindo quais matérias contam e qual é o máximo. Por isso a calculadora mostra as duas médias, e você deve sempre consultar os requisitos de admissão da instituição.</p>
+  <h3>Quantas unidades você precisa para um bagrut completo</h3>
+  <p>Um certificado de bagrut completo exige pelo menos 21 unidades de estudo, incluindo as matérias obrigatórias e pelo menos uma matéria avançada de 5 unidades. Se você tiver menos, a calculadora vai avisar.</p>
+  <h3>Um exemplo com bônus</h3>
+  <p>Vamos usar o mesmo exemplo, mas agora em nível avançado: matemática, 5 unidades, com nota 85, e inglês, 5 unidades, com nota 80. Com o bônus aceito, matemática conta como 120 (85 mais 35), e inglês como 105 (80 mais 25). 120 vezes 5 é 600, e 105 vezes 5 é 525. Juntas, isso dá 1.125, dividido por 10 unidades, resultando em média de 112,5. Sem o bônus, a média seria 82,5. Por isso, uma média de bagrut para admissão na universidade pode ser superior a 100.</p>
+  <h3>As matérias obrigatórias</h3>
+  <p>Nas escolas estaduais, os alunos normalmente fazem provas de Tanach (Bíblia), literatura, hebraico (idioma), história, cidadania, matemática e inglês, além de pelo menos mais uma matéria avançada de sua escolha. Escolas religiosas estaduais, escolas árabes e trilhas tecnológicas têm uma lista um pouco diferente. Na calculadora, você pode adicionar qualquer matéria, renomear e excluir as linhas que não se aplicam a você.</p>
+  <h3>Qual média as universidades calculam</h3>
+  <p>Cada instituição calcula a média do seu jeito. Algumas contam todas as matérias, outras contam apenas as obrigatórias mais as suas melhores. Algumas dão bônus só para determinadas matérias. A maioria das grandes instituições tem sua própria calculadora oficial no site, onde você também pode ver a pontuação combinada ("sekhem") que pondera seu bagrut junto com o exame psicométrico. A calculadora aqui oferece um panorama rápido e claro, mas você deve conferir o número final de admissão com a instituição para a qual está se candidatando.</p>
+  <h3>Como melhorar sua média</h3>
+  <p>Uma matéria com muitas unidades tem o maior impacto, então é nela que vale a pena investir. Uma melhora de 10 pontos em uma matéria de 5 unidades vale o mesmo que uma melhora de 50 pontos em uma matéria de 1 unidade. Você pode refazer uma prova em outra data para melhorar a nota, mesmo depois do ensino médio, como candidato externo. A calculadora facilita o teste do "e se": mude uma nota e veja instantaneamente como a média se altera.</p>
+  <h3>Nota da escola e nota da prova</h3>
+  <p>A nota final de cada matéria é formada pela nota dada pela escola e pela nota da prova externa, ponderadas conforme definido pelo Ministério da Educação. Para calcular a média, digite a nota final, a que aparece no seu certificado de bagrut ou boletim. A calculadora é totalmente grátis, sem cadastro e sem anúncios, e você pode usá-la quantas vezes quiser.</p>
+  <h3>Perguntas para verificar antes de se candidatar</h3>
+  <p>A instituição conta todas as matérias ou apenas algumas? Há bônus também para matérias de 4 unidades? Existe uma nota mínima em matemática ou inglês, independentemente da média? E qual é o limite de admissão deste ano para o curso que você deseja? As respostas estão no catálogo da instituição ou na secretaria de admissões. Depois de saber isso, é fácil usar a calculadora para ver a distância até o limite e qual nota vale mais a pena melhorar.</p>
+  <h3>Uma média para cada objetivo</h3>
+  <p>O certificado de bagrut em si não exige uma média específica, apenas a aprovação em todas as matérias obrigatórias. A média importa principalmente para a admissão na universidade, bolsas de estudo e, às vezes, para a seleção de cargos no exército e no trabalho. Por isso vale a pena conhecê-la já no 11º ano, enquanto você ainda pode influenciá-la.</p>
+  <h3>Mais ferramentas</h3>
+  <p>Estudando para as provas do bagrut? Há <a href="/limudim/mivchan/">Planejador de estudos para provas</a>, <a href="/limudim/machshevon/">Calculadora do Bagrut</a> e <a href="/limudim/krav/">Duelo de matemática do Bagrut</a>. E também <a href="/limudim/teoria/pt/">Simulado de teoria da direção</a> e <a href="/limudim/haklada/pt/">Digitação com os dez dedos</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Perguntas e respostas</h2>
+  <details><summary>Como você calcula uma média ponderada do bagrut?</summary><p>Multiplique cada nota pelo número de unidades, some tudo e divida pelo total de unidades.</p></details>
+  <details><summary>Quanto de bônus você ganha por 5 unidades?</summary><p>Geralmente 25 pontos, e frequentemente 35 para matemática de 5 unidades. Cada instituição decide por conta própria.</p></details>
+  <details><summary>Você ganha bônus com uma nota baixa?</summary><p>O bônus geralmente é concedido somente para notas de 60 em diante.</p></details>
+  <details><summary>Quantas unidades você precisa para o certificado de bagrut?</summary><p>Pelo menos 21 unidades, incluindo as matérias obrigatórias e pelo menos uma matéria de 5 unidades.</p></details>
+  <details><summary>Os dados são salvos?</summary><p>Somente no seu dispositivo, então você não precisará digitar de novo.</p></details>
+  <details><summary>Como calcular a média do bagrut para a universidade?</summary><p>Cada universidade calcula de um jeito um pouco diferente: quais matérias contam e quanto bônus é dado. A calculadora aqui mostra a média comum e a média com os bônus aceitos, e você deve conferir o cálculo final no site da escola.</p></details>
+  <details><summary>A média do bagrut pode passar de 100?</summary><p>Sim. Com bônus em matérias de 4 e 5 unidades, a média de admissão pode passar de 100.</p></details>
+  <details><summary>Dá para melhorar uma nota do bagrut depois do ensino médio?</summary><p>Sim. Você pode refazer a prova como candidato externo e depois atualizar a nota na calculadora.</p></details>
+  <details><summary>Quais matérias entram na média?</summary><p>A média comum inclui todas as matérias do seu certificado. Para a admissão na universidade, cada escola define a sua própria lista.</p></details>
+  <details><summary>É grátis?</summary><p>Sim, grátis e sem cadastro.</p></details>
+</section>
+<!--/seo-txt-->

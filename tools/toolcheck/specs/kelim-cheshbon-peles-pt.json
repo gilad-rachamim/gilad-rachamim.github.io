@@ -1,0 +1,13 @@
+{
+ "page": "/kelim/cheshbon/peles/pt/",
+ "steps": [
+  {
+   "click": "body > main:nth-child(7) > div:nth-child(2) > div:nth-child(1) > button:nth-child(1)"
+  }
+ ],
+ "expect": {
+  "selector": "body > main:nth-child(7) > div:nth-child(2) > p:nth-child(5)",
+  "contains": "O acesso ao sensor foi negado. Atualize a página e permita o"
+ },
+ "inherit": false
+}

@@ -1,0 +1,96 @@
+<!--meta {
+ "site": "kodesh",
+ "nav": "rabanim",
+ "tool": "brachon",
+ "title": "ברכונים להדפסה עם הקדשה: לבר מצווה, לחתונה ולכל שמחה | כלי קודש",
+ "description": "ברכונים להדפסה עם הקדשה: ברכון מעוצב להדפסה עם עמוד הקדשה למזכרת: לבר מצווה, לבת מצווה, לחתונה, לברית ולכל שמחה.",
+ "og_title": "ברכונים להדפסה, עם הקדשה לשמחה",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "ברכונים להדפסה",
+   null
+  ]
+ ],
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/brachon.css\"><script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"איך מדפיסים ברכון לבר מצווה?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"בוחרים \\\"ברכון לאירוע\\\", נוסח וסגנון, כותבים את ההקדשה ולוחצים \\\"להדפיס או לשמור כ-PDF\\\". לבית דפוס שולחים את קובץ ה-PDF.\"}},{\"@type\":\"Question\",\"name\":\"יש ברכון בנוסח עדות המזרח?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"כן. יש אשכנז, ספרד (חסידי) ועדות המזרח.\"}},{\"@type\":\"Question\",\"name\":\"למה הצבעים לא יוצאים בהדפסה?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"בחלון ההדפסה מסמנים \\\"גרפיקת רקע\\\", ואז גם הצבעים של השער מודפסים.\"}},{\"@type\":\"Question\",\"name\":\"כמה זה עולה?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"כלום. הברכון בחינם, ומשלמים רק על ההדפסה עצמה.\"}},{\"@type\":\"Question\",\"name\":\"באיזה גודל להדפיס ברכון?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"הנפוץ הוא A5, חצי דף. A6 נכנס לכיס, ו-A4 עם אותיות גדולות נוח למי שקשה לו לקרוא אותיות קטנות.\"}},{\"@type\":\"Question\",\"name\":\"הדף הזה בחינם?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"כן. הכול כאן בחינם, בלי הרשמה ובלי פרסומות.\"}}]}</script>",
+ "foot": "<script src=\"/assets/brachon-data.js\" defer></script><script src=\"/assets/brachon.js\" defer></script>"
+} -->
+<header class="k-hero">
+  <h1>ברכונים להדפסה עם הקדשה</h1>
+  <p class="sub">בוחרים ברכון, נוסח וסגנון, כותבים הקדשה לשמחה, ומדפיסים. מזכרת יפה לאורחים בבר מצווה, בחתונה, בברית ובכל אירוע.</p>
+</header>
+<div class="tool">
+  <form class="k-form" id="br-form" onsubmit="return false">
+    <div class="br-row">
+      <div class="field"><label for="br-kind">איזה ברכון?</label><select id="br-kind" name="kind">
+        <option value="mazon">ברכת המזון</option><option value="kol">ברכון לאירוע (ברכת המזון ועוד)</option><option value="shema">קריאת שמע שעל המיטה</option><option value="meein">ברכה מעין שלוש</option><option value="haderech">תפילת הדרך</option></select></div>
+      <div class="field"><label for="br-nus">נוסח</label><select id="br-nus" name="nus"><option value="ash">אשכנז</option><option value="sef">ספרד (חסידי)</option><option value="em">עדות המזרח</option></select></div>
+    </div>
+    <p class="disclaimer" id="br-miss" hidden></p>
+    <label class="check" id="br-brit-wrap" hidden><input type="checkbox" name="brit"> <span>להוסיף "הרחמן" לסעודת ברית מילה</span></label>
+    <fieldset class="br-styles"><legend>סגנון</legend>
+      <label><input type="radio" name="st" value="blue" checked><span class="sw sw-blue"></span>כחול וזהב</label>
+      <label><input type="radio" name="st" value="klaf"><span class="sw sw-klaf"></span>קלף</label>
+      <label><input type="radio" name="st" value="black"><span class="sw sw-black"></span>שחור וזהב</label>
+    </fieldset>
+    <div class="br-row">
+      <div class="field"><label for="br-size">גודל</label><select id="br-size" name="size"><option value="a5" selected>A5 – חצי דף</option><option value="a6">A6 – רבע דף, כיס</option><option value="a4">A4 – דף מלא</option></select></div>
+      <div class="field"><label class="check" style="margin-top:1.9rem"><input type="checkbox" name="big"> <span>אותיות גדולות</span></label></div>
+    </div>
+    <h3 class="br-h">הקדשה <span class="opt">(לא חובה, נכנסת לעמוד הראשון)</span></h3>
+    <div class="br-row">
+      <div class="field"><label for="br-event">לאיזו שמחה?</label><select id="br-event" name="event">
+        <option value="none">בלי שורת אירוע</option><option value="barmitzva">בר מצווה</option><option value="batmitzva">בת מצווה</option><option value="chatuna">חתונה</option><option value="sheva">שבע ברכות</option><option value="brit">ברית מילה</option><option value="bat">הולדת בת</option><option value="bayit">חנוכת בית</option><option value="siyum">סיום מסכת</option><option value="other">משהו אחר (כותבים)</option></select></div>
+      <div class="field" id="br-eventtxt-wrap" hidden><label for="br-eventtxt">שורת האירוע</label><input id="br-eventtxt" name="eventtxt" type="text" maxlength="60" placeholder="לרגל ..."></div>
+    </div>
+    <div class="field"><label for="br-names">שמות</label><input id="br-names" name="names" type="text" maxlength="70" placeholder="יוסף ורחל כהן · או: נתנאל בן יעקב ושרה"></div>
+    <div class="field"><label for="br-date">תאריך</label><input id="br-date" name="date" type="text" maxlength="50" placeholder="ט&quot;ו בשבט תשפ&quot;ז"></div>
+    <div class="field"><label for="br-ded">משפט הקדשה <span class="opt">(לא חובה)</span></label><textarea id="br-ded" name="ded" rows="2" maxlength="200" placeholder="שנזכה לשמוח יחד בעוד הרבה שמחות"></textarea></div>
+    <div class="share-row"><button class="btn btn-gold" type="button" id="br-printbtn">🖨️ להדפיס או לשמור כ-PDF</button></div>
+    <p class="privacy"><span id="br-pages-note"></span>. בחלון ההדפסה: "שמירה כ-PDF" לקובץ, או מדפסת. כדאי לסמן "גרפיקת רקע" כדי שהצבעים של השער יודפסו. לבית דפוס: שומרים כ-PDF ושולחים.</p>
+  </form>
+</div>
+
+<div class="tool" id="br-prev-wrap">
+  <p class="br-prev-h">כך זה ייראה</p>
+  <div class="br-book st-blue sz-a5" id="br-book">
+    <div class="br-cover" id="br-cover"></div>
+    <div class="br-text" id="br-text"></div>
+  </div>
+  <p class="disclaimer">המילים והניקוד מספריא, מילה במילה: אשכנז מסידור "דעת" (מעין שלוש, בורא נפשות ותפילת הדרך) ומסידור "מצודה" (ברכת המזון וקריאת שמע שעל המיטה, ברישיון CC-BY), ספרד מסידור "תורת אמת" (חוץ מסוף ברכת המזון, מ"הרחמן הוא ינחילנו" ועד הסוף, שחסר שם בספריא ולכן נלקח מסידור "מצודה" בנוסח ספרד), ועדות המזרח ממהדורת שלייסבו. השינוי היחיד: שם ה' נכתב ה', כי זה דף מודפס. בדיקה בקוד מוודאת שאף מילה לא השתנתה. בכל ספק הולכים לפי הסידור של הבית ומנהג המקום.</p>
+  <p class="disclaimer">חלק מ<a class="gold" href="/kodesh/">כלי קודש</a>. עוד לשמחה: <a class="gold" href="/kodesh/album/">אלבום תמונות להדפסה</a> · <a class="gold" href="/kodesh/dapei-tefila/">דפי תפילה לאירוע</a> · <a class="gold" href="/kodesh/simcha/">הזמנות לכל שמחה</a>.</p>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">ברכון מזכרת לשמחה, מוכן להדפסה</h2>
+  <p>ברכון עם הקדשה הוא מזכרת שאורחים לוקחים הביתה ומשתמשים בה שנים. כאן בוחרים ברכון, נוסח וסגנון, כותבים את ההקדשה, ומדפיסים בבית או שולחים לבית דפוס.</p>
+  <h3>איזה ברכון</h3>
+  <p>ברכת המזון, ברכון לאירוע (ברכת המזון ועוד), קריאת שמע שעל המיטה, ברכה מעין שלוש ותפילת הדרך. לסעודת ברית מילה אפשר להוסיף את "הרחמן" המיוחדים.</p>
+  <h3>נוסח מדויק, מילה במילה</h3>
+  <p>אשכנז, ספרד (חסידי) ועדות המזרח, עם ניקוד מלא. הטקסט מספריא, מסידורים מוכרים, ובדיקה בקוד מוודאת שאף מילה לא השתנתה. השינוי היחיד: שם ה' נכתב ה', כי זה דף מודפס.</p>
+  <h3>הקדשה לכל שמחה</h3>
+  <p>בר מצווה, בת מצווה, חתונה, שבע ברכות, ברית, הולדת בת, חנוכת בית או סיום מסכת. שלושה סגנונות (כחול וזהב, קלף, שחור וזהב), בגודל A5, A6 לכיס או A4. עוד לשמחה: <a class="gold" href="/kodesh/album/">אלבום תמונות להדפסה</a> ו<a class="gold" href="/kodesh/dapei-tefila/">דפי תפילה לאירוע</a>.</p>
+  <h3>רק לקרוא, בלי להדפיס?</h3>
+  <p>הטקסט המלא לקריאה בטלפון, באות גדולה ובנוסח שלכם: <a class="gold" href="/kodesh/birkat-hamazon/">ברכת המזון</a> ו<a class="gold" href="/kodesh/tefilat-haderech/">תפילת הדרך</a>.</p>
+  <h3>ברכון לבר מצווה, לחתונה ולברית</h3>
+  <p>בשמחות מחלקים ברכונים בסוף הסעודה, ורבים שומרים אותם בבית שנים. בברכון מהדף הזה כתובים שמות בעלי השמחה, התאריך ומשפט הקדשה, בשער מעוצב. הגודל הנפוץ הוא A5, חצי דף. A6 נכנס לכיס, ויש גם A4 ואפשרות לאותיות גדולות, שנוחה למבוגרים.</p>
+  <h3>איך מכינים קובץ לבית דפוס</h3>
+  <p>לוחצים "להדפיס או לשמור כ-PDF", ובחלון ההדפסה בוחרים "שמירה כ-PDF". את הקובץ שולחים לבית הדפוס. כדי שהצבעים של השער ייצאו, מסמנים בחלון ההדפסה "גרפיקת רקע".</p>
+  <h3>נוסח לכל משפחה</h3>
+  <p>בוחרים נוסח אשכנז, ספרד (חסידי) או עדות המזרח, והברכון יוצא בנוסח של המשפחה. בברכון לאירוע יש בחוברת אחת את ברכת המזון, ברכה מעין שלוש ותפילת הדרך, ובנוסח אשכנז גם בורא נפשות. מי שעורך סעודת ברית מוסיף את "הרחמן" המיוחדים לברית.</p>
+  <h3>למה זה בחינם</h3>
+  <p>כלי קודש נבנים כחסד, לרבנים, לגבאים, לבתי כנסת ולכל המשפחה: בלי תשלום, בלי פרסומות ובלי הרשמה. מי שרוצה לעזור, שולח את הדף למי שזה יכול לעזור לו.</p>
+  <p>לדעת מתי סוף זמן קריאת שמע: <a class="gold" href="/kodesh/zmanim/">זמני היום ושקיעה היום לפי המיקום</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">שאלות ותשובות</h2>
+  <details><summary>איך מדפיסים ברכון לבר מצווה?</summary><p>בוחרים "ברכון לאירוע", נוסח וסגנון, כותבים את ההקדשה ולוחצים "להדפיס או לשמור כ-PDF". לבית דפוס שולחים את קובץ ה-PDF.</p></details>
+  <details><summary>יש ברכון בנוסח עדות המזרח?</summary><p>כן. יש אשכנז, ספרד (חסידי) ועדות המזרח.</p></details>
+  <details><summary>למה הצבעים לא יוצאים בהדפסה?</summary><p>בחלון ההדפסה מסמנים "גרפיקת רקע", ואז גם הצבעים של השער מודפסים.</p></details>
+  <details><summary>כמה זה עולה?</summary><p>כלום. הברכון בחינם, ומשלמים רק על ההדפסה עצמה.</p></details>
+  <details><summary>באיזה גודל להדפיס ברכון?</summary><p>הנפוץ הוא A5, חצי דף. A6 נכנס לכיס, ו-A4 עם אותיות גדולות נוח למי שקשה לו לקרוא אותיות קטנות.</p></details>
+  <details><summary>הדף הזה בחינם?</summary><p>כן. הכול כאן בחינם, בלי הרשמה ובלי פרסומות.</p></details>
+  <details><summary>אפשר להכין ברכונים בעיצוב אישי?</summary><p>כן. בוחרים נוסח, סגנון צבעים וגודל, כותבים הקדשה עם שם השמחה, ומדפיסים בבית או שולחים את הקובץ לבית דפוס.</p></details>
+  <details><summary>יש ברכת המזון מעוצבת להדפסה בדף אחד?</summary><p>כן. בוחרים "ברכת המזון" וגודל A4, והנוסח יוצא מעוצב ומוכן להדפסה.</p></details>
+</section>
+<!--/seo-txt-->

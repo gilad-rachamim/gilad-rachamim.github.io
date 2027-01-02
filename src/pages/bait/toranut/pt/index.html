@@ -1,0 +1,96 @@
+<!--meta {
+ "site": "bait",
+ "nav": "toranut",
+ "lang": "pt",
+ "crumb_root": "Ferramentas grátis",
+ "tool": "bait_toranut_pt",
+ "title": "Quadro de tarefas da família grátis para imprimir",
+ "description": "Quadro de tarefas da casa, grátis: louça, lixo, mesa e busca na creche. Rodízio semanal automático. Imprima ou envie pelo WhatsApp. Sem cadastro.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Como funciona o rodízio?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"As tarefas do rodízio trocam de pessoa da casa toda semana, sozinhas, para que a divisão seja justa.\"}}, {\"@type\": \"Question\", \"name\": \"Posso imprimir o quadro?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. Imprima para a geladeira ou salve como imagem.\"}}, {\"@type\": \"Question\", \"name\": \"O que fazemos quando alguém não estava em casa?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Avance o rodízio em um e siga a partir daí.\"}}, {\"@type\": \"Question\", \"name\": \"Como duas pessoas podem ver o mesmo quadro?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Envie um link que contenha o quadro inteiro. A outra pessoa toca em \\\"Importar\\\", e o quadro também fica salvo no celular dela.\"}}, {\"@type\": \"Question\", \"name\": \"O quadro muda o rodízio sozinho?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. O rodízio troca toda semana, e não é preciso atualizar manualmente.\"}}, {\"@type\": \"Question\", \"name\": \"Podemos usar isto em um apartamento compartilhado?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. Informe os colegas de apartamento no lugar dos familiares, e o quadro divide as tarefas entre todos.\"}}]}</script>",
+ "foot": "<script src=\"/assets/vendor/html-to-image/html-to-image-1.11.11.js\" defer></script>",
+ "og_title": "Quadro de tarefas da família – o rodízio muda sozinho",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "um quadro de tarefas",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero no-print">
+  <h1>Quadro de tarefas da família</h1>
+  <p class="sub">Quem lava a louça, quem tira o lixo, quem faz a busca na creche. Preencha uma vez, e o rodízio muda sozinho toda semana, para ficar justo.</p>
+</header>
+<div class="tool bt">
+  <h2 class="no-print">Hoje</h2>
+  <div class="tr-today no-print" id="tr-today"></div>
+  <div class="tools no-print">
+    <a class="btn btn-gold btn-sm" href="#" id="tr-wa-today" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar quem faz o quê hoje</a>
+  </div>
+
+  <div class="row no-print" style="margin-top:1.6rem">
+    <button class="btn btn-line btn-sm" type="button" id="tr-prev" aria-label="Semana anterior">→</button>
+    <b id="tr-week" style="text-align:center;color:var(--cream);font-family:var(--serif);font-size:1.2rem"></b>
+    <button class="btn btn-line btn-sm" type="button" id="tr-next" aria-label="Próxima semana">←</button>
+  </div>
+  <div class="paper print-me" id="tr-card"></div>
+  <div class="tools no-print">
+    <button class="btn btn-gold btn-sm" type="button" id="tr-print">🖨️ Imprimir para a geladeira</button>
+    <button class="btn btn-line btn-sm" type="button" id="tr-img">Salvar como imagem</button>
+    <a class="btn btn-line btn-sm" href="#" id="tr-wa-week" target="_blank" rel="noopener">Enviar a semana inteira</a>
+  </div>
+
+  <div id="tr-edit" class="no-print">
+    <h2>Quem está em casa</h2>
+    <div class="row"><input id="tr-fam" type="text" maxlength="30" placeholder="Nome da família (para o título)" aria-label="Nome da família"></div>
+    <div class="tr-ed" id="tr-people" style="margin-top:.5rem"></div>
+    <div class="tools" style="justify-content:flex-start;margin-top:.5rem"><button class="btn btn-line btn-sm" type="button" id="tr-padd">+ Adicionar alguém</button></div>
+
+    <h2>As tarefas <small>Diária ou semanal, em rodízio ou atribuída a uma só pessoa</small></h2>
+    <div id="tr-chores"></div>
+    <div class="tools" style="justify-content:flex-start;margin-top:.5rem"><button class="btn btn-line btn-sm" type="button" id="tr-cadd">+ Adicionar tarefa</button></div>
+
+    <h2>Quais dias</h2>
+    <div class="chips" id="tr-days"></div>
+    <div class="tools" style="justify-content:flex-start;margin-top:1rem"><button class="btn btn-line btn-sm" type="button" id="tr-shift">Avançar o rodízio em um</button></div>
+    <p class="muted" style="margin-top:.3rem">Alguém esteve fora esta semana? Avance o rodízio em um e siga a partir daí.</p>
+  </div>
+  <section class="box no-print bt-sync" aria-labelledby="tr-sync-h">
+    <h2 id="tr-sync-h">O mesmo quadro no celular do seu parceiro também</h2>
+    <p class="muted">O quadro fica salvo só neste celular. Então, para que seu parceiro também tenha, envie a ele um link com o quadro inteiro. Ele abre, toca em "Importar", e vocês dois passam a ter o mesmo quadro. Mudou algo? Envie de novo.</p>
+    <div class="tools"><a class="btn btn-gold btn-sm" href="#" id="tr-sync-wa" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar ao seu cônjuge</a><button class="btn btn-line btn-sm" type="button" id="tr-sync-copy">Copiar o link</button></div>
+  </section>
+  <p class="disclaimer no-print">O quadro circula só pelo link que você envia. Não há servidor, e ninguém mais vê.</p>
+  <p class="k-next no-print">💾 O quadro fica salvo só neste celular. Trocou de celular, ou quer também no computador? <a class="gold" href="/bait/#gibui">Faça backup de todas as ferramentas do lar em um clique ←</a></p>
+  <div class="share-row no-print"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Quadro de tarefas da família: o rodízio muda sozinho toda semana, e você tem uma página para a geladeira. Grátis:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envie a ferramenta para um amigo</a></div>
+</div>
+
+<p class="k-next no-print">🏢 Um rodízio de limpeza para a escada do seu prédio? Escreva aqui o aviso para os moradores: <a href="/bait/hodaa-ladayarim/pt/">Um aviso aos moradores para pendurar perto do elevador</a>.</p>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Dividir as tarefas da casa, sem discussão</h2>
+  <p>Quem lava a louça, quem tira o lixo, quem põe a mesa e quem faz a busca na creche. Quando está escrito na geladeira, não há o que discutir. O quadro serve para famílias com filhos, casais que querem uma divisão justa e colegas de apartamento.</p>
+  <h3>Como montar o quadro</h3>
+  <p>Informe quem está em casa e depois as tarefas. Para cada tarefa, escolha se é diária ou semanal, e em quais dias. Escolha também se ela gira entre todos ou se fica com uma só pessoa. Você preenche isso uma única vez.</p>
+  <h3>O rodízio muda sozinho</h3>
+  <p>O rodízio muda toda semana, então ninguém fica preso sempre à mesma tarefa, e fica justo. Alguém esteve fora esta semana? Avance o rodízio em um e siga a partir daí. No topo da página você vê quem faz o quê hoje.</p>
+  <h3>Para a geladeira e o WhatsApp</h3>
+  <p>Imprima o quadro para a geladeira ou salve-o como imagem. Você pode enviar quem faz o quê hoje, ou a semana inteira, pelo WhatsApp. Para o quadro chegar também ao celular do seu parceiro, envie um link com o quadro inteiro. Ele toca em "Importar", e vocês dois passam a ter o mesmo quadro.</p>
+  <h3>Privacidade</h3>
+  <p>O quadro fica salvo só neste celular. Não há servidor, e ele circula só pelo link que você envia. A ferramenta é grátis, sem cadastro e sem anúncios. Para crianças pequenas há também um quadro de rotina da manhã e da noite, com figuras e estrelas.</p>
+  <h3>Como dividir as tarefas da casa de forma justa</h3>
+  <p>Anote todas as tarefas, até as pequenas (tirar o lixo, pôr a mesa, esvaziar a lava-louças), e todas as pessoas da casa que podem ajudar. O quadro faz o rodízio das tarefas toda semana, então ninguém fica preso à menos agradável. Crianças pequenas ficam com tarefas fáceis, e as mais velhas com tarefas mais difíceis. Pendure na geladeira e, de manhã, envie ao grupo da família quem faz o quê hoje.</p>
+  <h3>Ideias de tarefas por idade</h3>
+  <p>3 a 5 anos: arrumar os brinquedos, levar a roupa suja ao cesto. 6 a 9: pôr e tirar a mesa, dar comida ao bichinho. A partir de 10: lavar a louça, tirar o lixo, passar o aspirador.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Perguntas e respostas</h2>
+  <details><summary>Como funciona o rodízio?</summary><p>As tarefas do rodízio trocam de pessoa da casa toda semana, sozinhas, para que a divisão seja justa.</p></details>
+  <details><summary>Posso imprimir o quadro?</summary><p>Sim. Imprima para a geladeira ou salve como imagem.</p></details>
+  <details><summary>O que fazemos quando alguém não estava em casa?</summary><p>Avance o rodízio em um e siga a partir daí.</p></details>
+  <details><summary>Como duas pessoas podem ver o mesmo quadro?</summary><p>Envie um link que contenha o quadro inteiro. A outra pessoa toca em "Importar", e o quadro também fica salvo no celular dela.</p></details>
+  <details><summary>O quadro muda o rodízio sozinho?</summary><p>Sim. O rodízio troca toda semana, e não é preciso atualizar manualmente.</p></details>
+  <details><summary>Podemos usar isto em um apartamento compartilhado?</summary><p>Sim. Informe os colegas de apartamento no lugar dos familiares, e o quadro divide as tarefas entre todos.</p></details>
+  <p>Veja também: <a class="gold" href="/bait/nikuy-chalonot/pt/">Limpeza de janelas</a></p>
+</section>
+<!--/seo-txt-->

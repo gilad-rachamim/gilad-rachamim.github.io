@@ -1,0 +1,17 @@
+{
+ "page": "/kelim/machshev/kod-imut/pt/",
+ "steps": [
+  {
+   "fill": "#ki-text",
+   "value": "Ana 12 34\nBruno 56\nCarla 78"
+  },
+  {
+   "click": "#ki-paste"
+  }
+ ],
+ "expect": {
+  "selector": "#ki-code",
+  "contains": "Não encontrei um código nesta mensagem"
+ },
+ "inherit": false
+}

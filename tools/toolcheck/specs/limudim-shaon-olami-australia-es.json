@@ -1,0 +1,13 @@
+{
+ "page": "/limudim/shaon-olami/australia/es/",
+ "steps": [
+  {
+   "fill": "[data-il]",
+   "value": "23:45"
+  }
+ ],
+ "expect": {
+  "selector": "[data-conv], [data-g60] tr[data-tz] [data-d]",
+  "matches": "^Hora en Israel: 23:45\\. Hora allí: (?:06:45\\ \\(el\\ día\\ siguiente\\)\\.|07:45\\ \\(el\\ día\\ siguiente\\)\\.|08:45\\ \\(el\\ día\\ siguiente\\)\\.)\\n+(?:7\\ horas\\ de\\ adelanto|8\\ horas\\ de\\ adelanto|9\\ horas\\ de\\ adelanto)\\n+(?:7\\ horas\\ de\\ adelanto|8\\ horas\\ de\\ adelanto)\\n+(?:6\\.5\\ horas\\ de\\ adelanto|7\\.5\\ horas\\ de\\ adelanto|8\\.5\\ horas\\ de\\ adelanto)\\n+(?:6\\.5\\ horas\\ de\\ adelanto|7\\.5\\ horas\\ de\\ adelanto)\\n+(?:5\\ horas\\ de\\ adelanto|6\\ horas\\ de\\ adelanto)$"
+ }
+}

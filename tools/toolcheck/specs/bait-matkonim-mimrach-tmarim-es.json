@@ -1,0 +1,14 @@
+{
+ "page": "/bait/matkonim/mimrach-tmarim/es/",
+ "steps": [
+  {
+   "fill": "[data-g73-n]",
+   "value": "3"
+  }
+ ],
+ "expect": {
+  "selector": "[data-items]",
+  "contains": "900 gramos Fechas blandas (Medjool u otras), ya deshuesadas"
+ },
+ "inherit": false
+}

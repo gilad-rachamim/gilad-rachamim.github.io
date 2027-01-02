@@ -1,0 +1,14 @@
+{
+ "page": "/kodesh/kaddish/",
+ "steps": [
+  {
+   "fill": "[data-pk=\"q\"]",
+   "value": "נכד אומר קדיש על סבא"
+  }
+ ],
+ "expect": {
+  "selector": "[data-pk=\"res\"]",
+  "contains": "הרב"
+ },
+ "inherit": false
+}

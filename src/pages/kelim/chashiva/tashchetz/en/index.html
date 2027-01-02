@@ -1,0 +1,95 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "chashiva_tash_en",
+ "title": "Daily Hebrew Crossword: a Free Cryptic Puzzle | Gilad Rachamim's tools",
+ "description": "Daily Hebrew crossword for solvers: original cryptic clues with anagrams and reversals, each explained in English. Free.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/chashiva.css\"><link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"What is the difference between a tashchetz and a regular crossword?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"In a regular crossword the clue is a plain definition of the word. In a tashchetz the clue is a riddle: one part gives the meaning and another plays with the letters.\"}}, {\"@type\": \"Question\", \"name\": \"What does מבולבל (mixed up) mean in a clue?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"It signals an anagram: rearrange the letters of a word that appears in the clue, and you get the answer.\"}}, {\"@type\": \"Question\", \"name\": \"Is the solution explained?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. After every answer an explanation in English shows how the clue worked, so you learn to solve on your own.\"}}, {\"@type\": \"Question\", \"name\": \"Are the puzzles free?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Free, no ads and no sign-up, with a new daily puzzle.\"}}, {\"@type\": \"Question\", \"name\": \"What is a tashbetz higayon?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"It is another name for a tashchetz: a crossword whose clues are riddles with wordplay rather than dictionary definitions.\"}}, {\"@type\": \"Question\", \"name\": \"How do I start solving a tashchetz?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Start with the short words, look for a word split or a letter shuffle in the clue, and use the letters from crossing words.\"}}, {\"@type\": \"Question\", \"name\": \"Is there a new daily puzzle?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. There is a new puzzle every day, the same for all solvers, so you can compare times with friends. There are also puzzles by level.\"}}, {\"@type\": \"Question\", \"name\": \"Is there an easy puzzle for beginners?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Start with the easy level, and for each clue you can see an explanation of how the answer is reached.\"}}]}</script>",
+ "foot": "<script src=\"/assets/chashiva-en.js\" defer></script><script src=\"/assets/chashiva-tashchetz-en.js\" defer></script>",
+ "og_title": "Crossword Puzzle Maker Hebrew Fans: a Free Daily Cryptic",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Brain games",
+   "/kelim/chashiva/en/"
+  ],
+  [
+   "Crosswords",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Daily Hebrew crossword</h1>
+  <p class="sub">A Hebrew cryptic crossword: every clue hides a little riddle. One part gives the meaning, and another plays with the letters. The clues and answers are in Hebrew, and after you solve one, an English explanation shows how it worked.</p>
+</header>
+<div class="tool">
+  <div class="ch-tabs" id="ts-tabs" role="tablist"><button type="button" role="tab" data-m="daily" aria-selected="true">⭐ Daily puzzle</button><button type="button" role="tab" data-m="level" aria-selected="false">🪜 Puzzles in order</button></div>
+  <p class="ch-weekline" id="ch-weekline"></p>
+  <div class="ch-vsbanner" id="ch-vsbanner" hidden></div>
+  <div id="ts-lvlbox" hidden><div class="ch-chips" id="ts-levels"></div><p class="ch-hint">Each puzzle you solve unlocks the next one.</p></div>
+  <div class="ch-done-today" id="ts-today" hidden></div>
+  <div class="ch-bar"><span id="ts-label"></span><span>⏱ <b id="ts-time">0:00</b></span></div>
+  <div class="ts-cur" id="ts-cur" aria-live="polite"></div>
+  <div class="ts-grid" id="ts-grid" dir="rtl" aria-label="Crossword grid"></div>
+  <div class="ts-kb" id="ts-kb" dir="rtl">
+    <div><button type="button" data-l="ק">ק</button><button type="button" data-l="ר">ר</button><button type="button" data-l="א">א</button><button type="button" data-l="ט">ט</button><button type="button" data-l="ו">and</button><button type="button" data-l="ן">ן</button><button type="button" data-l="ם">ם</button><button type="button" data-l="פ">פ</button></div>
+    <div><button type="button" data-l="ש">ש</button><button type="button" data-l="ד">ד</button><button type="button" data-l="ג">ג</button><button type="button" data-l="כ">כ</button><button type="button" data-l="ע">ע</button><button type="button" data-l="י">י</button><button type="button" data-l="ח">ח</button><button type="button" data-l="ל">then</button><button type="button" data-l="ך">ך</button><button type="button" data-l="ף">ף</button></div>
+    <div><button type="button" data-l="ז">ז</button><button type="button" data-l="ס">ס</button><button type="button" data-l="ב">With</button><button type="button" data-l="ה">ה</button><button type="button" data-l="נ">נ</button><button type="button" data-l="מ">מ</button><button type="button" data-l="צ">צ</button><button type="button" data-l="ת">ת</button><button type="button" data-l="ץ">ץ</button><button type="button" class="wide" data-l="del" aria-label="Delete">⌫</button></div>
+  </div>
+  <div class="ch-tools"><button type="button" id="ts-hint">💡 One letter</button><button type="button" id="ts-reveal">👁 Reveal word</button><button type="button" id="ts-check">✓ Check</button></div>
+  <p class="ch-msg" id="ts-msg" aria-live="polite"></p>
+  <div id="ts-win"></div>
+  <div class="ts-clues"><div><h3>Across</h3><ol id="ts-across"></ol></div><div><h3 id="ts-down-h">Down</h3><ol id="ts-down"></ol></div></div>
+  <details class="ch-how"><summary>How do you solve a tashchetz?</summary><ul>
+    <li><b>Double definition:</b> two hints for the same word, and both are true.</li>
+    <li><b>Scrambled (מבולבל):</b> rearrange the letters of a word in the clue (an anagram).</li>
+    <li><b>Returns / backwards (חוזר / אחורה):</b> read a word from its end to its beginning.</li>
+    <li><b>Joining:</b> put parts together. “Like” (כמו) is sometimes just the letter כ.</li>
+    <li><b>Wrapping / inside:</b> one word goes inside another.</li>
+    <li>The number in brackets = how many letters are in the answer. Final letters (ם, ן, ך and so on) count the same as the regular ones.</li>
+    <li>Tap a square or a clue, and type on the on-screen keyboard. Tapping a shared square again switches between across and down.</li>
+  </ul></details>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Hebrew crosswords: how to solve a cryptic puzzle</h2>
+  <p>A tashchetz is a Hebrew crossword in which every clue is a small riddle. It suits people who love words and wordplay, and anyone who wants to learn cryptic solving from scratch, because every solved clue comes with an explanation of how it worked. All the clues here are original.</p>
+  <h3>Types of clues</h3>
+  <p>In a tashchetz clue, one part gives the meaning and another plays with the letters. Double definition: two hints for the same word, and both are true. Scrambled: rearrange the letters of a word in the clue, which is an anagram. Returns or backwards: read a word from its end to its beginning. Joining: put several parts together into one word, and sometimes “like” (כמו) is just the letter כ. Wrapping or inside: one word goes inside another. The number in brackets tells you how many letters the answer has.</p>
+  <h3>How to play here</h3>
+  <p>Choose between the daily puzzle, which is the same for everyone playing, and puzzles in order, where each one you solve unlocks the next. Tap a square or a clue and type on the on-screen keyboard. Tapping a shared square again switches between across and down. Stuck? You can get one letter, reveal a whole word or check what you have written. Final letters count the same as the regular ones.</p>
+  <h3>Who it’s for</h3>
+  <p>These puzzles suit people who have never solved a cryptic, as well as those who already know the method. With the puzzles in order you advance one at a time, and the explanation after each answer teaches you the tricks. It is also a pleasant way to enrich your Hebrew. Free, no ads and no sign-up.</p>
+  <h2>Tashchetz or tashbetz: what is the difference</h2>
+  <p>In a regular crossword (tashbetz) the clue says exactly what the word is: “a city in the north” is Safed (צפת). In a tashchetz, also called tashbetz higayon (logic crossword), the clue is a riddle: it contains wordplay, and only someone who sees the trick reaches the answer. That is why a tashchetz takes longer, but that moment when the penny drops is what gets people hooked.</p>
+  <h3>The five most common kinds of hints</h3>
+  <p><b>Splitting a word:</b> the answer is divided into two shorter words, for example מכתב (letter) read as מ-כתב. <b>Letter shuffle:</b> rearrange the letters of a word in the clue. <b>Hidden word:</b> the answer hides inside a run of several words in the clue. <b>Double meaning:</b> one word with two senses, for example שער, which is both a city gate and a book’s title page. <b>Similar sound:</b> words that sound the same but are spelled differently. Every clue in this tool comes with an explanation showing which trick it used.</p>
+  <h3>Tips for tashchetz beginners</h3>
+  <p>Start with the short words, because they have fewer possibilities. Look at the number of letters in brackets and check whether the clue suggests splitting the word. A letter you already know from a crossing word helps a lot, so switch between across and down. And if you get stuck, take a hint instead of revealing the whole word.</p>
+  <h3>Solving online instead of in the newspaper</h3>
+  <p>The tashchetz in the weekend newspaper is a long-standing Israeli tradition. Here you can solve on your phone without waiting for the paper, with a check for every word and an explanation for every clue.</p>
+  <h3>Examples of tashchetz clues</h3>
+  <p>A clue like “it has no end, but it has a beginning” points to a word missing its last letter. A clue like “a house owner without a roof” can point to dropping a letter from the start of a word. And words such as מבולבל (mixed up), שבור (broken) or חדש (new) in a clue are usually a sign of an anagram. The more you solve, the faster you spot these signs, and in this tool every answer comes with an exact explanation of how the clue is built.</p>
+  <h3>A tashchetz as a workout for the mind</h3>
+  <p>Solving a tashchetz exercises vocabulary, memory and flexible thinking: you need to hold several meanings of a word in your head at once. It is good exercise for older adults, for advanced Hebrew learners and for anyone who loves word games.</p>
+<h2>A daily tashchetz: why come back every day</h2>
+  <p>The daily puzzle is the same for everyone solving on that day, so you can compare times and discuss the cleverest clue. Solving one puzzle a day regularly teaches you to recognize the setters’ tricks: a word hidden inside a sentence, scrambled letters, acronyms and sound play. After a few weeks you find that clues which looked impossible get solved in a second. If you want more after the daily one, move on to the puzzles by level.</p>
+  <h3>Easy tashchetz for beginners</h3>
+  <p>Just starting? Start with the short clues, and the ones containing a word like מבולבל (mixed up), בלי (without) or בתוך (inside): they almost always tell you what to do with the letters. When you get stuck, the explanation for each clue shows how the answer is reached, which is the fastest way to learn.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>What is the difference between a tashchetz and a regular crossword?</summary><p>In a regular crossword the clue is a plain definition of the word. In a tashchetz the clue is a riddle: one part gives the meaning and another plays with the letters.</p></details>
+  <details><summary>What does מבולבל (mixed up) mean in a clue?</summary><p>It signals an anagram: rearrange the letters of a word that appears in the clue, and you get the answer.</p></details>
+  <details><summary>Is the solution explained?</summary><p>Yes. After every answer an explanation in English shows how the clue worked, so you learn to solve on your own.</p></details>
+  <details><summary>Are the puzzles free?</summary><p>Yes. Free, no ads and no sign-up, with a new daily puzzle.</p></details>
+  <details><summary>What is a tashbetz higayon?</summary><p>It is another name for a tashchetz: a crossword whose clues are riddles with wordplay rather than dictionary definitions.</p></details>
+  <details><summary>How do I start solving a tashchetz?</summary><p>Start with the short words, look for a word split or a letter shuffle in the clue, and use the letters from crossing words.</p></details>
+  <details><summary>Is there a new daily puzzle?</summary><p>Yes. There is a new puzzle every day, the same for all solvers, so you can compare times with friends. There are also puzzles by level.</p></details>
+  <details><summary>Is there an easy puzzle for beginners?</summary><p>Yes. Start with the easy level, and for each clue you can see an explanation of how the answer is reached.</p></details>
+</section>
+<!--/seo-txt-->

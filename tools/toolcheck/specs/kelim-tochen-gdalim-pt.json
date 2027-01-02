@@ -1,0 +1,30 @@
+{
+ "page": "/kelim/tochen/gdalim/pt/",
+ "steps": [
+  {
+   "upload": "#gd-file",
+   "file": "fixtures/digits.png"
+  },
+  {
+   "fill": "#gd-cw",
+   "value": "12"
+  },
+  {
+   "fill": "#gd-ch",
+   "value": "17"
+  },
+  {
+   "select": "#gd-cu",
+   "value": "px"
+  },
+  {
+   "click": "#gd-mode > button:nth-child(2)"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "Veja a foto inteira, sem corte"
+ },
+ "inherit": false,
+ "timeout": 20
+}

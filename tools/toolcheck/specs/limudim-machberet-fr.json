@@ -1,0 +1,30 @@
+{
+ "page": "/limudim/machberet/fr/",
+ "inherit": false,
+ "timeout": 40,
+ "steps": [
+  {
+   "fill": ".mb-in >> nth=0",
+   "value": "2x+3=11"
+  },
+  {
+   "fill": ".mb-in >> nth=1",
+   "value": "x=4"
+  }
+ ],
+ "expect": {
+  "selector": "#mb-rows",
+  "matches": "(?i)solution"
+ },
+ "heavy": [
+  {
+   "block": "https://limudim-poter.gilad4049.workers.dev/ping*",
+   "error": {
+    "selector": "main",
+    "matches": "connexion",
+    "matches_fr": "connexion"
+   },
+   "within": 60
+  }
+ ]
+}

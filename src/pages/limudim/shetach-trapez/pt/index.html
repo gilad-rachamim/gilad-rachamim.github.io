@@ -1,0 +1,70 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "pt",
+ "crumb_root": "Ferramentas grátis",
+ "tool": "limudim_shetach_trapez_pt",
+ "title": "Área de um trapézio: veja a fórmula e calcule",
+ "description": "Área de um trapézio com duas bases e altura ou quatro lados. Você vê fórmula, desenho e resolução, e também encontra a altura. Grátis, sem cadastro.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/gal15.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Qual é a fórmula da área de um trapézio?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Área de um trapézio = ((base a + base b) × altura) ÷ 2. As bases são os lados paralelos.\"}}, {\"@type\": \"Question\", \"name\": \"Como se calcula a área de um trapézio sem a altura?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Calcula-se a altura com um triângulo auxiliar cujos lados são a diferença das bases e os dois lados não paralelos, e depois substitui-se na fórmula. A calculadora faz isso ao escolher quatro lados.\"}}, {\"@type\": \"Question\", \"name\": \"Como se calcula a área de um trapézio quando é isósceles?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Acha-se a altura com Pitágoras: a altura ao quadrado é o lado ao quadrado menos a metade da diferença das bases ao quadrado. Depois substitui-se na fórmula.\"}}, {\"@type\": \"Question\", \"name\": \"Como se calcula a área de um trapézio com as diagonais?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Se as diagonais e o ângulo entre elas são conhecidos, a área é a metade do produto das diagonais pelo seno do ângulo. A página calcula com bases e altura ou com os lados.\"}}, {\"@type\": \"Question\", \"name\": \"Como se calcula a altura quando a área é conhecida?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Altura = (2 × área) ÷ (a + b). Escolha na página a opção de altura a partir da área.\"}}, {\"@type\": \"Question\", \"name\": \"Em um trapézio, todos os lados precisam ser diferentes?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Não. Basta um par de lados paralelos. Se os lados não paralelos forem iguais, o trapézio é isósceles.\"}}, {\"@type\": \"Question\", \"name\": \"É grátis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim, sem cadastro, sem anúncios e sem limites.\"}}]}</script>",
+ "foot": "<script src=\"/assets/gal15-pt.js\" defer></script>",
+ "og_title": "Área de um trapézio: calcule com bases e altura ou quatro lados",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Ferramentas de estudo online: use de graça",
+   "/limudim/"
+  ],
+  [
+   "Área de um trapézio",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Área de um trapézio: calculadora e fórmula</h1>
+  <p class="chesed-line" style="background:#0a5cff;color:#fff;font-weight:700;border-radius:12px;padding:10px 14px;margin:10px 0;text-align:center">Projeto de chéssed (bondade): grátis, sem limites, sem cadastro e sem anúncios. E centenas de outras ferramentas de presente.</p>
+  <p class="sub">Digite as bases e a altura e obtenha a área e o desenho. Por exemplo: bases 10 e 6 e altura 4 dão área 32.</p>
+</header>
+
+<section class="k-sec g15" data-g15="trapezoid">
+  <div class="g15-f"><label>Quais dados você tem <select data-mode><option value="abh">Duas bases e altura</option><option value="legs">Quatro lados (sem altura)</option><option value="h">Área e duas bases: buscar a altura</option></select></label></div>
+  <div class="g15-f" data-pane="abh"><label>Base maior <input type="number" step="any" min="0" inputmode="decimal" data-a value="10" ></label><label>Base menor <input type="number" step="any" min="0" inputmode="decimal" data-b value="6" ></label><label>Altura <input type="number" step="any" min="0" inputmode="decimal" data-h value="4" ></label></div>
+  <div class="g15-f" data-pane="legs" hidden><label>Base a <input type="number" step="any" min="0" inputmode="decimal" data-la value="10" ></label><label>Base b <input type="number" step="any" min="0" inputmode="decimal" data-lb value="6" ></label><label>Lado não paralelo direito <input type="number" step="any" min="0" inputmode="decimal" data-lc value="5" ></label><label>Lado não paralelo esquerdo <input type="number" step="any" min="0" inputmode="decimal" data-ld value="5" ></label></div>
+  <div class="g15-f" data-pane="h" hidden><label>Área <input type="number" step="any" min="0" inputmode="decimal" data-area value="32" ></label><label>Base a <input type="number" step="any" min="0" inputmode="decimal" data-sa value="10" ></label><label>Base b <input type="number" step="any" min="0" inputmode="decimal" data-sb value="6" ></label></div>
+  <div class="g15-out" data-out aria-live="polite"></div>
+</section>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt">
+<h2>A fórmula</h2>
+  <p>A área de um trapézio é igual à soma das bases multiplicada pela altura, dividida por dois: área = ((a + b) × h) ÷ 2. As bases são os dois lados paralelos, e a altura é a distância perpendicular entre eles. A expressão (a + b) ÷ 2 é a base média do trapézio, ou seja, a média das bases, e a área é simplesmente a base média multiplicada pela altura.</p>
+<h2>Como funciona a demonstração</h2>
+  <p>Copia-se o trapézio, gira-se meia volta e une-se por um dos lados não paralelos. Forma-se um paralelogramo com base a + b e altura h, cuja área é (a + b) × h. O trapézio original é a metade, e assim se obtém a fórmula. Dessa forma você pode lembrá-la sem decorá-la.</p>
+<h2>O que é base e o que é lado não paralelo</h2>
+  <p>No trapézio apenas um par de lados é paralelo: são as bases. Os outros dois são os lados não paralelos, que não precisam ser iguais nem paralelos. No trapézio isósceles esses dois lados são iguais, e no trapézio retângulo um deles é perpendicular às bases, então ele mesmo é a altura.</p>
+<h2>Quando não há altura</h2>
+  <p>Às vezes só são dados os quatro lados. A altura se encontra assim: a diferença das bases é tomada como lado de um triângulo auxiliar, cujos outros dois lados são os lados não paralelos. A área do triângulo auxiliar, calculada pela fórmula de Heron, dá a altura: altura = 2 × área do triângulo ÷ diferença das bases. Depois substitui-se na fórmula habitual. A calculadora da página faz isso ao escolher «quatro lados».</p>
+<h2>Calcular a altura a partir da área</h2>
+  <p>Se a área é conhecida e você quer a altura, isola-se a fórmula: altura = (2 × área) ÷ (a + b). É útil em problemas de texto, como um terreno em forma de trapézio com área conhecida e os comprimentos de seus dois lados paralelos, em que se pergunta a largura. A página calcula isso ao escolher «área e duas bases».</p>
+<h2>Trapézio isósceles e trapézio retângulo</h2>
+  <p>No trapézio isósceles a altura se obtém com o teorema de Pitágoras: altura² = lado² − ((a − b) ÷ 2)². No trapézio retângulo a altura é o lado perpendicular e não é preciso outro cálculo. Em ambos os casos usa-se depois a mesma fórmula da área, e o desenho da página mostra a altura com uma linha pontilhada.</p>
+<h2>Erros comuns</h2>
+  <p>É muito comum confundir a altura com um lado inclinado: o lado é mais longo que a altura, a menos que o trapézio seja retângulo. Também convém verificar se você usou as duas bases paralelas e não uma delas com um lado inclinado. Por fim, não esqueça de dividir por dois. Se as duas bases forem iguais, a figura é um paralelogramo e a área é base vezes altura.</p>
+<h2>Usos</h2>
+  <p>A área de um telhado, de um terreno em forma de trapézio, o corte de um canal, uma mesa ou uma forma de confeitaria. E na escola: no ensino fundamental II, no ensino médio e nos exames de admissão. Você pode imprimir o resultado ou fazer uma captura de tela e anexá-la à tarefa.</p>
+<h2>Mais ferramentas</h2>
+  <p><a class="gold" href="/limudim/pt/">Todas as ferramentas de estudo</a> · <a class="gold" href="/limudim/shetach-meshulash/pt/">Área do triângulo</a> · <a class="gold" href="/limudim/pitagoras/">Teorema de Pitágoras (em hebraico)</a> · <a class="gold" href="/limudim/hekef-maagal/pt/">Perímetro do círculo</a> · <a class="gold" href="/limudim/shvarim/pt/">Calculadora de frações</a> · <a class="gold" href="/limudim/machshevon/">Calculadora</a> · <a class="gold" href="/limudim/matematika/">Matemática</a></p>
+<p>Veja também: <a class="gold" href="/limudim/merubaim/pt/">Quadriláteros</a></p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Perguntas e respostas</h2>
+  <details><summary>Qual é a fórmula da área de um trapézio?</summary><p>Área de um trapézio = ((base a + base b) × altura) ÷ 2. As bases são os lados paralelos.</p></details>
+  <details><summary>Como se calcula a área de um trapézio sem a altura?</summary><p>Calcula-se a altura com um triângulo auxiliar cujos lados são a diferença das bases e os dois lados não paralelos, e depois substitui-se na fórmula. A calculadora faz isso ao escolher quatro lados.</p></details>
+  <details><summary>Como se calcula a área de um trapézio quando é isósceles?</summary><p>Acha-se a altura com Pitágoras: a altura ao quadrado é o lado ao quadrado menos a metade da diferença das bases ao quadrado. Depois substitui-se na fórmula.</p></details>
+  <details><summary>Como se calcula a área de um trapézio com as diagonais?</summary><p>Se as diagonais e o ângulo entre elas são conhecidos, a área é a metade do produto das diagonais pelo seno do ângulo. A página calcula com bases e altura ou com os lados.</p></details>
+  <details><summary>Como se calcula a altura quando a área é conhecida?</summary><p>Altura = (2 × área) ÷ (a + b). Escolha na página a opção de altura a partir da área.</p></details>
+  <details><summary>Em um trapézio, todos os lados precisam ser diferentes?</summary><p>Não. Basta um par de lados paralelos. Se os lados não paralelos forem iguais, o trapézio é isósceles.</p></details>
+  <details><summary>É grátis?</summary><p>Sim, sem cadastro, sem anúncios e sem limites.</p></details>
+</section>
+<!--/seo-txt-->

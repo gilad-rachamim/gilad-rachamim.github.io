@@ -1,0 +1,17 @@
+{
+ "page": "/esek/tmunat-profil/es/",
+ "steps": [
+  {
+   "click": "#pf-quick >> text=Familia Cohen"
+  },
+  {
+   "click": "#pf-dl"
+  }
+ ],
+ "expect": {
+  "download": {
+   "min_bytes": 5000,
+   "starts": "PNG"
+  }
+ }
+}

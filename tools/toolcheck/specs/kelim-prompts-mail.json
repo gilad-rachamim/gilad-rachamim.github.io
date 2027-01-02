@@ -1,0 +1,14 @@
+{
+ "page": "/kelim/prompts/mail/",
+ "inherit": false,
+ "steps": [
+  {
+   "fill": "#pg-to",
+   "value": "מנהל בית הספר"
+  }
+ ],
+ "expect": {
+  "selector": "#pg-out",
+  "matches": "כתוב מייל אל: מנהל בית הספר\\."
+ }
+}

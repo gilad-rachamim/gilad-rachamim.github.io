@@ -1,0 +1,59 @@
+<!--meta {
+  "site": "kelim",
+  "nav": "tchumim",
+  "lang": "en",
+  "crumb_root": "Free tools",
+  "tool": "eruim_hazmana_dash",
+  "title": "RSVP board: who is coming to the celebration",
+  "description": "A private tracking board for the hosts: who confirmed, how many are coming in total and who won't make it.",
+  "og_title": "RSVP board",
+  "noindex": true,
+  "no_rel": true,
+  "head": "<link rel=\"stylesheet\" href=\"/assets/eruim-hazmana.css\">",
+  "foot": "<script src=\"/assets/eruim-hazmana-en.js\" defer></script>"
+} -->
+<div class="eh-guest eh-dash">
+  <div id="eh-admin" hidden>
+    <header class="eh-dash-h">
+      <p class="eh-hint">RSVP board</p>
+      <h1 id="ad-title">The celebration</h1>
+      <p id="ad-when" class="note"></p>
+    </header>
+    <div class="eh-stats">
+      <div class="stat on"><b id="st-people">0</b><span>people coming</span></div>
+      <div class="stat"><b id="st-yes">0</b><span>confirmed</span></div>
+      <div class="stat"><b id="st-no">0</b><span>not coming</span></div>
+      <div class="stat"><b id="st-all">0</b><span>replied</span></div>
+    </div>
+    <div class="eh-tabs" id="ad-tabs" role="group" aria-label="Filter">
+      <button type="button" data-f="all" aria-pressed="true">All</button>
+      <button type="button" data-f="yes" aria-pressed="false">Coming</button>
+      <button type="button" data-f="no" aria-pressed="false">Not coming</button>
+      <button type="button" id="ad-refresh">Refresh ↻</button>
+    </div>
+    <ul class="eh-list" id="ad-list"></ul>
+    <div class="panel eh-dash-acts">
+      <h2>The guest link</h2>
+      <p class="eh-short"><bdi dir="ltr" id="ad-short"></bdi> <button class="btn btn-line" type="button" id="ad-copy-link">Copy</button></p>
+      <div class="eh-btns">
+        <a class="btn btn-gold wide" id="ad-ishurim" href="#" target="_blank" rel="noopener" style="display:none">Guest list</a>
+        <a class="btn btn-line wide" id="ad-remind" href="#" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> General reminder to everyone</a>
+        <button class="btn btn-line" type="button" id="ad-copy">Copy the list</button>
+        <button class="btn btn-line" type="button" id="ad-csv">Download for Excel</button>
+        <a class="btn btn-line wide" id="ad-guest" href="#" target="_blank" rel="noopener">How do guests see the invitation?</a>
+      </div>
+      <p class="eh-hint">This board is private: only someone with this link can see the replies. Don't forward it to guests. Everything is deleted automatically 30 days after the event.</p>
+      <button class="btn btn-line eh-danger" type="button" id="ad-del">Delete the event and all replies now</button>
+    </div>
+  </div>
+  <p class="eh-err" id="ad-err" hidden></p>
+  <div id="ad-missing" class="panel" hidden>
+    <h2>The board was not found</h2>
+    <p class="note">The link is incomplete, or the event has already been deleted (30 days after the celebration). You can find the board link in the invitation maker, on the same phone where you turned on RSVPs.</p>
+    <p><a class="btn btn-line" href="/kelim/eruim/hazmana/en/">Invitation maker</a></p>
+  </div>
+  <div id="ad-deleted" class="panel" hidden>
+    <h2>Deleted</h2>
+    <p class="note">The event and all replies have been deleted. Mazal tov, and may we only share good news.</p>
+  </div>
+</div>

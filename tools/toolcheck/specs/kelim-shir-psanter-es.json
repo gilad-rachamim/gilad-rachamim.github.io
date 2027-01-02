@@ -1,0 +1,12 @@
+{
+ "page": "/kelim/shir/psanter/es/",
+ "steps": [
+  {
+   "click": "[data-n=\"A4\"]"
+  }
+ ],
+ "expect": {
+  "selector": "[data-now]",
+  "contains": "La (A4)"
+ }
+}

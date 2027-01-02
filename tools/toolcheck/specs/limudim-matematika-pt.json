@@ -1,0 +1,34 @@
+{
+ "page": "/limudim/matematika/pt/",
+ "inherit": false,
+ "steps": [
+  {
+   "click": "#mx-list > :nth-child(1), #mx-app [data-mxerr]"
+  },
+  {
+   "click": "#mx-tab-p"
+  },
+  {
+   "fill": "#mx-in",
+   "value": "999999"
+  },
+  {
+   "click": "form:has(#mx-in) button[type=submit]"
+  }
+ ],
+ "expect": {
+  "selector": "#mx-topic",
+  "contains": "Ainda não"
+ },
+ "heavy": [
+  {
+   "block": "*/limudim-math-pt.js*",
+   "error": {
+    "selector": "#mx-app",
+    "matches_pt": "Não foi possível",
+    "matches": "Não foi possível"
+   },
+   "within": 60
+  }
+ ]
+}

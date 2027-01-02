@@ -1,0 +1,17 @@
+{
+ "page": "/kodesh/chanuka/bracha/pt/",
+ "steps": [
+  {
+   "fill": "#br-sign",
+   "value": "Ana"
+  },
+  {
+   "click": "body > main:nth-child(7) > section:nth-child(2) > div:nth-child(1) > div:nth-child(2) > div:nth-child(3) > button:nth-child(1)"
+  }
+ ],
+ "expect": {
+  "selector": "#br-line",
+  "contains": "Que vocês tenham um feliz festival de luz, alegria e milagre"
+ },
+ "inherit": false
+}

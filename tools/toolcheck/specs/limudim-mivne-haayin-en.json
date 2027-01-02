@@ -1,0 +1,14 @@
+{
+ "steps": [
+  {
+   "click": "button[data-part=\"lens\"]"
+  }
+ ],
+ "timeout": 30,
+ "page": "/limudim/mivne-haayin/en/",
+ "expect": {
+  "selector": ".g108d-info",
+  "contains": "Adasha: Sits behind the iris a"
+ },
+ "inherit": false
+}

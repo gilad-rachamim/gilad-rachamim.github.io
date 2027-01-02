@@ -1,0 +1,46 @@
+{
+ "page": "/kelim/machshev/fax/",
+ "steps": [
+  {
+   "upload": "#fx-file",
+   "file": "fixtures/hebrew.pdf"
+  },
+  {
+   "click": "#fx-go"
+  }
+ ],
+ "expect": {
+  "selector": "#fx-size",
+  "matches": "\\d"
+ },
+ "heavy": [
+  {
+   "block": "*/vendor/pdf-lib/*",
+   "error": {
+    "selector": "#fx-msg",
+    "matches": "לא הצלחתי לטעון",
+    "matches_en": "load the tool",
+    "matches_es": "No se pudo cargar",
+    "matches_fr": "Impossible de charger",
+    "matches_ru": "Не получилось загрузить",
+    "matches_pt": "carregar a ferramenta"
+   },
+   "within": 60
+  }
+ ],
+ "timeout": 60,
+ "mock": [
+  {
+   "url": "*i.ytimg.com/*",
+   "body": "",
+   "content_type": "image/jpeg"
+  },
+  {
+   "url": "*kelim-news.gilad4049.workers.dev/*",
+   "json": {
+    "ok": true,
+    "items": []
+   }
+  }
+ ]
+}

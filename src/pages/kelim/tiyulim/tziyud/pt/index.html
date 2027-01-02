@@ -1,0 +1,93 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "pt",
+ "crumb_root": "Ferramentas grátis",
+ "tool": "tiyulim_tziyud_pt",
+ "title": "Lista de equipamentos para acampar e viajar: marque",
+ "description": "Lista de equipamentos para acampar e viajar: um dia, ao ar livre, cabana, exterior ou com crianças. Envie pelo WhatsApp o que falta. Use de graça.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/tiyulim.css\"><link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Para quais viagens serve a lista?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Passeio de um dia, noite ao ar livre, chalé ou hotel, exterior e viagem com crianças. Você pode escolher vários tipos ao mesmo tempo.\"}}, {\"@type\": \"Question\", \"name\": \"O que se leva em um passeio de um dia?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Bastante água, chapéu e protetor solar, calçado fechado, camiseta de reserva, celular carregado e power bank, e um pequeno kit de primeiros socorros. Escolha “Passeio de um dia” e a lista está pronta.\"}}, {\"@type\": \"Question\", \"name\": \"O que é preciso para acampar com crianças?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Escolha “Noite ao ar livre” e também “Com crianças”. A lista acrescenta barraca, sacos de dormir e lanterna, e, para as crianças, roupa de reserva, lanches, chapéu e um papel com o telefone dos pais.\"}}, {\"@type\": \"Question\", \"name\": \"Existe lista de equipamentos para um voo?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. Escolha “Exterior” e a lista acrescenta o necessário para o voo: passaporte válido, passagens e confirmações de hotel, seguro viagem, adaptador de tomada e mais. Você pode combiná-la com “Com crianças”.\"}}, {\"@type\": \"Question\", \"name\": \"O que se leva para um chalé?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Confirmação da reserva, carregadores, roupas e necessaire, e no Shabat também velas, vinho, chalot e prata. Convém verificar antes o que já existe no local.\"}}, {\"@type\": \"Question\", \"name\": \"Posso acrescentar itens meus?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. Acrescente tudo o que faltar e fica salvo na lista.\"}}, {\"@type\": \"Question\", \"name\": \"Como compartilho a lista?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Envie pelo WhatsApp a lista inteira, ou só o que ainda não foi arrumado.\"}}, {\"@type\": \"Question\", \"name\": \"A lista fica salva para a próxima viagem?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. Ela fica salva no celular, e depois da viagem apague as marcas e use-a de novo. O que você acrescentou permanece.\"}}, {\"@type\": \"Question\", \"name\": \"Esta página é grátis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. Aqui tudo é grátis, sem cadastro e sem anúncios.\"}}, {\"@type\": \"Question\", \"name\": \"Também funciona no celular?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. A página abre no navegador do celular e do computador, e não é preciso instalar nada.\"}}]}</script>",
+ "foot": "<script src=\"/assets/tiyulim-tziyud-pt.js\" defer></script>",
+ "og_title": "Lista de equipamento para viagem: o que tem na mochila?",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Ferramentas para passeios e viagens",
+   "/kelim/tiyulim/pt/"
+  ],
+  [
+   "Lista de equipamento",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Lista de equipamentos para acampar e viajar</h1>
+  <p class="sub">Escolha qual é a viagem e a lista se adapta. Marque o que já está na mochila e envie para seu parceiro ou para os amigos o que falta. Na próxima vez, a lista espera no celular.</p>
+</header>
+<div class="tool">
+  <div class="ty-note" id="ty-demo" hidden><span>Este é um exemplo com nomes inventados: acampamento com crianças. Troque pela sua viagem, ou apague e comece.</span><button class="btn btn-line btn-sm" type="button" id="ty-demo-x">Apagar e começar</button></div>
+  <div class="k-form">
+    <div class="field"><label for="ty-title">Qual viagem? <span class="opt">(opcional)</span></label><input id="ty-title" type="text" maxlength="60" placeholder="Fim de semana no norte"></div>
+    <div class="field"><label>Tipo de viagem <span class="opt">(pode escolher vários)</span></label>
+      <div class="ty-chips" id="ty-types"><button type="button" data-k="yom">Passeio de um dia</button><button type="button" data-k="laila">Noite ao ar livre</button><button type="button" data-k="tzimer">Chalé ou hotel</button><button type="button" data-k="chul">Exterior</button><button type="button" data-k="yeladim">Com crianças</button></div></div>
+  </div>
+  <div class="ty-meter"><div class="track"><div class="fill" id="ty-bar"></div></div><p id="ty-txt">0 de 0</p></div>
+  <div id="ty-list"></div>
+  <form class="ty-add field" id="ty-add"><input id="ty-new" type="text" maxlength="60" placeholder="Adicionar um item próprio…" aria-label="Item novo"><button class="btn btn-gold btn-sm" type="submit">Adicionar</button></form>
+  <div class="ty-tools">
+    <a class="btn btn-gold btn-sm" href="#" id="ty-wa-miss" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar o que falta</a>
+    <a class="btn btn-line btn-sm" href="#" id="ty-wa-all" target="_blank" rel="noopener">Enviar a lista completa</a>
+    <button class="btn btn-line btn-sm" type="button" id="ty-reset">Apagar as marcas (para a próxima viagem)</button>
+  </div>
+  <p class="disclaimer">A lista é um lembrete, não instruções de segurança. Antes de uma trilha ao ar livre, consulte a previsão do tempo e as orientações. As marcas ficam salvas só neste celular.</p>
+  <p class="k-next no-print">Mais para a viagem: 🗺️ <a class="gold" href="/kelim/tiyulim/maslul/pt/">Roteiro diário</a> · 💸 <a class="gold" href="/kelim/tiyulim/hotzaot/pt/">Divisão de gastos</a> · 🎉 <a class="gold" href="/bait/mevi/pt/">Quem traz o quê</a></p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Lista de equipamentos para viagem de acordo com o tipo de viagem: marque o que já foi colocado na mala e ela fica salva no celular. Grátis:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar a ferramenta a um amigo</a></div>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">O que levar em uma viagem: uma lista que se adapta</h2>
+  <p>Sempre esquecemos alguma coisa: um carregador, um chapéu, documentos. A lista serve para famílias que saem de férias, amigos que vão acampar, quem viaja ao exterior e pais que arrumam a mala de vários filhos ao mesmo tempo. Na próxima vez, a lista já estará esperando no celular.</p>
+  <h3>Como usar</h3>
+  <p>Escolha o tipo de viagem; você pode escolher vários ao mesmo tempo: passeio de um dia, noite ao ar livre, chalé ou hotel, exterior e com crianças. A lista se adapta ao que você escolheu. Ao entrar, aparece um exemplo, acampamento com crianças, que você pode alterar ou apagar para começar. Marque cada item que já está na mochila e veja quanto falta. Falta algo importante para você? Acrescente à lista.</p>
+  <h3>Arrumar as malas juntos</h3>
+  <p>Um botão envia pelo WhatsApp só o que falta, para o seu parceiro ou para os amigos, e outro botão envia a lista inteira. Assim cada um sabe o que ainda falta arrumar e ninguém compra duas vezes. Depois da viagem, as marcas são apagadas e a lista fica pronta para a próxima.</p>
+  <h2>Lista de equipamentos para um passeio de um dia</h2>
+  <p>Também para um passeio de um dia é preciso uma mochila bem organizada: bastante água, chapéu e protetor solar, calçado confortável e fechado, uma camiseta de reserva, o celular carregado e um power bank, e um pequeno kit de primeiros socorros. Em uma trilha, convém salvar o roteiro no celular antes, porque às vezes não há sinal. E se houver água no caminho, acrescente roupa de banho e toalha.</p>
+  <h2>Lista de equipamentos para acampamento e noite ao ar livre</h2>
+  <p>Escolha “Noite ao ar livre” e a lista acrescenta o necessário para dormir ao relento: barraca e estacas, saco de dormir e colchonete, lanterna de cabeça e pilhas, fogareiro e utensílios, e roupa para aquecer à noite, porque mesmo no verão a noite ao ar livre pode ser fria. No final, deixe o local limpo e leve o lixo para casa.</p>
+  <h3>Para um chalé ou um hotel</h3>
+  <p>Para um chalé a lista é mais curta, mas há coisas que sempre esquecemos: a confirmação da reserva e o telefone do local, carregadores para todos os aparelhos e, no Shabat, também velas, vinho, chalot e chapa elétrica de Shabat (platá). Convém verificar antes o que já há no local, como toalhas, chaleira para o Shabat ou utensílios, para não levar o que não é necessário.</p>
+  <h3>Viagem com crianças</h3>
+  <p>Marque também “Com crianças” e são acrescentados roupa de reserva para cada criança, lanches e bebida para cada uma, chapéu para cada uma, carrinho ou porta-bebê para os menores e um jogo ou um livro para o caminho. Convém colocar no bolso de cada criança um papel com o telefone dos pais. Com vários filhos, é prático arrumar uma mochila pequena para cada um e marcar na lista quando estiver pronta.</p>
+  <h2>Lista de equipamentos para uma viagem ao exterior</h2>
+  <p>Ao escolher “Exterior”, a lista acrescenta o que é fácil esquecer antes de um voo: passaporte válido, passagens e confirmações de hotel no celular e impressas, seguro viagem, moeda local e cartão de crédito, adaptador de tomada, pacote de dados e medicamentos para todos os dias da viagem. Convém verificar a validade do passaporte com meses de antecedência e salvar uma foto no celular e no e-mail.</p>
+  <h3>O que mais se esquece</h3>
+  <ul>
+    <li>O carregador do celular, ou um cabo que sirva para o aparelho das crianças.</li>
+    <li>Os medicamentos de uso habitual, e para alguns dias a mais do que a viagem, caso haja atraso.</li>
+    <li>Chapéu e protetor solar, também no inverno.</li>
+    <li>Uma sacola para o lixo e para a roupa molhada.</li>
+    <li>Moedas para estacionar ou para a entrada.</li>
+  </ul>
+  <h3>Importante saber</h3>
+  <p>A lista é um lembrete, e não instruções de segurança. Antes de uma trilha ao ar livre, consulte a previsão do tempo e as orientações. As marcas ficam salvas só neste celular, sem cadastro. A ferramenta é grátis, sem cadastro e sem anúncios. Para a mesma viagem também há <a class="gold" href="/kelim/tiyulim/maslul/pt/">Roteiro diário</a>, <a class="gold" href="/kelim/tiyulim/hotzaot/pt/">Divisão de gastos entre amigos</a> e <a class="gold" href="/kelim/tiyulim/ochel/pt/">Comida para a viagem: cardápio e lista de compras</a>.</p>
+  <p>Antes de um voo, convém abrir uma vez <a class="gold" href="/kodesh/tefilat-haderech/tisa/pt/">Tefilat HaDérej para o voo</a>, e ela também abre no modo avião, sem internet.</p>
+<p><a class="gold" href="/kelim/tiyulim/reshimat-ariza-chul/pt/">Lista de equipamentos para o exterior</a></p>
+<p>Veja também: <a class="gold" href="/kelim/tiyulim/chof-kalia/pt/">Praia de Kalia</a></p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Perguntas e respostas</h2>
+  <details><summary>Para quais viagens serve a lista?</summary><p>Passeio de um dia, noite ao ar livre, chalé ou hotel, exterior e viagem com crianças. Você pode escolher vários tipos ao mesmo tempo.</p></details>
+  <details><summary>O que se leva em um passeio de um dia?</summary><p>Bastante água, chapéu e protetor solar, calçado fechado, camiseta de reserva, celular carregado e power bank, e um pequeno kit de primeiros socorros. Escolha “Passeio de um dia” e a lista está pronta.</p></details>
+  <details><summary>O que é preciso para acampar com crianças?</summary><p>Escolha “Noite ao ar livre” e também “Com crianças”. A lista acrescenta barraca, sacos de dormir e lanterna, e, para as crianças, roupa de reserva, lanches, chapéu e um papel com o telefone dos pais.</p></details>
+  <details><summary>Existe lista de equipamentos para um voo?</summary><p>Sim. Escolha “Exterior” e a lista acrescenta o necessário para o voo: passaporte válido, passagens e confirmações de hotel, seguro viagem, adaptador de tomada e mais. Você pode combiná-la com “Com crianças”.</p></details>
+  <details><summary>O que se leva para um chalé?</summary><p>Confirmação da reserva, carregadores, roupas e necessaire, e no Shabat também velas, vinho, chalot e prata. Convém verificar antes o que já existe no local.</p></details>
+  <details><summary>Posso acrescentar itens meus?</summary><p>Sim. Acrescente tudo o que faltar e fica salvo na lista.</p></details>
+  <details><summary>Como compartilho a lista?</summary><p>Envie pelo WhatsApp a lista inteira, ou só o que ainda não foi arrumado.</p></details>
+  <details><summary>A lista fica salva para a próxima viagem?</summary><p>Sim. Ela fica salva no celular, e depois da viagem apague as marcas e use-a de novo. O que você acrescentou permanece.</p></details>
+  <details><summary>Esta página é grátis?</summary><p>Sim. Aqui tudo é grátis, sem cadastro e sem anúncios.</p></details>
+  <details><summary>Também funciona no celular?</summary><p>Sim. A página abre no navegador do celular e do computador, e não é preciso instalar nada.</p></details>
+</section>
+<!--/seo-txt-->

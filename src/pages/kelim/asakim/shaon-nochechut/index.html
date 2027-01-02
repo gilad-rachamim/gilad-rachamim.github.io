@@ -1,0 +1,80 @@
+<!--meta {
+  "site": "kelim",
+  "nav": "tchumim",
+  "tool": "asakim_shaon",
+  "title": "שעון נוכחות בחינם אונליין: כניסה, יציאה ודוח",
+  "description": "שעון נוכחות בחינם בדפדפן: לחיצה לכניסה וליציאה, כמה עובדים, דוח שעות חודשי וייצוא לאקסל. בלי הרשמה ובלי התקנה, הנתונים נשארים אצלכם.",
+  "og_title": "שעון נוכחות בחינם אונליין: כניסה, יציאה ודוח",
+  "priority": "0.8",
+  "crumbs": [
+    [
+      "עסקים",
+      "/kelim/asakim/"
+    ],
+    [
+      "שעון נוכחות",
+      null
+    ]
+  ],
+  "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/gal17.css\"><link rel=\"stylesheet\" href=\"/assets/gal24.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"שעון הנוכחות באמת בחינם?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"כן. בלי תשלום, בלי הרשמה, בלי פרסומות ובלי הגבלת זמן או עובדים.\"}}, {\"@type\": \"Question\", \"name\": \"צריך להתקין משהו?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"לא. הוא עובד בדפדפן בטלפון ובמחשב.\"}}, {\"@type\": \"Question\", \"name\": \"כמה עובדים אפשר להוסיף?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"כמה שצריך. לכל שם דוח חודשי משלו.\"}}, {\"@type\": \"Question\", \"name\": \"הנתונים מסתנכרנים בין שני מכשירים?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"לא. כל מכשיר שומר את הנתונים שלו. אפשר להעביר בעזרת גיבוי ושחזור.\"}}, {\"@type\": \"Question\", \"name\": \"אפשר לתקן שעה שנרשמה לא נכון?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"כן, בלחיצה על העיפרון ליד השורה.\"}}, {\"@type\": \"Question\", \"name\": \"הדוח מתאים להגשה לרואה חשבון?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"הוא כולל תאריך, כניסה, יציאה וסך שעות, וקובץ CSV. ודאו מולו שזה מספיק לצרכים שלו.\"}}, {\"@type\": \"Question\", \"name\": \"יש שעון נוכחות למחשב?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"כן, אותו דף עובד גם במחשב, בלי התקנה.\"}}]}</script>",
+  "foot": "<script src=\"/assets/gal24.js\" defer></script>"
+} -->
+<header class="k-hero">
+  <h1>שעון נוכחות בחינם</h1>
+  <p class="chesed-line" style="background:#0a5cff;color:#fff;font-weight:700;border-radius:12px;padding:10px 14px;margin:10px 0;text-align:center">מיזם חסד: בחינם, בלי הגבלה, בלי הרשמה ובלי פרסומות. ועוד מאות כלים במתנה.</p>
+  <p class="sub">לוחצים בכניסה ולוחצים ביציאה. בסוף החודש יש דוח שעות מוכן לאקסל ולהדפסה. בלי הרשמה, בלי התקנה ובלי תשלום.</p>
+</header>
+
+<section class="k-sec g17" data-g24="shaon">
+  <div class="g17-f g24-noprint"><label>מי מחתים? <select data-emp></select></label><input type="text" data-newemp maxlength="30" placeholder="שם עובד חדש" aria-label="שם עובד חדש"><button type="button" data-addemp>הוספה</button><button type="button" data-delemp>מחיקת שם</button></div>
+  <div class="g24-noprint"><div class="g24-clock" data-now></div>
+  <button type="button" data-punch class="g24-punch">▶ החתמת כניסה</button>
+  <p class="g24-state" data-state aria-live="polite"></p></div>
+  <div class="g17-out g24-noprint" data-msg role="status" hidden></div>
+  <h2>דוח הנוכחות החודשי</h2>
+  <div class="g17-f g24-noprint"><label>חודש <input type="month" data-month></label></div>
+  <div class="g17-out" data-sum></div>
+  <div class="g24-scroll"><table class="g17-tb"><thead><tr><th>תאריך</th><th>יום</th><th>כניסה</th><th>יציאה</th><th>שעות</th><th>הערה</th><th class="g24-act">תיקון</th></tr></thead><tbody data-list></tbody></table></div>
+  <div class="g17-f g24-noprint"><button type="button" data-csv>⬇ ייצוא לאקסל</button><button type="button" data-print>🖨 הדפסה / PDF</button><button type="button" data-backup>גיבוי לקובץ</button><label>שחזור מגיבוי <input type="file" accept=".json,application/json" data-restore></label></div>
+  <div class="g24-noprint"><h2>שכחתם להחתים? הוספה או תיקון ידני</h2>
+  <div class="g17-f"><label>תאריך <input type="date" data-fd></label><label>כניסה <input type="time" data-fi></label><label>יציאה <input type="time" data-fo></label><input type="text" data-fn maxlength="60" placeholder="הערה" aria-label="הערה"><button type="button" data-fsave>הוספת רישום</button></div></div>
+</section>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt">
+<h2>למה שעון נוכחות כזה מתאים</h2>
+  <div class="g24-scroll"><table class="g17-tb"><thead><tr><th>למי</th><th>איך משתמשים</th></tr></thead><tbody><tr><td>עובד שרוצה לעקוב בעצמו</td><td>מחתים בטלפון, ובסוף החודש משווה לתלוש</td></tr><tr><td>עסק קטן עם כמה עובדים</td><td>מכשיר אחד ליד הכניסה, כל עובד בוחר את שמו</td></tr><tr><td>מטפל, מנקה או מורה פרטי</td><td>רושם שעות בכל ביקור ושולח דוח</td></tr><tr><td>עצמאי שמחייב לפי שעה</td><td>כותב בהערה את שם הלקוח ומייצא</td></tr></tbody></table></div>
+<h2>איך מתחילים</h2>
+  <p>אם אתם עובדים לבד, פשוט לוחצים על החתמת כניסה. אם יש כמה אנשים, מוסיפים את השמות, וכל אחד בוחר את שמו לפני שהוא לוחץ. הכפתור הירוק רושם כניסה, והוא הופך לאדום עד שמחתימים יציאה. אפשר לצאת ולהיכנס כמה פעמים באותו יום, למשל בהפסקה, וכל קטע נספר בנפרד.</p>
+<h2>איפה הנתונים נשמרים</h2>
+  <p>הכול נשמר בדפדפן של המכשיר שלכם בלבד. שום דבר לא נשלח לשרת, ואנחנו לא רואים שמות או שעות. המשמעות: מי שמנקה את נתוני הגלישה, גולש במצב פרטי או מחליף טלפון יאבד את הרישומים. לכן כדאי ללחוץ על גיבוי לקובץ פעם בשבוע, ולשמור את הקובץ.</p>
+<h2>משמרת שעוברת את חצות</h2>
+  <p>אם נכנסתם בערב ויצאתם אחרי חצות, מחתימים כרגיל והשעות מחושבות נכון. הקטע נרשם לפי יום הכניסה. גם בהוספה ידנית, שעת יציאה מוקדמת משעת הכניסה נחשבת ליום שאחרי.</p>
+<h2>שכחתי להחתים</h2>
+  <p>מוסיפים רישום ידני עם תאריך, כניסה ויציאה, או לוחצים על העיפרון ליד שורה קיימת ומתקנים. רישום שנמשך יותר משש עשרה שעות מסומן בהערה, כדי שלא תסכמו בטעות לילה שלם.</p>
+<h2>ייצוא לאקסל והדפסה</h2>
+  <p>כפתור הייצוא מוריד קובץ CSV שנפתח באקסל ובגוגל שיטס בעברית, עם עמודת שעות בעשרוני לחישוב שכר ושורת סיכום. כפתור ההדפסה מדפיס את דוח החודש בלבד, ואפשר לשמור אותו כ-PDF ולשלוח.</p>
+<h2>חישוב שכר ושעות נוספות</h2>
+  <p>הדוח סופר שעות ואינו מחשב שכר. לחישוב תוספות 125% ו-150% יש באתר מחשבון שעות נוספות, ומחשבון שעות עבודה לשבוע שלם. את הסכומים בתלוש כדאי להשוות לדוח.</p>
+<h2>מה אומר החוק</h2>
+  <p>לפי חוק שעות עבודה ומנוחה, מעסיק חייב לנהל רישום של שעות העבודה. הדרך שבה רושמים, והאם רישום מסוים מספיק, תלויות בנסיבות, ולכן מעסיק צריך לוודא את זה מול יועץ או רואה חשבון. הכלי הזה נועד למעקב פשוט ואינו תחליף לייעוץ, ואין בו זיהוי ביומטרי או נעילה נגד תיקונים.</p>
+<h2>במה זה שונה ממערכת נוכחות בתשלום</h2>
+  <p>מערכות מסחריות מציעות שעון קיר, איתור מיקום, אישורים של מנהל וחיבור לתוכנת השכר. אם אתם צריכים את אלה, כדאי לשלם עליהן. אם אתם צריכים לדעת כמה שעות עבדתם החודש, או לנהל שלושה עובדים בלי חוזה ובלי מנוי, הדף הזה מספיק.</p>
+<h2>טיפים לעבודה נכונה</h2>
+  <p>הוסיפו את הדף למסך הבית של הטלפון כדי לפתוח אותו בלחיצה. בעסק, השאירו טאבלט או טלפון ישן פתוח ליד הכניסה. קבעו יום בחודש שבו כל עובד עובר על הדוח שלו ומאשר, ושלחו לו את הקובץ. כך מחלוקות נפתרות כשהזיכרון עדיין טרי.</p>
+<h2>ולמי שעובד ביותר ממקום אחד</h2>
+  <p>אפשר להגדיר כל מקום עבודה כשם נפרד, למשל משרד ושיעורים פרטיים, ולקבל דוח לכל אחד.</p>
+<h2>עוד כלים</h2>
+  <p><a class="gold" href="/kesef/shaot-avoda/">מחשבון שעות עבודה</a> · <a class="gold" href="/kesef/shaot-nosafot/">מחשבון שעות נוספות</a> · <a class="gold" href="/kesef/tlush/">בודק תלוש משכורת</a> · <a class="gold" href="/kelim/shikum/shaot/">דוח שעות למטפל</a> · <a class="gold" href="/kelim/asakim/">כל כלי העסקים</a></p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">שאלות ותשובות</h2>
+  <details><summary>שעון הנוכחות באמת בחינם?</summary><p>כן. בלי תשלום, בלי הרשמה, בלי פרסומות ובלי הגבלת זמן או עובדים.</p></details>
+  <details><summary>צריך להתקין משהו?</summary><p>לא. הוא עובד בדפדפן בטלפון ובמחשב.</p></details>
+  <details><summary>כמה עובדים אפשר להוסיף?</summary><p>כמה שצריך. לכל שם דוח חודשי משלו.</p></details>
+  <details><summary>הנתונים מסתנכרנים בין שני מכשירים?</summary><p>לא. כל מכשיר שומר את הנתונים שלו. אפשר להעביר בעזרת גיבוי ושחזור.</p></details>
+  <details><summary>אפשר לתקן שעה שנרשמה לא נכון?</summary><p>כן, בלחיצה על העיפרון ליד השורה.</p></details>
+  <details><summary>הדוח מתאים להגשה לרואה חשבון?</summary><p>הוא כולל תאריך, כניסה, יציאה וסך שעות, וקובץ CSV. ודאו מולו שזה מספיק לצרכים שלו.</p></details>
+  <details><summary>יש שעון נוכחות למחשב?</summary><p>כן, אותו דף עובד גם במחשב, בלי התקנה.</p></details>
+</section>
+<!--/seo-txt-->

@@ -1,0 +1,34 @@
+{
+ "page": "/limudim/machberet/ru/",
+ "inherit": false,
+ "timeout": 30,
+ "steps": [
+  {
+   "fill": "#mb-rows > li:nth-child(1) input.mb-in",
+   "value": "2(x+3)=x+10"
+  },
+  {
+   "fill": "#mb-rows > li:nth-child(2) input.mb-in",
+   "value": "2x+6=x+10"
+  },
+  {
+   "click": "#mb-add"
+  },
+  {
+   "fill": "#mb-rows > li:nth-child(3) input.mb-in",
+   "value": "x=4"
+  }
+ ],
+ "expect": {
+  "selector": "#mb-rows",
+  "contains": "Вы пришли к решению"
+ },
+ "mock": [
+  {
+   "url": "*workers.dev/ping*",
+   "json": {
+    "read": false
+   }
+  }
+ ]
+}

@@ -1,0 +1,48 @@
+{
+ "page": "/limudim/krav/es/",
+ "inherit": false,
+ "steps": [
+  {
+   "click": "#kv-levels button, #kv-app [data-mxerr]"
+  },
+  {
+   "fill": "#kv-nick",
+   "value": "Dana"
+  },
+  {
+   "click": "#kv-durs > :nth-child(1)"
+  },
+  {
+   "click": "[data-start]"
+  }
+ ],
+ "expect": {
+  "selector": "#kv-app",
+  "matches": "(?i)ejercicio 1"
+ },
+ "heavy": [
+  {
+   "block": "*/limudim-math-es.js*",
+   "error": {
+    "selector": "#kv-app",
+    "matches_es": "No se pud",
+    "matches": "No se pud"
+   },
+   "within": 60
+  }
+ ],
+ "mock": [
+  {
+   "url": "*127.0.0.1:8797/*",
+   "json": {
+    "ok": false
+   }
+  },
+  {
+   "url": "*workers.dev/*",
+   "json": {
+    "ok": false
+   }
+  }
+ ]
+}

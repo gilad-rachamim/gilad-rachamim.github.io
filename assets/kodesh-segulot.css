@@ -1,0 +1,25 @@
+/* הכלים בראש דפי הקטורת, פרשת המן ופרק שירה */
+.sg-box{border:1px solid var(--line);border-radius:14px;padding:.7rem .8rem;background:var(--bg-2,rgba(14,22,40,.96))}
+.sg-box h2{font-size:1.15rem;margin:0 0 .4rem}
+.sg-chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.35rem}
+.sg-chips button{font:inherit;font-size:1rem;line-height:1.3;min-height:52px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--cream);cursor:pointer}
+.sg-chips button small{display:block;font-size:.75rem;color:var(--body)}
+.sg-chips button[aria-pressed=true]{background:var(--cta,var(--gold));color:var(--ink);font-weight:700}
+.sg-chips button[aria-pressed=true] small{color:var(--ink)}
+.sg-out{margin:.5rem 0!important;color:var(--cream)}
+.sg-row{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}
+.sg-row a.bk-ic{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+.sg-row [hidden]{display:none}
+.sg-40{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:3px;margin:.5rem 0}
+.sg-40 span{display:flex;align-items:center;justify-content:center;aspect-ratio:1;border-radius:6px;border:1px solid var(--line);font-size:.72rem;color:var(--body)}
+.sg-40 span.on{background:var(--cta,var(--gold));color:var(--ink);font-weight:700}
+.sg-v .sg-t,.sg-v button{display:none}
+.sg-two .sg-v{border-bottom:1px solid #e3d6b5;padding-bottom:.6rem;margin-bottom:.4rem}
+.sg-two .sg-v .sg-t{display:block;color:#5a4a22;font-size:.92em;margin-top:.2rem}
+.sg-two .sg-v button{display:inline-block;font-family:var(--sans,inherit);font-size:.95rem;min-height:42px;padding:.3rem .9rem;border-radius:99px;border:1px solid #b8902f;background:transparent;color:inherit;cursor:pointer}
+.sg-two .sg-v.done button{background:#2f6b3a;border-color:#2f6b3a;color:#fff}
+.bk-paper.dark .sg-two .sg-v .sg-t,.bk-paper.dark.sg-two .sg-v .sg-t{color:#d9c9a2}
+.bk-paper .sg-line{cursor:pointer;border-radius:8px;padding:0 .25rem}
+.bk-paper .sg-line.at{background:#f6e7b4}
+.bk-paper.dark .sg-line.at{background:#3a3320}
+@media print{.sg-box,.sg-v button{display:none!important}.sg-line.at{background:none!important}}

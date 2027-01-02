@@ -1,0 +1,144 @@
+<!--meta {
+ "site": "bait",
+ "nav": "kniyot",
+ "lang": "pt",
+ "crumb_root": "Ferramentas grátis",
+ "tool": "bait_kniyot_pt",
+ "title": "Lista de compras grátis para o lar: marque e compartilhe",
+ "description": "Lista de compras grátis e sem cadastro: marque no mercado e envie pelo WhatsApp. Jogo para crianças: orçamento, preços e estrelas. Fica só com você.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Preciso baixar um aplicativo?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Não. A lista funciona no seu navegador e fica salva no celular, sem cadastro.\"}}, {\"@type\": \"Question\", \"name\": \"Como compartilho a lista com meu parceiro ou minha parceira?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Envie pelo WhatsApp ou copie um link. Quem tocar no link recebe a lista no celular, pronta para marcar.\"}}, {\"@type\": \"Question\", \"name\": \"O que é o jogo das compras?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Um jogo para crianças: elas recebem um orçamento, anotam o preço de cada produto e tentam comprar tudo sem passar do orçamento.\"}}, {\"@type\": \"Question\", \"name\": \"Vocês guardam a lista?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Não. Ela fica salva apenas no seu celular.\"}}, {\"@type\": \"Question\", \"name\": \"Existe uma lista de compras pronta para bebê ou parto?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. A página tem listas prontas para bebê, primeiro parto, exército, churrasco e casa nova. Cada uma vai para o seu celular com um toque, e você pode editá-la.\"}}, {\"@type\": \"Question\", \"name\": \"Posso imprimir a lista de compras?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. Depois que a lista estiver pronta, imprima pelo navegador (menu e depois \\\"Imprimir\\\") ou envie pelo WhatsApp para quem vai fazer as compras.\"}}]}</script>",
+ "og_title": "Lista de compras semanal, com jogo de compras para crianças",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Uma lista de compras",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Lista de compras semanal</h1>
+  <p class="sub">Escreva em casa, marque no mercado. O que você sempre compra entra com um toque, e a lista fica salva no seu celular.</p>
+</header>
+<div class="tool bt">
+  <div class="mv-banner" id="kn-import" hidden>
+    <p id="kn-import-txt"></p>
+    <div class="tools" style="margin-top:.6rem">
+      <button class="btn btn-gold btn-sm" type="button" id="kn-import-add">Adicionar à minha lista</button>
+      <button class="btn btn-line btn-sm" type="button" id="kn-import-rep">Substituir minha lista</button>
+      <button class="btn btn-line btn-sm" type="button" id="kn-import-no">Agora não</button>
+    </div>
+  </div>
+
+  <form class="row" id="kn-add" style="margin-top:1rem">
+    <input id="kn-new" type="text" maxlength="80" placeholder="O que comprar?" aria-label="Novo item" autocomplete="off">
+    <input id="kn-qty" type="text" maxlength="15" placeholder="Quantos?" aria-label="Quantidade" style="flex:0 0 5.5rem">
+    <button class="btn btn-gold" type="submit">+</button>
+  </form>
+
+  <div id="kn-home-only">
+    <h2>Sempre comprar <small>Toque, e ele entra na lista</small></h2>
+    <div class="chips" id="kn-always"></div>
+    <div class="tools" style="margin-top:.7rem;justify-content:flex-start"><button class="btn btn-line btn-sm" type="button" id="kn-all">Adicionar todos os habituais</button></div>
+    <p class="muted" style="margin-top:.4rem">Quer adicionar um item aos seus habituais? Toque no ☆ ao lado dele na lista.</p>
+  </div>
+
+  <div class="seg" id="kn-modes" role="group" aria-label="Modo">
+    <button type="button" data-mode="home" aria-pressed="true">✏️ Em casa</button>
+    <button type="button" data-mode="shop" aria-pressed="false">🛒 No mercado</button>
+    <button type="button" data-mode="game" aria-pressed="false">🎲 Jogo</button>
+  </div>
+
+  <div class="kn-game" id="kn-game" hidden>
+    <h3>🎲 O jogo de compras</h3>
+    <p class="muted">As crianças recebem um orçamento. Para cada produto que vai para o carrinho, elas anotam o preço da prateleira. Conseguiram comprar tudo sem ultrapassar o orçamento? Estrelas!</p>
+    <div class="row" style="margin-top:.7rem">
+      <label class="muted no-flex" for="kn-budget">Orçamento ₪</label>
+      <input id="kn-budget" type="number" inputmode="decimal" min="0" step="1" style="flex:0 0 6rem">
+      <input id="kn-kid" type="text" maxlength="20" placeholder="Nome do jovem comprador" aria-label="Nome da criança">
+    </div>
+    <p id="kn-ch" style="margin-top:.8rem;color:var(--cream)"></p>
+    <div class="tools" style="justify-content:flex-start;margin-top:.5rem">
+      <button class="btn btn-line btn-sm" type="button" id="kn-ch-next">Outro desafio</button>
+      <button class="btn btn-line btn-sm" type="button" id="kn-prices-reset">Novo jogo (preços claros)</button>
+    </div>
+    <div class="kn-stars" id="kn-stars" aria-live="polite"></div>
+  </div>
+
+  <div class="kn-meter"><div class="track"><div class="fill" id="kn-bar"></div></div><p id="kn-txt" aria-live="polite"></p></div>
+  <div id="kn-list"></div>
+
+  <div class="tools">
+    <a class="btn btn-gold btn-sm" href="#" id="kn-wa" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar a lista pelo WhatsApp</a>
+    <button class="btn btn-line btn-sm" type="button" id="kn-link">Copiar link da lista</button>
+    <button class="btn btn-line btn-sm" type="button" id="kn-clear-done">Remover itens comprados</button>
+    <button class="btn btn-line btn-sm" type="button" id="kn-clear-all">Limpar tudo</button>
+  </div>
+  <p class="disclaimer">Quem receber a mensagem toca no link, e a lista abre no celular dele, pronta para marcar no mercado. A lista fica salva somente no seu celular.</p>
+  <p class="disclaimer">Planejando um Shabat com convidados? <a class="gold" href="/bait/shabat/">O planejador de Shabat</a> adiciona aqui tudo o que você precisa, com as quantidades.</p>
+  <p class="k-next no-print">💾 A lista fica salva somente neste celular. Trocou de celular, ou quer também no seu computador? <a class="gold" href="/bait/#gibui">Faça backup de todas as ferramentas do lar em um clique ←</a></p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Uma lista de compras para o seu celular, com um jogo de compras para crianças. Grátis, sem cadastro:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envie a ferramenta para um amigo</a></div>
+</div>
+
+<!--app-dl:start-->
+<link rel="stylesheet" href="/assets/apps.css">
+<section class="k-sec ap-promo no-app no-print" id="app-dl" aria-labelledby="app-dl-h">
+  <h2 id="app-dl-h">Lista de compras do mercado: um aplicativo Android grátis</h2>
+  <div class="ap-card ap-one" style="--ap:#166534">
+    <img src="/assets/apps/icon-kniyot-96.webp" srcset="/assets/apps/icon-kniyot-96.webp 1x, /assets/apps/icon-kniyot-192.webp 2x" width="72" height="72" loading="lazy" decoding="async" alt="Ícone do aplicativo Lista de compras do mercado">
+    <p>Uma lista que se organiza sozinha por seção e é enviada pelo WhatsApp</p>
+    <a class="ap-dl" href="https://play.google.com/store/apps/details?id=com.hakelim.kniyot&amp;referrer=utm_source%3Dhakelim%26utm_medium%3Dtool_page%26utm_campaign%3Dkniyot_app" target="_blank" rel="noopener" data-app-dl="kniyot" data-mv="app_kniyot_tool" aria-label="Disponível no Google Play: Lista de compras do mercado"><span aria-hidden="true">▶</span> Disponível no Google Play</a>
+    <div class="ap-links"><a class="ap-more" href="/kelim/apps/#app-kniyot">Sobre o aplicativo</a></div>
+  </div>
+  <nav class="ap-pn" aria-label="Mais aplicativos"><a href="/kelim/apps/#app-kivun" data-mv="apps_prev">→ Direção de Jerusalém</a><a href="/kelim/apps/pt/" data-mv="apps_all">Todos os aplicativos</a><a href="/kelim/apps/#app-hotzaot" data-mv="apps_next">Controle de despesas e orçamento ←</a></nav>
+</section>
+<script>if(window.hkApp||window.HakelimApp||document.documentElement.classList.contains('in-app'))document.getElementById('app-dl').remove()</script>
+<!--app-dl:end-->
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Uma lista de compras que fica no seu celular</h2>
+  <p>Um bilhete na geladeira fica em casa, e uma mensagem no WhatsApp se perde entre outras mensagens. Esta lista serve para famílias que fazem compras uma vez por semana, casais que dividem as compras e quem sempre esquece o leite. Não há aplicativo para baixar nem cadastro.</p>
+  <h3>Em casa: escreva a lista</h3>
+  <p>As coisas que você sempre compra aparecem como botões: toque em um e ele vai para a lista. Você pode adicionar todos os seus habituais com um toque e incluir também qualquer outro item. Marque um item com estrela para torná-lo um habitual.</p>
+  <h3>No mercado: marque</h3>
+  <p>No modo "No mercado", marque cada produto à medida que ele vai para o carrinho. No final, você pode remover da lista o que comprou, e o que não encontrou fica para a próxima vez.</p>
+  <h3>Envie para quem vai às compras</h3>
+  <p>Envie a lista pelo WhatsApp ou copie um link. O destinatário toca no link e a lista abre no celular dele, pronta para marcar no mercado. Planejando um Shabat com convidados? O planejador de Shabat adiciona à lista tudo o que você precisa, com as quantidades.</p>
+  <h3>Jogo de compras para crianças</h3>
+  <p>As crianças recebem um orçamento. Para cada produto que vai para o carrinho, anotam o preço da prateleira. Conseguem comprar tudo sem ultrapassar o orçamento? Ganham estrelas. Assim, as compras viram uma pequena lição de matemática e de valor do dinheiro. A lista fica salva somente no seu celular, e tudo é grátis, sem anúncios.</p>
+  <p>Quer saber se o preço da prateleira é justo? <a class="gold" href="/kesef/mechir/">Comparador de preços de supermercado</a>.</p>
+<h2>Listas de compras prontas</h2>
+  <p>Às vezes você não precisa começar do zero. Aqui estão listas prontas para as ocasiões mais buscadas. Cada uma vai para a sua lista no celular com um toque: toque no botão e escolha se quer adicionar à lista atual ou substituí-la. Depois, apague o que não precisa e acrescente o que falta.</p>
+  <h3>Lista de compras para bebê</h3>
+  <p>O básico para as primeiras semanas em casa. Confira quantidades e tamanhos de acordo com o seu bebê e apague o que não precisar.</p>
+  <ul class="kn-ready"><li>Fraldas tamanho 1</li><li>Lenços umedecidos</li><li>Pomada para assadura</li><li>Body, 0 a 3 meses</li><li>Gorro e sapatinhos</li><li>Fraldas de pano</li><li>Manta leve para berço</li><li>Sabonete e xampu para bebê</li><li>Toalha com capuz</li><li>Termômetro</li><li>Algodão e cotonetes</li><li>Hidratante para bebê</li><li>Sacos para fraldas usadas</li><li>Absorventes de seio</li></ul>
+  <p><a class="gold" href="/bait/kniyot/pesach/pt/">Lista de compras de Pessach, pronta para marcar</a></p>
+  <p><a class="btn btn-gold btn-sm" href="/bait/kniyot/pt/?list=tinok#d=eyJrIjpbWyLXl9eZ16rXldec15nXnSDXnteZ15PXlCAxIiwiIl0sWyLXnteS15HXldeg15nXnSDXnNeX15nXnSIsIiJdLFsi157XqdeX15Qg15zXqtek16jXl9eqINeX15nXqteV15zXmdedIiwiIl0sWyLXkdeS15PXmSDXkteV16MgMOKAkzMg15fXldeT16nXmdedIiwiIl0sWyLXm9eV15HXoiDXldek15XXltee16fXkNeV16oiLCIiXSxbIteX15nXqteV15zXmSDXkdeTIiwiIl0sWyLXqdee15nXm9eUINeT16fXlCDXnNei16jXmdeh15QiLCIiXSxbIteh15HXldefINeV16nXntek15Ug15zXqteZ16DXldenIiwiIl0sWyLXnteS15HXqiDXotedINeb15XXkdeiIiwiIl0sWyLXnteT15fXldedIiwiIl0sWyLXptee16gg15LXpNefINeV157Xp9ec15XXoNeZ150iLCIiXSxbIten16jXnSDXnNeX15XXqiDXnNeq15nXoNeV16ciLCIiXSxbItep16fXmdeV16og15zXl9eZ16rXldec15nXnSDXntep15XXntep15nXnSIsIiJdLFsi16HXpNeV15LXmdeV16og15TXoNen15QiLCIiXV0sImYiOiLXqNep15nXnteUINee15XXm9eg15QifQ">➕ Adicionar a lista ao meu celular (14 itens)</a></p>
+  <h3>Lista de compras para o primeiro parto (mala da maternidade)</h3>
+  <p>O que levar na mala algumas semanas antes do parto. A maternidade vai informar o que já fornece.</p>
+  <ul class="kn-ready"><li>Camisola ou pijama confortável</li><li>Roupão</li><li>Chinelos</li><li>Meias quentinhas</li><li>Absorventes pós-parto</li><li>Calcinhas descartáveis</li><li>Sutiã de amamentação</li><li>Carregador de celular</li><li>Garrafinha de água</li><li>Lanches e frutas secas</li><li>Escova e pasta de dente</li><li>Roupa para o bebê sair da maternidade</li><li>Manta para o bebê</li><li>Bebê conforto para a saída da maternidade</li></ul>
+  <p><a class="btn btn-gold btn-sm" href="/bait/kniyot/pt/?list=leida#d=eyJrIjpbWyLXm9eV16rXldeg16og15DXlSDXpNeZ15In157XlCDXoNeV15fXlCIsIiJdLFsi15fXnNeV16ciLCIiXSxbIteg16LXnNeZINeR15nXqiIsIiJdLFsi15LXqNeR15nXmdedINeX157XldeqIiwiIl0sWyLXqteX15HXldep15XXqiDXnNeQ15fXqCDXnNeZ15PXlCIsIiJdLFsi16rXl9eq15XXoNeZ150g15fXky3XpNei157XmdeZ150iLCIiXSxbIteX15bXmdeZ16og15TXoNen15QiLCIiXSxbItee15jXotefINec15jXnNek15XXnyIsIiJdLFsi15HXp9eR15XXpyDXnteZ150iLCIiXSxbIteX15jXmdek15nXnSDXldek15nXqNeV16og15nXkdep15nXnSIsIiJdLFsi157Xkdeo16nXqiDXqdeZ16DXmdeZ150g15XXntep15fXlCIsIiJdLFsi15HXkteTINec15nXpteZ15DXlCDXnNeq15nXoNeV16ciLCIiXSxbItep157Xmdeb15Qg15zXqteZ16DXldenIiwiIl0sWyLXodec16fXnCDXnNeo15vXkSDXnNeZ16bXmdeQ15Qg157XkdeZ16og15TXl9eV15zXmdedIiwiIl1dLCJmIjoi16jXqdeZ157XlCDXnteV15vXoNeUIn0">➕ Adicionar a lista ao meu celular (14 itens)</a></p>
+  <h3>Lista de compras para o exército (alistamento e treinamento básico)</h3>
+  <p>O que veteranos recomendam preparar antes do alistamento. O equipamento militar é fornecido na sua unidade.</p>
+  <ul class="kn-ready"><li>Meias (vários pares)</li><li>Roupa íntima</li><li>Camisetas de baixo</li><li>Toalha de secagem rápida</li><li>Sabonete e xampu</li><li>Escova e pasta de dente</li><li>Desodorante</li><li>Chinelo para banho</li><li>Carregador e power bank</li><li>Cadeado pequeno para o armário</li><li>Sacolas plásticas e saquinhos com zíper</li><li>Protetores de ouvido</li><li>Lanterna de cabeça</li><li>Lanches e chocolate</li></ul>
+  <p><a class="btn btn-gold btn-sm" href="/bait/kniyot/pt/?list=tzava#d=eyJrIjpbWyLXkteo15HXmdeZ150gKNeb157XlCDXlteV15LXldeqKSIsIiJdLFsi16rXl9eq15XXoNeZ150iLCIiXSxbIteS15XXpNeZ15XXqiIsIiJdLFsi157XkteR16og16nXnteq15nXmdeR16nXqiDXnteU16giLCIiXSxbIteh15HXldefINeV16nXntek15UiLCIiXSxbItee15HXqNep16og16nXmdeg15nXmdedINeV157XqdeX15QiLCIiXSxbIteT15DXldeT15XXqNeg15giLCIiXSxbIteb16TXm9ek15nXnSDXnNee16fXnNeX16oiLCIiXSxbItee15jXotefINeV157XmNei158g16DXmdeZ15MiLCIiXSxbItee16DXoteV15wg16fXmNefINec15DXqNeV158iLCIiXSxbItep16fXmdeV16og16DXmdeZ15zXldefINeV15bXmdek15zXldenIiwiIl0sWyLXkNeY157XmSDXkNeV15bXoNeZ15nXnSIsIiJdLFsi16TXoNehINeo15DXqSIsIiJdLFsi15fXmNeZ16TXmdedINeV16nXlden15XXnNeTIiwiIl1dLCJmIjoi16jXqdeZ157XlCDXnteV15vXoNeUIn0">➕ Adicionar a lista ao meu celular (14 itens)</a></p>
+  <h3>Lista de compras para churrasco</h3>
+  <p>Para uma refeição para cerca de 8 a 10 pessoas. Adicione ou reduza conforme o número de pessoas.</p>
+  <ul class="kn-ready"><li>Carvão</li><li>Cubos para acender o fogo</li><li>Isqueiro ou fósforos</li><li>Espetos ou kebabs</li><li>Sobrecoxas ou asas de frango sem osso</li><li>Bifes</li><li>Pitas ou pães</li><li>Homus</li><li>Tahine</li><li>Salada de legumes</li><li>Picles</li><li>Batatas para o carvão</li><li>Pratos e copos descartáveis</li><li>Guardanapos</li><li>Sacos de lixo</li><li>Bebidas geladas</li><li>Gelo</li><li>Pinça</li></ul>
+  <p><a class="btn btn-gold btn-sm" href="/bait/kniyot/pt/?list=al-haesh#d=eyJrIjpbWyLXpNeX157XmdedIiwiIl0sWyLXp9eV15HXmdeV16og15TXpteq15QiLCIiXSxbItee16bXmdeqINeQ15Ug15LXpNeo15XXqNeZ150iLCIiXSxbItep15nXpNeV15PXmdedINeQ15Ug16fXkdeRIiwiIl0sWyLXpNeo15LXmdeV16og15DXlSDXm9eg16TXmdeZ150iLCIiXSxbIteh15jXmdeZ16fXmdedIiwiIl0sWyLXpNeZ16rXldeqINeQ15Ug15zXl9ee16DXmdeV16oiLCIiXSxbIteX15XXnteV16EiLCIiXSxbIteY15fXmdeg15QiLCIiXSxbIteh15zXmCDXmdeo16fXldeqIiwiIl0sWyLXl9ee15XXpteZ150iLCIiXSxbIteq16TXldeX15kg15DXk9ee15Qg15zXkteX15zXmdedIiwiIl0sWyLXptec15fXldeqINeV15vXldeh15XXqiDXl9eTLdek16LXnteZ15XXqiIsIiJdLFsi157XpNeZ15XXqiIsIiJdLFsi16nXp9eZ15XXqiDXlteR15wiLCIiXSxbItep16rXmdeZ15Qg16fXqNeUIiwiIl0sWyLXp9eo15ciLCIiXSxbItee15zXp9eX15nXmdedIiwiIl1dLCJmIjoi16jXqdeZ157XlCDXnteV15vXoNeUIn0">➕ Adicionar a lista ao meu celular (18 itens)</a></p>
+  <h3>Lista de compras para casa nova</h3>
+  <p>O que você precisa no primeiro dia no apartamento, antes de desfazer as caixas.</p>
+  <ul class="kn-ready"><li>Papel higiênico</li><li>Sabonete para as mãos</li><li>Detergente e esponja</li><li>Sacos de lixo</li><li>Limpador multiuso</li><li>Panos de limpeza</li><li>Panos de cozinha</li><li>Lâmpadas</li><li>Lanterna e pilhas</li><li>Kit de primeiros socorros</li><li>Sal, açúcar e óleo</li><li>Café, chá e leite</li><li>Pão</li><li>Mezuzás (com pergaminhos kosher)</li><li>Chave inglesa e martelo</li></ul>
+  <p><a class="btn btn-gold btn-sm" href="/bait/kniyot/pt/?list=bait-chadash#d=eyJrIjpbWyLXoNeZ15nXqCDXmNeV15DXnNeYIiwiIl0sWyLXodeR15XXnyDXmdeT15nXmdedIiwiIl0sWyLXodeR15XXnyDXm9ec15nXnSDXldeh16TXldeSIiwiIl0sWyLXqden15nXldeqINeW15HXnCIsIiJdLFsi15fXldee16gg16DXmden15XXmSDXm9ec15zXmSIsIiJdLFsi157XmNec15nXldeqIiwiIl0sWyLXnteS15HXldeqINee15jXkdeXIiwiIl0sWyLXoNeV16jXldeqIiwiIl0sWyLXpNeg16Eg15XXodeV15zXnNeV16oiLCIiXSxbItei16jXm9eqINei15bXqNeUINeo15DXqdeV16DXlCIsIiJdLFsi157XnNeXLCDXodeV15vXqCDXldep157XnyIsIiJdLFsi16fXpNeULCDXqteUINeV15fXnNeRIiwiIl0sWyLXnNeX150iLCIiXSxbItee15bXldeW15XXqiAo16LXnSDXp9ec16Mg15vXqdeoKSIsIiJdLFsi157XpNeq15cg15HXqNeS15nXnSDXldek15jXmdepIiwiIl1dLCJmIjoi16jXqdeZ157XlCDXnteV15vXoNeUIn0">➕ Adicionar a lista ao meu celular (15 itens)</a></p>
+  <p>Quanto você gastou com compras neste mês? <a class="gold" href="/kesef/ashrai/">Analisando a fatura do seu cartão de crédito</a> mostra por categoria e por estabelecimento.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Perguntas e respostas</h2>
+  <details><summary>Preciso baixar um aplicativo?</summary><p>Não. A lista funciona no seu navegador e fica salva no celular, sem cadastro.</p></details>
+  <details><summary>Como compartilho a lista com meu parceiro ou minha parceira?</summary><p>Envie pelo WhatsApp ou copie um link. Quem tocar no link recebe a lista no celular, pronta para marcar.</p></details>
+  <details><summary>O que é o jogo das compras?</summary><p>Um jogo para crianças: elas recebem um orçamento, anotam o preço de cada produto e tentam comprar tudo sem passar do orçamento.</p></details>
+  <details><summary>Vocês guardam a lista?</summary><p>Não. Ela fica salva apenas no seu celular.</p></details>
+  <details><summary>Existe uma lista de compras pronta para bebê ou parto?</summary><p>Sim. A página tem listas prontas para bebê, primeiro parto, exército, churrasco e casa nova. Cada uma vai para o seu celular com um toque, e você pode editá-la.</p></details>
+  <details><summary>Posso imprimir a lista de compras?</summary><p>Sim. Depois que a lista estiver pronta, imprima pelo navegador (menu e depois "Imprimir") ou envie pelo WhatsApp para quem vai fazer as compras.</p></details>
+</section>
+<!--/seo-txt-->

@@ -1,0 +1,66 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "barcode_fr",
+ "title": "Code-barres gratuit : imprimez en Code 128 ou EAN-13",
+ "description": "Code-barres en ligne : saisissez un texte ou un numéro, obtenez un Code 128 ou EAN-13 à imprimer. Généré dans votre navigateur, avec chiffre de contrôle, PNG.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/gal73h.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Le code-barres est-il gratuit aussi pour un usage professionnel ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui, l'image vous appartient. Seul un numéro pour un produit de magasin doit provenir de GS1.\"}}, {\"@type\": \"Question\", \"name\": \"Puis-je saisir en hébreu ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Non. Les codes-barres linéaires de ces types n'encodent pas les lettres hébraïques. Pour un texte en hébreu, utilisez un QR code.\"}}, {\"@type\": \"Question\", \"name\": \"Comment le télécharger ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Cliquez sur « Télécharger l'image » et vous obtiendrez un fichier PNG.\"}}, {\"@type\": \"Question\", \"name\": \"Pourquoi le lecteur ne le lit-il pas ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"En général, l'impression est trop petite, floue ou sans marges. Choisissez la grande taille et imprimez à 100 %.\"}}, {\"@type\": \"Question\", \"name\": \"Quel est le chiffre de contrôle de 400638133393 ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Il vaut 1, donc le numéro complet est 4006381333931.\"}}, {\"@type\": \"Question\", \"name\": \"Est-ce vraiment gratuit ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Un projet de hessed (bonté) : gratuit, illimité, sans inscription et sans publicité.\"}}]}</script>",
+ "foot": "<script src=\"/assets/gal73h-fr.js\" defer></script><script src=\"/assets/gal93-fr.js\" defer></script><link rel=\"stylesheet\" href=\"/assets/gal93.css\">",
+ "og_title": "Générateur de code-barres gratuit : imprimez en Code 128 ou EAN-13",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Ordinateur et téléphone",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Générateur de code-barres</h1>
+  <p class="chesed-line" style="background:#0a5cff;color:#fff;font-weight:700;border-radius:12px;padding:10px 14px;margin:10px 0;text-align:center">Un projet de hessed (bonté) : gratuit, illimité, sans inscription et sans publicité. Plus des centaines d'autres outils, en cadeau.</p>
+  <p class="sub">Saisissez, visualisez les barres et imprimez.</p>
+</header>
+
+<section class="k-sec g73" data-g73="gal93">
+<div class="g73-card"><div class="g73-card" data-gal93="barcode"><label class="g73-l" for="g93-type">Type de code-barres</label><select id="g93-type" class="g73-in" data-gal93-type><option value="128">Code 128 : texte anglais et chiffres</option><option value="13">EAN-13 : numéro de produit à 13 chiffres</option></select><label class="g73-l" for="g93-text">Le texte ou le numéro</label><input id="g93-text" class="g73-in" data-gal93-text type="text" value="HAKELIM-2026" maxlength="40" autocomplete="off" dir="ltr"><label class="g73-l" for="g93-size">Taille d'impression</label><select id="g93-size" class="g73-in" data-gal93-size><option value="2">Petite</option><option value="3" selected>Intermédiaire</option><option value="4">Grande</option></select><p class="g73-status" data-gal93-msg aria-live="polite"></p><div class="g93-scroll"><canvas data-gal93-canvas role="img" aria-label="Le code-barres généré"></canvas></div><div class="g73-btns"><button type="button" class="g73-b g73-main" data-gal93-png>Télécharger l'image</button><button type="button" class="g73-b" data-gal93-print>Imprimer</button></div></div></div>
+</section>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt">
+<h2>Quel type choisir</h2>
+  <p>Pour un usage interne, comme la numérotation d'étagères, de matériel, de livres de bibliothèque ou de billets d'entrée, le bon choix est <a class="gold" href="https://en.wikipedia.org/wiki/Code_128" rel="noopener" target="_blank">Code 128</a>. Il encode les lettres anglaises, les chiffres et les symboles. <a class="gold" href="https://en.wikipedia.org/wiki/International_Article_Number" rel="noopener" target="_blank">EAN</a>-13 est le code-barres que l'on voit sur les produits en magasin, et il ne contient que 13 chiffres.</p>
+<h2>Le chiffre de contrôle</h2>
+  <p>Les deux types disposent d'un chiffre ou d'un symbole qui permet au lecteur de vérifier que la lecture est correcte. Pour l'EAN-13, les 12 premiers chiffres sont multipliés alternativement par 1 et par 3, puis additionnés, et le chiffre de contrôle amène le total à un multiple de 10. Si vous saisissez 12 chiffres, l'outil calcule le 13e. Si vous en saisissez 13 et que le dernier est faux, un message s'affiche. En Code 128, le calcul est automatique, à l'aide d'une somme pondérée modulo 103.</p>
+<h2>Un produit vendu en magasin</h2>
+  <p>Dessiner un code-barres n'enregistre pas un produit. Le préfixe du fabricant provient de l'organisme GS1, et le numéro complet doit être unique. N'inventez pas de numéro pour un produit qui passera en caisse. L'outil se contente de dessiner les barres d'un numéro que vous possédez déjà.</p>
+<h2>Impression lisible par scanner</h2>
+  <ul><li>Laissez des marges blanches des deux côtés. En Code 128, il faut au moins dix fois la largeur de la barre fine ; l'outil les ajoute.</li><li>Imprimez en noir sur blanc, sans fond coloré.</li><li>Ne déformez pas l'image en largeur après téléchargement.</li><li>Testez avec un scanner ou une application avant d'imprimer en grande quantité.</li></ul>
+<h2>Code-barres ou QR code</h2>
+  <p>Un code-barres linéaire est court et convient à un numéro d'identification. Pour inclure un lien, les identifiants Wi-Fi ou un long texte, un QR code est plus pratique, et l'appareil photo ordinaire d'un téléphone peut le lire.</p>
+<h2>Confidentialité</h2>
+  <p>Le dessin est réalisé dans votre navigateur. Le texte saisi n'est pas envoyé à un serveur et n'est pas enregistré.</p>
+<h2>Usages à la maison et en petite entreprise</h2>
+  <p>Vous pouvez marquer des boîtes de rangement avec un numéro et tenir un tableur de leur contenu. Une petite synagogue ou une bibliothèque de classe peut coller un numéro sur chaque livre et noter les prêts. Dans une petite boutique de produits faits maison, vous pouvez attribuer à chaque article un code interne et le relier à un prix dans votre logiciel de caisse. Dans tous ces cas, le numéro est le vôtre, purement interne, et aucune immatriculation n'est nécessaire.</p>
+<h2>Comment construire un bon système de numérotation</h2>
+  <p>Choisissez un schéma fixe avant d'imprimer le premier : une lettre pour le type d'article, suivie d'un numéro de longueur fixe, par exemple BK-0001 pour un livre et BX-0001 pour une boîte. Une longueur fixe donne des codes-barres de même largeur et facilite le tri. Ne réutilisez jamais un numéro, même si un article a été jeté. Gardez la liste dans un seul fichier, avec une sauvegarde, et mettez-la à jour à chaque ajout.</p>
+<h2>Impression des étiquettes</h2>
+  <p>Téléchargez l'image, collez-la dans un document et copiez-la pour qu'elle corresponde à la mise en page de la planche d'étiquettes achetée. Dans la fenêtre d'impression, choisissez « Taille réelle » plutôt que « Ajuster à la page », sinon les barres seront réduites. Une imprimante laser donne des contours plus nets, et les étiquettes mates renvoient moins de lumière vers le scanner. Gardez toujours le numéro imprimé sous les barres, afin de pouvoir le saisir à la main si la lecture échoue.</p>
+<h2>Comment vérifier que le code-barres se lit</h2>
+  <p>Ouvrez une application de lecture sur votre téléphone ou l'outil de lecture de ce site, et présentez-le à la page imprimée ou à l'écran. Si le numéro affiché correspond à celui saisi, tout va bien. S'il ne se lit pas, agrandissez-le, reculez un peu et assurez-vous qu'il n'y a pas de reflet sur le papier. Tester un article avant d'imprimer cent étiquettes permet d'éviter de gaspiller toute une planche.</p>
+<h2>Ce que contiennent les barres</h2>
+  <p>Un code-barres est une suite de barres noires et d'espaces blancs de largeurs différentes, et le lecteur mesure le rapport entre eux. C'est pourquoi la couleur et le fond comptent, et un étirement inégal gâche la lecture. L'EAN-13 possède des marqueurs de début, de milieu et de fin qui aident le lecteur à se repérer, et le Code 128 comporte un symbole de départ qui indique le jeu de caractères à lire, ainsi qu'un symbole d'arrêt fixe.</p>
+<h2>Autres outils</h2>
+  <p><a class="gold" href="/kelim/machshev/sorek-qr/fr/">Lecteur de code-barres et QR code</a> · <a class="gold" href="/kelim/machshev/kod-mors/fr/">code Morse</a> · <a class="gold" href="/kelim/machshev/pdf/fr/">Outils PDF</a> · <a class="gold" href="/kelim/machshev/fr/">Tous les outils informatiques</a></p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions et réponses</h2>
+  <details><summary>Le code-barres est-il gratuit aussi pour un usage professionnel ?</summary><p>Oui, l'image vous appartient. Seul un numéro pour un produit de magasin doit provenir de GS1.</p></details>
+  <details><summary>Puis-je saisir en hébreu ?</summary><p>Non. Les codes-barres linéaires de ces types n'encodent pas les lettres hébraïques. Pour un texte en hébreu, utilisez un QR code.</p></details>
+  <details><summary>Comment le télécharger ?</summary><p>Cliquez sur « Télécharger l'image » et vous obtiendrez un fichier PNG.</p></details>
+  <details><summary>Pourquoi le lecteur ne le lit-il pas ?</summary><p>En général, l'impression est trop petite, floue ou sans marges. Choisissez la grande taille et imprimez à 100 %.</p></details>
+  <details><summary>Quel est le chiffre de contrôle de 400638133393 ?</summary><p>Il vaut 1, donc le numéro complet est 4006381333931.</p></details>
+  <details><summary>Est-ce vraiment gratuit ?</summary><p>Oui. Un projet de hessed (bonté) : gratuit, illimité, sans inscription et sans publicité.</p></details>
+</section>
+<!--/seo-txt-->

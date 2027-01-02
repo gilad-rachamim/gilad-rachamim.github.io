@@ -1,0 +1,98 @@
+<!--meta {
+ "site": "kodesh",
+ "nav": "rabanim",
+ "lang": "pt",
+ "crumb_root": "Ferramentas judaicas",
+ "tool": "brachon_pt",
+ "title": "Birkon personalizado para imprimir: crie o seu",
+ "description": "Birkon personalizado para imprimir, com página de dedicatória para bar mitzvah, casamento, brit milá e festas. Grátis. Crie o seu.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/brachon.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Como imprimir um birkon para bar mitzvah?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Escolha «Birkon para evento», o nussach e o estilo, escreva a dedicatória e toque em «Imprimir ou salvar como PDF». Para a gráfica envia-se o arquivo PDF.\"}}, {\"@type\": \"Question\", \"name\": \"Há um birkon no rito Edot HaMizrach?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. Há Ashkenaz, Sefarad (chassídico) e Edot HaMizrach.\"}}, {\"@type\": \"Question\", \"name\": \"Por que as cores não aparecem na impressão?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Na janela de impressão marque «Gráficos de segundo plano», e assim as cores da capa também são impressas.\"}}, {\"@type\": \"Question\", \"name\": \"Quanto custa?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Nada. O birkon é grátis, e só se paga a impressão em si.\"}}, {\"@type\": \"Question\", \"name\": \"Em que tamanho convém imprimir um birkon?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"O mais comum é o A5, meia folha. O A6 cabe no bolso, e o A4 com letra grande é confortável para quem tem dificuldade de ler letras pequenas.\"}}, {\"@type\": \"Question\", \"name\": \"Esta página é grátis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. Tudo aqui é grátis, sem cadastro e sem anúncios.\"}}]}</script>",
+ "foot": "<script src=\"/assets/brachon-data-pt.js\" defer></script><script src=\"/assets/brachon-pt.js\" defer></script>",
+ "og_title": "Birkon personalizado para imprimir: crie o seu",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Birconim para imprimir",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Birkon personalizado para imprimir, com dedicatória</h1>
+  <p class="sub">Escolha um birkon (livrinho de bênçãos), o nussach (rito) e o estilo, escreva uma dedicatória para a celebração e imprima. Uma bela lembrança para os convidados de um bar mitzvah, um casamento, um brit milá ou qualquer evento.</p>
+</header>
+<div class="tool">
+  <form class="k-form" id="br-form" onsubmit="return false">
+    <div class="br-row">
+      <div class="field"><label for="br-kind">Qual birkon?</label><select id="br-kind" name="kind">
+        <option value="mazon">Birkat Hamazon</option><option value="kol">Birkon para evento (Birkat Hamazon e mais)</option><option value="shema">Kriat Shemá al hamitá</option><option value="meein">Berachá Me'ein Shalosh</option><option value="haderech">Tefilat HaDérech</option></select></div>
+      <div class="field"><label for="br-nus">Nussach (rito)</label><select id="br-nus" name="nus"><option value="ash">Ashkenaz</option><option value="sef">Sefarad (chassídico)</option><option value="em">Edot HaMizrach</option></select></div>
+    </div>
+    <p class="disclaimer" id="br-miss" hidden></p>
+    <label class="check" id="br-brit-wrap" hidden><input type="checkbox" name="brit"> <span>Acrescentar os «<span lang="he" dir="rtl">הרחמן</span>» da refeição de brit milá</span></label>
+    <fieldset class="br-styles"><legend>Estilo</legend>
+      <label><input type="radio" name="st" value="blue" checked><span class="sw sw-blue"></span>Azul e dourado</label>
+      <label><input type="radio" name="st" value="klaf"><span class="sw sw-klaf"></span>Pergaminho</label>
+      <label><input type="radio" name="st" value="black"><span class="sw sw-black"></span>Preto e dourado</label>
+    </fieldset>
+    <div class="br-row">
+      <div class="field"><label for="br-size">Tamanho</label><select id="br-size" name="size"><option value="a5" selected>A5 – meia folha</option><option value="a6">A6 – um quarto de folha, de bolso</option><option value="a4">A4 – folha inteira</option></select></div>
+      <div class="field"><label class="check" style="margin-top:1.9rem"><input type="checkbox" name="big"> <span>Letra grande</span></label></div>
+    </div>
+    <h3 class="br-h">Dedicatória <span class="opt">(opcional, vai na primeira página)</span></h3>
+    <div class="br-row">
+      <div class="field"><label for="br-event">Para qual celebração?</label><select id="br-event" name="event">
+        <option value="none">Sem linha do evento</option><option value="barmitzva">Bar mitzvah</option><option value="batmitzva">Bat mitzvah</option><option value="chatuna">Casamento</option><option value="sheva">Sheva Berachot</option><option value="brit">Brit milá</option><option value="bat">Nascimento de uma menina</option><option value="bayit">Inauguração de casa</option><option value="siyum">Siyum (conclusão de um tratado)</option><option value="other">Outro (digite)</option></select></div>
+      <div class="field" id="br-eventtxt-wrap" hidden><label for="br-eventtxt">Linha do evento</label><input id="br-eventtxt" name="eventtxt" type="text" maxlength="60" placeholder="Por ocasião de ..."></div>
+    </div>
+    <div class="field"><label for="br-names">Nomes</label><input id="br-names" name="names" type="text" maxlength="70" placeholder="Yossef e Rachel Cohen · ou: Netanel ben Yaakov e Sara"></div>
+    <div class="field"><label for="br-date">Data</label><input id="br-date" name="date" type="text" maxlength="50" placeholder="Tu BiShvat de 5787"></div>
+    <div class="field"><label for="br-ded">Frase de dedicatória <span class="opt">(opcional)</span></label><textarea id="br-ded" name="ded" rows="2" maxlength="200" placeholder="Que tenhamos o mérito de nos alegrar juntos em muitas outras celebrações"></textarea></div>
+    <div class="share-row"><button class="btn btn-gold" type="button" id="br-printbtn">🖨️ Imprimir ou salvar como PDF</button></div>
+    <p class="privacy"><span id="br-pages-note"></span>. Na janela de impressão escolha «Salvar como PDF» para obter um arquivo, ou escolha uma impressora. Vale a pena marcar «Gráficos de segundo plano» para que as cores da capa sejam impressas. Para uma gráfica: salve como PDF e envie.</p>
+  </form>
+</div>
+
+<div class="tool" id="br-prev-wrap">
+  <p class="br-prev-h">Vai ficar assim</p>
+  <div class="br-book st-blue sz-a5" id="br-book">
+    <div class="br-cover" id="br-cover"></div>
+    <div class="br-text" id="br-text"></div>
+  </div>
+  <p class="disclaimer">As palavras e o nikud (pontuação vocálica) vêm da Sefaria, palavra por palavra: Ashkenaz do sidur «Daat» (Me'ein Shalosh, Borê Nefashot e Tefilat HaDérech) e do sidur «Metsudah» (Birkat Hamazon e Kriat Shemá al hamitá, com licença CC-BY), Sefarad do sidur «Torat Emet» (exceto o final do Birkat Hamazon, de «<span lang="he" dir="rtl">הרחמן הוא ינחילנו</span>» até o fim, que falta ali na Sefaria e por isso foi tirado do sidur «Metsudah» no rito Sefarad), e Edot HaMizrach da edição Shaliehsaboo. A única mudança: o Nome de Deus é escrito <span lang="he" dir="rtl">ה'</span>, porque é uma folha impressa. Uma verificação por código confirma que nenhuma palavra mudou. Em caso de dúvida, siga o sidur da casa e o costume do lugar.</p>
+  <p class="disclaimer">Parte de <a class="gold" href="/kodesh/pt/">Kli Kodesh</a>. Mais para a sua celebração: <a class="gold" href="/kodesh/album/pt/">álbum de fotos para imprimir</a> · <a class="gold" href="/kodesh/dapei-tefila/pt/">folhas de reza para o evento</a> · <a class="gold" href="/kodesh/simcha/pt/">convites para toda celebração</a>.</p>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Um birkon de lembrança para a celebração, pronto para imprimir</h2>
+  <p>Um birkon com dedicatória é uma lembrança que os convidados levam para casa e usam por anos. Aqui você pode escolher o birkon, o nussach e o estilo, escrever a dedicatória e imprimir em casa ou enviar para uma gráfica. As rezas são em hebraico.</p>
+  <h3>Qual birkon</h3>
+  <p>Birkat Hamazon, birkon para evento (Birkat Hamazon e mais), Kriat Shemá al hamitá, berachá Me'ein Shalosh e Tefilat HaDérech. Para a refeição de um brit milá, você pode acrescentar os «<span lang="he" dir="rtl">הרחמן</span>» especiais.</p>
+  <h3>Texto exato, palavra por palavra</h3>
+  <p>Ashkenaz, Sefarad (chassídico) e Edot HaMizrach, com nikud completo. O texto vem da Sefaria, de sidurim reconhecidos, e uma verificação por código confirma que nenhuma palavra mudou. A única mudança: o Nome de Deus é escrito <span lang="he" dir="rtl">ה'</span>, porque é uma folha impressa.</p>
+  <h3>Dedicatória para toda celebração</h3>
+  <p>Bar mitzvah, bat mitzvah, casamento, Sheva Berachot, brit, nascimento de uma menina, inauguração de casa ou siyum. Três estilos (azul e dourado, pergaminho, preto e dourado), em tamanho A5, A6 de bolso ou A4. Mais para a sua celebração: <a class="gold" href="/kodesh/album/pt/">álbum de fotos para imprimir</a> e <a class="gold" href="/kodesh/dapei-tefila/pt/">folhas de reza para o evento</a>.</p>
+  <h3>Quer só ler, sem imprimir?</h3>
+  <p>O texto completo para ler no celular, em letra grande e no seu rito: <a class="gold" href="/kodesh/birkat-hamazon/pt/">Birkat Hamazon</a> e <a class="gold" href="/kodesh/tefilat-haderech/pt/">Tefilat HaDérech</a>.</p>
+  <h3>Birkon para bar mitzvah, casamento e brit</h3>
+  <p>Nas celebrações distribuem-se birconim no final da refeição, e muitos os guardam em casa por anos. No birkon desta página escrevem-se os nomes dos homenageados, a data e a frase de dedicatória, em uma capa com design próprio. O tamanho mais comum é o A5, meia folha. O A6 cabe no bolso, e há também o A4 e a opção de letra grande, confortável para os idosos.</p>
+  <h3>Como preparar um arquivo para a gráfica</h3>
+  <p>Toque em «Imprimir ou salvar como PDF» e na janela de impressão escolha «Salvar como PDF». Envie o arquivo à gráfica. Para que as cores da capa apareçam, marque na janela de impressão «Gráficos de segundo plano».</p>
+  <h3>Um rito para cada família</h3>
+  <p>Escolha o nussach Ashkenaz, Sefarad (chassídico) ou Edot HaMizrach, e o birkon sai no rito da família. O birkon para evento reúne num só livreto o Birkat Hamazon, a berachá Me'ein Shalosh e Tefilat HaDérech, e no nussach Ashkenaz também Borê Nefashot. Quem organiza a refeição de um brit acrescenta os «<span lang="he" dir="rtl">הרחמן</span>» especiais do brit.</p>
+  <h3>Por que é grátis</h3>
+  <p>As ferramentas do Kli Kodesh são criadas como um ato de chéssed (bondade), para rabinos, gabaim, sinagogas e toda a família: sem pagamento, sem anúncios e sem cadastro. Quem quiser ajudar, envie a página a alguém a quem ela possa ser útil.</p>
+  <p>Para saber quando termina o horário de Kriat Shemá: <a class="gold" href="/kodesh/zmanim/">Horários do dia e pôr do sol de hoje conforme a sua localização</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Perguntas e respostas</h2>
+  <details><summary>Como imprimir um birkon para bar mitzvah?</summary><p>Escolha «Birkon para evento», o nussach e o estilo, escreva a dedicatória e toque em «Imprimir ou salvar como PDF». Para a gráfica envia-se o arquivo PDF.</p></details>
+  <details><summary>Há um birkon no rito Edot HaMizrach?</summary><p>Sim. Há Ashkenaz, Sefarad (chassídico) e Edot HaMizrach.</p></details>
+  <details><summary>Por que as cores não aparecem na impressão?</summary><p>Na janela de impressão marque «Gráficos de segundo plano», e assim as cores da capa também são impressas.</p></details>
+  <details><summary>Quanto custa?</summary><p>Nada. O birkon é grátis, e só se paga a impressão em si.</p></details>
+  <details><summary>Em que tamanho convém imprimir um birkon?</summary><p>O mais comum é o A5, meia folha. O A6 cabe no bolso, e o A4 com letra grande é confortável para quem tem dificuldade de ler letras pequenas.</p></details>
+  <details><summary>Esta página é grátis?</summary><p>Sim. Tudo aqui é grátis, sem cadastro e sem anúncios.</p></details>
+  <details><summary>É possível preparar birconim com design personalizado?</summary><p>Sim. Escolha o rito, o estilo de cores e o tamanho, escreva uma dedicatória com o nome da celebração, e imprima em casa ou envie o arquivo para uma gráfica.</p></details>
+  <details><summary>Há um Birkat Hamazon diagramado para imprimir em uma única folha?</summary><p>Sim. Escolha «Birkat Hamazon» e o tamanho A4, e o texto sai diagramado e pronto para imprimir.</p></details>
+</section>
+<!--/seo-txt-->

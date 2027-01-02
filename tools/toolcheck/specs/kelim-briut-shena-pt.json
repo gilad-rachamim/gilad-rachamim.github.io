@@ -1,0 +1,21 @@
+{
+ "page": "/kelim/briut/shena/pt/",
+ "steps": [
+  {
+   "fill": "body > main:nth-child(7) > section:nth-child(2) > div:nth-child(1) > div:nth-child(2) > label:nth-child(1) > input:nth-child(2)",
+   "value": "10:30"
+  },
+  {
+   "fill": "body > main:nth-child(7) > section:nth-child(2) > div:nth-child(1) > div:nth-child(2) > label:nth-child(2) > input:nth-child(2)",
+   "value": "30"
+  },
+  {
+   "click": "body > main:nth-child(7) > section:nth-child(2) > div:nth-child(1) > div:nth-child(1) > button:nth-child(1)"
+  }
+ ],
+ "expect": {
+  "selector": "body > main:nth-child(7) > section:nth-child(2) > div:nth-child(1) > div:nth-child(3)",
+  "contains": "23:00 – 5 ciclos, 7.5 horas de sono (recomendado para adulto"
+ },
+ "inherit": false
+}

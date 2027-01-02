@@ -1,0 +1,103 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "pt",
+ "crumb_root": "Ferramentas grátis",
+ "tool": "eruim_sfira_pt",
+ "title": "Contagem regressiva online: crie a sua agora",
+ "description": "Contagem regressiva grátis para qualquer data: veja dias, horas, minutos e segundos que faltam e envie o link pelo WhatsApp. Crie a sua sem cadastro.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/eruim.css\"><link rel=\"stylesheet\" href=\"/assets/eruim-sfira.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Como fazer uma contagem regressiva para uma data?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Digite um nome, escolha uma data e, se quiser, também um horário. A contagem começa na hora e mostra quantos dias, horas, minutos e segundos faltam.\"}}, {\"@type\": \"Question\", \"name\": \"Como compartilhar a contagem regressiva?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Toque em «Enviar a contagem» e mande pelo WhatsApp, ou copie o link. Quem abrir o link vê a mesma contagem, que se atualiza sozinha.\"}}, {\"@type\": \"Question\", \"name\": \"Dá para guardar várias contagens?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. Cada contagem fica salva na lista «Minhas contagens regressivas» desse dispositivo, e você pode alternar entre elas ou apagá-las.\"}}, {\"@type\": \"Question\", \"name\": \"O que acontece quando chega a data?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Nesse dia aparece «Chegou o dia!». Depois a página mostra quantos dias se passaram desde então.\"}}, {\"@type\": \"Question\", \"name\": \"Vocês guardam os dados?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Não. As contagens ficam salvas somente no seu dispositivo. No link para compartilhar, o nome e a data estão dentro do próprio link.\"}}, {\"@type\": \"Question\", \"name\": \"É grátis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. Grátis, sem cadastro e sem anúncios.\"}}, {\"@type\": \"Question\", \"name\": \"Como enviar uma contagem regressiva pelo WhatsApp?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Digite um nome e uma data, e envie o link. Quem abrir vê a contagem se atualizando.\"}}, {\"@type\": \"Question\", \"name\": \"Dá para contar até um horário determinado?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. Escolha data e horário, e a contagem mostra dias, horas, minutos e segundos.\"}}]}</script>",
+ "foot": "<script src=\"/assets/eruim-sfira-pt.js\" defer></script>",
+ "og_title": "Contagem regressiva: crie a sua agora",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Ferramentas para eventos",
+   "/kelim/eruim/pt/"
+  ],
+  [
+   "Contagem regressiva",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Contagem regressiva para qualquer data</h1>
+  <p class="sub">Quantos dias faltam para o aniversário, as férias, o casamento ou a prova? Digite um nome e uma data, e envie um link que conta sozinho.</p>
+</header>
+
+<div class="tool">
+  <div class="sf-card s0" id="sf-card">
+    <div class="sf-em" id="sf-em" aria-hidden="true">🎂</div>
+    <h2 class="sf-name" id="sf-name">O aniversário da avó Rajel</h2>
+    <p class="sf-pre" id="sf-pre">Mais</p>
+    <div class="sf-nums" id="sf-nums">
+      <div><b id="sf-d">30</b><span id="sf-dl">Dias</span></div>
+      <div><b id="sf-h">00</b><span>Horas</span></div>
+      <div><b id="sf-m">00</b><span>Minutos</span></div>
+      <div><b id="sf-s">00</b><span>Segundos</span></div>
+    </div>
+    <p class="sf-extra" id="sf-extra"></p>
+    <p class="sf-date" id="sf-date"></p>
+  </div>
+  <p class="vh" id="sf-live" role="status"></p>
+  <p class="sf-note sf-hide" id="sf-note"><span>Este é um exemplo. Digite abaixo o seu próprio nome e data, e ele será substituído.</span></p>
+
+  <div class="share-row">
+    <a class="btn btn-gold btn-sm sf-hide" href="#" id="sf-wa" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar a contagem</a>
+    <button class="btn btn-line btn-sm sf-hide" type="button" id="sf-copy">🔗 Copiar link</button>
+    <a class="btn btn-line btn-sm sf-hide" href="#" id="sf-cal" target="_blank" rel="noopener">📅 Adicionar ao Google Agenda</a>
+    <button class="btn btn-line btn-sm" type="button" id="sf-full">Tela cheia</button>
+  </div>
+
+  <form class="k-form sf-form sf-hide" id="sf-form" novalidate>
+    <div class="field"><label for="sf-n">Para qual contagem?</label><input id="sf-n" type="text" maxlength="60" autocomplete="off" placeholder="Por exemplo: o aniversário do papai"></div>
+    <div class="er-two">
+      <div class="field"><label for="sf-dt">Data</label><input id="sf-dt" type="date"></div>
+      <div class="field"><label for="sf-tm">Hora <span class="opt">(opcional)</span></label><input id="sf-tm" type="time"></div>
+    </div>
+    <div class="field"><span class="label" id="sf-types-l">Que evento é?</span><div class="er-chips" id="sf-types" role="group" aria-labelledby="sf-types-l"></div></div>
+    <div class="field"><span class="label" id="sf-styles-l">Cor</span><div class="er-chips" id="sf-styles" role="group" aria-labelledby="sf-styles-l"></div></div>
+    <p class="er-hint">A contagem é salva sozinha, somente neste dispositivo.</p>
+  </form>
+
+  <section class="er-sec sf-hide" id="sf-mine" hidden aria-labelledby="sf-mine-h">
+    <h2 id="sf-mine-h">Minhas contagens regressivas</h2>
+    <div id="sf-list"></div>
+  </section>
+  <div class="er-tools sf-hide"><button class="btn btn-line btn-sm" type="button" id="sf-new">➕ Nova contagem</button></div>
+
+  <div class="sf-hide">
+    <p class="disclaimer">Precisa de um temporizador de minutos ou de um cronômetro? <a class="gold" href="/limudim/timer/pt/">temporizador online</a> · <a class="gold" href="/limudim/shaon-etzer/pt/">Cronômetro</a></p>
+    <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Contagem regressiva para qualquer data: aniversário, viagem, casamento ou prova. Com link que conta sozinho. Grátis:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar a ferramenta a um amigo</a></div>
+  </div>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Contagem regressiva para qualquer data, com link para compartilhar</h2>
+  <p>Quantos dias faltam para o aniversário? Para o voo? Para o casamento? Aqui você digita um nome e uma data, e a página faz a contagem regressiva: dias, horas, minutos e segundos. Serve para um aniversário, umas férias, um casamento, um bar ou bat mitzvá, uma prova, um nascimento, o fim do serviço militar e qualquer dia que você esteja esperando.</p>
+  <h3>Como usar</h3>
+  <p>Digite para que é a contagem, escolha uma data e, se quiser, também um horário. Escolha um ícone para o evento e uma de três cores. A contagem começa na hora e fica salva sozinha no dispositivo. Você pode guardar várias e alternar entre elas na lista «Minhas contagens regressivas».</p>
+  <h3>Envie um link que faz a contagem sozinho</h3>
+  <p>O botão «Enviar a contagem» abre uma mensagem no WhatsApp com um link. Quem abrir vê a mesma contagem regressiva, que se atualiza a cada momento. Assim a família toda conta junta os dias para as férias, e os convidados veem quanto falta para a festa. Você também pode adicionar a data ao Google Calendar com um toque e mostrar a contagem em tela cheia em um computador ou televisor.</p>
+  <h3>Mais ferramentas para o evento</h3>
+  <p>Está preparando um evento? Aqui também tem um <a href="/kelim/eruim/hazmana/">criador de convites</a>, <a href="/kelim/eruim/ishurim/">as confirmações de presença</a> e <a href="/kelim/eruim/hachana/pt/">orçamento e tarefas</a>. Para os aniversários de toda a família tem o <a href="/kelim/kesharim/yomulda/pt/">registro de aniversários</a>, e para medir minutos e segundos tem o <a href="/limudim/timer/pt/">temporizador e cronômetro</a>.</p>
+  <h3>Ideias para uma contagem regressiva</h3>
+  <p>Uma contagem para o casamento que você envia aos amigos, para as férias tão esperadas, para o fim do serviço militar ou da reserva, para a prova final do ensino médio, para o aniversário de uma criança que não para de perguntar «quantos dias faltam?» ou para uma festividade. A contagem funciona sozinha no dispositivo de quem a abre, então você pode colocá-la no seu status ou em um grupo. E se quiser um convite completo para o evento, tem o <a class="gold" href="/kelim/eruim/hazmana/">gerador de convites (em hebraico)</a>.</p>
+  <h3>Quantos dias faltam, também em semanas e horas</h3>
+  <p>A contagem mostra dias, horas e minutos, e também quantas semanas são.</p>
+  <p>Vão fazer festa? <a class="gold" href="/kodesh/brachot/yom-huledet/pt/">mensagens de aniversário</a> para uma esposa, uma mãe, uma amiga e para os 50 anos, com o nome incluído.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Perguntas e respostas</h2>
+  <details><summary>Como fazer uma contagem regressiva para uma data?</summary><p>Digite um nome, escolha uma data e, se quiser, também um horário. A contagem começa na hora e mostra quantos dias, horas, minutos e segundos faltam.</p></details>
+  <details><summary>Como compartilhar a contagem regressiva?</summary><p>Toque em «Enviar a contagem» e mande pelo WhatsApp, ou copie o link. Quem abrir o link vê a mesma contagem, que se atualiza sozinha.</p></details>
+  <details><summary>Dá para guardar várias contagens?</summary><p>Sim. Cada contagem fica salva na lista «Minhas contagens regressivas» desse dispositivo, e você pode alternar entre elas ou apagá-las.</p></details>
+  <details><summary>O que acontece quando chega a data?</summary><p>Nesse dia aparece «Chegou o dia!». Depois a página mostra quantos dias se passaram desde então.</p></details>
+  <details><summary>Vocês guardam os dados?</summary><p>Não. As contagens ficam salvas somente no seu dispositivo. No link para compartilhar, o nome e a data estão dentro do próprio link.</p></details>
+  <details><summary>É grátis?</summary><p>Sim. Grátis, sem cadastro e sem anúncios.</p></details>
+  <details><summary>Como enviar uma contagem regressiva pelo WhatsApp?</summary><p>Digite um nome e uma data, e envie o link. Quem abrir vê a contagem se atualizando.</p></details>
+  <details><summary>Dá para contar até um horário determinado?</summary><p>Sim. Escolha data e horário, e a contagem mostra dias, horas, minutos e segundos.</p></details>
+</section>
+<!--/seo-txt-->

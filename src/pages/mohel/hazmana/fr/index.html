@@ -1,0 +1,217 @@
+<!--meta {
+ "lang": "fr",
+ "crumb_root": "Brit mila",
+ "tool": "mohel_hazmana_fr",
+ "title": "Invitation gratuite à la brit mila pour WhatsApp | Gilad Rachamim",
+ "description": "Créez gratuitement une invitation à la brit : date, heure, lieu, 5 designs, image pour WhatsApp, lien invités avec agenda et RSVP. Sans paiement.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/hazmana.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Est-ce vraiment gratuit ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Sans paiement, sans version payante, sans limite d'utilisation. Une petite mention du site figure en bas de l'image, et c'est tout.\"}}, {\"@type\": \"Question\", \"name\": \"Que faire de l'invitation ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Envoyez l'image sur WhatsApp à la famille et aux amis, ou copiez le texte. Le lien invité leur donne la navigation Waze, l'ajout à l'agenda et le RSVP.\"}}, {\"@type\": \"Question\", \"name\": \"Puis-je modifier après avoir terminé ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Les détails sont enregistrés sur votre téléphone. Revenez à la page, faites vos modifications et téléchargez à nouveau.\"}}, {\"@type\": \"Question\", \"name\": \"Nous n'avons pas encore de date définitive. Que faire ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Calculez-la avec le Calculateur de date de brit . Et en cas de doute (jaunisse, naissance proche du coucher du soleil), envoyez d'abord un faire-part de naissance, et l'invitation à la brit après avoir réservé un mohel et une salle.\"}}, {\"@type\": \"Question\", \"name\": \"Cela fonctionne-t-il aussi pour une Zeved HaBat et un Pidyon HaBen ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. En haut de la page, choisissez « Zeved HaBat » ou « Pidyon HaBen », et la formulation, les versets et les champs changent en conséquence. Une invitation stylisée pour chaque célébration de naissance . Pour un Shalom Zachar, il existe une formulation toute prête , ainsi qu'une ligne dans l'invitation à la brit.\"}}]}</script>",
+ "foot": "<script src=\"/assets/hazmana-fr.js\" defer></script>",
+ "og_title": "Invitation à la brit – gratuite, stylisée, en une minute",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Invitation à une brit",
+   null
+  ]
+ ],
+ "og_image": "og-hazmana.jpg",
+ "dock_href": "#hz-form"
+} -->
+<header class="hero">
+  <svg class="ic" style="width:3.6rem;height:3.6rem;color:var(--gold);margin:0 auto 1rem;stroke-width:1.2"><use href="#baby"/></svg>
+  <h1>Invitation à la brit mila, gratuite et en une minute</h1>
+  <p class="sub">Un cadeau gratuit : un lien invité avec RSVP et un tableau de suivi qui indique qui vient, le nombre total de personnes et qui n'a pas encore répondu.</p>
+  <p class="sub">Indiquez le quand et le où, choisissez un design et envoyez-le à toute la famille sur WhatsApp. Sans paiement. Laissez vos coordonnées une fois, et vous recevrez aussi le guide des parents pour préparer la brit, en cadeau.</p>
+</header>
+
+<div class="hz">
+  <form id="hz-form" class="panel lead-form" novalidate>
+    <fieldset class="hz-step">
+      <legend>Quelle est l'occasion ?</legend>
+      <div class="radios hz-kinds" role="radiogroup" aria-label="Type de célébration">
+        <label><input type="radio" name="k" value="brit" checked> Brit mila</label>
+        <label><input type="radio" name="k" value="zeved"> Zeved Habat (célébration de la naissance d'une fille)</label>
+        <label><input type="radio" name="k" value="pidyon"> Pidyon Haben</label>
+      </div>
+    </fieldset>
+
+    <fieldset class="hz-step">
+      <legend>Quand et où</legend>
+      <div class="two">
+        <div class="field"><label for="hz-dt">Date de la brit</label><input id="hz-dt" name="dt" type="date" required></div>
+        <div class="field"><label for="hz-tm">Heure de la brit</label><input id="hz-tm" name="tm" type="time" required></div>
+      </div>
+      <div class="field">
+        <span class="label" id="hz-sh-label">Office de prière avant la brit <span class="opt">(facultatif)</span></span>
+        <div class="two">
+          <select name="shp" aria-label="Quel office"><option value="shacharit">Shacharit</option><option value="mincha">Mincha</option><option value="arvit" id="hz-sh-arvit" hidden>Arabe</option></select>
+          <input id="hz-sh" name="sh" type="time" aria-label="Heure de l'office">
+        </div>
+      </div>
+      <div class="field"><label for="hz-pl">Le lieu</label><input id="hz-pl" name="pl" type="text" required placeholder="Synagogue Ohel Yitzchak / la salle de réception"></div>
+      <div class="field"><label for="hz-ad">Adresse <span class="opt">(pour le bouton de navigation)</span></label><input id="hz-ad" name="ad" type="text" placeholder="5 rue HaRav Kook, Jérusalem"></div>
+      <div class="field" id="hz-kh-wrap" hidden><label for="hz-kh">Le cohen <span class="opt">(facultatif)</span></label><input id="hz-kh" name="kh" type="text" placeholder="Rabbi Yosef Cohen"></div>
+      <div class="field">
+        <span class="label">Comment écrire la date ?</span>
+        <div class="radios">
+          <label><input type="radio" name="fm" value="both" checked> Hébraïque et grégorienne</label>
+          <label><input type="radio" name="fm" value="heb"> Hébraïque</label>
+          <label><input type="radio" name="fm" value="greg"> Grégorienne</label>
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset class="hz-step">
+      <legend>Qui annonce <span class="opt" style="font-size:1rem">(facultatif)</span></legend>
+      <div class="two">
+        <div class="field"><label for="hz-par">Prénoms des parents</label><input id="hz-par" name="par" type="text" placeholder="Shira et Yossi"></div>
+        <div class="field"><label for="hz-fam">Nom de famille</label><input id="hz-fam" name="fam" type="text" placeholder="Cohen"></div>
+      </div>
+      <div class="field"><label for="hz-gp">Les grands-parents</label><input id="hz-gp" name="gp" type="text" placeholder="Les familles Cohen et Lévi"></div>
+    </fieldset>
+
+    <fieldset class="hz-step">
+      <legend>Compléments</legend>
+      <div class="field">
+        <label for="hz-vs">Verset en haut de l'invitation</label>
+        <select id="hz-vs" name="vs">
+          <option value="0">Aucun verset</option>
+          <option value="1">וביום השמיני ימול בשר ערלתו</option>
+          <option value="2">אשרי תבחר ותקרב ישכן חצריך</option>
+          <option value="3">כשם שנכנס לברית כן יכנס לתורה ולחופה ולמעשים טובים</option>
+          <option value="4">המלאך הגואל אותי מכל רע יברך את הנערים</option>
+        </select>
+      </div>
+      <label class="check"><input type="checkbox" name="se"> <span id="hz-se-label">Seudat mitzvah (repas de fête) après la brit</span></label>
+      <div class="hz-more" id="hz-se-more" hidden>
+        <div class="field"><label for="hz-sep">Où se tient le repas ? <span class="opt">(vide = même lieu)</span></label><input id="hz-sep" name="sep" type="text" placeholder="La salle du Jardin"></div>
+      </div>
+      <label class="check" id="hz-sz-wrap"><input type="checkbox" name="sz"> <span>Shalom Zachar le vendredi soir précédant la brit</span></label>
+      <div class="hz-more" id="hz-sz-more" hidden>
+        <div class="two">
+          <div class="field"><label for="hz-szt">Heure</label><input id="hz-szt" name="szt" type="time"></div>
+          <div class="field"><label for="hz-szp">Où</label><input id="hz-szp" name="szp" type="text" placeholder="Au domicile de la famille"></div>
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset class="hz-step">
+      <legend>Le design</legend>
+      <div class="hz-styles" role="radiogroup" aria-label="Style du design">
+        <label class="hz-mini"><input type="radio" name="st" value="zahav" checked><canvas width="216" height="270" data-st="zahav" aria-hidden="true"></canvas>Or classique</label>
+        <label class="hz-mini"><input type="radio" name="st" value="modern"><canvas width="216" height="270" data-st="modern" aria-hidden="true"></canvas>Moderne épuré</label>
+        <label class="hz-mini"><input type="radio" name="st" value="yerushalmi"><canvas width="216" height="270" data-st="yerushalmi" aria-hidden="true"></canvas>Jérusalem</label>
+        <label class="hz-mini"><input type="radio" name="st" value="marokai"><canvas width="216" height="270" data-st="marokai" aria-hidden="true"></canvas>Jérusalem marocaine</label>
+        <label class="hz-mini"><input type="radio" name="st" value="prachim"><canvas width="216" height="270" data-st="prachim" aria-hidden="true"></canvas>Floral délicat</label>
+        <label class="hz-mini"><input type="radio" name="st" value="sfaradi"><canvas width="216" height="270" data-st="sfaradi" aria-hidden="true"></canvas>Séfarade</label>
+      </div>
+    </fieldset>
+  </form>
+
+  <div class="hz-preview"><canvas id="hz-canvas" width="1080" height="1350" role="img" aria-label="Aperçu de l'invitation à la brit"></canvas></div>
+
+  <div class="hz-actions">
+    <form id="hz-reg" class="panel lead-form" action="https://script.google.com/macros/s/AKfycbxgWe4xxaclqfzmOD_E0hOg2XDr2genZZyvAcf0hpHw_AHkgvQAqDop-XjdURdARYNx-Q/exec" method="POST">
+      <h2>Votre invitation est prête</h2>
+      <p class="note">Laissez votre nom et votre numéro de téléphone, et vous recevrez l'invitation : une image, un texte pour WhatsApp et un lien pour les invités. En cadeau, vous recevrez aussi le guide des parents pour préparer la brit.</p>
+      <input type="hidden" name="מקור" value="מחולל הודעה לברית">
+      <div class="hp" aria-hidden="true"><label>Ne pas remplir ce champ <input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
+      <div class="field"><label for="r-name">Prénom</label><input id="r-name" name="שם" type="text" autocomplete="name" required placeholder="Quel est votre nom ?"></div>
+      <div class="field"><label for="r-phone">Téléphone</label><input id="r-phone" name="טלפון" type="tel" inputmode="tel" autocomplete="tel" required placeholder="050-0000000" pattern="[0-9\-\+\s]{9,15}" dir="ltr" style="text-align:right"></div>
+      <div class="field"><label for="r-email">Email <span class="opt" id="r-email-opt">(facultatif, le guide y sera envoyé)</span></label><input id="r-email" name="email" type="email" autocomplete="email" placeholder="name@gmail.com" dir="ltr" style="text-align:right"></div>
+      <label class="check"><input type="checkbox" id="r-ok" data-must="כדי לקבל את המתנה צריך לסמן את תיבת האישור"> <span><span lang="he" dir="rtl">אני מאשר</span>/<span lang="he" dir="rtl">ת לקבל במייל את המתנה וגם עדכונים והצעות (כולל פרסומות). אפשר להסיר בכל רגע.</span></span></label>
+      <button class="btn btn-gold btn-block" type="submit">Obtenir l'invitation (gratuite)</button>
+      <p class="privacy">Les détails de la brit restent sur votre téléphone. Votre nom, votre numéro de téléphone et votre e-mail ne sont conservés que par moi et ne sont transmis à personne. Ils servent à vous envoyer l'invitation et le guide et à vous répondre, et vous pouvez demander à les consulter, à les corriger ou à les supprimer à tout moment. Vous n'êtes pas obligé de les fournir. <a href="/mohel/hazmana/privacy/">Confidentialité</a></p>
+    </form>
+
+    <div id="hz-acts" class="panel" hidden>
+      <h2>Mazal tov ! Votre invitation</h2>
+      <p id="hz-thanks" class="note" tabindex="-1" hidden>Merci ! Le guide des parents vous attend ci-dessous.</p>
+      <div class="hz-btns" style="margin-top:1rem">
+        <button class="btn btn-gold wide" type="button" id="a-share"><svg class="ic"><use href="#wa"/></svg> Envoyer l'image sur WhatsApp</button>
+        <button class="btn btn-line" type="button" id="a-down"><svg class="ic"><use href="#down"/></svg> Télécharger l'image</button>
+        <button class="btn btn-line wide" type="button" id="a-pdf"><svg class="ic"><use href="#down"/></svg> Télécharger en PDF, avec liens cliquables</button>
+        <a class="btn btn-line" id="a-wa" href="#" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Texte pour WhatsApp</a>
+        <button class="btn btn-line" type="button" id="a-text"><svg class="ic"><use href="#list"/></svg> Copier le texte</button>
+        <button class="btn btn-line" type="button" id="a-link"><svg class="ic"><use href="#share"/></svg> Lien pour les invités</button>
+        <a class="btn btn-line" id="a-gcal" href="#" target="_blank" rel="noopener"><svg class="ic"><use href="#cal"/></svg> Ajouter à Google Agenda</a>
+        <a class="btn btn-line" id="a-ics" href="#" download="brit.ics"><svg class="ic"><use href="#cal"/></svg> Ajouter à l'agenda du téléphone</a>
+        <a class="btn btn-line wide" id="a-view" href="#" target="_blank" rel="noopener">Comment les invités verront-ils le lien ?</a>
+      </div>
+      <p class="note" style="margin-top:.8rem">Le lien invité comprend l'invitation, un bouton de navigation Waze et l'ajout à l'agenda.</p>
+      <div id="hz-rsvp-panel" class="hz-rsvp-panel" hidden>
+        <h3>RSVP et suivi des invités, en cadeau</h3>
+        <p class="note">Quiconque ouvre le lien répond à « Vous venez ? Combien ? ». Sur le tableau de suivi, vous verrez qui a confirmé, le nombre total de personnes et qui n'a pas encore répondu, et vous pouvez envoyer un rappel en un clic.</p>
+        <p class="hz-short"><span id="a-short" dir="ltr"></span> <button class="btn btn-line" type="button" id="a-short-copy">Copier</button></p>
+        <a class="btn btn-gold btn-block" id="a-dash" href="#" target="_blank" rel="noopener"><svg class="ic"><use href="#list"/></svg> Vers mon tableau de suivi</a>
+        <p class="note small">Le tableau est privé : seule une personne disposant de son lien peut voir la liste. Enregistrez-le. Les données sont supprimées automatiquement 30 jours après la brit.</p>
+      </div>
+      <div class="hz-rsvp-panel">
+        <h3>Avis pour la synagogue</h3>
+        <p class="note" id="hz-poster-note">Une page A4 dans le même design, avec un QR code : quiconque le scanne accède à la navigation et coche « Je viens ». Affichez-la sur le panneau d'affichage, à la synagogue ou au travail.</p>
+        <div class="hz-poster"><canvas id="hz-poster" width="1080" height="1527" role="img" aria-label="Aperçu de l'avis pour la synagogue"></canvas></div>
+        <button class="btn btn-gold btn-block" type="button" id="a-poster"><svg class="ic"><use href="#down"/></svg> Télécharger l'avis (PDF)</button>
+      </div>
+      <div class="hz-gift">
+        <a class="btn btn-line btn-block" id="a-guide" href="#" target="_blank" rel="noopener"><svg class="ic"><use href="#book"/></svg> Le guide des parents pour préparer la brit (PDF)</a>
+        <a class="btn btn-line btn-block" id="a-gilad" href="#" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Organiser la brit avec Gilad Rachamim</a>
+      </div>
+      <div class="hz-songs" id="hz-songs">
+        <!--לאישור--><p id="hz-songs-all"><strong>Et maintenant, la musique pour la brit.</strong> Listes de chants selon vos usages : religieux, traditionnels, piyoutim, hassidique ashkénaze et yéménite.</p>
+        <!--לאישור--><p id="hz-songs-sf" hidden><strong>Et maintenant, la musique pour la brit.</strong> Vous avez choisi un design séfarade ? J'ai préparé une liste de piyoutim pour une brit, pour le nusach séfarade et le nusach Edot HaMizrah.</p>
+        <div class="hz-songs-links">
+          <a id="a-songs-pl" href="https://open.spotify.com/playlist/2SRcfo5XkN8F0PIdperLDu" target="_blank" rel="noopener" data-playlist="piyutim" data-style="Piyoutim, séfarade et Edot HaMizrah" hidden>Vers les piyoutim sur Spotify</a>
+          <a id="a-songs" href="/mohel/fr/shirim/" target="_blank" rel="noopener">Vers les chants pour une brit</a>
+        </div>
+      </div>
+    </div>
+  </div>
+<section aria-labelledby="free-h">
+  <h2 id="free-h">Pourquoi gratuit ?</h2>
+  <p class="lead">Parce que je suis mohel, et non une société d'invitations. L'invitation à la brit est un cadeau fait aux parents pendant la semaine la plus chargée de leur vie. Si vous le souhaitez, nous pouvons aussi parler de la brit elle-même. Et sinon, profitez de l'invitation.</p>
+  <ul class="list">
+    <li><div><strong>5 designs :</strong><span> Or classique, moderne épuré, Jérusalem, floral délicat et style séfarade.</span></div></li>
+    <li><div><strong>Dates hébraïque et grégorienne</strong><span> Calculées automatiquement. Votre choix : hébraïque, grégorienne ou les deux.</span></div></li>
+    <li><div><strong>Pour WhatsApp :</strong><span> Une image, un texte prêt à copier, et un lien invité avec Waze, l'ajout à l'agenda et le RSVP.</span></div></li>
+    <li><div><strong>« Annonce », et non « invitation » :</strong><span> La formulation suit l'usage de ne pas inviter explicitement au repas de la brit. <a class="gold" href="/mohel/fr/hazmana/nusach/">Pourquoi, et 12 autres formulations</a>.</span></div></li>
+    <li><div><strong>Vous cherchez une invitation de mariage ou de bar mitzvah ?</strong><span> <a class="gold" href="/kelim/eruim/hazmana/fr/?utm_source=mohel_hazmana">Un générateur d'invitations pour tout événement, également gratuit</a>.</span></div></li>
+    <li><div><strong>Pour les invités :</strong><span> <a class="gold" href="/mohel/fr/hazmana/brachot/">24 bénédictions pour une brit</a>, prêtes à copier.</span></div></li>
+  </ul>
+</section>
+<!--gate1-->
+  <section>
+    <h2>Quand envoyer l'invitation à la brit</h2>
+    <p>Dans la plupart des familles, il ne s'écoule que quelques jours entre la naissance et la brit : envoyez donc l'invitation le plus tôt possible, dès que vous avez une date, une heure et un lieu. Si vous attendez encore les résultats du contrôle de la jaunisse, vous pouvez d'abord envoyer un court faire-part de naissance, puis l'invitation une fois que le mohel a confirmé que la brit aura bien lieu.</p>
+    <p>Il est préférable de l'envoyer d'abord aux proches et à ceux qui viennent de loin, puis aux amis, aux voisins, au travail et aux groupes. Chaque personne qui reçoit un lien avec RSVP vous aide à savoir combien de portions commander.</p>
+  </section>
+
+  <section>
+    <h2>Ce que l'invitation doit contenir</h2>
+    <ul class="list"><li><div><strong>Jour et date :</strong> <span>De préférence en hébraïque et en grégorien, pour que personne ne s'y perde.</span></div></li><li><div><strong>Horaires :</strong> <span>Le rassemblement ou l'office de prière, suivi de la brit. Indiquez séparément l'heure de la brit et celle du rassemblement.</span></div></li><li><div><strong>Lieu et adresse complète :</strong> <span>Nom de la salle ou de la synagogue, rue et ville, et un bouton de navigation.</span></div></li><li><div><strong>Prénoms des parents :</strong> <span>Et, si c'est l'usage de votre famille, ceux des grands-parents également.</span></div></li><li><div><strong>Repas :</strong> <span>S'il a lieu dans un autre endroit ou à une autre heure, précisez-le.</span></div></li></ul>
+    <p>Le prénom du bébé n'apparaît pas dans l'invitation : il est d'usage de ne le révéler qu'à la brit elle-même, pendant les bénédictions.</p>
+  </section>
+
+  <section>
+    <h2>Une invitation à la brit pour WhatsApp, l'impression ou un avis</h2>
+    <p>Pour WhatsApp, une image en format portrait avec de grandes lettres convient le mieux, avec un court texte et le lien destiné aux invités en dessous. Pour l'impression et pour la synagogue, une page A4 avec un QR code est idéale ; pour les proches âgés sans smartphone, mieux vaut appeler ou imprimer un exemplaire. Avant l'envoi, relisez une dernière fois la date et l'heure à voix haute : ce sont les deux erreurs les plus fréquentes dans les invitations.</p>
+  </section>
+
+  <section aria-labelledby="faq-h">
+  <h2 id="faq-h">Questions</h2>
+  <details><summary>Est-ce vraiment gratuit ?</summary><p>Oui. Sans paiement, sans version payante, sans limite d'utilisation. Une petite mention du site figure en bas de l'image, et c'est tout.</p></details>
+  <details><summary>Que faire de l'invitation ?</summary><p>Envoyez l'image sur WhatsApp à la famille et aux amis, ou copiez le texte. Le lien invité leur donne la navigation Waze, l'ajout à l'agenda et le RSVP.</p></details>
+  <details><summary>Puis-je modifier après avoir terminé ?</summary><p>Oui. Les détails sont enregistrés sur votre téléphone. Revenez à la page, faites vos modifications et téléchargez à nouveau.</p></details>
+  <details><summary>Nous n'avons pas encore de date définitive. Que faire ?</summary><p>Calculez-la avec le <a class="gold" href="/mohel/fr/moed/">Calculateur de date de brit</a>. Et en cas de doute (jaunisse, naissance proche du coucher du soleil), envoyez d'abord un faire-part de naissance, et l'invitation à la brit après avoir réservé un mohel et une salle.</p></details>
+  <details><summary>Cela fonctionne-t-il aussi pour une Zeved HaBat et un Pidyon HaBen ?</summary><p>Oui. En haut de la page, choisissez « Zeved HaBat » ou « Pidyon HaBen », et la formulation, les versets et les champs changent en conséquence. <a class="gold" href="/mohel/fr/hazmana/kol-simcha/">Une invitation stylisée pour chaque célébration de naissance</a>. Pour un Shalom Zachar, il existe <a class="gold" href="/mohel/fr/hazmana/nusach/#n-shalom">une formulation toute prête</a>, ainsi qu'une ligne dans l'invitation à la brit.</p></details>
+    <h3 style="margin-top:1.2rem">Quand envoyer l'invitation à la brit ?</h3>
+    <p>Dès que vous avez une date, une heure et un lieu certains. Si vous attendez les résultats du contrôle de la jaunisse, envoyez d'abord un faire-part de naissance et l'invitation une fois que le mohel a donné son accord.</p>
+    <h3 style="margin-top:1.2rem">Écrit-on le prénom du bébé dans l'invitation ?</h3>
+    <p>Non. Il est d'usage de ne révéler le prénom du bébé qu'à la brit, dans la prière qui suit la circoncision.</p>
+    <h3 style="margin-top:1.2rem">Comment savoir combien de personnes viendront à la brit ?</h3>
+    <p>Envoyez le lien aux invités : chacun indique s'il vient et combien ils seront. Le tableau de suivi affiche le total et qui n'a pas encore répondu.</p>
+    <h3 style="margin-top:1.2rem">Puis-je imprimer le faire-part ?</h3>
+    <p>Oui. Téléchargez l'invitation en PDF, ou l'avis au format A4, et imprimez-le chez vous ou dans un service d'impression.</p>
+    <p class="note">Une invitation à la brit ici est gratuite, sans limite, sans compte, sans mot de passe et sans publicité. Un projet de hessed (bonté), à but non lucratif.</p>
+  </section>
+</div>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"מתי כדאי לשלוח את ההזמנה לברית?","acceptedAnswer":{"@type":"Answer","text":"ברגע שיש תאריך, שעה ומקום ודאיים. אם מחכים לתוצאות צהבת, שולחים קודם הודעת לידה ואת ההזמנה אחרי אישור המוהל."}},{"@type":"Question","name":"האם כותבים את שם התינוק בהזמנה?","acceptedAnswer":{"@type":"Answer","text":"לא. נהוג לגלות את שם התינוק רק בברית, בתפילה שאחרי המילה."}},{"@type":"Question","name":"איך יודעים כמה אנשים יגיעו לברית?","acceptedAnswer":{"@type":"Answer","text":"שולחים את הקישור לאורחים, וכל אחד מסמן אם הוא מגיע ובכמה. בלוח המעקב רואים את הסכום ומי עוד לא ענה."}},{"@type":"Question","name":"אפשר להדפיס את ההזמנה?","acceptedAnswer":{"@type":"Answer","text":"כן. מורידים את ההזמנה כ-PDF או את המודעה בגודל A4 ומדפיסים בבית או בבית דפוס."}}]}</script>

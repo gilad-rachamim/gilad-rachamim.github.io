@@ -1,0 +1,13 @@
+{
+ "page": "/kelim/shemot/klavim/es/",
+ "steps": [
+  {
+   "select": "[data-letter]",
+   "value": "B"
+  }
+ ],
+ "expect": {
+  "selector": "[data-status]",
+  "contains": "20 nombres que coinciden"
+ }
+}

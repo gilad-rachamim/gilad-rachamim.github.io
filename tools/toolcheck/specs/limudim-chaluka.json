@@ -1,0 +1,6 @@
+{
+ "page": "/limudim/chaluka/",
+ "steps": [{"click": "[data-demo] >> nth=0"}],
+ "expect": {"selector": "#ch-demomsg", "matches": "קיבלתם|Usted|Vous"},
+ "timeout": 30
+}

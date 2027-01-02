@@ -1,0 +1,18 @@
+{
+ "page": "/kelim/briut/ivaron-tzvaim/pt/",
+ "steps": [
+  {
+   "fill": "#it-ans",
+   "value": "Ana"
+  },
+  {
+   "click": "#it-none"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "Placa 2 de 11"
+ },
+ "inherit": false,
+ "timeout": 20
+}

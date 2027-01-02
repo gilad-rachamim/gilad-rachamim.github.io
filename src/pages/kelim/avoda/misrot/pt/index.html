@@ -1,0 +1,87 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "pt",
+ "crumb_root": "Ferramentas grátis",
+ "tool": "avoda_misrot_pt",
+ "title": "Acompanhamento de vagas de emprego: anote as suas",
+ "description": "Acompanhamento de vagas: anote onde você enviou o currículo, a data, a situação e o próximo passo. Grátis, sem cadastro e salvo no seu celular.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/avoda.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Como acompanho o andamento dos currículos que enviei?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Anote cada vaga com a data, a função e a situação, e atualize quando entrarem em contato. Com esta ferramenta leva meio minuto por vaga.\"}}, {\"@type\": \"Question\", \"name\": \"Posso receber um lembrete para voltar a uma vaga?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. Escreva um próximo passo e uma data, e adicione um lembrete no Google Calendar.\"}}, {\"@type\": \"Question\", \"name\": \"Dá para enviar a lista?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim, por WhatsApp ou copiando, por exemplo para um orientador profissional.\"}}, {\"@type\": \"Question\", \"name\": \"Vocês guardam a lista?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Não. Ela fica salva só no seu celular.\"}}, {\"@type\": \"Question\", \"name\": \"Como não esquecer para onde enviei meu currículo?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Anote cada vaga com a data, a situação e o próximo passo. A lista mostra quem está aguardando resposta e o que precisa ser feito.\"}}, {\"@type\": \"Question\", \"name\": \"Esta página é grátis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. Aqui tudo é grátis, sem cadastro e sem anúncios.\"}}]}</script>",
+ "foot": "<script src=\"/assets/avoda-misrot-pt.js\" defer></script>",
+ "og_title": "Acompanhamento de vagas: não perca nenhuma candidatura",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Trabalho e emprego",
+   "/kelim/avoda/"
+  ],
+  [
+   "Acompanhamento de vagas",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Acompanhamento de vagas: onde enviei meu currículo</h1>
+  <p class="sub">“Enviei para lá? Quando? Quem falou comigo?” Cada vaga a que você se candidata é anotada aqui em duas linhas, com a situação e o próximo passo. Quando ligarem, você terá tudo à vista.</p>
+</header>
+<div class="tool">
+  <div class="av-note" id="mi-demo" hidden><span>Isto é um exemplo, para ver como fica. Quando você adicionar seu primeiro emprego, o exemplo será apagado.</span><button class="btn btn-line btn-sm" type="button" id="mi-demo-x">Apagar o exemplo</button></div>
+  <form class="k-form" id="mi-form" novalidate>
+    <div class="av-two">
+      <div class="field"><label for="mi-at">Onde? <span class="opt">(a empresa ou o local)</span></label><input id="mi-at" type="text" maxlength="60" placeholder="Fábrica, loja, escritório…"></div>
+      <div class="field"><label for="mi-role">Qual vaga?</label><input id="mi-role" type="text" maxlength="60" placeholder="Encarregado de depósito"></div>
+    </div>
+    <div class="av-two">
+      <div class="field"><label for="mi-date">Quando enviei?</label><input id="mi-date" type="date"></div>
+      <div class="field"><label for="mi-st">Em que situação está?</label><select id="mi-st"></select></div>
+    </div>
+    <div class="field"><label for="mi-src">Como fiquei sabendo da vaga? <span class="opt">(opcional)</span></label><input id="mi-src" type="text" maxlength="60">
+      <div class="av-chips" id="mi-chips"><button type="button">Site de empregos</button><button type="button">Um amigo me indicou</button><button type="button">Grupo de WhatsApp</button><button type="button">Serviço de emprego</button><button type="button">Cartaz ou aviso</button><button type="button">Me apresentei diretamente</button></div></div>
+    <div class="field"><label for="mi-who">Contato <span class="opt">(opcional)</span></label><input id="mi-who" type="text" maxlength="60" placeholder="Sarit, recursos humanos, 08-0000000"></div>
+    <div class="field"><label for="mi-note">Observações <span class="opt">(opcional)</span></label><textarea id="mi-note" maxlength="500" placeholder="Pediram que eu levasse uma recomendação do trabalho anterior"></textarea></div>
+    <div class="av-two">
+      <div class="field"><label for="mi-next">O próximo passo <span class="opt">(opcional)</span></label><input id="mi-next" type="text" maxlength="120" placeholder="Ligar para perguntar se receberam"></div>
+      <div class="field"><label for="mi-due">Para quando? <span class="opt">(opcional)</span></label><input id="mi-due" type="date"></div>
+    </div>
+    <button class="btn btn-gold" type="submit">Adicionar à lista</button>
+    <p class="res" id="mi-msg" aria-live="polite"></p>
+  </form>
+  <div class="av-sum" id="mi-sum"></div>
+  <section class="av-sec" id="mi-wait-s"><h2>Agora é comigo</h2><div id="mi-wait"></div></section>
+  <section class="av-sec"><h2>Todas as vagas</h2><div id="mi-list"></div></section>
+  <div class="av-tools">
+    <a class="btn btn-gold btn-sm" href="#" id="mi-wa" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar a lista completa</a>
+    <button class="btn btn-line btn-sm" type="button" id="mi-copy">Copiar</button>
+  </div>
+  <p class="disclaimer">A lista ajuda a lembrar e a se organizar. Não dá orientação sobre salários nem sobre direitos trabalhistas. Se você está em reabilitação profissional, consulte quem o acompanha. Tudo fica salvo só neste celular.</p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Acompanhamento de vagas: onde enviei meu currículo, quando, em que situação está e qual é o próximo passo. Grátis, fica salvo no celular:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar a ferramenta a um amigo</a></div>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Tabela de acompanhamento dos currículos que enviei</h2>
+  <p>Quem procura emprego envia dezenas de currículos e, depois de uma semana, já não lembra onde. Ligam de algum lugar e não faz ideia de qual vaga estão falando. Aqui cada emprego é anotado em duas linhas, com a situação e o próximo passo.</p>
+  <h3>O que se anota</h3>
+  <p>Onde, qual vaga, quando enviei e como fiquei sabendo da vaga (site de empregos, um amigo, grupo de WhatsApp, serviço de emprego). Depois a situação é atualizada: enviado, me contataram, entrevista, aguardando resposta, me contrataram.</p>
+  <h3>Agora é comigo</h3>
+  <p>As vagas com um próximo passo e prazo aparecem no alto, em “Agora é comigo”, e você pode adicionar um lembrete no Google Calendar. Quando ligarem, você terá tudo à vista.</p>
+  <p>Mais para a busca de emprego: <a class="gold" href="/kelim/avoda/korot/pt/">Currículo grátis</a>. A lista não dá orientação sobre salários nem sobre direitos trabalhistas, e fica salva só no celular.</p>
+  <h3>Como usar</h3>
+  <p>Para cada emprego anote onde, qual vaga, quando enviou, em que situação está e como ficou sabendo. Você pode adicionar um contato, observações e o próximo passo com prazo, por exemplo “Ligar para perguntar” antes de quinta. A lista fica salva no celular.</p>
+  <h3>Quando ligarem</h3>
+  <p>Uma recrutadora liga e pergunta: “Você nos enviou seu currículo para a vaga de...?”. Abra a lista, procure a empresa e verá na hora qual era a vaga, quando enviou e o que anotou nas observações. A conversa começa com o pé direito.</p>
+  <h3>Dicas para procurar emprego</h3>
+  <p>Se você se candidatou a uma vaga e não responderam, convém fazer um acompanhamento entre uma semana e dez dias depois. Guarde uma cópia do currículo enviado a cada vaga. E observe de onde vêm as respostas: se as indicações de amigos trazem mais entrevistas do que os sites de emprego, vale a pena investir ali.</p>
+  <h3>Por que é grátis</h3>
+  <p>As ferramentas de Gilad Rachamim são feitas como um chéssed: sem pagamento, sem anúncios e sem cadastro, para que todos possam usá-las. Quem quiser ajudar, envie a página a um amigo que possa se beneficiar. Falta uma ferramenta? Você pode <a class="gold" href="/kelim/bakasha/pt/">pedir uma ferramenta nova</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Perguntas e respostas</h2>
+  <details><summary>Como acompanho o andamento dos currículos que enviei?</summary><p>Anote cada vaga com a data, a função e a situação, e atualize quando entrarem em contato. Com esta ferramenta leva meio minuto por vaga.</p></details>
+  <details><summary>Posso receber um lembrete para voltar a uma vaga?</summary><p>Sim. Escreva um próximo passo e uma data, e adicione um lembrete no Google Calendar.</p></details>
+  <details><summary>Dá para enviar a lista?</summary><p>Sim, por WhatsApp ou copiando, por exemplo para um orientador profissional.</p></details>
+  <details><summary>Vocês guardam a lista?</summary><p>Não. Ela fica salva só no seu celular.</p></details>
+  <details><summary>Como não esquecer para onde enviei meu currículo?</summary><p>Anote cada vaga com a data, a situação e o próximo passo. A lista mostra quem está aguardando resposta e o que precisa ser feito.</p></details>
+  <details><summary>Esta página é grátis?</summary><p>Sim. Aqui tudo é grátis, sem cadastro e sem anúncios.</p></details>
+</section>
+<!--/seo-txt-->

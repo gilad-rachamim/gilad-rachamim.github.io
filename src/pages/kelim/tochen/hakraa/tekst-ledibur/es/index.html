@@ -1,0 +1,163 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "es",
+ "crumb_root": "Herramientas gratis",
+ "tool": "tochen_hakraa_tts_es",
+ "title": "Texto a voz en hebreo: descargue su MP3 gratis",
+ "description": "Texto a voz en hebreo: pegue texto o suba un PDF o Word, elija voz de hombre o mujer y descargue el audio en MP3. Úselo gratis y sin registro.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/tochen-hakraa.css\"><link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿Qué es texto a voz?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Un programa que recibe palabras escritas y las reproduce en voz alta. En inglés, Text to Speech o TTS. La versión de aquí habla hebreo, con voz masculina o femenina.\"}}, {\"@type\": \"Question\", \"name\": \"¿Se puede descargar la voz como archivo?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Al terminar la conversión, pulse \\\"Descargar como archivo MP3\\\" y recibe un archivo de audio que suena en el celular, la computadora y el auto.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cuánto texto se puede convertir de una vez?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No hay una caja que se bloquee después de unos cientos de caracteres. Un texto largo se divide en fragmentos. Si la cuota diaria compartida se termina a la mitad, se continúa al día siguiente desde el mismo lugar.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cómo se corrige una palabra mal pronunciada?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Escríbala como suena, en grafía plena, o cámbiela por un sinónimo, y convierta de nuevo. El nikud no ayuda, porque se quita antes de la conversión a voz humana.\"}}, {\"@type\": \"Question\", \"name\": \"¿Se necesita una clave de API o una cuenta?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. No hay registro, ni tarjeta de crédito, ni anuncios. Es un proyecto de jésed (ayuda desinteresada).\"}}, {\"@type\": \"Question\", \"name\": \"¿La voz es de una persona real?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. Es una voz creada con inteligencia artificial, y suena muy parecida a una persona leyendo.\"}}, {\"@type\": \"Question\", \"name\": \"¿Se puede escuchar el resultado más despacio?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. El reproductor tiene velocidad lenta, normal y varios niveles rápidos hasta 3x, sin volver a convertir.\"}}, {\"@type\": \"Question\", \"name\": \"¿En qué formato se descarga el archivo?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"MP3 de un solo canal (mono). Suena en el celular y en la computadora, y se puede incluir en un video o una presentación.\"}}, {\"@type\": \"Question\", \"name\": \"¿La velocidad que elegí se guarda también en el archivo?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. La velocidad solo afecta la escucha en el reproductor de la página. El archivo que se descarga tiene el ritmo normal del habla.\"}}]}</script>",
+ "foot": "<script src=\"/assets/ocr-engine.js\" defer></script><script src=\"/assets/hakraa-ocr.js\" defer></script><script src=\"/assets/tochen-hakraa-es.js\" defer></script>",
+ "og_title": "Texto a voz en hebreo: descargue su MP3 gratis",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Crear contenido",
+   "/kelim/tochen/es/"
+  ],
+  [
+   "Texto a voz en hebreo",
+   "/kelim/tochen/hakraa/es/"
+  ],
+  [
+   "Texto a voz en hebreo",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Texto a voz en hebreo, con voz natural</h1>
+  <p class="sub">Conversión de texto a voz (<bdi>Text to Speech</bdi>) en hebreo: pegue texto o suba un archivo y reciba un habla que suena como una persona. Descárguelo como archivo <bdi>MP3</bdi>.</p>
+  <p class="hk-free">Gratis · Sin registro · Sin anuncios · Accesible con lector de pantalla y teclado</p>
+</header>
+<div class="tool hk" id="hk-app">
+  <section class="hk-step" aria-labelledby="hk-s1">
+    <h2 id="hk-s1">1. El texto para leer</h2>
+    <div class="hk-row">
+      <button type="button" class="btn btn-gold" id="hk-pick">Subir un archivo o imágenes</button>
+      <button type="button" class="btn btn-line" id="hk-cam">📷 Fotografiar una página</button>
+      <input type="file" id="hk-camfile" accept="image/*" capture="environment" hidden aria-hidden="true" tabindex="-1">
+      <input type="file" id="hk-file" accept=".pdf,.docx,.txt,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain,image/*" multiple hidden aria-hidden="true" tabindex="-1">
+      <span class="hk-fname" id="hk-fname"></span>
+    </div>
+    <p class="note">PDF (también escaneado), Word, texto o fotos de páginas de la galería. Los escaneos y las imágenes se leen en su dispositivo.</p>
+    <label for="hk-src">O pegue el texto aquí:</label>
+    <textarea id="hk-src" class="hk-src" rows="6" dir="auto"></textarea>
+    <p class="hk-count" id="hk-count" aria-live="off"></p>
+  </section>
+
+  <fieldset class="hk-step">
+    <legend>2. Quién lee</legend>
+    <div class="hk-opts">
+      <label class="hk-opt"><input type="radio" name="hk-voice" value="m" checked> Voz de hombre</label>
+      <label class="hk-opt"><input type="radio" name="hk-voice" value="f"> Voz de mujer</label>
+    </div>
+  </fieldset>
+
+  <fieldset class="hk-step">
+    <legend>3. Qué leer</legend>
+    <div class="hk-opts">
+      <label class="hk-opt"><input type="radio" name="hk-mode" value="full" checked> Lectura completa, palabra por palabra</label>
+      <label class="hk-opt"><input type="radio" name="hk-mode" value="skira"> Resumen hablado corto del documento</label>
+    </div>
+  </fieldset>
+
+  <div class="hk-go-row">
+    <button type="button" class="btn btn-gold hk-go" id="hk-go">Convertir en archivo de audio</button>
+    <button type="button" class="btn btn-line" id="hk-stop" hidden>Detener la conversión</button>
+    <button type="button" class="btn btn-line" id="hk-device" hidden>Leer con la voz del dispositivo</button>
+  </div>
+  <p class="hk-status" id="hk-status" role="status" aria-live="polite"></p>
+  <progress class="hk-prog" id="hk-prog" max="100" value="0" hidden aria-label="Progreso de la conversión"></progress>
+  <p class="hk-prog-t" id="hk-prog-t"></p>
+
+  <section class="hk-player" id="hk-player" hidden aria-labelledby="hk-p-h">
+    <h2 id="hk-p-h">Reproductor</h2>
+    <p class="hk-title" id="hk-title"></p>
+    <audio id="hk-audio" preload="auto"></audio>
+    <div class="hk-ctl">
+      <button type="button" class="btn btn-gold hk-play" id="hk-play" aria-pressed="false">▶ Reproducir</button>
+      <button type="button" class="btn btn-line" id="hk-back">15 segundos atrás</button>
+      <button type="button" class="btn btn-line" id="hk-fwd">15 segundos adelante</button>
+      <button type="button" class="btn btn-line" id="hk-prev">Capítulo anterior</button>
+      <button type="button" class="btn btn-line" id="hk-next">Capítulo siguiente</button>
+    </div>
+    <div class="hk-row">
+      <label class="hk-rate-l" for="hk-rate">Velocidad de lectura</label>
+      <select id="hk-rate" class="hk-rate">
+        <option value="0.75">Lenta, 0.75x</option>
+        <option value="1" selected>Normal, 1x</option>
+        <option value="1.25">1.25x</option>
+        <option value="1.5">1.5x</option>
+        <option value="2">2x</option>
+        <option value="2.5">2.5x</option>
+        <option value="3">3x</option>
+      </select>
+      <button type="button" class="btn btn-gold" id="hk-dl">Descargar como archivo MP3</button>
+    </div>
+    <p class="hk-where" id="hk-where"></p>
+    <div id="hk-ch-box" hidden>
+      <h3 id="hk-ch-h">Capítulos</h3>
+      <ol class="hk-chapters" id="hk-chapters" aria-labelledby="hk-ch-h"></ol>
+    </div>
+    <button type="button" class="btn btn-line btn-sm" id="hk-showtext" aria-expanded="false" aria-controls="hk-text">Mostrar el texto que se está leyendo</button>
+    <div class="hk-text" id="hk-text" hidden dir="auto" tabindex="0" aria-label="Texto que se está leyendo"></div>
+  </section>
+
+  <section class="hk-step" id="hk-mine-box" hidden aria-labelledby="hk-m-h">
+    <h2 id="hk-m-h">Mis lecturas</h2>
+    <p class="note">Se guardan solo en este dispositivo. Ábralas y siga escuchando desde donde se detuvo.</p>
+    <ul class="hk-mine" id="hk-mine"></ul>
+  </section>
+
+  <details class="hk-embed-box">
+    <summary>Insertar la herramienta en su sitio (asociaciones, bibliotecas e instituciones)</summary>
+    <p class="note">Copie esta línea en una página de su sitio y la herramienta aparecerá tal como es: gratis, sin registro y sin anuncios.</p>
+    <label for="hk-embed-code" class="sr">Línea de inserción</label>
+    <textarea id="hk-embed-code" class="hk-embed-code" rows="3" readonly></textarea>
+    <button type="button" class="btn btn-line btn-sm" id="hk-embed-copy">Copiar la línea</button>
+  </details>
+  <p class="hk-by">Una herramienta del <a class="gold" href="https://hakelim.com/kelim/tochen/hakraa/" target="_blank" rel="noopener">proyecto de herramientas de Gilad Rachamim</a> – gratis, para todos.</p>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Texto a voz en hebreo, sin cuenta y sin créditos</h2>
+  <p>El texto a voz, en inglés Text to Speech o TTS, es un programa que convierte palabras escritas en sonido. La mayoría de los sitios que lo hacen en hebreo piden abrir una cuenta, dan unos cientos de caracteres de prueba y después piden pagar. Aquí se pega y se pulsa.</p>
+  <h3>Qué se puede hacer con un texto convertido en voz</h3>
+  <p>Escuchar un correo largo mientras cocina. Convertir el resumen de una clase en un archivo de audio para repasar antes de un examen. Preparar un mensaje hablado para un grupo de WhatsApp, para quien tiene dificultad para leer. Agregar voz a una explicación filmada. El archivo MP3 que se descarga se puede enviar, guardar en el celular o reproducir en un parlante.</p>
+  <h3>Cómo escribir un texto que suene bien</h3>
+  <p>Las oraciones cortas con punto al final suenan más claras. Conviene escribir los números, las fechas y las abreviaturas como se dicen: en hebreo, "<span lang="he" dir="rtl">שלושים אחוז"</span> (treinta por ciento) y no el signo de porcentaje, "<span lang="he" dir="rtl">עמוד שלוש"</span> (página tres) y no <span lang="he" dir="rtl">ע׳</span> 3. Las siglas conviene escribirlas con las palabras completas.</p>
+  <h3>¿Una palabra sonó mal? No ponga nikud: escríbala de otra forma</h3>
+  <p>El nikud (los signos de las vocales) se quita del texto antes de que llegue a la voz humana, porque el motor pronuncia mal las palabras con nikud. Por eso se corrige en la escritura: agregue <span lang="he" dir="rtl">ו׳</span> (vav) o <span lang="he" dir="rtl">י׳</span> (yud) en lugar de una vocal (grafía plena), escriba un nombre extranjero tal como suena, agregue una palabra que aclare el contexto o cámbiela por un sinónimo. Convierta solo la oración problemática, escúchela y, cuando suene bien, péguela en el texto completo. Así no gasta la cuota diaria en pruebas.</p>
+  <h3>Ejemplo completo: un mensaje para una central telefónica</h3>
+  <p>Pegue en la caja este mensaje en hebreo: "<span lang="he" dir="rtl">שלום, הגעתם לספרייה. אנחנו פתוחים מיום ראשון עד יום חמישי, מתשע בבוקר ועד שש בערב. להשאלת ספרים הקישו אחת, ולכל שאלה אחרת הקישו שתיים."</span> (Significa: "Hola, se ha comunicado con la biblioteca. Abrimos de domingo a jueves, de nueve de la mañana a seis de la tarde. Para pedir libros prestados marque uno, y para cualquier otra consulta marque dos"). Elija voz de mujer o de hombre, deje marcada "Lectura completa" y pulse "Convertir en archivo de audio". Escuche, corrija las comas si hace falta una pausa más larga y pulse "Descargar como archivo MP3". Suba el archivo al sistema telefónico. Si este solo acepta otro tipo de archivo, conviértalo con un programa de conversión de audio.</p>
+  <h3>El archivo dentro de un video o una presentación</h3>
+  <p>En un programa de edición de video, arrastre el MP3 a la pista de audio y corte las imágenes según la narración. En una presentación de <bdi>PowerPoint</bdi> elija Insertar, Audio, Audio en Mi PC, y adjunte un archivo aparte a cada diapositiva. Por eso conviene convertir cada diapositiva por separado: corregir una oración no obligará a grabar todo de nuevo. Atención: la velocidad del reproductor solo afecta la escucha aquí, y el archivo que se descarga tiene el ritmo normal.</p>
+  <h3>Cuánto dura y cuánto pesa</h3>
+  <p>Debajo de la caja aparecen la cantidad de palabras y la duración estimada de la lectura: más o menos un minuto y medio por cada mil caracteres. El archivo es un MP3 de un solo canal (mono), de alrededor de un tercio de mega por minuto, así que es fácil enviarlo también desde el celular. La voz humana tiene un tope: hasta 15,000 caracteres por día por usuario (unos veinte minutos o más), y además un tope diario y mensual compartido entre todos los usuarios.</p>
+  <h3>Text to Speech Hebrew: qué es distinto en hebreo</h3>
+  <p>El hebreo se escribe casi sin vocales, por eso un motor de voz antiguo adivinaba cada palabra por separado y sonaba torpe. Un motor nuevo lee la oración entera antes de pronunciarla, así que distingue por el contexto entre "<span lang="he" dir="rtl">בֹּקֶר"</span> (bóker, mañana) y "<span lang="he" dir="rtl">בָּקָר"</span> (bakar, ganado), sube la voz en una pregunta y se detiene en una coma. Todavía hay errores, sobre todo en nombres propios y palabras extranjeras; la escritura fonética resuelve la mayoría.</p>
+  <h3>Del texto al archivo en tres clics</h3>
+  <p>Pegue en la caja, o suba un archivo TXT, Word o PDF que tenga texto. Elija voz masculina o femenina. Pulse "Convertir en archivo de audio". Un texto largo se corta en fragmentos cortos: el primero está listo en segundos y se puede reproducir enseguida, y los demás se suman uno tras otro. Cuando todo está listo, "Descargar como archivo MP3" entrega un solo archivo completo.</p>
+  <h3>TTS en hebreo dentro de su sitio</h3>
+  <p>Los dueños de sitios pueden colocar la caja de texto y el reproductor en el suyo con una sola línea que se copia de la parte inferior de la herramienta. No hay clave de API que administrar ni factura a fin de mes, pero hay un tope: todos los usuarios comparten la misma cuota diaria de habla, así que para un uso comercial intenso es mejor un servicio pago.</p>
+  <h3>A dónde se envía el texto</h3>
+  <p>Su navegador abre el archivo por sí mismo. Al servidor de voz de Google solo salen las líneas que se van a convertir, fragmento por fragmento, y nosotros no guardamos copia. No conviene pegar contraseñas, datos médicos ni documentos confidenciales en ninguna herramienta en línea, tampoco en esta.</p>
+  <h3>Convierta el texto a voz antes de publicarlo</h3>
+  <p>Escuchar el texto es también una excelente corrección. Cuando las palabras se dicen, se nota enseguida una oración demasiado larga, una palabra repetida o una coma que falta, que el ojo pasó por alto. Quien escribe un discurso, unas palabras para un festejo o un devar Torá (comentario sobre la Torá) puede convertir un borrador, escucharlo reloj en mano, acortarlo y convertirlo de nuevo. Así sabe además cuántos minutos le llevará decirlo de memoria, y practica la entonación antes de pararse frente al público. Quien prepara un anuncio para los altavoces de un evento o instrucciones de seguridad para una excursión puede comprobar así que cada oración se entienda a la primera, también con ruido y para un oyente que no ve la hoja.</p>
+  <p>¿Quiere escuchar un documento o un libro sin generar un archivo? En la página <a class="gold" href="/kelim/tochen/hakraa/es/">lectura de textos en hebreo</a> se explica cómo escuchar un PDF, páginas escaneadas y material de estudio.</p>
+  <p>Para otras necesidades: <a class="gold" href="/kelim/tochen/hakraa/kraynut/es/">narración para un video</a>, <a class="gold" href="/kelim/tochen/hakraa/pdf/es/">voz a partir de un PDF</a>. Y en sentido contrario, <a class="gold" href="/kelim/tamlul/es/">transcripción de grabaciones a texto</a>. <a class="gold" href="/kelim/pratiut/es/">política de privacidad</a> · <a class="gold" href="/kelim/tochen/es/">herramientas para creadores de contenido</a> · <a class="gold" href="/kelim/">todas las herramientas</a></p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Preguntas frecuentes</h2>
+  <details><summary>¿Qué es texto a voz?</summary><p>Un programa que recibe palabras escritas y las reproduce en voz alta. En inglés, Text to Speech o TTS. La versión de aquí habla hebreo, con voz masculina o femenina.</p></details>
+  <details><summary>¿Se puede descargar la voz como archivo?</summary><p>Sí. Al terminar la conversión, pulse "Descargar como archivo MP3" y recibe un archivo de audio que suena en el celular, la computadora y el auto.</p></details>
+  <details><summary>¿Cuánto texto se puede convertir de una vez?</summary><p>No hay una caja que se bloquee después de unos cientos de caracteres. Un texto largo se divide en fragmentos. Si la cuota diaria compartida se termina a la mitad, se continúa al día siguiente desde el mismo lugar.</p></details>
+  <details><summary>¿Cómo se corrige una palabra mal pronunciada?</summary><p>Escríbala como suena, en grafía plena, o cámbiela por un sinónimo, y convierta de nuevo. El nikud no ayuda, porque se quita antes de la conversión a voz humana.</p></details>
+  <details><summary>¿Se necesita una clave de API o una cuenta?</summary><p>No. No hay registro, ni tarjeta de crédito, ni anuncios. Es un proyecto de jésed (ayuda desinteresada).</p></details>
+  <details><summary>¿La voz es de una persona real?</summary><p>No. Es una voz creada con inteligencia artificial, y suena muy parecida a una persona leyendo.</p></details>
+  <details><summary>¿Se puede escuchar el resultado más despacio?</summary><p>Sí. El reproductor tiene velocidad lenta, normal y varios niveles rápidos hasta 3x, sin volver a convertir.</p></details>
+  <details><summary>¿En qué formato se descarga el archivo?</summary><p>MP3 de un solo canal (mono). Suena en el celular y en la computadora, y se puede incluir en un video o una presentación.</p></details>
+  <details><summary>¿La velocidad que elegí se guarda también en el archivo?</summary><p>No. La velocidad solo afecta la escucha en el reproductor de la página. El archivo que se descarga tiene el ritmo normal del habla.</p></details>
+</section>

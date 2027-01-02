@@ -1,0 +1,17 @@
+{
+ "allow_console": [
+  "INFO: Created TensorFlow Lite"
+ ],
+ "page": "/limudim/teoria/pt/",
+ "steps": [
+  {
+   "click": "#te-start > div:nth-child(1) > label:nth-child(2) > input:nth-child(1)"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "Tema"
+ },
+ "inherit": false,
+ "timeout": 20
+}

@@ -1,0 +1,28 @@
+{
+ "page": "/limudim/psychometri/shaon/es/",
+ "steps": [
+  {
+   "click": "[data-g51-mode=\"custom\"]"
+  },
+  {
+   "fill": "[data-g51-min]",
+   "value": "30"
+  },
+  {
+   "fill": "[data-g51-q]",
+   "value": "25"
+  },
+  {
+   "fill": "[data-g51-reserve]",
+   "value": "120"
+  },
+  {
+   "press": "[data-g51-reserve]",
+   "key": "Tab"
+  }
+ ],
+ "expect": {
+  "selector": "[data-g51-plan]",
+  "contains": "67 s"
+ }
+}

@@ -1,0 +1,58 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "integralim_fr",
+ "title": "Calculateur d'intégrales : définies et indéfinies, gratuit",
+ "description": "Calculateur d'intégrales gratuit : primitives de polynômes, puissances, trigonométriques et exponentielles, ou intégrale définie. Essayez maintenant.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/gal72h.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Le calculateur sait-il faire l'intégration par parties ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Non. Vous pouvez obtenir une valeur numérique pour une intégrale définie.\"}}, {\"@type\": \"Question\", \"name\": \"Pourquoi faut-il ajouter C ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Parce que la dérivée de toute constante est nulle, il existe donc une infinité de primitives.\"}}, {\"@type\": \"Question\", \"name\": \"Qu'est-ce que ln|x| ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Le logarithme népérien de la valeur absolue de x, qui est la primitive de 1/x.\"}}, {\"@type\": \"Question\", \"name\": \"Mon résultat est différent de celui du manuel\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Il peut s'agir de la même fonction écrite différemment, ou elles peuvent différer d'une constante. Dérivez les deux et comparez.\"}}, {\"@type\": \"Question\", \"name\": \"Les données sont-elles envoyées à un serveur ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Non. Le calcul est effectué dans votre navigateur.\"}}, {\"@type\": \"Question\", \"name\": \"Est-ce vraiment gratuit ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Un projet de hessed (bienfaisance) : gratuit, illimité, sans inscription ni publicité.\"}}]}</script>",
+ "foot": "<script src=\"/assets/gal72h-fr.js\" defer></script>",
+ "og_title": "Calculateur d'intégrales : définies et indéfinies, gratuit",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Études",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Calculateur d'intégrales</h1>
+  <p class="chesed-line" style="background:#0a5cff;color:#fff;font-weight:700;border-radius:12px;padding:10px 14px;margin:10px 0;text-align:center">Un projet de chessed (bonté) : gratuit, illimité, sans inscription ni publicité. Et des centaines d'autres outils en cadeau.</p>
+  <p class="sub">Saisissez une fonction de x et obtenez sa primitive ainsi que la valeur entre deux bornes.</p>
+</header>
+
+<section class="k-sec g72" data-g72="integral">
+<div class="g72-card"><label class="g72-l" for="g72-f">La fonction f(x)</label><input id="g72-f" class="g72-in" data-g72-f dir="ltr" value="x^2+3x" autocomplete="off" spellcheck="false"><label class="g72-l" for="g72-a">Borne inférieure (facultatif)</label><input id="g72-a" class="g72-in" data-g72-a dir="ltr" value="0" inputmode="text"><label class="g72-l" for="g72-b">Borne supérieure (facultatif)</label><input id="g72-b" class="g72-in" data-g72-b dir="ltr" value="2" inputmode="text"><div class="g72-btns"><button type="button" class="g72-b g72-main" data-g72-go>Calculer l'intégrale</button></div><div class="g72-btns" role="group" aria-label="Exemples"><button type="button" class="g72-b" data-g72-ex="x^2+3x"><bdi dir="ltr">x^2+3x</bdi></button><button type="button" class="g72-b" data-g72-ex="(2x+1)^4"><bdi dir="ltr">(2x+1)^4</bdi></button><button type="button" class="g72-b" data-g72-ex="sin(3x)"><bdi dir="ltr">sin(3x)</bdi></button><button type="button" class="g72-b" data-g72-ex="e^x+2"><bdi dir="ltr">e^x+2</bdi></button><button type="button" class="g72-b" data-g72-ex="1/x"><bdi dir="ltr">1/x</bdi></button><button type="button" class="g72-b" data-g72-ex="sqrt(x)"><bdi dir="ltr">sqrt(x)</bdi></button></div><p class="g72-math g72-big" data-out aria-live="polite"></p><p class="g72-status" data-def aria-live="polite"></p><p class="g72-status" data-status aria-live="polite"></p><ul class="g72-steps" data-rules></ul></div>
+</section>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt">
+<h2>Comment saisir la fonction</h2>
+  <table class="g36-table"><tr><th scope="col">Ce que vous voulez</th><th scope="col">Comment le saisir</th></tr><tr><td>x au carré</td><td>x^2</td></tr><tr><td>Une racine</td><td>sqrt(x)</td></tr><tr><td>Sinus, cosinus, tangente</td><td>sin(x), cos(x), tan(x)</td></tr><tr><td>Logarithme népérien</td><td>ln(x)</td></tr><tr><td>e à la puissance de</td><td>e^x</td></tr><tr><td>Division</td><td>1/(2x+1)</td></tr><tr><td>Pi</td><td>pi</td></tr></table>
+<h2>Tableau des intégrales de base</h2>
+  <table class="g36-table"><tr><th scope="col">Fonction</th><th scope="col">Primitive</th></tr><tr><td><bdi dir="ltr">k</bdi></td><td><bdi dir="ltr">kx + C</bdi></td></tr><tr><td><bdi dir="ltr">xⁿ (n≠−1)</bdi></td><td><bdi dir="ltr">xⁿ⁺¹/(n+1) + C</bdi></td></tr><tr><td><bdi dir="ltr">1/x</bdi></td><td><bdi dir="ltr">ln|x| + C</bdi></td></tr><tr><td><bdi dir="ltr">eˣ</bdi></td><td><bdi dir="ltr">eˣ + C</bdi></td></tr><tr><td><bdi dir="ltr">aˣ</bdi></td><td><bdi dir="ltr">aˣ/ln a + C</bdi></td></tr><tr><td><bdi dir="ltr">sin x</bdi></td><td><bdi dir="ltr">−cos x + C</bdi></td></tr><tr><td><bdi dir="ltr">cos x</bdi></td><td><bdi dir="ltr">sin x + C</bdi></td></tr></table>
+<h2>Ce que résout le calculateur</h2>
+  <p>Pour les intégrales indéfinies : sommes et différences, multiplication par une constante, puissances, 1/x, racine carrée, sin, cos, tan, ln et e à une puissance, même lorsqu'elles contiennent une expression linéaire comme 2x+1. Les produits de deux fonctions, l'intégration par parties et la substitution générale ne sont pas pris en charge. Dans ce cas, vous pouvez quand même obtenir une valeur numérique pour une intégrale définie.</p>
+<h2>Intégrale définie</h2>
+  <p>L'intégrale définie de a à b est l'aire algébrique comprise entre la courbe et l'axe des abscisses. L'aire au-dessus de l'axe est positive et celle en dessous est négative. Le calculateur la calcule par approximation numérique (méthode de Simpson) et, si la fonction n'est pas définie sur l'intervalle, il l'indique.</p>
+<h2>Comment vérifier la réponse</h2>
+  <p>Dérivez le résultat et vérifiez que vous retrouvez la fonction de départ. <a class="gold" href="/limudim/nigzarot/fr/">Le calculateur de dérivées</a> le fait en une seconde. N'oubliez pas d'ajouter la constante C à une intégrale indéfinie.</p>
+<h2>Erreurs courantes</h2>
+  <ul><li>Oublier le C.</li><li>Oublier de diviser par a lorsque la fonction contient ax+b.</li><li>Appliquer la règle des puissances à 1/x au lieu du ln.</li><li>Confondre les signes de sin et de cos.</li></ul>
+<h2>À retenir</h2>
+  <p>Le calculateur vous aide à vérifier vos réponses et à comprendre les règles. Au baccalauréat et aux autres examens, vous devez montrer votre raisonnement, donc il est préférable de chercher d'abord seul puis de comparer.</p>
+<h2>Autres outils de mathématiques</h2>
+  <p><a class="gold" href="/limudim/nigzarot/fr/">Calculateur de dérivées</a> · <a class="gold" href="/limudim/mishvaa-ribuit/fr/">Équation du second degré</a> · <a class="gold" href="/limudim/chazakot/fr/">Puissances et racines</a> · <a class="gold" href="/limudim/nuschaot-trigo/fr/">Formules de trigonométrie</a> · <a class="gold" href="/limudim/machshevon/fr/">Calculatrice scientifique</a> · <a class="gold" href="/limudim/fr/">Tous les outils d'apprentissage</a></p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions et réponses</h2>
+  <details><summary>Le calculateur sait-il faire l'intégration par parties ?</summary><p>Non. Vous pouvez obtenir une valeur numérique pour une intégrale définie.</p></details>
+  <details><summary>Pourquoi faut-il ajouter C ?</summary><p>Parce que la dérivée de toute constante est nulle, il existe donc une infinité de primitives.</p></details>
+  <details><summary>Qu'est-ce que ln|x| ?</summary><p>Le logarithme népérien de la valeur absolue de x, qui est la primitive de 1/x.</p></details>
+  <details><summary>Mon résultat est différent de celui du manuel</summary><p>Il peut s'agir de la même fonction écrite différemment, ou elles peuvent différer d'une constante. Dérivez les deux et comparez.</p></details>
+  <details><summary>Les données sont-elles envoyées à un serveur ?</summary><p>Non. Le calcul est effectué dans votre navigateur.</p></details>
+  <details><summary>Est-ce vraiment gratuit ?</summary><p>Oui. Un projet de hessed (bienfaisance) : gratuit, illimité, sans inscription ni publicité.</p></details>
+</section>
+<!--/seo-txt-->

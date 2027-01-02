@@ -1,0 +1,112 @@
+<!--meta {
+ "site": "limudim",
+ "nav": "kvutza",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "kvutza_fr",
+ "title": "Étude en groupe michna et Tanakh : terminer ensemble | Les outils de Gilad Rachamim",
+ "description": "Étude en groupe michna : choisissez le Shas, un séder, un traité ou un livre du Tanakh, et obtenez un partage égal avec un lien WhatsApp.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Pourquoi n’y a-t-il pas de suivi commun à tous ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Un suivi visible par tous exige un serveur qui conserve l’état, et les noms et les données des personnes seraient alors chez nous. Nous avons choisi la voie simple et privée : tout le partage est contenu dans le lien, et celui qui a fini l’annonce sur WhatsApp en un clic. L’organisateur coche ✓ de son côté et envoie une mise à jour au groupe quand il le souhaite. Pour terminer les Psaumes, il existe un outil avec suivi commun : Terminer les Psaumes par lien.\"}}, {\"@type\": \"Question\", \"name\": \"Comment partager la michna entre les membres de la famille pour un défunt ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Choisissez le Shas de la michna ou une partie, écrivez les noms, et obtenez le partage et un lien pour le groupe.\"}}, {\"@type\": \"Question\", \"name\": \"Le partage est-il égal ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Si vous demandez de ne pas couper un traité au milieu, les parts sont moins égales.\"}}, {\"@type\": \"Question\", \"name\": \"Pourquoi n’y a-t-il pas de suivi commun à tous ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Pour ne pas conserver de noms sur un serveur. La liste ne se trouve que dans le lien.\"}}, {\"@type\": \"Question\", \"name\": \"Peut-on imprimer une feuille de clôture ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui.\"}}, {\"@type\": \"Question\", \"name\": \"Combien de traités compte le Shas de la michna ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"63 traités, 523 chapitres, en six sedarim.\"}}, {\"@type\": \"Question\", \"name\": \"En combien de temps un groupe peut-il terminer la michna ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Cela dépend du nombre de personnes. À trente, chacun a environ deux chapitres par jour pendant une semaine : on peut donc terminer confortablement pour les chelochim.\"}}]}</script>",
+ "foot": "<script src=\"/assets/limudim-data-fr.js\"></script><script src=\"/assets/limudim-ilui-fr.js\"></script>",
+ "og_title": "Étude en groupe michna – on partage et on termine ensemble",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Étude partagée en groupe",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero no-print">
+  <h1>Étude en groupe michna : ensemble</h1>
+  <p class="sub">Une famille, des amis ou une synagogue se partagent la michna ou le Tanakh, et chacun étudie sa part. On termine ensemble.</p>
+</header>
+
+<div class="tool">
+  <div id="kv-out" hidden>
+    <div id="kv-view"></div>
+    <div class="panel no-print">
+      <div class="btns">
+        <a class="btn btn-gold" id="kv-wa" href="#" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envoyer au groupe</a>
+        <button class="btn btn-line" type="button" id="kv-print">Imprimer la feuille de clôture</button>
+      </div>
+      <div class="btns"><button class="linkish" type="button" id="kv-copy">Copier le lien</button><button class="linkish" type="button" id="kv-again">Nouveau partage</button></div>
+      <p class="status" id="kv-copy-st" aria-live="polite"></p>
+      <p class="note" id="kv-admin-tip" hidden>À chaque changement de nom, renvoyez la liste au groupe. Le dernier message du groupe est la liste à jour.</p>
+    </div>
+    <details class="panel no-print">
+      <summary><b>Pourquoi n’y a-t-il pas de suivi commun à tous ?</b></summary>
+      <p class="note">Un suivi visible par tous exige un serveur qui conserve l’état, et les noms et les données des personnes seraient alors chez nous. Nous avons choisi la voie simple et privée : tout le partage est contenu dans le lien, et celui qui a fini l’annonce sur WhatsApp en un clic. L’organisateur coche ✓ de son côté et envoie une mise à jour au groupe quand il le souhaite. Pour terminer les Psaumes, il existe un outil avec suivi commun : <a class="gold" href="/kodesh/tehillim/">Terminer les Psaumes par lien (en hébreu)</a>.</p>
+    </details>
+  </div>
+
+  <form class="panel no-print" id="kv-new" novalidate>
+    <div id="kv-form" style="display:grid;gap:.9rem">
+      <h2>Nouveau partage</h2>
+      <div class="row2">
+        <div class="field"><label for="kv-what">Que souhaitez-vous étudier</label><select id="kv-what"><option value="mishnah">Michna</option><option value="tanakh">Tanakh</option><option value="other">Autre livre</option></select></div>
+        <div class="field" id="kv-part-w"><label for="kv-part">Quelle partie</label><select id="kv-part"></select></div>
+      </div>
+      <div id="kv-other" hidden style="display:grid;gap:.9rem">
+        <div class="field"><label for="kv-oname">Nom du livre</label><input id="kv-oname" type="text" maxlength="50" placeholder="Par exemple : Zohar, paracha Berechit"></div>
+        <div class="row2">
+          <div class="field"><label for="kv-ocount">Combien il contient</label><input id="kv-ocount" type="number" min="1" max="5000" inputmode="numeric" placeholder="Par exemple : 40"></div>
+          <div class="field"><label for="kv-ounit">De quoi</label><select id="kv-ounit"><option>Chapitres</option><option>Folios</option><option>Chapitres (simanim)</option><option>Pages</option></select></div>
+        </div>
+      </div>
+      <label class="check"><input type="checkbox" id="kv-whole" checked> <span>Ne pas couper un traité ou un livre au milieu <span class="opt">(les parts sont moins égales)</span></span></label>
+      <div class="field"><label for="kv-how">Comment partager</label><select id="kv-how"><option value="names">Selon les noms des participants</option><option value="count">En un nombre de parts, les noms plus tard</option></select></div>
+      <div class="field" id="kv-names-w"><label for="kv-names">Les noms, un par ligne</label><textarea id="kv-names" rows="5" placeholder="Abba David Mikhal Famille Lévy"></textarea></div>
+      <div class="field" id="kv-count-w" hidden><label for="kv-count">Combien de parts</label><input id="kv-count" type="number" min="1" max="300" value="30" inputmode="numeric"></div>
+      <div class="field"><label for="kv-title">Nom de l’étude <span class="opt">(facultatif)</span></label><input id="kv-title" type="text" maxlength="60" placeholder="Le Shas de la michna de la synagogue"></div>
+      <details><summary class="gold">Dédier l’étude <span class="opt">(facultatif)</span></summary>
+        <div style="display:grid;gap:.9rem;margin-top:.7rem">
+          <div class="field"><label for="kv-k">Dans quel but</label><select id="kv-k"><option value="niftar">Pour l’élévation de l’âme (leïlouï nichmat)</option><option value="refua">Pour la guérison (refoua)</option><option value="hatzlacha">Pour la réussite</option><option value="zchut">Pour le mérite</option></select></div>
+          <div class="field"><label for="kv-n">Prénom</label><input id="kv-n" type="text" maxlength="50" autocomplete="off"></div>
+          <div class="row2">
+            <div class="field"><label for="kv-bb">Fils / fille</label><select id="kv-bb"><option>ben</option><option>bat</option></select></div>
+            <div class="field"><label for="kv-par">Prénom du parent</label><input id="kv-par" type="text" maxlength="40" autocomplete="off"></div>
+          </div>
+        </div>
+      </details>
+      <div class="row2">
+        <div class="field"><label for="kv-goal">À terminer avant le <span class="opt">(facultatif)</span></label><input id="kv-goal" type="date"></div>
+        <div class="field"><label for="kv-by">Organisateur <span class="opt">(facultatif)</span></label><input id="kv-by" type="text" maxlength="40" placeholder="Famille Cohen"></div>
+      </div>
+      <p class="status" id="kv-st" aria-live="polite"></p>
+      <button class="btn btn-gold btn-block" type="submit">Partager et obtenir un lien</button>
+    </div>
+  </form>
+
+  <div class="no-print">
+    <p class="local-note">🔒 Sans inscription et sans serveur. Les noms ne se trouvent que dans le lien que vous envoyez.</p>
+    <div class="share-row"><a class="btn btn-gold btn-sm" href="#" data-share-tool="wa" data-text="Étude en groupe : partagez la michna ou le Tanakh entre tous et terminez ensemble" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envoyer à un ami par WhatsApp</a></div>
+    <p class="disclaimer"><a class="gold" href="/limudim/fr/">Tous les outils d’étude</a> · Gratuit · Sans inscription</p>
+  </div>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Partagez la michna ou le Tanakh entre tous et terminez ensemble</h2>
+  <p>Choisissez ce que vous étudiez : le Shas de la michna, un séder, un traité, un livre du Tanakh ou un autre livre. Écrivez les noms des participants, ou un nombre de parts avec les noms plus tard, et obtenez un partage égal. Vous pouvez demander de ne pas couper un traité ou un livre au milieu.</p>
+  <h3>Pour la famille et la synagogue</h3>
+  <p>Ajoutez un nom à l’étude, une dédicace à la mémoire d’un défunt ou pour une guérison, une date de fin et le nom de l’organisateur. Envoyez le lien au groupe et imprimez une feuille de clôture. À chaque changement de nom, renvoyez-le : le dernier message du groupe est la liste à jour.</p>
+  <p>Sans inscription et sans serveur : les noms ne se trouvent que dans le lien que vous envoyez. Pour l’étude d’une seule personne : <a class="gold" href="/limudim/ilui/fr/">Michnayot selon les lettres du nom</a>.</p>
+  <h3>Quand partage-t-on une étude en groupe</h3>
+  <p>Le cas le plus courant : terminer la michna pour les chelochim ou l’azkara, quand la famille et les amis se partagent le Shas de la michna afin de finir pour la date fixée. Mais aussi : terminer les Psaumes ou le Tanakh pour une guérison, étudier pour le mérite d’un soldat, clore un traité à la synagogue avant une fête, ou étudier en commun avec une classe de yeshiva. La michna compte 63 traités et 523 chapitres ; à vingt ou trente personnes, chacun reçoit une part qu’on peut finir en quelques jours.</p>
+  <h3>Ce qu’on envoie au groupe</h3>
+  <p>Un seul message avec le nom de l’étude, la dédicace, la date de fin et le partage : à côté de chaque nom, ce qu’il étudie. Celui qui veut échanger sa part s’adresse à l’organisateur, qui envoie la liste à jour. Le jour de la clôture, imprimez la feuille de clôture avec tous les noms. Pour l’étude d’une seule personne, il y a <a class="gold" href="/limudim/ilui/fr/">Étude à la mémoire d’un défunt ou pour un mérite</a>.</p>
+  <h3>Terminer à temps</h3>
+  <p>Voyez qui a fini et ce qui reste, et envoyez un rappel.</p>
+  <h3>Pour les chelochim et l’azkara</h3>
+  <p>Partagez la michna entre les membres de la famille, et chacun sait ce qui lui revient.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions et réponses</h2>
+  <details><summary>Comment partager la michna entre les membres de la famille pour un défunt ?</summary><p>Choisissez le Shas de la michna ou une partie, écrivez les noms, et obtenez le partage et un lien pour le groupe.</p></details>
+  <details><summary>Le partage est-il égal ?</summary><p>Oui. Si vous demandez de ne pas couper un traité au milieu, les parts sont moins égales.</p></details>
+  <details><summary>Pourquoi n’y a-t-il pas de suivi commun à tous ?</summary><p>Pour ne pas conserver de noms sur un serveur. La liste ne se trouve que dans le lien.</p></details>
+  <details><summary>Peut-on imprimer une feuille de clôture ?</summary><p>Oui.</p></details>
+  <details><summary>Combien de traités compte le Shas de la michna ?</summary><p>63 traités, 523 chapitres, en six sedarim.</p></details>
+  <details><summary>En combien de temps un groupe peut-il terminer la michna ?</summary><p>Cela dépend du nombre de personnes. À trente, chacun a environ deux chapitres par jour pendant une semaine : on peut donc terminer confortablement pour les chelochim.</p></details>
+</section>
+<!--/seo-txt-->

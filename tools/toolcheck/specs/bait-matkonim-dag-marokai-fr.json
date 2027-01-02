@@ -1,0 +1,14 @@
+{
+ "page": "/bait/matkonim/dag-marokai/fr/",
+ "steps": [
+  {
+   "fill": "[data-g73-n]",
+   "value": "3"
+  }
+ ],
+ "expect": {
+  "selector": "[data-items]",
+  "contains": "3 kg Tranches de poisson (perche du Nil, mérou, sar ou carpe"
+ },
+ "inherit": false
+}

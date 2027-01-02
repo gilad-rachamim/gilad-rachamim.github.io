@@ -1,0 +1,14 @@
+{
+ "page": "/limudim/binyanim/pt/",
+ "inherit": false,
+ "steps": [
+  {
+   "select": "[data-g72-root]",
+   "value": "K-T-V"
+  }
+ ],
+ "expect": {
+  "selector": "[data-rows]",
+  "matches": "(?i)hikhtiv"
+ }
+}

@@ -1,0 +1,122 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "pt",
+ "crumb_root": "Ferramentas grátis",
+ "tool": "machshev_kitzur_free_pt",
+ "title": "Encurtar link grátis sem cadastro nem anúncios: use",
+ "description": "Encurtar link grátis: sem cadastro, sem anúncios, sem plano pago, e o link curto não expira. Você escolhe nome próprio, QR e contagem de cliques.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/machshev-kitzur.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"O encurtador de links é realmente grátis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. Não há pagamento, cadastro nem anúncios, e todas as funções estão abertas.\"}}, {\"@type\": \"Question\", \"name\": \"Qual é a única limitação?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Até 20 links novos por hora e 100 por dia a partir de cada conexão, para evitar abusos.\"}}, {\"@type\": \"Question\", \"name\": \"O link curto vai expirar?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Não. Ele funciona até você excluí-lo.\"}}, {\"@type\": \"Question\", \"name\": \"Por que não é preciso uma conta?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"O navegador guarda a lista de links, e um “link de administração” privado permite editar também de outro dispositivo.\"}}, {\"@type\": \"Question\", \"name\": \"Há anúncios antes do link?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Não. O link leva direto ao destino.\"}}, {\"@type\": \"Question\", \"name\": \"Quem financia?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"É um projeto de chéssed do site de ferramentas de Gilad Rachamim, sem anúncios.\"}}, {\"@type\": \"Question\", \"name\": \"Dá para usar para um negócio?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim, de graça. O endereço curto é s.hakelim.com/nome, e não um domínio privado.\"}}, {\"@type\": \"Question\", \"name\": \"Como ter certeza de que um link curto é seguro?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Acrescente + no final do link curto e você verá o destino completo em uma página de visualização prévia.\"}}]}</script>",
+ "foot": "<script src=\"/assets/vendor/qrcodejs/qrcode-1.0.0.min.js\" integrity=\"sha512-CNgIRecGo7nphbeZ04Sc13ka07paqdeTu0WR1IM4kNcpmBAUSHSQX0FslNhTDadL4O5SAGapGt4FodqL8My0mA==\" crossorigin=\"anonymous\" referrerpolicy=\"no-referrer\" defer></script><script src=\"/assets/machshev-kitzur-pt.js\" defer></script>",
+ "og_title": "Encurtar link grátis: grátis de verdade, use",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Computador e celular",
+   "/kelim/machshev/pt/"
+  ],
+  [
+   "Encurtar links",
+   "/kelim/machshev/kitzur-kishurim/"
+  ],
+  [
+   "Encurtar link grátis",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Encurtar link grátis: sem cadastro, sem anúncios e sem limites</h1>
+  <p class="sub">Um encurtador de links realmente grátis: sem conta, sem plano pago e sem links que desaparecem depois de um mês.</p>
+</header>
+<div class="tool" id="kz-app" data-mode="one">
+  <p class="kz-safe">🔗 Grátis, sem cadastro, sem anúncios e sem limite. O link curto não expira, e você pode ver quantos cliques ele recebeu.</p>
+  <div class="tabs" id="kz-tabs" role="tablist">
+    <button type="button" role="tab" data-mode="one" aria-selected="true">Um link</button>
+    <button type="button" role="tab" data-mode="many" aria-selected="false">Vários links</button>
+    <button type="button" role="tab" data-mode="wa" aria-selected="false">WhatsApp</button>
+  </div>
+  <p id="kz-live" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)"></p>
+
+  <div class="kz-pane" data-pane="one">
+    <form id="kz-form" novalidate>
+      <label for="kz-url">Cole aqui o link longo</label>
+      <div class="kz-row"><input id="kz-url" type="url" dir="ltr" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://..."><button type="button" class="btn btn-line btn-sm" id="kz-paste">Colar</button></div>
+      <label for="kz-alias">Nome próprio para o link (opcional)</label>
+      <div class="kz-row"><span>s.hakelim.com/</span><input id="kz-alias" type="text" dir="ltr" maxlength="30" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Ex.: cardapio"></div>
+      <p class="kz-hint" id="kz-alias-msg" aria-live="polite"></p>
+      <button type="submit" class="btn btn-gold kz-go" id="kz-go">Encurtar o link</button>
+    </form>
+  </div>
+
+  <div class="kz-pane" data-pane="many" hidden>
+    <form id="kz-many-form" novalidate>
+      <label for="kz-many-in">Um link por linha (até 20)</label>
+      <textarea id="kz-many-in" dir="ltr" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://...&#10;https://..."></textarea>
+      <button type="submit" class="btn btn-gold kz-go" id="kz-many-go">Encurtar todos</button>
+    </form>
+  </div>
+
+  <div class="kz-pane" data-pane="wa" hidden>
+    <form id="kz-wa-form" novalidate>
+      <label for="kz-wa-phone">Número de telefone do WhatsApp</label>
+      <input id="kz-wa-phone" type="tel" dir="ltr" inputmode="tel" autocomplete="off" placeholder="050-1234567">
+      <label for="kz-wa-msg">Mensagem pronta (opcional)</label>
+      <textarea id="kz-wa-msg" autocomplete="off" placeholder="Olá, gostaria de mais informações sobre..."></textarea>
+      <label for="kz-wa-alias">Nome próprio para o link (opcional)</label>
+      <input id="kz-wa-alias" type="text" dir="ltr" maxlength="30" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Ex.: whatsapp-ron">
+      <button type="submit" class="btn btn-gold kz-go" id="kz-wa-go">Criar link curto do WhatsApp</button>
+    </form>
+  </div>
+
+  <p class="kz-err" id="kz-err" role="alert" hidden></p>
+  <div id="kz-out"></div>
+
+  <section id="kz-mine" hidden>
+    <h2 class="kz-h2">Meus links</h2>
+    <p class="kz-hint">A lista fica salva só neste navegador. Para gerenciar de outro dispositivo, use o “link de administração” de cada cartão.</p>
+    <div id="kz-list"></div>
+  </section>
+
+  <details class="kz-rep">
+    <summary>Denunciar um link curto perigoso ou enganoso</summary>
+    <form id="kz-rep-form" novalidate>
+      <label for="kz-rep-code">O link curto que você quer denunciar</label>
+      <input id="kz-rep-code" type="text" dir="ltr" autocomplete="off" placeholder="s.hakelim.com/...">
+      <button type="submit" class="btn btn-line btn-sm" style="margin-top:.6rem">Enviar denúncia</button>
+      <p class="kz-hint" id="kz-rep-msg" aria-live="polite"></p>
+    </form>
+  </details>
+  <p class="note"><a href="/esek/qr/pt/">Precisa de um código QR com cores e logo? →</a></p>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Encurtar link grátis: o que significa aqui</h2>
+  <p>Muitos serviços oferecem encurtar link grátis, e depois acontece que grátis é só para poucos links, ou com anúncios, ou até que a conta seja bloqueada. Nesta página, grátis significa que tudo o que dá para fazer aqui é sem pagamento e sem dar um e-mail. Faz parte de um projeto de chéssed: ferramentas gratuitas para todos, criadas para ajudar, não para vender.</p>
+  <h3>O que inclui o grátis</h3>
+  <p>Link curto com código automático ou com um nome próprio, também em hebraico. Código QR para baixar. Contagem de cliques por dia, com gráfico de 30 dias. Edição do destino e exclusão. Visualização prévia de cada link acrescentando um sinal de mais. Encurtamento de até 20 links de uma vez. E um modo especial para links do WhatsApp. Nenhuma função é bloqueada por um plano pago.</p>
+  <h3>Mesmo assim, há limitações?</h3>
+  <p>Há limites para proteger todo mundo: até 20 links novos por hora e 100 por dia a partir de cada conexão. Quem envia mais vê um aviso e tenta mais tarde. Os links não expiram e não há limite de cliques.</p>
+  <h3>Por que sem cadastro</h3>
+  <p>Uma conta são informações sobre pessoas que não temos motivo para guardar. Em vez de uma conta, seu navegador guarda a lista dos links que você criou, e há um “link de administração” privado para cada um, que você pode salvar e abrir em qualquer dispositivo. Quem tiver esse link pode editar e excluir, e quem não tiver não pode.</p>
+  <h3>Por que sem anúncios</h3>
+  <p>Ao clicar no link curto, você vai direto ao destino: não há página intermediária, nem segundos de espera, nem banner. Serviços que ganham com publicidade colocam anúncios antes do destino, e então todos que clicam no link recebem um anúncio. Aqui isso não acontece.</p>
+  <h3>Segurança e transparência</h3>
+  <p>Um link curto pode esconder o destino, por isso há controles: sites maliciosos são bloqueados, cada link é verificado de novo uma vez por dia, um link denunciado várias vezes é desativado, e a qualquer link curto você pode acrescentar + para ver aonde leva antes de entrar.</p>
+  <h3>Para quem é</h3>
+  <p>Para pequenos negócios que imprimem cartões, professores e guias que enviam links em grupos, associações e quem quiser enviar um link limpo. Quem precisar de uma marca ou de um domínio próprio saiba que o endereço aqui é s.hakelim.com e não um domínio privado.</p>
+  <p>Para a ferramenta completa, acesse <a href="/kelim/machshev/kitzur-kishurim/pt/">Encurtador de links</a>. Também: <a href="/kelim/machshev/kitzur-kishurim/link/pt/">encurtar link</a>, <a href="/kelim/machshev/kitzur-kishurim/whatsapp/pt/">Link do WhatsApp</a> e <a href="/kelim/machshev/kitzur-kishurim/url/pt/">encurtar endereço</a>. Sobre o que é guardado, em <a href="/kelim/pratiut/pt/">página de privacidade</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Perguntas e respostas</h2>
+  <details><summary>O encurtador de links é realmente grátis?</summary><p>Sim. Não há pagamento, cadastro nem anúncios, e todas as funções estão abertas.</p></details>
+  <details><summary>Qual é a única limitação?</summary><p>Até 20 links novos por hora e 100 por dia a partir de cada conexão, para evitar abusos.</p></details>
+  <details><summary>O link curto vai expirar?</summary><p>Não. Ele funciona até você excluí-lo.</p></details>
+  <details><summary>Por que não é preciso uma conta?</summary><p>O navegador guarda a lista de links, e um “link de administração” privado permite editar também de outro dispositivo.</p></details>
+  <details><summary>Há anúncios antes do link?</summary><p>Não. O link leva direto ao destino.</p></details>
+  <details><summary>Quem financia?</summary><p>É um projeto de chéssed do site de ferramentas de Gilad Rachamim, sem anúncios.</p></details>
+  <details><summary>Dá para usar para um negócio?</summary><p>Sim, de graça. O endereço curto é s.hakelim.com/nome, e não um domínio privado.</p></details>
+  <details><summary>Como ter certeza de que um link curto é seguro?</summary><p>Acrescente + no final do link curto e você verá o destino completo em uma página de visualização prévia.</p></details>
+</section>
+<!--/seo-txt-->

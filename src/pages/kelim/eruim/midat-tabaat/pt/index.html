@@ -1,0 +1,99 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "pt",
+ "crumb_root": "Ferramentas grátis",
+ "tool": "eruim_tabaat_pt",
+ "title": "Medida de Anel: Medição na Tela e Tabela | Gilad Rachamim",
+ "description": "Descubra seu tamanho de anel em casa: coloque um anel na tela ou meça seu dedo com barbante. Tamanhos israelense, americano e britânico com tabela. Grátis, sem cadastro.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><style>.kd-safe{font-size:.92rem;color:var(--muted)}.kd-row{display:flex;flex-wrap:wrap;gap:.45rem;justify-content:center;align-items:center;margin:.6rem 0}.kd-row .btn{min-height:44px}.kd-box{margin-top:1rem;border:1px solid var(--line);border-radius:14px;padding:1rem;text-align:center}.kd-big{font-size:1.25rem;font-weight:800;color:var(--gold)}.sr-status{text-align:center;font-size:.95rem;margin:.2rem 0 .6rem;min-height:2.6em}.sr-status.warn{color:#f0a868}.sr-status.ok{color:#6fd28a}.kf{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:.55rem .8rem;margin:.4rem 0 .8rem}.kf label{display:block;font-weight:700;font-size:.93rem;margin-bottom:.2rem}.kf input,.kf select{width:100%;min-height:44px;box-sizing:border-box}.kpills{display:flex;flex-wrap:wrap;gap:.4rem;margin:.3rem 0}.kpills label{display:inline-flex;align-items:center;gap:.4rem;border:1px solid var(--line);border-radius:999px;padding:.45rem .8rem;min-height:44px;cursor:pointer}.kpills input{accent-color:var(--gold)}.ktab{width:100%;border-collapse:collapse;font-size:.95rem}.ktab th,.ktab td{border:1px solid var(--line);padding:.35rem .4rem;text-align:center}.rt-stage{display:flex;justify-content:center;align-items:center;min-height:9rem;margin:.6rem 0}.rt-ring{border-radius:50%;border:3px solid var(--gold);box-shadow:0 0 0 1px rgba(0,0,0,.4) inset;background:rgba(216,178,90,.08)}.rt-card{border:2px dashed var(--gold);border-radius:8px;margin:.5rem 0}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Como descubro meu tamanho de anel?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Coloque um anel que sirva em você sobre o círculo na ferramenta e ajuste o círculo até que ele fique exatamente na borda interna do anel, ou meça ao redor do dedo com um barbante e informe o comprimento em milímetros.\"}}, {\"@type\": \"Question\", \"name\": \"O que significa o tamanho de anel 54?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Em Israel e na Europa, o tamanho é a circunferência interna em milímetros. Tamanho 54 = circunferência de 54 mm, cerca de 17,2 mm de diâmetro, e aproximadamente EUA 7 ou Reino Unido N½.\"}}, {\"@type\": \"Question\", \"name\": \"Como converto um tamanho israelense para um tamanho americano?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Calcule o diâmetro (circunferência dividida por 3,14), depois tamanho EUA = (diâmetro menos 11,63) dividido por 0,81. A tabela da ferramenta já tem a conversão pronta para você.\"}}, {\"@type\": \"Question\", \"name\": \"Por que preciso calibrar a tela?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"O navegador não sabe o tamanho real da sua tela. Calibrar com um cartão de crédito, que tem tamanho padrão, faz o círculo ficar em tamanho real.\"}}, {\"@type\": \"Question\", \"name\": \"Qual é o tamanho médio de anel para mulher e para homem?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Para mulheres, cerca de 50–56 (EUA 5–7½); para homens, cerca de 58–66 (EUA 8½–11). É apenas uma média, por isso vale a pena medir.\"}}, {\"@type\": \"Question\", \"name\": \"Estou em dúvida entre dois tamanhos. Qual devo escolher?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"O maior. O anel precisa passar pelo nó do dedo, e um anel largo geralmente precisa de meio tamanho a mais.\"}}, {\"@type\": \"Question\", \"name\": \"A medição é salva ou enviada?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Ela não é enviada. Apenas a calibração da tela é salva no seu dispositivo, então você não precisará calibrar de novo.\"}}]}</script>",
+ "foot": "<script src=\"/assets/bait-tabaat-pt.js\" defer></script>",
+ "og_title": "Tamanho de anel – meça na tela em tamanho real",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Ferramentas para eventos",
+   "/kelim/eruim/pt/"
+  ],
+  [
+   "Tamanho de anel",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Tamanho de anel – meça na tela, em tamanho real</h1>
+  <p class="sub">Coloque um anel no círculo ou meça seu dedo com barbante – e descubra seu tamanho israelense, americano e britânico.</p>
+</header>
+
+<div class="tool" id="rt-tool">
+  <p class="sr-status warn" id="rt-status" aria-live="polite"></p>
+  <p class="kd-safe">Coloque um anel que sirva em você sobre o círculo e aumente ou diminua o círculo até que a linha dourada fique exatamente na borda interna do anel.</p>
+  <div class="rt-stage"><div class="rt-ring" id="rt-ring" aria-hidden="true"></div></div>
+  <div class="kd-row">
+    <button class="btn btn-line" type="button" id="rt-minus" aria-label="Diminuir o círculo">➖</button>
+    <input type="range" id="rt-range" min="12" max="25" step="0.1" value="17.3" aria-label="Diâmetro interno em milímetros">
+    <button class="btn btn-line" type="button" id="rt-plus" aria-label="Aumentar o círculo">➕</button>
+  </div>
+  <p class="kd-safe" style="text-align:center">Diâmetro: <b id="rt-dia" dir="ltr">17.3</b> mm</p>
+  <div class="kd-box" aria-live="polite"><div class="kd-big" id="rt-out"></div></div>
+  <div class="kd-row"><button class="btn btn-gold" type="button" id="rt-cal">💳 Calibre a tela com um cartão de crédito</button></div>
+  <div class="kd-box" id="rt-calbox" hidden>
+    <p><b>Calibração:</b> Coloque um cartão de crédito (ou um cartão Rav-Kav ou uma carteira de motorista – todos têm o mesmo tamanho) sobre a moldura, encostado no canto esquerdo, e ajuste até que a moldura tenha exatamente o tamanho do cartão.</p>
+    <div dir="ltr" style="overflow:hidden"><div class="rt-card" id="rt-card"></div></div>
+    <div class="kd-row">
+      <button class="btn btn-line" type="button" id="rt-cmin" aria-label="Diminuir a moldura">➖</button>
+      <input type="range" id="rt-calrange" min="2" max="15" step="0.002" aria-label="Tamanho da moldura">
+      <button class="btn btn-line" type="button" id="rt-cplus" aria-label="Aumentar a moldura">➕</button>
+    </div>
+    <button class="btn btn-gold" type="button" id="rt-csave">✓ Tamanho exato – salvar</button>
+  </div>
+  <div class="kd-box">
+    <label for="rt-circ"><b>Sem anel? Meça seu dedo</b></label>
+    <p class="kd-safe">Enrole um barbante ou uma tira de papel na base do seu dedo, marque o ponto e meça o comprimento em milímetros com uma régua.</p>
+    <input id="rt-circ" type="text" inputmode="decimal" placeholder="Circunferência em mm, ex.: 54" style="max-width:14rem;min-height:44px">
+    <p id="rt-circout" aria-live="polite"></p>
+  </div>
+  <h2 style="margin-top:1.2rem">Tabela de tamanhos de anel – Israel, EUA e Reino Unido</h2>
+  <div style="overflow-x:auto"><table class="ktab"><thead><tr><th>Tamanho israelense / europeu (circunferência em mm)</th><th>Diâmetro (mm)</th><th>US</th><th>UK</th></tr></thead><tbody id="rt-table"></tbody></table></div>
+  <p class="kd-safe">🔒 Tudo acontece no seu navegador. A calibração é salva apenas no seu dispositivo e é compartilhada com <a href="/kelim/machshev/sargel/pt/">a régua online</a>.</p>
+  <p class="disclaimer">A medição na tela só é precisa após a calibração. Antes de uma compra cara, especialmente de um anel que não pode ser ajustado – vale a pena confirmar com um joalheiro.</p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Tamanho de anel na tela, em tamanho real, sem ir ao joalheiro: https://hakelim.com/kelim/eruim/midat-tabaat/" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envie a ferramenta para um amigo</a></div>
+  <nav class="gr-links" aria-label="Ferramentas relacionadas"><a href="/kelim/eruim/matana-chatuna/pt/">💰 Quanto dar em um casamento</a> · <a href="/kelim/eruim/hazmana/">Criador de convites</a> · <a href="/kelim/machshev/sargel/pt/">📏 Régua online</a> · <a href="/kelim/eruim/hoshava/pt/">Mapa de mesas</a> · <a href="/kelim/eruim/pt/">Todas as ferramentas de eventos</a></nav>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Tamanho de anel – como medir em casa</h2>
+  <p>Há duas formas de descobrir seu tamanho de anel sem ir a um joalheiro. A primeira usa um anel que já serve em você: coloque-o sobre o círculo acima e ajuste o círculo até que a linha dourada fique exatamente na borda interna do anel. A ferramenta calcula o diâmetro e a circunferência internos e mostra na hora os tamanhos israelense, americano e britânico. A segunda não precisa de anel: meça ao redor do dedo com um barbante ou uma tira de papel e informe o número em milímetros. Grátis, sem cadastro e sem anúncios.</p>
+  <p>Para que o círculo na tela tenha o tamanho real, calibre uma vez com um cartão de crédito. Leva dez segundos. Sem a calibração, o círculo é apenas aproximado, porque o navegador não sabe o tamanho real da sua tela. Se você já calibrou a régua neste site, a calibração fica salva e você não precisa fazer de novo.</p>
+  <h2>Como medir o tamanho do anel com barbante</h2>
+  <ol>
+    <li>Enrole um barbante fino ou uma tira de papel na base do dedo, na parte larga onde o anel fica.</li>
+    <li>Aperte levemente: firme, mas sem doer. O anel também precisa passar pelo nó do dedo.</li>
+    <li>Marque com uma caneta onde o barbante se encontra e meça o comprimento com uma régua em milímetros.</li>
+    <li>Informe o número na ferramenta. Em dúvida entre dois tamanhos? Escolha o maior.</li>
+  </ol>
+  <p>Dicas: meça no fim do dia, quando os dedos estão um pouco inchados, e não quando está frio (os dedos encolhem nesse caso). Meça três vezes e tire a média. Um anel largo (6 mm ou mais) geralmente precisa de meio a um tamanho a mais.</p>
+  <h2>Tamanhos de anel em Israel: o que significa o número</h2>
+  <p>Em Israel e na Europa, o tamanho é a circunferência interna do anel em milímetros, segundo o padrão internacional ISO 8653. Um anel tamanho 54 tem circunferência interna de 54 milímetros e diâmetro de cerca de 17,2 milímetros. Isso facilita a conversão entre o tamanho e a medida do barbante: o comprimento do barbante em milímetros já é o tamanho. Nos EUA, os tamanhos são números pequenos (5, 6, 7), e no Reino Unido são letras (L, N, P). A tabela acima mostra todos os tamanhos lado a lado.</p>
+  <h2>Tamanhos de anel feminino e masculino: o que é comum</h2>
+  <p>Para mulheres, os tamanhos mais comuns ficam em torno de 50 a 56 (EUA 5 a 7½), e para homens, de 58 a 66 (EUA 8½ a 11). São apenas médias: há dedos finos e grossos em todas as idades. A mão dominante (a direita, para a maioria das pessoas) costuma ter dedos um pouco mais grossos, então meça o dedo que realmente vai usar o anel.</p>
+  <h2>Tamanho de anel de noivado: quando você quer que seja surpresa</h2>
+  <p>Quer comprar um anel de noivado sem que ela saiba? Discretamente, "pegue emprestado" um anel que ela já usa nesse mesmo dedo, meça na tela aqui (dois minutos) e devolva-o. Se o anel foi tirado de outro dedo, some meio tamanho para um dedo mais grosso. A maioria das joalherias consegue aumentar ou diminuir um anel liso, mas um anel com pedras por toda a volta (eternidade) é quase impossível de ajustar, então a precisão importa nesse caso.</p>
+  <h2>Qual a precisão da medição na tela?</h2>
+  <p>Depois de calibrar com um cartão, a precisão fica em torno de um quarto de milímetro no diâmetro, o que equivale a menos de meio tamanho. Para a melhor precisão: olhe o anel de cima, deite-o sem pressionar e alinhe com a borda interna, não com a externa. No celular, você pode ajustar o círculo em décimos de milímetro com os botões ➕ e ➖.</p>
+  <h2>Mais ferramentas para casamentos e eventos</h2>
+  <p>Planejando um casamento? <a href="/kelim/eruim/matana-chatuna/pt/">Quanto dar em um casamento: calculadora de presente</a>, <a href="/kelim/eruim/hazmana/">Criador de convites</a>, <a href="/kelim/eruim/hoshava/pt/">Mapa de mesas</a> e <a href="/kelim/eruim/hachana/pt/">Orçamento e tarefas do evento</a>. Para outras medidas: <a href="/kelim/machshev/sargel/pt/">Régua online em tamanho real</a>. Todas as ferramentas estão em <a href="/kelim/eruim/pt/">Ferramentas para eventos e celebrações</a> – projeto de ferramentas de Gilad Rachamim: grátis, ilimitado, sem cadastro e sem anúncios.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Perguntas e respostas</h2>
+  <details><summary>Como descubro meu tamanho de anel?</summary><p>Coloque um anel que sirva em você sobre o círculo na ferramenta e ajuste o círculo até que ele fique exatamente na borda interna do anel, ou meça ao redor do dedo com um barbante e informe o comprimento em milímetros.</p></details>
+  <details><summary>O que significa o tamanho de anel 54?</summary><p>Em Israel e na Europa, o tamanho é a circunferência interna em milímetros. Tamanho 54 = circunferência de 54 mm, cerca de 17,2 mm de diâmetro, e aproximadamente EUA 7 ou Reino Unido N½.</p></details>
+  <details><summary>Como converto um tamanho israelense para um tamanho americano?</summary><p>Calcule o diâmetro (circunferência dividida por 3,14), depois tamanho EUA = (diâmetro menos 11,63) dividido por 0,81. A tabela da ferramenta já tem a conversão pronta para você.</p></details>
+  <details><summary>Por que preciso calibrar a tela?</summary><p>O navegador não sabe o tamanho real da sua tela. Calibrar com um cartão de crédito, que tem tamanho padrão, faz o círculo ficar em tamanho real.</p></details>
+  <details><summary>Qual é o tamanho médio de anel para mulher e para homem?</summary><p>Para mulheres, cerca de 50–56 (EUA 5–7½); para homens, cerca de 58–66 (EUA 8½–11). É apenas uma média, por isso vale a pena medir.</p></details>
+  <details><summary>Estou em dúvida entre dois tamanhos. Qual devo escolher?</summary><p>O maior. O anel precisa passar pelo nó do dedo, e um anel largo geralmente precisa de meio tamanho a mais.</p></details>
+  <details><summary>A medição é salva ou enviada?</summary><p>Ela não é enviada. Apenas a calibração da tela é salva no seu dispositivo, então você não precisará calibrar de novo.</p></details>
+</section>
+<!--/seo-txt-->

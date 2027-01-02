@@ -1,0 +1,47 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "watch_base64_jwt_url_decoder_hebrew_en",
+ "title": "Base64 Decoder with Hebrew and JWT: Try It Free",
+ "description": "Decode Base64 with Hebrew text: pick an action, paste your text and see the result at once, including JWT decoding. Watch and try the Base64 decoder.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\">",
+ "og_title": "Watch: decode Hebrew Base64 and JWT without gibberish",
+ "priority": "0.5",
+ "crumbs": [
+  [
+   "Video guides",
+   "/kelim/madrichim/en/"
+  ],
+  [
+   "Base64 and JWT",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Base64 Encode and Decode, URLs and JWT Tokens</h1>
+  <p class="sub">The video shows a converter that handles Hebrew and emoji correctly.</p>
+</header>
+<!--watch-demo:tichnut_base64-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Just two steps</h2>
+  <p>From second 10.5 the video shows how to use it. Choose one of five actions: encode Base64, decode Base64, encode URL, decode URL or decode JWT. Paste the text, and the result appears right away in its own field, without clicking a calculate button. You can copy it, clear it, or reverse direction and make sure the original comes back exactly.</p>
+  <h2>Why Hebrew breaks in other converters</h2>
+  <p>Base64 works on bytes, not letters. In UTF-8 a Hebrew letter takes two bytes and an emoji four, and a converter that skips this step returns strange characters. Here that conversion is done first. For example, the Hebrew word shalom is eight bytes, and the result is 16nXnNeV150=, just as in programming languages.</p>
+  <h2>URLs and tokens</h2>
+  <p>URL encoding is needed when you put spaces, Hebrew or characters such as &amp; and ? into a link. A JWT token has three parts separated by dots, and the tool shows the header and the payload neatly formatted, with the expiration date in Hebrew.</p>
+  <p>A common mistake is thinking that Base64 hides something. It is encoding, not encryption, and anyone can decode it. Decoding a JWT also doesn't check that the signature is genuine.</p>
+  <h2>Standard Base64 vs. Base64URL</h2>
+  <p>The encoding takes every three bytes, which are 24 bits, and splits them into four groups of six. Each group becomes one of 64 characters: uppercase and lowercase letters, digits, plus and slash. That's how the word Man becomes TWFu. The last two characters in the list cause trouble inside web addresses, so there is a version called Base64URL that uses other characters instead. Anyone who builds links with parameters or reads tokens will come across it often. The same converter also handles URL encoding, which turns a Hebrew letter into a sequence of percent signs and digits.</p>
+  <p>This is especially useful for developers checking a server response, students learning how text is stored in memory, and anyone who received a long string they don't understand and needs to know what it says.</p>
+  <h2>Questions and answers</h2>
+  <h3>Is my token sent to a server?</h3>
+  <p>According to the tool's page, everything runs in your browser, and nothing is sent or saved, including the token.</p>
+  <h3>Why is the output longer than the original?</h3>
+  <p>Every three bytes become four characters, so the encoded text is about a third longer. The = signs at the end are padding.</p>
+  <h3>How do you check that the encoding was done correctly?</h3>
+  <p>Click to reverse direction: the result moves to the input field and the action switches. If you get exactly the original text back, everything is fine.</p>
+  <p>Try it now: <a class="gold" href="/kelim/tichnut/base64/en/">Encode and decode text now</a>.</p>
+</section>

@@ -1,0 +1,14 @@
+{
+ "page": "/bait/matkonim/brownies/en/",
+ "steps": [
+  {
+   "fill": "[data-g73-n]",
+   "value": "33"
+  }
+ ],
+ "expect": {
+  "selector": "[data-items]",
+  "contains": "412½ grams Dark chocolate"
+ },
+ "inherit": false
+}

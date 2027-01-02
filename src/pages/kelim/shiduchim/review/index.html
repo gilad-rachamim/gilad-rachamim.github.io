@@ -1,0 +1,93 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "title": "Reviewer demo | Kesher LaChaim",
+ "description": "Reviewer access to Kesher LaChaim, a free Hebrew-language service for Jewish adults looking for marriage. Sample profiles only.",
+ "noindex": true,
+ "no_pixel": true,
+ "head": "<link rel=\"stylesheet\" href=\"/assets/shiduchim.css\"><style>.rv-en{direction:ltr;text-align:left;unicode-bidi:isolate}.rv-bar{position:sticky;top:0;z-index:30;background:#7c2d12;color:#fff;padding:.6rem .9rem;text-align:center;font-weight:700;line-height:1.4}.mg-demo .mg-tile,.mg-demo .mg-offer,.mg-demo #mg-sheet-body{position:relative}.mg-demo .mg-tile::after,.mg-demo .mg-offer::after,.mg-demo #mg-sheet-body::after{content:\"DEMO · דוגמה\";position:absolute;top:.5rem;left:.5rem;background:#7c2d12;color:#fff;font-size:.78rem;font-weight:700;padding:.15rem .5rem;border-radius:6px}</style>",
+ "foot": "<script src=\"/assets/shiduchim-review.js\" defer></script><script src=\"/assets/shiduchim-daf.js\" defer></script>",
+ "crumbs": [
+  [
+   "שידוכים – קשר לחיים",
+   "/kelim/shiduchim/"
+  ],
+  [
+   "Reviewer demo",
+   null
+  ]
+ ]
+} -->
+<p class="rv-bar rv-en" lang="en" dir="ltr">Reviewer demo – sample profiles, not real members. Real profiles are shown only to approved members who consented.</p>
+<header class="k-hero rv-en" lang="en" dir="ltr">
+  <h1>Kesher LaChaim – reviewer access</h1>
+  <p class="sub">A free, not-for-profit, Hebrew-language service for Jewish adults in Israel who are looking for marriage.</p>
+</header>
+
+<section class="k-sec rv-en" lang="en" dir="ltr" aria-labelledby="rv-about-h">
+  <h2 id="rv-about-h">About the service</h2>
+  <ul>
+    <li>18+ only, and for marriage only. No sexual content.</li>
+    <li>Free: no membership fees, no subscriptions, no third-party ads.</li>
+    <li>Every profile and photo is manually approved before anyone can see it.</li>
+    <li>Members see only approved profiles of the opposite gender, and only after their own profile is approved. Browsing opens when there are enough approved profiles.</li>
+    <li>Contact details are shared only after both sides agree. There is no on-site chat.</li>
+    <li>Report and block are available on every profile. A member can delete the profile and the account.</li>
+    <li><a class="gold" href="/kelim/shiduchim/takanon/">Terms (Hebrew)</a> · <a class="gold" href="/kelim/pratiut/#kesher">Privacy (Hebrew)</a></li>
+  </ul>
+  <form class="k-form" id="rv-form" novalidate>
+    <label class="sh-f">Review code<input name="code" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" dir="ltr"></label>
+    <div class="sh-row"><button type="submit" class="sh-big">Open the demo</button></div>
+  </form>
+  <p class="sh-msg" id="rv-msg" role="status"></p>
+  <div id="rv-demo" hidden>
+    <p>The interface below is the same one members use, in Hebrew. Nothing you do here is saved or sent.</p>
+    <ul>
+      <li><b lang="he">המאגר</b> – profiles · <b lang="he">ההצעות והשיחות שלי</b> – my requests and conversations</li>
+      <li><b lang="he">אשמח לשיחה</b> – I would like to talk · <b lang="he">לא עכשיו</b> – not now</li>
+      <li><b lang="he">לדווח / לחסום</b> – report / block</li>
+      <li>One sample request is already waiting for your answer. A request you send is approved by the sample profile the second time you open "my requests".</li>
+    </ul>
+  </div>
+</section>
+
+<div class="mg mg-demo">
+<section class="k-sec" id="mg-app" aria-label="המאגר שלי" hidden>
+  <p class="sh-msg" id="mg-msg" role="status" aria-live="polite"></p>
+  <div class="sh-note" id="mg-state" aria-live="polite" hidden></div>
+  <div id="mg-main" hidden>
+    <div class="mg-tabs" id="mg-tabs" role="tablist" aria-label="אזורי המאגר">
+      <button type="button" role="tab" value="grid" aria-selected="true">המאגר</button>
+      <button type="button" role="tab" value="offers" aria-selected="false">ההצעות והשיחות שלי</button>
+      <button type="button" role="tab" value="card" aria-selected="false">הכרטיס שלי</button>
+    </div>
+    <div id="mg-p-grid" role="tabpanel">
+      <details id="mg-filterbox"><summary>סינון: גיל, אזור ומצב משפחתי</summary>
+        <form class="k-form" id="mg-filter" novalidate>
+          <div class="sh-two">
+            <label class="sh-f">מגיל<input name="ageMin" type="number" min="18" max="99" inputmode="numeric"></label>
+            <label class="sh-f">עד גיל<input name="ageMax" type="number" min="18" max="99" inputmode="numeric"></label>
+          </div>
+          <div class="sh-f" role="group" aria-label="אזור"><span>אזור (אפשר כמה)</span><div class="sh-chips" data-f="areas"><button type="button" value="צפון" aria-pressed="false">צפון</button><button type="button" value="חיפה והקריות" aria-pressed="false">חיפה והקריות</button><button type="button" value="שרון" aria-pressed="false">שרון</button><button type="button" value="מרכז" aria-pressed="false">מרכז</button><button type="button" value="ירושלים והסביבה" aria-pressed="false">ירושלים והסביבה</button><button type="button" value="יהודה ושומרון" aria-pressed="false">יהודה ושומרון</button><button type="button" value="שפלה" aria-pressed="false">שפלה</button><button type="button" value="דרום" aria-pressed="false">דרום</button><button type="button" value="חו&quot;ל" aria-pressed="false">חו"ל</button></div></div>
+          <div class="sh-f" role="group" aria-label="מצב משפחתי"><span>מצב משפחתי</span><div class="sh-chips" data-f="marital"><button type="button" value="רווק,רווקה" aria-pressed="false">רווק/ה</button><button type="button" value="גרוש,גרושה" aria-pressed="false">גרוש/ה</button><button type="button" value="אלמן,אלמנה" aria-pressed="false">אלמן/ה</button></div></div>
+          <div class="sh-row"><button type="submit" class="sh-big">להציג</button><button type="button" class="sh-link" id="mg-clear">לנקות סינון</button></div>
+        </form>
+      </details>
+      <p class="sh-demo" id="mg-small" hidden></p>
+      <div class="mg-grid" id="mg-grid"></div>
+      <div class="sh-note" id="mg-empty" hidden><p id="mg-empty-t"></p><div class="sh-row"><button type="button" class="btn btn-line" id="mg-empty-clear">לנקות סינון</button></div></div>
+      <div class="sh-row"><button type="button" class="btn btn-line" id="mg-more" hidden>עוד כרטיסים</button></div>
+    </div>
+    <div id="mg-p-offers" role="tabpanel" hidden><div id="mg-offers"></div></div>
+    <div id="mg-p-card" role="tabpanel" hidden>
+      <div class="k-form">
+        <p>את הכרטיס עורכים, מסתירים את התמונה או מוחקים בדף האישי.</p>
+        <div class="sh-row"><a class="sh-big" href="/kelim/shiduchim/sheli/#mycard">לדף האישי שלי</a><button type="button" class="btn btn-line" id="mg-taken">אני תפוס/ה כרגע, להסתיר אותי</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<dialog class="mg-sheet" id="mg-sheet" aria-labelledby="mg-sheet-h"><div id="mg-sheet-body"></div></dialog>
+
+</div>

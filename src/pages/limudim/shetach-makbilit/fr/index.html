@@ -1,0 +1,74 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "limudim_shetach_makbilit_fr",
+ "title": "Aire d’un parallélogramme : calculez en 1 clic",
+ "description": "Aire d’un parallélogramme : calculez-la avec base et hauteur, côtés et angle ou diagonales, avec figure et méthode. Gratuit, sans inscription.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/gal17.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Quelle est la formule de l’aire d’un parallélogramme ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Aire = base × hauteur, la hauteur étant perpendiculaire à la base.\"}}, {\"@type\": \"Question\", \"name\": \"Comment calculer l’aire sans la hauteur ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Avec deux côtés et l’angle qu’ils forment : aire = a × b × sin(angle). Avec les diagonales : ½ × d1 × d2 × sin(angle entre elles).\"}}, {\"@type\": \"Question\", \"name\": \"Faut-il diviser par deux ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Non. La division par deux concerne le triangle. L’aire d’un parallélogramme est base × hauteur.\"}}, {\"@type\": \"Question\", \"name\": \"Quelle différence entre côté et hauteur ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Le côté est incliné, la hauteur est le segment perpendiculaire à la base. La hauteur est toujours inférieure ou égale au côté oblique.\"}}, {\"@type\": \"Question\", \"name\": \"Comment calculer le périmètre d’un parallélogramme ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"2 × (a + b), où a et b sont deux côtés adjacents.\"}}, {\"@type\": \"Question\", \"name\": \"Un rectangle est-il un parallélogramme ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui, c’est un parallélogramme à angle droit : son aire est aussi base × hauteur.\"}}, {\"@type\": \"Question\", \"name\": \"En quelles unités s’exprime l’aire ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"En unités de longueur au carré, par exemple en centimètres carrés ou en mètres carrés.\"}}, {\"@type\": \"Question\", \"name\": \"Est-ce gratuit ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui, sans inscription, sans publicité et sans limite.\"}}]}</script>",
+ "foot": "<script src=\"/assets/gal17-fr.js\" defer></script>",
+ "og_title": "Aire d’un parallélogramme : calculez en 1 clic",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Outils d’étude en ligne : cartes mémoire, examens et Tanakh | Les outils de Gilad Rachamim",
+   "/limudim/fr/"
+  ],
+  [
+   "Aire d’un parallélogramme",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Aire d’un parallélogramme : calculatrice et formule</h1>
+  <p class="chesed-line" style="background:#0a5cff;color:#fff;font-weight:700;border-radius:12px;padding:10px 14px;margin:10px 0;text-align:center">Une œuvre de bienfaisance : gratuit, sans limite, sans inscription et sans publicité. Et des centaines d’autres outils offerts.</p>
+  <p class="sub">Choisissez les données dont vous disposez et obtenez l’aire avec une figure et la méthode. Exemple : base 9 et hauteur 4 donnent une aire de 36.</p>
+</header>
+
+<section class="k-sec g17" data-g17="para">
+  <div class="g17-f"><label>Mes données <select data-mode><option value="bh">Base et hauteur</option><option value="sa">Deux côtés et l’angle entre eux</option><option value="dd">Deux diagonales et l’angle entre elles</option></select></label></div>
+  <div class="g17-f" data-pane="bh"><label>Base <input type="number" step="any" min="0" inputmode="decimal" data-b value="9" ></label><label>Hauteur <input type="number" step="any" min="0" inputmode="decimal" data-h value="4" ></label><label>Côté oblique (facultatif, pour le périmètre) <input type="number" step="any" min="0" inputmode="decimal" data-sd value="5" ></label></div>
+  <div class="g17-f" data-pane="sa" hidden><label>Côté a <input type="number" step="any" min="0" inputmode="decimal" data-p value="9" ></label><label>Côté b <input type="number" step="any" min="0" inputmode="decimal" data-q value="6" ></label><label>Angle (degrés) <input type="number" step="any" min="0" inputmode="decimal" data-g value="40" max="179"></label></div>
+  <div class="g17-f" data-pane="dd" hidden><label>Diagonale 1 <input type="number" step="any" min="0" inputmode="decimal" data-d1 value="12" ></label><label>Diagonale 2 <input type="number" step="any" min="0" inputmode="decimal" data-d2 value="8" ></label><label>Angle entre elles (degrés) <input type="number" step="any" min="0" inputmode="decimal" data-t value="60" max="179"></label></div>
+  <div class="g17-out" data-out aria-live="polite"></div>
+</section>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt">
+<h2>La formule : base × hauteur</h2>
+  <p>L’aire d’un parallélogramme est égale au produit de la base par la hauteur : aire = base × hauteur. La base est l’un des côtés et la hauteur est la distance perpendiculaire entre la base et le côté opposé. Attention, la hauteur n’est pas le côté oblique. Dans un parallélogramme aux côtés inclinés, elle est toujours plus courte que lui : c’est là que se produisent la plupart des erreurs aux examens. Avec une base de 9 et une hauteur de 4, l’aire vaut 36.</p>
+<h2>Pourquoi on ne divise pas par deux</h2>
+  <p>Qui se souvient de l’aire du triangle est tenté d’ajouter un « demi » ici aussi. Mais il n’y en a pas. On peut le montrer avec un dessin : découpez un petit triangle d’un côté du parallélogramme, déplacez-le de l’autre côté et vous obtenez un rectangle de même base et de même hauteur. L’aire du rectangle est base × hauteur, donc celle du parallélogramme aussi. Le triangle est un demi-parallélogramme, d’où la division par deux pour lui, pas ici.</p>
+<h2>Avec deux côtés et un angle</h2>
+  <p>Sans la hauteur, mais avec deux côtés adjacents et l’angle qu’ils forment, on utilise la trigonométrie : aire = a × b × sin(angle). La hauteur relative au côté a est b × sin(angle), d’où la formule. La calculatrice travaille en degrés et affiche aussi la hauteur obtenue. Méthode pratique au bagrout et aux examens, quand un angle est donné et qu’il faut trouver l’aire sans rien mesurer.</p>
+<h2>Aire à partir des diagonales</h2>
+  <p>Dans un parallélogramme quelconque, les diagonales se coupent en leur milieu et l’angle qu’elles forment détermine l’aire : aire = ½ × diagonale 1 × diagonale 2 × sin(angle entre elles). Dans un losange, cela se simplifie, car les diagonales sont perpendiculaires et le sinus vaut 1. Vérifiez que l’angle est bien celui entre les diagonales et non entre les côtés.</p>
+<h2>Périmètre d’un parallélogramme</h2>
+  <p>Le périmètre d’un parallélogramme est le double de la somme de deux côtés adjacents : périmètre = 2 × (a + b). Les côtés opposés étant égaux, il suffit d’en connaître deux. En mode base et hauteur, il faut aussi le côté oblique, d’où le champ facultatif. S’il n’est pas rempli, la calculatrice ne donne que l’aire.</p>
+<h2>Exemples de calcul</h2>
+  <p>Base de 12 cm et hauteur de 5 cm : 12 × 5 = 60 cm². Côtés 8 et 6 avec un angle de 30 degrés : 8 × 6 × 0,5 = 24. Diagonales 10 et 14 formant un angle de 90 degrés : ½ × 10 × 14 × 1 = 70, il s’agit d’un losange. Ces exemples se vérifient en un clic dans la calculatrice ci-dessus.</p>
+<h2>Unités et unités d’aire</h2>
+  <p>Toutes les longueurs doivent être dans la même unité. Si la base est en mètres et la hauteur en centimètres, convertissez d’abord. L’aire s’exprime en unités carrées : cm², m², dounam. Par exemple, un terrain en forme de parallélogramme de 20 m de base et 12 m de hauteur mesure 240 m², soit environ un quart de dounam. Pour un carrelage ou de la peinture, c’est ce chiffre qu’on compare à la quantité de matériaux.</p>
+<h2>Erreurs fréquentes</h2>
+  <p>Première erreur : prendre le côté oblique pour la hauteur. Deuxième : ajouter un demi par habitude. Troisième : saisir l’angle en radians alors que la calculatrice attend des degrés. Quatrième : utiliser un angle qui n’est pas entre les côtés connus. Et si la calculatrice donne une aire plus grande que prévu, vérifiez que la hauteur saisie est bien perpendiculaire à la base.</p>
+<h2>Parallélogramme, rectangle, losange et trapèze</h2>
+  <p>Un rectangle est un parallélogramme à angle droit : sa formule d’aire est identique. Un losange est un parallélogramme à quatre côtés égaux : on peut donc aussi utiliser la formule des diagonales. Le trapèze, en revanche, n’est pas un parallélogramme, car une seule paire de côtés est parallèle. Les pages proches permettent de calculer l’aire de chacune de ces figures.</p>
+<h2>À quoi cela sert</h2>
+  <p>Préparer un carrelage, couper du tissu selon un patron en biais, calculer la surface d’un terrain non rectangulaire ou d’un toit en pente, et répondre aux questions du psychométrique. Avec un dessin incomplet de parallélogramme, il suffit de mesurer une base et la hauteur perpendiculaire pour connaître l’aire sans calculs compliqués.</p>
+<h2>D’autres outils</h2>
+  <p><a class="gold" href="/limudim/fr/">Tous les outils d’apprentissage</a> · <a class="gold" href="/limudim/shetach-meshulash/fr/">Aire d’un triangle</a> · <a class="gold" href="/limudim/shetach-trapez/fr/">Aire d’un trapèze</a> · <a class="gold" href="/limudim/shetach-meuyan/fr/">Aire d’un losange</a> · <a class="gold" href="/limudim/shetach-maagal/fr/">Aire d’un cercle</a> · <a class="gold" href="/limudim/pitagoras/fr/">Théorème de Pythagore</a> · <a class="gold" href="/limudim/matematika/">Mathématiques (en hébreu)</a></p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions et réponses</h2>
+  <details><summary>Quelle est la formule de l’aire d’un parallélogramme ?</summary><p>Aire = base × hauteur, la hauteur étant perpendiculaire à la base.</p></details>
+  <details><summary>Comment calculer l’aire sans la hauteur ?</summary><p>Avec deux côtés et l’angle qu’ils forment : aire = a × b × sin(angle). Avec les diagonales : ½ × d1 × d2 × sin(angle entre elles).</p></details>
+  <details><summary>Faut-il diviser par deux ?</summary><p>Non. La division par deux concerne le triangle. L’aire d’un parallélogramme est base × hauteur.</p></details>
+  <details><summary>Quelle différence entre côté et hauteur ?</summary><p>Le côté est incliné, la hauteur est le segment perpendiculaire à la base. La hauteur est toujours inférieure ou égale au côté oblique.</p></details>
+  <details><summary>Comment calculer le périmètre d’un parallélogramme ?</summary><p>2 × (a + b), où a et b sont deux côtés adjacents.</p></details>
+  <details><summary>Un rectangle est-il un parallélogramme ?</summary><p>Oui, c’est un parallélogramme à angle droit : son aire est aussi base × hauteur.</p></details>
+  <details><summary>En quelles unités s’exprime l’aire ?</summary><p>En unités de longueur au carré, par exemple en centimètres carrés ou en mètres carrés.</p></details>
+  <details><summary>Est-ce gratuit ?</summary><p>Oui, sans inscription, sans publicité et sans limite.</p></details>
+</section>
+<!--/seo-txt-->

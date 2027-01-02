@@ -1,0 +1,15 @@
+{
+ "page": "/kodesh/shavua/pt/",
+ "inherit": false,
+ "steps": [
+  {
+   "fill": "#sv-body",
+   "value": "Nosso patriarca Abraão ouve um chamado sem endereço. Ele se levanta e segue o caminho sem medo."
+  }
+ ],
+ "expect": {
+  "selector": "#sv-pick",
+  "contains": "Nosso patriarca Abraão ouve um chamado"
+ },
+ "timeout": 40
+}

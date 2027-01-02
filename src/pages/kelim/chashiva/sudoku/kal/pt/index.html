@@ -1,0 +1,85 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "pt",
+ "crumb_root": "Ferramentas grátis",
+ "tool": "chashiva_sudoku_pt",
+ "title": "Sudoku fácil grátis: comece a jogar agora",
+ "description": "Sudoku fácil online grátis: cerca de 40 números dados, resolvido por lógica. Lápis, dica e verificação para iniciantes. Sem cadastro. Jogue já!",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/chashiva.css\"><link rel=\"stylesheet\" href=\"/assets/chashiva-sudoku-extra.css\"><link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"O que é o Sudoku fácil?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Um quebra-cabeça com cerca de 40 números dados, que pode ser resolvido até o fim com duas técnicas simples, sem adivinhar. Indicado para iniciantes.\"}}, {\"@type\": \"Question\", \"name\": \"Quanto tempo leva para resolver um Sudoku fácil?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Cerca de 10 a 20 minutos para iniciantes. Jogadores frequentes resolvem um quebra-cabeça fácil em 3 a 6 minutos.\"}}, {\"@type\": \"Question\", \"name\": \"Sempre aparece um quebra-cabeça novo?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. Cada clique em \\\"Novo quebra-cabeça\\\" cria um novo Sudoku fácil, sem limite.\"}}, {\"@type\": \"Question\", \"name\": \"Posso pedir uma dica?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. O botão \\\"Dica\\\" preenche uma célula. Seu resultado mostra quantas dicas você usou.\"}}, {\"@type\": \"Question\", \"name\": \"O que fazer quando o Sudoku fácil fica fácil demais?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Passe para o Sudoku médio: continua sem adivinhar, mas com menos números no início.\"}}, {\"@type\": \"Question\", \"name\": \"Posso jogar Sudoku fácil no celular?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. O quebra-cabeça é adaptado para celulares, computadores e tablets, e você joga direto no navegador, sem instalar aplicativo.\"}}]}</script>",
+ "foot": "<script src=\"/assets/chashiva-pt.js\" defer></script><script src=\"/assets/chashiva-sudoku-pt.js\" defer></script>",
+ "og_title": "Sudoku Fácil – um novo tabuleiro a cada vez",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Jogos de raciocínio",
+   "/kelim/chashiva/pt/"
+  ],
+  [
+   "Sudoku",
+   "/kelim/chashiva/sudoku/pt/"
+  ],
+  [
+   "Fácil",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Sudoku fácil</h1>
+  <p class="sub">Um quebra-cabeça fácil com cerca de 40 números dados. Resolvido em passos simples, sem adivinhar. Um novo quebra-cabeça a cada clique.</p>
+</header>
+<div class="tool">
+  <div class="ch-tabs" id="sd-tabs" role="tablist"><button type="button" role="tab" data-m="daily" aria-selected="true">⭐ Desafio diário</button><button type="button" role="tab" data-m="levels" aria-selected="false">🪜 Quatro níveis</button></div>
+  <p class="ch-weekline" id="ch-weekline"></p>
+  <div class="ch-vsbanner" id="ch-vsbanner" hidden></div>
+  <div id="sd-lvlbox" hidden><div class="ch-chips" id="sd-levels"></div><p class="ch-hint" id="sd-lockmsg"></p></div>
+  <div class="ch-done-today" id="sd-today" hidden></div>
+  <div class="ch-bar"><span id="sd-label"></span><span>⏱ <b id="sd-time">0:00</b></span></div>
+  <div class="sd-board" id="sd-board" data-level="kal" dir="ltr" aria-label="Tabuleiro de Sudoku"></div>
+  <div class="sd-pad" id="sd-pad" dir="ltr"><button type="button" data-d="1">1<small></small></button><button type="button" data-d="2">2<small></small></button><button type="button" data-d="3">3<small></small></button><button type="button" data-d="4">4<small></small></button><button type="button" data-d="5">5<small></small></button><button type="button" data-d="6">6<small></small></button><button type="button" data-d="7">7<small></small></button><button type="button" data-d="8">8<small></small></button><button type="button" data-d="9">9<small></small></button></div>
+  <div class="ch-tools"><button type="button" id="sd-pencil" aria-pressed="false">✏️ Lápis</button><button type="button" id="sd-erase">⌫ Apagar</button><button type="button" id="sd-undo">↶ Desfazer</button><button type="button" id="sd-hint">💡 Dica</button><button type="button" id="sd-check">✓ Verificar</button><button type="button" id="sd-new" hidden>🎲 Novo tabuleiro</button></div>
+  <p class="ch-msg" id="sd-msg" aria-live="polite"></p>
+  <div id="sd-win"></div>
+  <details class="ch-how"><summary>Como jogar?</summary><ul>
+    <li>Toque em uma casa vazia e depois em um algarismo abaixo. O número pequeno sob cada algarismo mostra quantos deles ainda faltam.</li>
+    <li>"Lápis": anote pequenos números candidatos em uma casa. Ao preencher um algarismo, ele é removido automaticamente das anotações das casas relacionadas.</li>
+    <li>Um algarismo que aparece duas vezes na mesma linha, coluna ou quadrante fica vermelho.</li>
+    <li>Fácil e Médio podem ser resolvidos sem adivinhar. Difícil e Especialista têm menos algarismos, e você precisa pensar alguns passos à frente.</li>
+    <li>O tabuleiro fica salvo no celular. Você pode fechar e voltar quando quiser.</li>
+  </ul></details>
+</div>
+<nav class="gr-links sd-links" aria-label="Mais tipos de Sudoku"><a href="/kelim/chashiva/sudoku/pt/">🔢 Sudoku diário</a><a href="/kelim/chashiva/sudoku/kal/pt/" aria-current="page">Fácil</a><a href="/kelim/chashiva/sudoku/beinoni/pt/">Médio</a><a href="/kelim/chashiva/sudoku/kashe/pt/">Difícil e muito difícil</a><a href="/kelim/chashiva/sudoku/lehadpasa/pt/">🖨 Para imprimir</a><a href="/kelim/chashiva/sudoku/yeladim/pt/">🧒 Para crianças</a><a href="/kelim/chashiva/sudoku/pitaron/pt/">🧩 Solucionador de Sudoku</a></nav>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+<h2 id="seo-h">Sudoku fácil: o lugar certo para começar</h2>
+  <p>Um Sudoku fácil tem cerca de 40 das 81 células já preenchidas, ou seja, quase metade da grade está pronta. Todo quebra-cabeça daqui é verificado antes de ser mostrado: tem exatamente uma solução e pode ser resolvido até o fim com duas técnicas simples, sem nunca precisar adivinhar. Por isso, o nível fácil é o melhor lugar para aprender o jogo ou relaxar com um quebra-cabeça de 5 a 10 minutos.</p>
+  <h3>As duas técnicas que resolvem todo quebra-cabeça fácil</h3>
+  <p><b>Número único na célula:</b> Escolha uma célula vazia e veja quais números já aparecem na sua linha, coluna e bloco. Se só um número ainda for possível, essa é a resposta. <b>Posição única para um número:</b> Escolha um número, por exemplo o 5, e veja em que posição de um bloco ele ainda pode ir. Se houver só uma casa possível, escreva o número ali. Continue alternando as duas técnicas, e o quebra-cabeça vai se abrindo aos poucos.</p>
+  <h3>Como começar um quebra-cabeça</h3>
+  <p>Comece pela linha, coluna ou bloco com menos números faltando. O número pequeno embaixo de cada botão, na parte de baixo, mostra quantas vezes aquele algarismo ainda falta na grade: um algarismo que falta só uma ou duas vezes é mais fácil de encontrar primeiro. Se você errar, o algarismo fica vermelho, e você pode desfazer a jogada.</p>
+  <h3>Para quem é o Sudoku fácil</h3>
+  <p>Para iniciantes que ainda não jogaram, para crianças a partir do 3º ano e para idosos, como exercício diário de concentração. Para crianças menores, há <a href="/kelim/chashiva/sudoku/yeladim/pt/">Sudoku para crianças</a> com grades de 4×4 e 6×6. Se preferir papel, você pode imprimir <a href="/kelim/chashiva/sudoku/lehadpasa/pt/">quebra-cabeças fáceis para imprimir</a>.</p>
+  <h3>Quando passar para um nível mais difícil</h3>
+  <p>Quando um quebra-cabeça fácil leva menos de 10 minutos sem dicas, é hora de <a href="/kelim/chashiva/sudoku/beinoni/pt/">Sudoku Médio</a>. Também não há adivinhação ali, mas você começa com menos números e precisa usar mais a segunda técnica.</p>
+  <h3>Sudoku fácil para idosos</h3>
+  <p>Muitos avós resolvem um Sudoku todas as manhãs. Algarismos pequenos podem ser difíceis de ver no celular, por isso as células aqui são grandes, e o algarismo selecionado fica destacado em cor em toda a grade. Se preferir papel, você pode imprimir um quebra-cabeça fácil grande por página e resolver com caneta.</p>
+  <h3>Erros comuns no Sudoku fácil</h3>
+  <p>O erro mais comum é adivinhar quando você trava. No Sudoku fácil você nunca precisa adivinhar: se estiver travado, há outra célula que pode ser resolvida por lógica, e vale revisar as linhas e colunas de novo. Um segundo erro é conferir só a linha e esquecer o bloco pequeno. Cada número deve aparecer uma vez na linha, uma vez na coluna e uma vez no bloco.</p>
+  <h3>Quando usar o lápis</h3>
+  <p>Em um quebra-cabeça fácil, geralmente você nem precisa do lápis. Mas quando uma célula só pode ser um de dois números, vale anotar os dois em letra pequena. Assim que um deles aparecer na mesma linha ou coluna, você sabe que o outro é a resposta. Também é um bom treino antes do Sudoku médio, em que o lápis é indispensável.</p>
+  <h3>Um quebra-cabeça por dia, um pequeno hábito</h3>
+  <p>Muitas pessoas resolvem um quebra-cabeça fácil de manhã, com o café. O desafio diário é o mesmo para todos e muda a cada dia, e o seu progresso fica salvo no celular, sem precisar de cadastro.</p>
+  <h3>Resolvendo juntos</h3><p>O Sudoku fácil também funciona bem para resolver em conjunto: pai ou mãe e filho, ou avós e netos, sentam diante de uma tela, e cada um, por sua vez, encontra um número e explica por que ele deve ir ali. Explicar em voz alta já é metade do aprendizado, e um quebra-cabeça fácil deixa espaço para conversar sem frustração.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Perguntas e respostas</h2>
+  <details><summary>O que é o Sudoku fácil?</summary><p>Um quebra-cabeça com cerca de 40 números dados, que pode ser resolvido até o fim com duas técnicas simples, sem adivinhar. Indicado para iniciantes.</p></details>
+  <details><summary>Quanto tempo leva para resolver um Sudoku fácil?</summary><p>Cerca de 10 a 20 minutos para iniciantes. Jogadores frequentes resolvem um quebra-cabeça fácil em 3 a 6 minutos.</p></details>
+  <details><summary>Sempre aparece um quebra-cabeça novo?</summary><p>Sim. Cada clique em "Novo quebra-cabeça" cria um novo Sudoku fácil, sem limite.</p></details>
+  <details><summary>Posso pedir uma dica?</summary><p>Sim. O botão "Dica" preenche uma célula. Seu resultado mostra quantas dicas você usou.</p></details>
+  <details><summary>O que fazer quando o Sudoku fácil fica fácil demais?</summary><p>Passe para o Sudoku médio: continua sem adivinhar, mas com menos números no início.</p></details>
+  <details><summary>Posso jogar Sudoku fácil no celular?</summary><p>Sim. O quebra-cabeça é adaptado para celulares, computadores e tablets, e você joga direto no navegador, sem instalar aplicativo.</p></details>
+</section>
+<!--/seo-txt-->

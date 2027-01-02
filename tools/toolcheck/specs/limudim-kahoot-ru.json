@@ -1,0 +1,17 @@
+{
+ "page": "/limudim/kahoot/ru/",
+ "steps": [
+  {
+   "click": "#kh-all"
+  },
+  {
+   "click": "button[type=submit]"
+  }
+ ],
+ "expect": {
+  "selector": "#kh-list",
+  "matches": "[а-я]{4}"
+ },
+ "timeout": 40,
+ "inherit": false
+}

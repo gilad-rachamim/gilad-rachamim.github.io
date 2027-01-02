@@ -1,0 +1,101 @@
+<!--meta {
+ "nav": "hachana",
+ "lang": "fr",
+ "crumb_root": "Brit mila",
+ "tool": "mohel_hachana_achrei_maakav_fr",
+ "title": "Suivi après la brit milah : urines, tétées, huile",
+ "description": "Suivi après la brit sur téléphone : notez urines, tétées, huile et Novimol, avec un rappel pour vérifier la couche. Tout chez vous. Mohel certifié.",
+ "head": "<style>.mk{display:grid;gap:1rem}.mk[hidden],.mk [hidden]{display:none!important}.mk .card-box{padding:1.05rem 1.1rem;border:1px solid rgba(201,165,92,.3);border-radius:16px;background:rgba(201,165,92,.03)}.mk-clock{font-family:var(--serif);font-size:1.5rem;color:var(--gold);text-align:center}.mk-sub{color:var(--body);text-align:center;margin-top:.2rem}.mk-grid{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}.mk-grid .btn{min-height:3.4rem;font-size:1.05rem}.mk-grid .btn small{display:block;font-size:.82rem;opacity:.85;font-weight:400}.mk-alert{padding:.8rem 1rem;border-radius:12px;border:1px solid rgba(240,185,160,.5);background:rgba(240,150,90,.1);color:var(--cream)}.mk-alert.strong{border-color:#e8a066;background:rgba(240,150,90,.2)}.mk-alert .btn{margin-top:.6rem}.mk-info{padding:.8rem 1rem;border-radius:12px;background:rgba(201,165,92,.08);color:var(--cream)}.mk-log{list-style:none;display:grid;gap:.35rem;margin:.5rem 0 0;padding:0}.mk-log li{display:flex;justify-content:space-between;gap:.6rem;color:var(--parchment);padding:.3rem .2rem;border-bottom:1px solid var(--line)}.mk-log button{background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;font:inherit}.mk-start input{width:100%;box-sizing:border-box;font:inherit;font-size:1.05rem;color:var(--cream);background:rgba(244,237,226,.06);border:1px solid var(--line);border-radius:12px;padding:.7rem .85rem;color-scheme:dark}.mk-tools{display:flex;gap:.6rem;flex-wrap:wrap;justify-content:center}@media(max-width:380px){.mk-grid{grid-template-columns:1fr}}</style>",
+ "foot": "<script src=\"/assets/maakav-fr.js\" defer></script>",
+ "og_title": "Suivi de la brit : les premières heures en douceur",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Préparer la brit",
+   "/mohel/fr/hachana/"
+  ],
+  [
+   "Soins après la brit",
+   "/mohel/fr/hachana/achrei/"
+  ],
+  [
+   "Suivi post-brit",
+   null
+  ]
+ ],
+ "og_image": "og-mohel.jpg",
+ "dock_href": "#mk-app"
+} -->
+<header class="hero">
+  <span class="bsd">BS"D</span>
+  <p class="slogan">Un outil pour les parents</p>
+  <h1>Suivi post-brit</h1>
+  <!--לאישור--><p class="sub">Touchez pour noter quand bébé a uriné, a mangé et a reçu l'huile, et voir le temps écoulé. Vous pouvez ainsi rester serein, même lorsque la fatigue commence à se faire sentir.</p>
+  <div class="rule" aria-hidden="true"></div>
+</header>
+<div class="wrap">
+  <div class="mk" id="mk-app">
+    <div class="card-box mk-start" id="mk-start">
+      <label for="mk-when" style="font-weight:600;color:var(--cream)">Quand a eu lieu le brit ?</label>
+      <input id="mk-when" type="datetime-local">
+      <div style="margin-top:.8rem"><button class="btn btn-gold btn-block" type="button" id="mk-go">Commencer le suivi</button></div>
+    </div>
+
+    <div class="mk" id="mk-main" hidden>
+      <div class="card-box">
+        <div class="mk-clock" id="mk-clock"></div>
+        <div class="mk-sub" id="mk-since"></div>
+      </div>
+      <div id="mk-alerts" class="mk"></div>
+      <div class="mk-grid">
+        <button class="btn btn-gold" type="button" data-k="urine">A uriné</button>
+        <button class="btn btn-gold" type="button" data-k="fed">A mangé</button>
+        <button class="btn btn-line" type="button" data-k="oil">J'ai appliqué des gouttes d'huile</button>
+        <button class="btn btn-line" type="button" data-k="novimol">J'ai donné du Novimol</button>
+        <button class="btn btn-line" type="button" data-k="bath" id="mk-bath" style="grid-column:1/-1">J'ai rincé autour de la zone<small>Sans mouiller le pansement</small></button>
+      </div>
+      <div class="card-box">
+        <strong style="color:var(--gold)">Ce que j'ai noté</strong>
+        <ul class="mk-log" id="mk-log"></ul>
+      </div>
+      <div class="mk-tools">
+        <button class="btn btn-gold" type="button" id="mk-send" data-maasi-send="maakav"><svg class="ic"><use href="#wa"/></svg> Envoyer le récapitulatif du suivi à Gilad Rachamim (WhatsApp)</button>
+        <button class="btn btn-line" type="button" id="mk-edit">Modifier l'heure du brit</button>
+        <button class="btn btn-line" type="button" id="mk-reset">Réinitialiser</button>
+      </div>
+      <!--לאישור--><p class="note" style="text-align:center">Vos saisies sont enregistrées uniquement sur ce téléphone, sans inscription ni notifications.</p>
+    </div>
+  </div>
+
+  <section>
+    <h2>Ce qui est normal et ce qui ne l'est pas</h2>
+    <ul class="list">
+      <li><!--לאישור--><div><span>Quelques traces de sang dans la couche : normal.</span></div></li>
+      <li><!--לאישור--><div><span>Bébé dort beaucoup après la brit : normal, et vous le réveillez alors pour manger toutes les trois ou quatre heures.</span></div></li>
+      <li><!--לאישור--><div><span>Des urines au moins une fois dans les six à huit heures. Sinon, appelez-moi (WhatsApp).</span></div></li>
+      <li><!--לאישור--><div><span>Saignement qui ne s'arrête pas ou pansement tombé : écrivez-moi immédiatement.</span></div></li>
+    </ul>
+    <!--לאישור--><p class="note">Vous trouverez toutes les instructions, jour après jour, sur la <a class="gold" href="/mohel/fr/hachana/achrei/">page de soins après le brit</a>. Cet outil vous aide à vous souvenir, et ne remplace pas un médecin : pour tout problème de santé, de la fièvre ou un saignement qui ne s'arrête pas, consultez un médecin ou rendez-vous aux urgences. Si la brit a été pratiquée par un autre mohel, ses instructions sont prioritaires.</p>
+    <blockquote class="quote">« Quand maman est calme, bébé l'est aussi »</blockquote>
+  </section>
+
+  <section>
+    <h2>Questions fréquentes</h2>
+    <h3>Au bout de combien de temps après la brit bébé doit-il uriner ?</h3>
+    <!--לאישור--><p>En général au moins une fois dans les six à huit heures. Si plus de temps s'est écoulé sans urine dans la couche, écrivez-moi ou appelez-moi.</p>
+    <h3 style="margin-top:1.2rem">À quelle fréquence faut-il nourrir un bébé après la brit ?</h3>
+    <!--לאישור--><p>Comme d'habitude. Un bébé somnolent après la brit peut sauter un repas : réveillez-le doucement pour manger toutes les trois ou quatre heures.</p>
+    <h3 style="margin-top:1.2rem">Peut-on laver le bébé le jour du brit ?</h3>
+    <!--לאישור--><p>Vous pouvez le rincer environ huit heures après la brit, uniquement autour de la zone et sans mouiller le pansement. Le premier bain complet n'a lieu qu'après le retrait du pansement le lendemain.</p>
+  </section>
+
+  <section>
+    <h2>Continuer la lecture</h2>
+    <div class="cards c3">
+      <a class="card" href="/mohel/fr/hachana/achrei/"><svg class="ic"><use href="#heart"/></svg><strong>Soins après le brit</strong><span>Instructions jour après jour</span></a>
+      <a class="card" href="/mohel/fr/hachana/keev/"><svg class="ic"><use href="#heart"/></svg><strong>Douleur et apaisement lors du brit</strong><span>Ce qui apaise vraiment bébé</span></a>
+      <a class="card" href="/mohel/fr/checklist/"><svg class="ic"><use href="#list"/></svg><strong>La liste de contrôle sur votre téléphone</strong><span>Tous les éléments, à cocher et à enregistrer</span></a>
+    </div>
+  </section>
+</div>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"מעקב אחרי ברית מילה – שתן, האכלה ושמן בשעות הראשונות","inLanguage":"he","author":{"@type":"Person","name":"גילעד רחמים אביעד"},"mainEntityOfPage":"https://hakelim.com/mohel/hachana/achrei/maakav/"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"כמה זמן אחרי הברית התינוק צריך להטיל שתן?","acceptedAnswer":{"@type":"Answer","text":"בדרך כלל לפחות פעם אחת בתוך שש עד שמונה שעות. אם עבר יותר מזה ואין שתן בטיטול, כתבו לי או התקשרו אליי."}},{"@type":"Question","name":"כל כמה זמן מאכילים תינוק אחרי ברית מילה?","acceptedAnswer":{"@type":"Answer","text":"כרגיל. תינוק מנומנם אחרי הברית עלול לדלג על ארוחה, ולכן מעירים אותו בעדינות לאכול כל שלוש או ארבע שעות."}},{"@type":"Question","name":"אפשר לרחוץ את התינוק ביום הברית?","acceptedAnswer":{"@type":"Answer","text":"אפשר לשטוף אותו כשמונה שעות אחרי הברית, רק מסביב ובלי להרטיב את התחבושת. מקלחת מלאה ראשונה היא רק אחרי הורדת התחבושת למחרת."}}]}]}</script>

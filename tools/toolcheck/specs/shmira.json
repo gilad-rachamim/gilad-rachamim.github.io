@@ -1,0 +1,14 @@
+{
+ "page": "/kodesh/tefilot/shmira/",
+ "steps": [
+  {
+   "fill": "#g110g-name",
+   "value": "משה"
+  }
+ ],
+ "expect": {
+  "selector": ".g110g-for",
+  "contains": "לשמירה על משה"
+ },
+ "timeout": 30
+}

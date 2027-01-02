@@ -1,0 +1,10 @@
+{
+ "page": "/kelim/cheshbon/luach-loazi/ru/",
+ "inherit": false,
+ "timeout": 40,
+ "steps": [
+  {"fill": "[data-g43-year]", "value": "2030"},
+  {"select": "[data-g43-month]", "value": "2"}
+ ],
+ "expect": {"selector": "[data-g43-view] caption", "matches": "(?i)мар\\S* 2030"}
+}

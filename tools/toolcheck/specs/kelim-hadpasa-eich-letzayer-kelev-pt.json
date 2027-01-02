@@ -1,0 +1,18 @@
+{
+ "page": "/kelim/hadpasa/eich-letzayer-kelev/pt/",
+ "steps": [
+  {
+   "select": "#h-dog",
+   "value": "yoshev"
+  },
+  {
+   "click": "#main > section:nth-child(2) > div:nth-child(1) > div:nth-child(4) > button:nth-child(1)"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "1. Um círculo para a cabeça pe"
+ },
+ "inherit": false,
+ "timeout": 20
+}

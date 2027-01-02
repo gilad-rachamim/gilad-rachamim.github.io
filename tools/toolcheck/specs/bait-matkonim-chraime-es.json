@@ -1,0 +1,14 @@
+{
+ "page": "/bait/matkonim/chraime/es/",
+ "steps": [
+  {
+   "fill": "[data-g73-n]",
+   "value": "13"
+  }
+ ],
+ "expect": {
+  "selector": "[data-items]",
+  "contains": "13 Trozos de pescado blanco (unos 900 gramos)"
+ },
+ "inherit": false
+}

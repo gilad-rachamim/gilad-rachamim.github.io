@@ -1,0 +1,26 @@
+{
+ "page": "/kelim/machshev/ktav-yad/ru/",
+ "inherit": false,
+ "steps": [
+  {
+   "fill": "#ky-text",
+   "value": "שורה ראשונה [?]"
+  },
+  {
+   "click": "#ky-word"
+  }
+ ],
+ "expect": {
+  "download": {
+   "min_bytes": 500,
+   "starts": "PK"
+  }
+ },
+ "timeout": 60,
+ "mock": [
+  {
+   "url": "*i.ytimg.com/*",
+   "json": {}
+  }
+ ]
+}

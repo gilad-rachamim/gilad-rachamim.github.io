@@ -1,0 +1,352 @@
+{
+ "day": "2026-12-04",
+ "editions": [
+  {
+   "name": "בוקר",
+   "time": "07:00",
+   "at": "2026-12-04T05:00:50.834Z",
+   "mode": "titles",
+   "date": {
+    "he": "כ״ד כסלו תשפ״ז",
+    "day": "שישי"
+   },
+   "sections": {
+    "main": [
+     {
+      "text": "אזהרה כתומה מפני הצפות בשרון, בגוש דן ובשפלה",
+      "sources": [
+       {
+        "name": "ערוץ 7",
+        "link": "https://www.inn.co.il/flashes/1143959"
+       }
+      ]
+     },
+     {
+      "text": "השירות המטאורולוגי: אזהרה מפני הצפות בשרון, בגוש דן ובשפלה מ-8:00 עד 22:00",
+      "sources": [
+       {
+        "name": "ynet",
+        "link": "https://www.ynet.co.il/news/article/b10tgpjlme"
+       }
+      ]
+     },
+     {
+      "text": "מפתחות הממשלה בידי החרדים - והבחירה גדולה מאיזנקוט | גיא בוסי",
+      "sources": [
+       {
+        "name": "מעריב",
+        "link": "https://www.maariv.co.il/news/opinions/article-1395200"
+       }
+      ]
+     },
+     {
+      "text": "בחסות האו״ם: המסלול שעשוי להזרים כספים אמריקניים לאונר״א",
+      "sources": [
+       {
+        "name": "ערוץ 14",
+        "link": "https://www.c14.co.il/article/1825285/"
+       }
+      ]
+     },
+     {
+      "text": "הגשם יתחזק, הצפות בדרך לאזור מרכזי אחד | תחזית מזג אוויר",
+      "sources": [
+       {
+        "name": "כיפה",
+        "link": "https://www.kipa.co.il/%D7%97%D7%93%D7%A9%D7%95%D7%AA/%D7%AA%D7%97%D7%96%D7%99%D7%AA-%D7%9E%D7%96%D7%92-%D7%94%D7%90%D7%95%D7%95%D7%99%D7%A8/1238074-0/"
+       }
+      ]
+     }
+    ],
+    "haredi": [
+     {
+      "text": "שמחת החתונה לבן הגרי״מ שטרנבוך ונכד הגה״צ רבי אליהו חיים שטרנבוך",
+      "sources": [
+       {
+        "name": "JDN",
+        "link": "https://www.jdn.co.il/flashes/2778712/"
+       }
+      ]
+     },
+     {
+      "text": "שרה נתניהו משיבה מלחמה ודורשת מיאיר גולן 2.55 מיליון שקל",
+      "sources": [
+       {
+        "name": "כיכר השבת",
+        "link": "https://www.kikar.co.il/laws/sarah-netanyahu-demands-golan-pay-lawsuit"
+       }
+      ]
+     },
+     {
+      "text": "שרה נתניהו הגישה תביעה נגדית ודורשת לחייב את יאיר גולן ב-2.5 מיליון ש״ח",
+      "sources": [
+       {
+        "name": "בחדרי חרדים",
+        "link": "https://www.bhol.co.il/news/1746422"
+       }
+      ]
+     }
+    ],
+    "economy": [
+     {
+      "text": "מדוע עשרות אלפי בעלי דירות עשויים לשלם בקרוב יותר מס?",
+      "sources": [
+       {
+        "name": "גלובס",
+        "link": "https://www.globes.co.il/news/article.aspx?did=1001565944"
+       }
+      ]
+     }
+    ],
+    "good": []
+   }
+  },
+  {
+   "name": "השבוע ב-3 דקות",
+   "time": "09:00",
+   "at": "2026-12-04T07:00:50.707Z",
+   "mode": "summary",
+   "date": {
+    "he": "כ״ד כסלו תשפ״ז",
+    "day": "שישי"
+   },
+   "sections": {
+    "main": [
+     {
+      "text": "המגעים הפוליטיים להקמת ממשלה נמשכים, כאשר ביהדות התורה מדגישים כי כל הכרעה בנושא חוק הגיוס תתקבל אך ורק לפי הוראות גדולי ישראל.",
+      "sources": [
+       {
+        "name": "כיכר השבת",
+        "link": "https://www.kikar.co.il/haredim/torah-study-law-committee-defines-draft-framework"
+       },
+       {
+        "name": "JDN",
+        "link": "https://www.jdn.co.il/news/2778970/"
+       },
+       {
+        "name": "כיפה",
+        "link": "https://www.kipa.co.il/%D7%97%D7%93%D7%A9%D7%95%D7%AA/%D7%A4%D7%95%D7%9C%D7%99%D7%98%D7%99/1238075-0/"
+       }
+      ]
+     },
+     {
+      "text": "מערכת חורפית גשומה פוקדת את הארץ עם ממטרים חזקים, שלג בחרמון וחשש מהצפות ושיטפונות באזורים שונים.",
+      "sources": [
+       {
+        "name": "כיפה",
+        "link": "https://www.kipa.co.il/%D7%97%D7%93%D7%A9%D7%95%D7%AA/1238080-0/"
+       },
+       {
+        "name": "מעריב",
+        "link": "https://www.maariv.co.il/news/weather/article-1395168"
+       },
+       {
+        "name": "וואלה",
+        "link": "https://www.walla.co.il/news/israel/383964479"
+       }
+      ]
+     },
+     {
+      "text": "צה״ל והשב״כ המשיכו בפעילות המבצעית ברצועת עזה ובגזרות נוספות וחיסלו מפקדים ופעילי טרור.",
+      "sources": [
+       {
+        "name": "גלובס",
+        "link": "https://www.globes.co.il/news/article.aspx?did=1001566114"
+       },
+       {
+        "name": "ynet",
+        "link": "https://www.ynet.co.il/news/article/hkc1fj0kxg"
+       },
+       {
+        "name": "כיכר השבת",
+        "link": "https://www.kikar.co.il/security-news/khan-younis-hamas-tunnels-exposed"
+       }
+      ]
+     },
+     {
+      "text": "ענקית הטכנולוגיה אנבידיה הודיעה על הקמת תשתיות מחשוב מתקדמות בישראל בהיקף של עשרות מיליארדי דולרים עד שנת 2030.",
+      "sources": [
+       {
+        "name": "ערוץ 14",
+        "link": "https://www.c14.co.il/article/1817402/"
+       },
+       {
+        "name": "ערוץ 7",
+        "link": "https://www.inn.co.il/flashes/1143308"
+       },
+       {
+        "name": "בחדרי חרדים",
+        "link": "https://www.bhol.co.il/news/1746051"
+       }
+      ]
+     },
+     {
+      "text": "הממשלה אישרה את הארכת צווי ה-8 לזימון של עד 152 אלף אנשי מילואים.",
+      "sources": [
+       {
+        "name": "ynet",
+        "link": "https://www.ynet.co.il/news/article/b1rarnskml"
+       }
+      ]
+     },
+     {
+      "text": "נשיא ארצות הברית דונלד טראמפ הודיע כי ארצו תספק לטורקיה מטוסי קרב מסוג F-35 לאחר שזו ויתרה על מערכות ההגנה הרוסיות.",
+      "sources": [
+       {
+        "name": "כיפה",
+        "link": "https://www.kipa.co.il/%D7%97%D7%93%D7%A9%D7%95%D7%AA/%D7%9E%D7%93%D7%99%D7%A0%D7%99/1237888-0/"
+       },
+       {
+        "name": "ערוץ 7",
+        "link": "https://www.inn.co.il/flashes/1143488"
+       },
+       {
+        "name": "בחדרי חרדים",
+        "link": "https://www.bhol.co.il/news/1746152"
+       }
+      ]
+     },
+     {
+      "text": "חברות תעופה זרות, ובהן פליי דובאי, אייר קנדה ואייר אינדיה, מעדכנות על חידוש והרחבת טיסותיהן לנתב״ג.",
+      "sources": [
+       {
+        "name": "כיכר השבת",
+        "link": "https://www.kikar.co.il/israel-news/flydubai-resumes-israel-flights"
+       },
+       {
+        "name": "כיפה",
+        "link": "https://www.kipa.co.il/%D7%97%D7%93%D7%A9%D7%95%D7%AA/1237851-0/"
+       }
+      ]
+     }
+    ],
+    "haredi": [],
+    "economy": [],
+    "good": [
+     {
+      "text": "חברת התעופה פליי דובאי חזרה להפעיל את קו הטיסות לנתב״ג באישור גורמי הביטחון.",
+      "sources": [
+       {
+        "name": "כיכר השבת",
+        "link": "https://www.kikar.co.il/israel-news/flydubai-resumes-israel-flights"
+       },
+       {
+        "name": "כיפה",
+        "link": "https://www.kipa.co.il/%D7%97%D7%93%D7%A9%D7%95%D7%AA/1237851-0/"
+       }
+      ]
+     },
+     {
+      "text": "רשת החינוך המיוחד ״פרח״ חנכה שלושה מבנים ומוסדות חינוך חדשים בחריש ובביתר עילית.",
+      "sources": [
+       {
+        "name": "כיכר השבת",
+        "link": "https://www.kikar.co.il/haredim-news/perach-expands-new-buildings-educational-instituti"
+       }
+      ]
+     },
+     {
+      "text": "מחיר הבנזין 95 בשירות עצמי ירד ב-24 אגורות לליטר.",
+      "sources": [
+       {
+        "name": "סרוגים",
+        "link": "https://www.srugim.co.il/101017332-בשורה-לנהגים-ירידה-חדה-במחיר-הדלק"
+       },
+       {
+        "name": "גלובס",
+        "link": "https://www.globes.co.il/news/article.aspx?did=1001565342"
+       },
+       {
+        "name": "בחדרי חרדים",
+        "link": "https://www.bhol.co.il/news/1745870"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "צהריים",
+   "time": "13:00",
+   "at": "2026-12-04T11:00:50.675Z",
+   "mode": "summary",
+   "date": {
+    "he": "כ״ד כסלו תשפ״ז",
+    "day": "שישי"
+   },
+   "sections": {
+    "main": [
+     {
+      "text": "חמישה עובדים נהרגו בתקרית חריגה במהלך עבודות מתוכננות במתחם המחקר הגרעיני בסרוב שברוסיה, והרשויות מסרו כי אין חשש לעלייה ברמות הקרינה.",
+      "sources": [
+       {
+        "name": "מעריב",
+        "link": "https://www.maariv.co.il/news/world/article-1395328"
+       },
+       {
+        "name": "כיכר השבת",
+        "link": "https://www.kikar.co.il/world-news/russia-nuclear-center-sarov-fire-deaths"
+       },
+       {
+        "name": "סרוגים",
+        "link": "https://www.srugim.co.il/101017902-5-הרוגים-בתקרית-חמורה-באתר-גרעין-ברוסיה"
+       }
+      ]
+     },
+     {
+      "text": "אישה כבת 80 נפגעה מאופנוע בדרך קוליץ בירושלים ונפצעה באורח בינוני, וצוותי מד״א פינו אותה לבית החולים הדסה עין כרם.",
+      "sources": [
+       {
+        "name": "ערוץ 14",
+        "link": "https://www.c14.co.il/article/1825550/"
+       },
+       {
+        "name": "ערוץ 7",
+        "link": "https://www.inn.co.il/flashes/1143993"
+       }
+      ]
+     },
+     {
+      "text": "שלושה תושבים נעצרו ביהודה ושומרון לאחר שהחזיקו אמצעי לחימה, ובמקביל דווח על מעצרם של למעלה מ-70 מבוקשים השבוע באזור.",
+      "sources": [
+       {
+        "name": "ynet",
+        "link": "https://www.ynet.co.il/news/article/bkqvhzegml"
+       },
+       {
+        "name": "ערוץ 7",
+        "link": "https://www.inn.co.il/flashes/1143995"
+       }
+      ]
+     },
+     {
+      "text": "סקר חדש של מכון רייגן בארצות הברית מעלה כי מחצית מהצעירים בני 18 עד 29 מגדירים את ישראל כמדינת אויב.",
+      "sources": [
+       {
+        "name": "כיכר השבת",
+        "link": "https://www.kikar.co.il/world-news/reagan-poll-young-americans-israel-enemy"
+       },
+       {
+        "name": "ynet",
+        "link": "https://www.ynet.co.il/news/article/h15t56kx7g"
+       }
+      ]
+     }
+    ],
+    "haredi": [
+     {
+      "text": "הרב הראשי לישראל, הגאון רבי קלמן מאיר בר, פרסם איגרת לקראת חנוכה ובה הנחיות הלכתיות ודגש על שמירת הוראות הבטיחות.",
+      "sources": [
+       {
+        "name": "בחדרי חרדים",
+        "link": "https://www.bhol.co.il/news/1746453"
+       }
+      ]
+     }
+    ],
+    "economy": [],
+    "good": []
+   }
+  }
+ ]
+}

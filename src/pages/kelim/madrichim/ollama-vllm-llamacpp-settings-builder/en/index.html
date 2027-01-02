@@ -1,0 +1,47 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "watch_ollama_vllm_llamacpp_settings_builder_en",
+ "title": "Run an AI Model with Ollama or vLLM: Try It Now",
+ "description": "Run an AI model with Ollama or vLLM: pick a model and card, and get ready-made commands for Ollama, vLLM and llama.cpp. Please watch and try it.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\">",
+ "og_title": "Watch: How to Run an AI Model with Ollama or vLLM",
+ "priority": "0.5",
+ "crumbs": [
+  [
+   "Video guides",
+   "/kelim/madrichim/en/"
+  ],
+  [
+   "Settings for running a model",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Ready-Made Settings to Run Your Own AI Model</h1>
+  <p class="sub">The video shows picking a model and a card, and the tool determines what fits in memory.</p>
+</header>
+<!--watch-demo:tichnut_hagdarot-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Two choices and ready-made settings</h2>
+  <p>The silent demo runs 35 seconds. At 10.5 seconds the two steps appear: you pick a model and a card, and get a Modelfile and commands ready to copy. In the tool itself you can also set how many cards there are and who will use the model: just you, a few people with up to four in parallel, or a team server with sixteen in parallel.</p>
+  <h2>Which software is right for you</h2>
+  <p>Beginners should choose Ollama, which takes one installation and one command. If you need a fast server for several users on Linux, turn to vLLM. And if your card is too small for the whole model, llama.cpp can help, since it can move some of the layers to the processor. The tool shows settings for all three and explains in plain words why the precision and context length were chosen.</p>
+  <h2>Why memory decides everything</h2>
+  <p>The calculation accounts for the weights, an FP16 KV cache for each user and 1 GB of overhead, plus a 10 percent margin. 8-bit or 4-bit precision shrinks the model in exchange for a small drop in quality, and a long context needs more room.</p>
+  <p>A common mistake is ignoring that part of the model has spilled over to the processor. After launching, type ollama ps, and if that's the case, choose lower precision or a shorter context, otherwise the answers will be slow.</p>
+  <h2>Quick start with Ollama</h2>
+  <p>After installation, three commands are enough. ollama pull llama3.1:8b downloads the model, ollama run llama3.1:8b opens a chat in the terminal, and ollama ps shows what's currently loaded and how much of it sits on the card. Before installing anything, it's worth knowing how much memory your card has, and the site has a separate VRAM calculator for that. Remember too that every additional user needs their own KV cache, so a team server requires far more memory than running it on your own.</p>
+  <p>All that's left is to copy the settings into the software you chose and check the result. The tool saves you from guessing which combination of precision and context will fit in memory, and shows the decision along with its reasoning.</p>
+  <h2>Questions and answers</h2>
+  <h3>How do you set a fixed context length in Ollama?</h3>
+  <p>Add the line PARAMETER num_ctx 8192 to a Modelfile and create your own model from it using ollama create.</p>
+  <h3>What if a command doesn't work?</h3>
+  <p>Model names and tags change from time to time. Check the name on the model's page, or paste the error into the site's error explainer.</p>
+  <h3>Is it free?</h3>
+  <p>Yes. According to the page there's no payment, ads, data collection or sign-up. You can send the settings to yourself.</p>
+  <p>Try it now: <a class="gold" href="/kelim/tichnut/hagdarot/en/">Build settings for your model</a>.</p>
+</section>

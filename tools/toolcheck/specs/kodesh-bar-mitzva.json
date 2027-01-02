@@ -1,0 +1,14 @@
+{
+ "page": "/kodesh/bar-mitzva/",
+ "steps": [
+  {
+   "fill": "[data-pk=\"q\"]",
+   "value": "מתי מתחילים להניח תפילין"
+  }
+ ],
+ "expect": {
+  "selector": "[data-pk=\"res\"]",
+  "contains": "הרב"
+ },
+ "inherit": false
+}

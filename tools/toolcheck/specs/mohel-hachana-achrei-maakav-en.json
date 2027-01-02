@@ -1,0 +1,17 @@
+{
+ "allow_console": [
+  "INFO: Created TensorFlow Lite"
+ ],
+ "page": "/mohel/hachana/achrei/maakav/en/",
+ "steps": [
+  {
+   "click": "#mk-go"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "Time passed:"
+ },
+ "inherit": false,
+ "timeout": 20
+}

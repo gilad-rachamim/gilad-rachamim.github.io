@@ -1,0 +1,19 @@
+{
+ "page": "/kodesh/sipurim/ru/",
+ "steps": [
+  {
+   "click": "#st-night"
+  }
+ ],
+ "expect": {
+  "selector": "#sy-list",
+  "matches": "Часть 1 из"
+ },
+ "timeout": 40,
+ "inherit": false,
+ "unused_vendor": [
+  "assets/vendor/depth-anything/",
+  "assets/vendor/isnet/",
+  "assets/vendor/speaker/"
+ ]
+}

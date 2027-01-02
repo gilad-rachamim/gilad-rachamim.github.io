@@ -1,0 +1,48 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "watch_vram_zikaron_kartis_masach_model_safa_en",
+ "title": "How Much VRAM Does an AI Model Need? Try Now",
+ "description": "How much VRAM does a language model need? Choose the model, precision and context length for an estimate and a suitable card. Please watch and try it free.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\">",
+ "og_title": "Watch: How to Calculate VRAM for an AI Model",
+ "priority": "0.5",
+ "crumbs": [
+  [
+   "Video guides",
+   "/kelim/madrichim/en/"
+  ],
+  [
+   "VRAM calculator",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Which graphics card is enough for your model?</h1>
+  <p class="sub">The video shows the memory calculator for running and training language models.</p>
+</header>
+<!--watch-demo:tichnut_vram-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">What you enter</h2>
+  <p>The video shows the VRAM calculator. Pick a model, such as Llama, Qwen or Mistral, or type the number of parameters in billions. Set whether you're running inference, LoRA training or full training, and select the weight precision: FP32, FP16, 8-bit or 4-bit. Add the context length in tokens and the number of concurrent requests, and the answer updates instantly.</p>
+  <h2>What is counted in each mode</h2>
+  <p>For inference, the count includes the weights and the KV cache, where the model stores keys and values for every layer. With a long context or several users at once, it can take up more than the weights. FP8 precision for this cache saves half.</p>
+  <p>LoRA training adds a little, and full training adds much more because of the gradients and optimizer state. The calculation assumes mixed precision with Adam.</p>
+  <h2>Quick math and examples</h2>
+  <p>Each billion parameters comes to about 2 GB at FP16, 1 GB at 8-bit and half a GB at 4-bit. An 8-billion model takes about 16 GB at FP16 and about 4.5 at 4-bit, and fits comfortably on a 12 GB card such as the RTX 3060.</p>
+  <p>A 32-billion model at 4-bit needs about 18 GB and suits a 24 GB card. A 70-billion model needs about 40 GB even at 4-bit, so two cards or a server card.</p>
+  <h2>Before buying and after the result</h2>
+  <p>This is an estimate, not a measurement. In practice the result varies with the library, such as vLLM or llama.cpp, with Flash Attention and with the training settings. Leave a margin of 10 to 20 percent. A common mistake is to count only the weights and forget the context.</p>
+  <p>If you're torn between cards, you can compare NVIDIA cards, check how many tokens per second to expect and find ready-made run settings through the links on the page. You can send the result to a friend, or go back to the example and start over.</p>
+  <p>If the number is larger than the memory you have, try lower precision, a shorter context length or fewer concurrent requests, and check again. The numbers update instantly, so it's easy to compare.</p>
+  <p>It's also worth checking the calculator with the context length you actually need, not the maximum the model supports.</p>
+  <h2>Questions and answers</h2>
+  <h3>Can I find out which NVIDIA card is enough?</h3>
+  <p>Yes, the calculator also shows a card that suits the result.</p>
+  <h3>Do I need to sign up or pay?</h3>
+  <p>No. There's no subscription, no premium version and no ads, and the tool runs in your browser.</p>
+  <p>Try it now: <a class="gold" href="/kelim/tichnut/vram/en/">Calculate how much VRAM you need</a>.</p>
+</section>

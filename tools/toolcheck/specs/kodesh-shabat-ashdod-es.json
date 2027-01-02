@@ -1,0 +1,26 @@
+{
+ "page": "/kodesh/shabat/ashdod/es/",
+ "steps": [
+  {
+   "select": "#sb-candle",
+   "value": "30"
+  },
+  {
+   "click": "#sb-more"
+  },
+  {
+   "click": "#sb-more"
+  },
+  {
+   "click": "#sb-more"
+  },
+  {
+   "click": "#sb-more"
+  }
+ ],
+ "expect": {
+  "selector": "#sb-weeks",
+  "matches": "(?s)^(?=.*\\t(?:16:06|16:07)\\t\\d\\d:\\d\\d\\t)(?=.*\\t\\d\\d:\\d\\d\\t(?:20:33|20:34)\\t)"
+ },
+ "timeout": 30
+}

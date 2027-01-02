@@ -1,0 +1,145 @@
+<!--meta {
+ "site": "kesef",
+ "lang": "es",
+ "crumb_root": "Herramientas gratis",
+ "tool": "delek_es",
+ "title": "Calculadora de combustible para viajar: calcule ya",
+ "description": "Calculadora de combustible para viajar: costo y gasto mensual, reparto entre pasajeros y comparación de autos, con gasolina 95. Calcule gratis.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><style>#delek [hidden]{display:none!important}.dk-row{display:flex;flex-wrap:wrap;gap:.7rem;margin:.6rem 0}.dk-row .field{flex:1 1 9rem;margin:0}.dk-row input,.dk-row select{width:100%;min-height:44px}.dk-seg{display:flex;gap:.4rem;margin:.3rem 0}.dk-seg button{flex:1;min-height:44px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--parchment);cursor:pointer}.dk-seg button[aria-pressed=true]{border-color:var(--gold);color:var(--cream);background:rgba(216,178,90,.14)}.dk-chk{display:flex;align-items:center;gap:.5rem;margin:.5rem 0;min-height:44px}.dk-res{margin-top:.8rem}.dk-res .big{font-size:2rem}.dk-grid{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-top:.5rem}.dk-grid div{border:1px solid var(--line);border-radius:12px;padding:.6rem;text-align:center}.dk-grid b{display:block;font-size:1.25rem;color:var(--cream)}.dk-grid span{font-size:.85rem;color:var(--parchment)}.dk-acts{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.8rem}.dk-acts button,.dk-acts a{min-height:44px;padding:.5rem .9rem;border-radius:99px;border:1px solid var(--gold);color:var(--cream);background:transparent;text-decoration:none;cursor:pointer;display:inline-flex;align-items:center;gap:.3rem}.dk-price{font-size:.92rem;color:var(--parchment);margin:.4rem 0}.dk-cars{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}@media(max-width:520px){.dk-cars{grid-template-columns:1fr}}.dk-cars .box2{border:1px solid var(--line);border-radius:12px;padding:.7rem}.dk-cars h3{margin:.1rem 0 .4rem;font-size:1.05rem}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿Cómo se calcula el costo de combustible de un viaje?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Divida la distancia en km por el consumo del auto (km por litro) y multiplique por el precio del litro. Por ejemplo, 100 km a 15 km por litro son unos 6.7 litros, y a 7.61 ₪ el litro son unos 51 ₪.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cómo se calcula el consumo de combustible del auto?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Llene el tanque por completo, ponga en cero el odómetro parcial, maneje unos días y vuelva a llenarlo por completo. Divida los km recorridos por los litros que entraron: ese es su consumo real en km por litro.\"}}, {\"@type\": \"Question\", \"name\": \"¿Qué diferencia hay entre km por litro y litros cada 100 km?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Es la misma medida en dos formas. En Israel se habla de km por litro, y en las fichas de los fabricantes y en Europa se usa litros cada 100 km. 15 km por litro son unos 6.7 litros cada 100 km. La calculadora tiene un selector para pasar de una a otra.\"}}, {\"@type\": \"Question\", \"name\": \"¿Qué precio de combustible usa la calculadora?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"El de la gasolina 95 en autoservicio, el precio regulado del Ministerio de Energía para el mes actual, IVA incluido. Puede cambiarlo por cualquier otro, por ejemplo para servicio completo, diésel o una estación más barata.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cómo se reparte el costo del combustible entre los pasajeros?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Ingrese cuántas personas viajan en el auto (incluido el conductor, o sin él si no participa) y la calculadora divide el costo del viaje en partes iguales. Puede enviar el resumen por WhatsApp a los demás pasajeros.\"}}, {\"@type\": \"Question\", \"name\": \"¿Se puede comparar un auto eléctrico con uno de gasolina?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. En la comparación entre dos autos, elija «Eléctrico» para uno de ellos, escriba los kWh cada 100 km y el precio del kWh según su factura de luz, y verá cuánto cuesta cada auto al año.\"}}, {\"@type\": \"Question\", \"name\": \"¿Mis datos se envían a algún lado?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. El cálculo ocurre dentro del celular, y los datos se guardan solo en su navegador para que no tenga que escribirlos de nuevo.\"}}, {\"@type\": \"Question\", \"name\": \"¿La calculadora es gratis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Es gratis, sin límite, sin registro y sin anuncios, como parte de un proyecto de jésed.\"}}]}</script>",
+ "foot": "<script src=\"/assets/kesef-delek-price-es.js\" defer></script><script src=\"/assets/kesef-delek-es.js\" defer></script>",
+ "og_title": "Calculadora de combustible para viajar: calcule ya",
+ "priority": "0.6",
+ "crumbs": [
+  [
+   "Calculadora de combustible",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Calculadora de combustible para viajar</h1>
+  <p class="sub">Escriba la distancia y el consumo, y vea al instante cuánto cuesta el viaje, cuánto paga cada pasajero y cuánto suma al mes y al año. También puede comparar dos autos, incluso uno eléctrico.</p>
+</header>
+
+<div class="tool" id="delek">
+  <section class="box" aria-labelledby="dk-h1">
+    <h2 id="dk-h1">Costo del viaje</h2>
+    <div class="dk-row">
+      <label class="field"><span>Distancia (km)</span><input id="dk-km" class="num-in" inputmode="decimal" placeholder="100"></label>
+      <label class="field"><span>Pasajeros</span><input id="dk-pax" class="num-in" inputmode="numeric" placeholder="1"></label>
+    </div>
+    <label class="dk-chk"><input id="dk-rt" type="checkbox"> Ida y vuelta</label>
+    <div class="dk-seg" role="group" aria-label="Unidad de consumo">
+      <button type="button" id="dk-u1" aria-pressed="true">km por litro</button>
+      <button type="button" id="dk-u2" aria-pressed="false">litros cada 100 km</button>
+    </div>
+    <div class="dk-row">
+      <label class="field"><span id="dk-clbl">Consumo de combustible (km por litro)</span><input id="dk-cons" class="num-in" inputmode="decimal" placeholder="15"></label>
+      <label class="field"><span>Precio por litro (₪)</span><input id="dk-price" class="num-in" inputmode="decimal" placeholder="7.61"></label>
+    </div>
+    <p class="dk-price" id="dk-pnote"></p>
+    <div class="dk-res" aria-live="polite">
+      <div class="lbl">Costo del viaje</div>
+      <div class="big" id="dk-cost">-</div>
+      <div class="dk-grid">
+        <div><b id="dk-liters">-</b><span>Litros</span></div>
+        <div><b id="dk-per">-</b><span>Por pasajero</span></div>
+        <div><b id="dk-perkm">-</b><span>Costo por km</span></div>
+        <div><b id="dk-dist">-</b><span>Distancia total</span></div>
+      </div>
+      <p class="note" id="dk-way"></p>
+    </div>
+    <div class="dk-acts no-print">
+      <button type="button" id="dk-copy">📋 Copiar</button>
+      <a href="#" id="dk-wa" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar por WhatsApp</a>
+      <a href="/kelim/kehila/trempim/es/">🚗 Viajes compartidos</a>
+    </div>
+  </section>
+
+  <section class="box" aria-labelledby="dk-h2">
+    <h2 id="dk-h2">Gasto mensual y anual</h2>
+    <div class="dk-row">
+      <label class="field"><span>km al mes</span><input id="dk-mkm" class="num-in" inputmode="decimal" placeholder="1500"></label>
+    </div>
+    <div class="dk-grid" aria-live="polite">
+      <div><b id="dk-month">-</b><span>Al mes</span></div>
+      <div><b id="dk-year">-</b><span>Al año</span></div>
+    </div>
+    <p class="note">Según el consumo y el precio de arriba.</p>
+  </section>
+
+  <section class="box" aria-labelledby="dk-h3">
+    <h2 id="dk-h3">Comparación entre dos autos</h2>
+    <div class="dk-row">
+      <label class="field"><span>km al año</span><input id="dk-ykm" class="num-in" inputmode="decimal" placeholder="18000"></label>
+    </div>
+    <div class="dk-cars">
+      <div class="box2">
+        <h3>Auto A</h3>
+        <label class="field"><span>Tipo</span><select id="dk-at"><option value="f">Combustible</option><option value="e">Eléctrico</option></select></label>
+        <label class="field"><span id="dk-al">km por litro</span><input id="dk-ac" class="num-in" inputmode="decimal" placeholder="12"></label>
+        <label class="field" id="dk-ap-w" hidden><span>Precio del kWh (₪)</span><input id="dk-ap" class="num-in" inputmode="decimal" placeholder="Según su factura de luz"></label>
+      </div>
+      <div class="box2">
+        <h3>Auto B</h3>
+        <label class="field"><span>Tipo</span><select id="dk-bt"><option value="f">Combustible</option><option value="e" selected>Eléctrico</option></select></label>
+        <label class="field"><span id="dk-bl">kWh cada 100 km</span><input id="dk-bc" class="num-in" inputmode="decimal" placeholder="16"></label>
+        <label class="field" id="dk-bp-w"><span>Precio del kWh (₪)</span><input id="dk-bp" class="num-in" inputmode="decimal" placeholder="Según su factura de luz"></label>
+      </div>
+    </div>
+    <div class="dk-res" aria-live="polite">
+      <div class="dk-grid"><div><b id="dk-ca">-</b><span>Auto A al año</span></div><div><b id="dk-cb">-</b><span>Auto B al año</span></div></div>
+      <p class="note" id="dk-diff"></p>
+    </div>
+    <p class="note">La tarifa de electricidad cambia según la factura de su casa o la estación de carga, por eso aquí no hay un precio fijo por kWh. Escriba la tarifa de su factura.</p>
+  </section>
+
+  <div class="local-note"><span class="ic2">🔒</span><span>Lo que usted escribe no se envía a ninguna parte. El cálculo ocurre en el celular, y los datos se guardan solo en su navegador.</span></div>
+</div>
+
+<p class="not-advice"><b>Esto es una calculadora, no asesoramiento.</b> El resultado es una estimación según los datos ingresados. El consumo real depende de la forma de manejar, la carga y el clima.</p>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Calculadora de combustible: cuánto cuesta viajar</h2>
+  <p>La calculadora de combustible responde la pregunta más simple antes de cualquier viaje: cuánto me va a costar. Escriba cuántos kilómetros recorre, cuánto consume su auto y cuánto cuesta el litro, y la calculadora obtiene el costo del viaje, la cantidad de combustible que necesitará y el costo por kilómetro. Sirve para ir al trabajo, para un paseo por Israel o para viajar a una boda en la otra punta del país.</p>
+  <h3>Cómo calcular el costo de combustible de un viaje</h3>
+  <p>La fórmula es simple: distancia dividida por consumo, multiplicada por el precio del litro. Si el auto rinde 15 km por litro y usted recorre 100 km, necesitará unos 6.7 litros. A 7.61 ₪ el litro, son unos 51 ₪. Un viaje de ida y vuelta duplica la distancia, así que normalmente conviene marcar la casilla «Ida y vuelta» cuando regresa el mismo día.</p>
+  <h3>Calcular el consumo: cuánto gasta mi auto</h3>
+  <p>El dato que publica el fabricante es el consumo en laboratorio, y el consumo real suele ser entre un 10% y un 25% mayor. La forma exacta de medirlo: llene el tanque por completo, ponga en cero el odómetro parcial y, tras unos días de uso, vuelva a llenarlo por completo. Divida los km recorridos por los litros que entraron y obtendrá su consumo en km por litro. Así se mide su forma de manejar y no el dato del folleto.</p>
+  <h3>km por litro o litros cada 100 km</h3>
+  <p>En Israel se suele hablar de km por litro, y en las fichas de los fabricantes y en Europa de litros cada 100 km. Ambas miden lo mismo: 100 dividido por el consumo en km por litro da el consumo en litros cada 100 km. Un auto que rinde 12.5 km por litro consume 8 litros cada 100 km. La calculadora tiene un selector para cambiar entre las dos formas, así puede escribir lo que figura en su ficha técnica.</p>
+  <h3>Repartir el costo del viaje entre los pasajeros</h3>
+  <p>¿Viajan juntos al trabajo, a un paseo o a un evento y quieren repartir el combustible de forma justa? Ingrese el número de pasajeros y la calculadora divide el costo en partes iguales. Puede enviar el resumen por WhatsApp a todos los que viajan con usted, así nadie tiene que calcular de cabeza. Para viajes fijos con vecinos o compañeros de trabajo también hay un <a class="gold" href="/kelim/kehila/trempim/es/">tablero de viajes compartidos</a> gratis.</p>
+  <h2>El precio del combustible que se usa</h2>
+  <p>La calculadora empieza con el precio regulado de la gasolina 95 en autoservicio, tal como lo publica el Ministerio de Energía al inicio de cada mes, IVA incluido. El precio se actualiza cada mes y la calculadora muestra a qué mes corresponde. Algunas estaciones venden más barato y el servicio completo cuesta más, así que puede cambiar el precio a cualquier valor, también para el diésel.</p>
+  <h3>Por qué cambia cada mes el precio de la gasolina</h3>
+  <p>El precio de la gasolina en Israel está regulado y se fija cada mes según el precio del combustible en el mercado mundial, el tipo de cambio del dólar, el impuesto especial y el IVA. Cuando baja el precio mundial, también baja el de la estación al comienzo del mes siguiente. Por eso el costo del mismo recorrido cambia de un mes a otro, y conviene volver a calcularlo al planear un viaje largo.</p>
+  <h2>Gasto mensual y anual en combustible</h2>
+  <p>Si sabe cuántos km recorre al mes, la calculadora muestra cuánto suma al mes y al año. Es útil para revisar los gastos del auto en el presupuesto familiar y antes de decidir si conviene trabajar cerca de casa. Más sobre la administración del dinero: <a class="gold" href="/kesef/taktziv/es/">Presupuesto</a>, <a class="gold" href="/kesef/achuzim/es/">Calculadora de porcentajes</a>  y <a class="gold" href="/kesef/es/">Todas las herramientas de dinero</a>.</p>
+  <h3>Comparación entre un auto de gasolina y uno eléctrico</h3>
+  <p>Al comparar dos autos, escriba cuántos km recorre al año y el consumo de cada auto. Para un auto eléctrico escriba los kWh cada 100 km y el precio del kWh según su factura de luz, porque la tarifa de casa es distinta de la de una estación de carga pública. La calculadora muestra cuánto cuesta cada auto al año y la diferencia. Es una comparación solo de combustible y electricidad: no incluye seguro, permiso de circulación, mantenimiento ni depreciación.</p>
+  <h3>Cómo reducir el gasto en combustible</h3>
+  <p>Algunos hábitos simples ahorran combustible: pisar el acelerador con suavidad, mantener la presión correcta de los neumáticos, no llevar peso de más, apagar el motor en paradas largas y planear los recorridos para no cruzar media ciudad por un solo trámite. Compartir viajes con otros también reduce mucho el costo de cada uno.</p>
+  <h3>Viaje en ciudad, en carretera y con tráfico</h3>
+  <p>El consumo no es fijo: en la ciudad, con muchas paradas y arranques, el auto gasta más que en un viaje continuo por autopista a una velocidad razonable. Si viaja sobre todo en embotellamientos, conviene escribir un rendimiento menor que el de la ficha técnica. Puede calcular dos veces, una con el consumo urbano y otra con el de carretera, y obtener un rango realista de costos para un viaje que combina ambos tipos de vías.</p>
+  <h3>Reembolso de gastos de viaje al empleado</h3>
+  <p>Muchos empleadores reembolsan los gastos de viaje por km o según una tarifa fijada por convenio. La calculadora solo estima el costo del combustible, por eso sirve para una revisión aproximada, pero no reemplaza la tarifa oficial de su contrato de trabajo o del reglamento de la organización.</p>
+  <h3>Fuente del precio del combustible</h3>
+  <p>La fuente del precio es la publicación de la Administración de Combustibles y Gas del Ministerio de Energía sobre el precio máximo al consumidor. Si el precio de su estación es distinto, escríbalo en el campo de precio y el cálculo se actualiza.</p>
+  <h3>Por qué es gratis</h3>
+  <p>La calculadora forma parte del proyecto de herramientas de Gilad Rachamim: sin límite, sin registro y sin anuncios. Lo que usted escribe no se sube a ningún servidor. Más sobre transporte: <a class="gold" href="/kelim/kehila/trempim/es/">Viajes compartidos entre localidades</a>.</p>
+<p>Vea también: <a class="gold" href="/kesef/mechir-monit/es/">Calculadora de taxi</a></p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Preguntas y respuestas</h2>
+  <details><summary>¿Cómo se calcula el costo de combustible de un viaje?</summary><p>Divida la distancia en km por el consumo del auto (km por litro) y multiplique por el precio del litro. Por ejemplo, 100 km a 15 km por litro son unos 6.7 litros, y a 7.61 ₪ el litro son unos 51 ₪.</p></details>
+  <details><summary>¿Cómo se calcula el consumo de combustible del auto?</summary><p>Llene el tanque por completo, ponga en cero el odómetro parcial, maneje unos días y vuelva a llenarlo por completo. Divida los km recorridos por los litros que entraron: ese es su consumo real en km por litro.</p></details>
+  <details><summary>¿Qué diferencia hay entre km por litro y litros cada 100 km?</summary><p>Es la misma medida en dos formas. En Israel se habla de km por litro, y en las fichas de los fabricantes y en Europa se usa litros cada 100 km. 15 km por litro son unos 6.7 litros cada 100 km. La calculadora tiene un selector para pasar de una a otra.</p></details>
+  <details><summary>¿Qué precio de combustible usa la calculadora?</summary><p>El de la gasolina 95 en autoservicio, el precio regulado del Ministerio de Energía para el mes actual, IVA incluido. Puede cambiarlo por cualquier otro, por ejemplo para servicio completo, diésel o una estación más barata.</p></details>
+  <details><summary>¿Cómo se reparte el costo del combustible entre los pasajeros?</summary><p>Ingrese cuántas personas viajan en el auto (incluido el conductor, o sin él si no participa) y la calculadora divide el costo del viaje en partes iguales. Puede enviar el resumen por WhatsApp a los demás pasajeros.</p></details>
+  <details><summary>¿Se puede comparar un auto eléctrico con uno de gasolina?</summary><p>Sí. En la comparación entre dos autos, elija «Eléctrico» para uno de ellos, escriba los kWh cada 100 km y el precio del kWh según su factura de luz, y verá cuánto cuesta cada auto al año.</p></details>
+  <details><summary>¿Mis datos se envían a algún lado?</summary><p>No. El cálculo ocurre dentro del celular, y los datos se guardan solo en su navegador para que no tenga que escribirlos de nuevo.</p></details>
+  <details><summary>¿La calculadora es gratis?</summary><p>Sí. Es gratis, sin límite, sin registro y sin anuncios, como parte de un proyecto de jésed.</p></details>
+</section>
+<!--/seo-txt-->
+{{K:foot:calculadora de combustible: cuánto cuesta el viaje según la distancia, el consumo y el precio de la gasolina, con reparto entre pasajeros. Gratis y sin registro}}

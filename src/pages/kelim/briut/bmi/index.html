@@ -1,0 +1,96 @@
+<!--meta {
+  "body_class": "tool-v2",
+  "site": "kelim",
+  "nav": "tchumim",
+  "tool": "briut_bmi",
+  "title": "מחשבון BMI: חישוב מדד מסת גוף לפי גובה ומשקל | הכלים של גילעד רחמים",
+  "description": "מחשבון BMI: כותבים גובה ומשקל ומגלים מיד אם המשקל תקין, ומה הטווח התקין לגובה שלכם.",
+  "og_title": "מחשבון BMI: מה המדד שלכם?",
+  "priority": "0.7",
+  "crumbs": [
+    [
+      "כלים לבריאות",
+      "/kelim/briut/"
+    ],
+    [
+      "מחשבון BMI",
+      null
+    ]
+  ],
+  "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/briut-cheshbon.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"איך מחשבים BMI?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"מחלקים את המשקל בקילוגרמים בגובה במטרים בריבוע. למשל 70 ק״ג ו-1.70 מטר: 70 חלקי 2.89, יוצא 24.2.\"}}, {\"@type\": \"Question\", \"name\": \"מה BMI תקין?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"למבוגרים, BMI בין 18.5 ל-24.9 נחשב תקין. מ-25 עד 29.9 עודף משקל, ומ-30 ומעלה השמנה. מעל גיל 65 הטווחים אחרים.\"}}, {\"@type\": \"Question\", \"name\": \"מה BMI תקין מעל גיל 65?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"לפי הלמ״ס בשם משרד הבריאות: בגילאי 65 עד 74 התקין הוא 22 עד 26.9, ומגיל 75 ומעלה 23.01 עד 27.9.\"}}, {\"@type\": \"Question\", \"name\": \"האם המחשבון מתאים לילדים?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"לא. אצל ילדים ונוער משווים את ה-BMI לאחוזונים לפי גיל ומין. שואלים את רופא הילדים או אחות בית הספר.\"}}, {\"@type\": \"Question\", \"name\": \"יש הבדל בין גברים לנשים?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"בטבלת ה-BMI למבוגרים הטווחים זהים. בהיקף מותניים הסף שונה: מ-88 ס״מ בנשים ומ-102 ס״מ בגברים.\"}}, {\"@type\": \"Question\", \"name\": \"BMI גבוה אומר שיש בעיה?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"לא בהכרח. BMI לא מבדיל בין שריר לשומן. זו הערכה כללית בלבד, ושואלים את הרופא.\"}}, {\"@type\": \"Question\", \"name\": \"מה המשקל התקין לגובה 1.70?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"בערך 53 עד 72 קילו, שזה BMI בין 18.5 ל-24.9, אצל מבוגרים עד גיל 65. המחשבון מראה את הטווח לכל גובה.\"}}, {\"@type\": \"Question\", \"name\": \"BMI מתאים בהריון?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"לא להערכת המשקל בזמן ההריון. ה-BMI שלפני ההריון משמש לקביעת העלייה המומלצת במשקל, ואת זה בודקים עם הרופא או האחות.\"}}, {\"@type\": \"Question\", \"name\": \"המחשבון בחינם?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"כן. בחינם, בלי הגבלה, בלי הרשמה, בלי פרסומות.\"}}, {\"@type\": \"Question\", \"name\": \"המידע נשמר אצלכם?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"לא. החישוב נעשה במכשיר שלכם. הגובה והמשקל האחרונים נשמרים בדפדפן שלכם בלבד, כדי שיופיעו בפעם הבאה.\"}}]}</script><link rel=\"stylesheet\" href=\"/assets/yukra.css\">",
+  "foot": "<script src=\"/assets/briut-cheshbon.js\" defer></script>"
+} -->
+<header class="k-hero">
+  <h1>מחשבון BMI</h1>
+  <p class="sub">מחשבון BMI: כותבים גובה ומשקל, ומקבלים מיד את מדד מסת הגוף וטווח המשקל התקין לגובה שלכם.</p>
+</header>
+
+<div class="tool" id="bmi">
+<div class="k-form">
+    <div class="bm-row"><div class="field"><label for="bmi-h">גובה (ס"מ)</label><input id="bmi-h" type="number" inputmode="decimal" min="80" max="250" placeholder="170"></div>
+    <div class="field"><label for="bmi-w">משקל (ק"ג)</label><input id="bmi-w" type="number" inputmode="decimal" min="20" max="350" step="0.1" placeholder="70"></div></div>
+    <button class="btn btn-gold btn-block" type="button" id="bmi-go">לחשב BMI</button>
+  </div>
+  <div class="res" id="bmi-res" aria-live="polite" hidden></div>
+  <nav class="gr-links" aria-label="עוד כלים לבריאות"><a href="/kelim/briut/bmi/">⚖️ מחשבון BMI</a> · <a href="/kelim/briut/kaloriot/">🍽 מחשבון קלוריות</a> · <a href="/kelim/briut/madadim/">📈 יומן מדדים</a> · <a href="/kelim/briut/">כל כלי הבריאות</a></nav>
+  <p class="disclaimer">⚠️ הערכה בלבד, לא אבחנה רפואית. לכל שאלה על משקל, תזונה או בריאות שואלים את הרופא או את הדיאטנית.</p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="מחשבון BMI בחינם:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> לשלוח את הכלי לחבר</a></div>
+</div>
+
+<p class="sub" style="text-align:center">עוד בדיקה קצרה: <a href="/kelim/briut/ivaron-tzvaim/">מבחן עיוורון צבעים</a></p>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+<h2 id="seo-h">מחשבון BMI: איך משתמשים בו</h2>
+  <p>מחשבון BMI מחשב את מדד מסת הגוף שלכם משני נתונים בלבד: גובה בסנטימטרים ומשקל בקילוגרמים. כותבים, לוחצים "לחשב BMI", ומקבלים את המספר, את הקטגוריה (תת-משקל, משקל תקין, עודף משקל או השמנה), את המקום שלכם על סקאלה צבעונית ואת טווח המשקל שנחשב תקין לגובה שלכם. כשפותחים את הדף מוצגת דוגמה מלאה (170 ס"מ ו-70 ק"ג), עד שמחליפים אותה בנתונים שלכם. השירות בחינם, בלי הגבלה, בלי הרשמה, בלי פרסומות.</p>
+  <h2>BMI מה זה? מדד מסת גוף בקצרה</h2>
+  <p>BMI הם ראשי התיבות של Body Mass Index, ובעברית: מדד מסת גוף. זה מספר שמשווה בין המשקל לגובה. <a href="https://www.who.int/news-room/fact-sheets/detail/obesity-and-overweight" target="_blank" rel="noopener">ארגון הבריאות העולמי: עודף משקל והשמנה</a> מגדיר אותו כמשקל בקילוגרמים חלקי הגובה במטרים בריבוע. ככל שהמספר גבוה יותר, המשקל גדול יותר ביחס לגובה. המדד לא מודד שומן באופן ישיר, ולכן הוא כלי לסינון ראשוני ולא אבחנה.</p>
+  <h3>איך מחשבים BMI: דוגמה</h3>
+  <p>אדם בגובה 1.70 מטר ששוקל 70 קילו: קודם מכפילים את הגובה בעצמו (1.70 כפול 1.70 = 2.89), ואז מחלקים את המשקל בתוצאה. 70 חלקי 2.89 יוצא בערך 24.2. המחשבון עושה את החשבון לבד.</p>
+  <h2>טבלת BMI למבוגרים</h2>
+  <ul class="bm-tbl"><li><b>מתחת ל-18.5</b> תת-משקל</li><li><b>18.5 עד 24.9</b> משקל תקין</li><li><b>25 עד 29.9</b> עודף משקל</li><li><b>30 ומעלה</b> השמנה</li></ul>
+  <p>אלה הטווחים שבהם המחשבון משתמש. ארגון הבריאות העולמי מגדיר אצל מבוגרים עודף משקל מ-25 והשמנה מ-30, והמרכז האמריקאי לבקרת מחלות (CDC) קובע משקל תקין מ-18.5 עד פחות מ-25. ה-CDC מחלק השמנה גם לדרגות: דרגה 1 מ-30 עד פחות מ-35, דרגה 2 מ-35 עד פחות מ-40, ודרגה 3 מ-40 ומעלה.</p>
+  <h2>מחשבון BMI לנשים ולגברים</h2>
+  <p>אצל מבוגרים טווחי ה-BMI זהים לנשים ולגברים, ולכן המחשבון לא שואל על מין. ההבדל בין המינים מופיע במדד אחר, היקף המותניים, שמוסבר בהמשך. שימו לב: בהריון לא משתמשים בטבלה הזאת כדי להעריך את המשקל הנוכחי. לפי ה-CDC, ה-BMI שלפני ההריון הוא זה שקובע כמה מומלץ לעלות במשקל, ואת היעד קובעים עם הרופא או האחות. לתאריך הלידה ולשבוע ההריון יש <a href="/kelim/herayon/">מחשבון הריון</a>.</p>
+  <h2>BMI לפי גיל</h2>
+  <p>המחשבון לא שואל על גיל, והקטגוריה שהוא מציג היא לפי הטבלה הרגילה למבוגרים. מעל גיל 65, לפי נתוני <a href="https://www.cbs.gov.il/he/mediarelease/DocLib/2024/244/19_24_244b.pdf" target="_blank" rel="noopener">הלמ"ס, לפי אתר משרד הבריאות (2024)</a>, גבולות ה-BMI משתנים, ולכן משווים את המספר שקיבלתם לטווחים האלה:</p>
+  <h3>גילאי 65 עד 74</h3>
+  <ul class="bm-tbl"><li><b>מתחת ל-22</b> תת-משקל</li><li><b>22 עד 26.9</b> משקל תקין</li><li><b>27 עד 29.9</b> עודף משקל</li><li><b>30 ומעלה</b> השמנה</li></ul>
+  <h3>גיל 75 ומעלה</h3>
+  <ul class="bm-tbl"><li><b>עד 23</b> תת-משקל</li><li><b>23.01 עד 27.9</b> משקל תקין</li><li><b>28 עד 29.9</b> עודף משקל</li><li><b>30 ומעלה</b> השמנה</li></ul>
+  <p>לדוגמה, אדם בן 70 עם BMI 26 יראה במחשבון "עודף משקל", אבל לפי הטווחים לגילו הוא בתחום התקין. על ירידה או עלייה במשקל בגיל מבוגר כדאי לדבר עם רופא המשפחה או עם דיאטנית.</p>
+  <h3>BMI לילדים ולנוער</h3>
+  <p>המחשבון הזה לא מתאים לילדים. אצל ילדים ובני נוער ה-BMI משתנה עם הגדילה, ולכן משווים אותו לאחוזונים לפי גיל ומין. לפי ה-CDC, בגילאי 2 עד 19: מתחת לאחוזון 5 תת-משקל, מאחוזון 5 ועד מתחת ל-85 משקל תקין, מאחוזון 85 ועד מתחת ל-95 עודף משקל, ומאחוזון 95 השמנה. בישראל נעשית הערכת גדילה בבית הספר בכיתות א' ו-ז'. לפי <a href="https://me.health.gov.il/parenting/raising-children/testing-and-diagnoses-in-children/growth-assessment-at-school/" target="_blank" rel="noopener">משרד הבריאות: הערכת גדילה בבית הספר</a>, תלמיד שה-BMI שלו מתחת לאחוזון 3 או מאחוזון 97 ומעלה מופנה למעקב אצל הרופא, ומאחוזון 85 ועד מתחת ל-97 מופנים ההורים לדיאטנית.</p>
+  <h2>טווח משקל תקין לפי גובה</h2>
+  <p>הטבלה מראה בערך איזה משקל נותן BMI בין 18.5 ל-24.9, אצל מבוגרים עד גיל 65:</p>
+  <ul class="bm-tbl"><li><b>1.50 מטר</b> 42 עד 56 קילו</li><li><b>1.55 מטר</b> 44 עד 60 קילו</li><li><b>1.60 מטר</b> 47 עד 64 קילו</li><li><b>1.65 מטר</b> 50 עד 68 קילו</li><li><b>1.70 מטר</b> 53 עד 72 קילו</li><li><b>1.75 מטר</b> 57 עד 76 קילו</li><li><b>1.80 מטר</b> 60 עד 81 קילו</li><li><b>1.85 מטר</b> 63 עד 85 קילו</li><li><b>1.90 מטר</b> 67 עד 90 קילו</li></ul>
+  <p>לגובה אחר, כתבו אותו במחשבון והטווח יופיע מתחת לתוצאה.</p>
+  <h2>מגבלות המדד: מה BMI לא יודע</h2>
+  <p>לפי <a href="https://www.cdc.gov/bmi/faq/index.html" target="_blank" rel="noopener">CDC: שאלות ותשובות על BMI</a>, ה-BMI לא מבדיל בין שומן לבין שריר ועצם, ולא מראה איפה בגוף נמצא השומן. אדם שרירי מאוד, למשל ספורטאי, יכול להגיע לטווח של עודף משקל רק בגלל מסת השריר. הוא גם לא מתאים להערכת משקל בהריון, אצל ילדים דורש אחוזונים, ואצל קשישים הטווחים אחרים. לכן ה-CDC ממליץ להסתכל עליו יחד עם ההיסטוריה הרפואית, אורח החיים, בדיקה גופנית ובדיקות מעבדה.</p>
+  <h3>למה בכל זאת בודקים</h3>
+  <p>לפי ארגון הבריאות העולמי, עודף משקל והשמנה תורמים לעלייה בסוכרת מסוג 2 ובמחלות לב וכלי דם. ה-BMI הוא דרך מהירה לדעת אם כדאי להמשיך לבדוק.</p>
+  <h2>היקף מותניים: המדד המשלים</h2>
+  <p><a href="https://www.gov.il/BlobFolder/reports/anthropometric-measurements/he/units_nutrition_anthropometric-measurements-dieticians-guide.pdf" target="_blank" rel="noopener">מדריך המדידות של משרד הבריאות</a> קובע ש-BMI לבדו אינו מספיק להעריך את הסיכון ללב ולסוכרת, ושהיקף מותניים מ-88 ס"מ ומעלה בנשים ומ-102 ס"מ ומעלה בגברים נקשר לסיכון גבוה. מודדים בבגדים קלים, בעמידה זקופה, בטן רפויה וכפות רגליים צמודות. את הסרט מניחים אופקית בחלק הצר של המותניים, בין הצלע התחתונה לקצה העליון של האגן, וקוראים בסוף נשימה רגילה, בלי להדק את הסרט. אם ההיקף גבוה, מדברים עם הרופא גם כשה-BMI תקין.</p>
+  <h2>איך מודדים משקל וגובה נכון</h2>
+  <p>לפי הנחיות השקילה של משרד הבריאות, מוודאים שהמשקל מאופס, חולצים נעליים, מורידים סוודר או ז'קט ומניחים בצד טלפון ומפתחות, ועומדים בלי לזוז. את הגובה מודדים בלי נעליים, בעמידה, כשהמבט ישר קדימה. כדאי להשתמש במדידה עדכנית ולא בגובה שזוכרים מלפני שנים.</p>
+  <h2>מה עושים עם התוצאה</h2>
+  <p>התוצאה היא נקודת פתיחה לשיחה ולא אבחנה. אם היא מחוץ לטווח, או אם המשקל השתנה בלי כוונה, כדאי לפנות לרופא המשפחה או לדיאטנית. לקראת הביקור אפשר למלא <a href="/kelim/briut/rofe/">דף הכנה לרופא</a> ולרשום את המשקל לאורך זמן ב<a href="/kelim/briut/madadim/">יומן המדדים</a>.</p>
+  <h3>עוד כלים</h3>
+  <p><a href="/kelim/briut/shuman/">מחשבון אחוזי שומן</a> לפי היקפים, <a href="/kelim/briut/kaloriot/">מחשבון קלוריות יומי</a>, <a href="/kelim/briut/bmr/">מחשבון BMR</a> לחילוף החומרים, <a href="/kelim/briut/mayim/">כמה מים לשתות ביום</a>, וכל הכלים ב<a href="/kelim/briut/">כלים לבריאות</a>.</p>
+  <h2>מקורות</h2>
+  <p><a href="https://www.who.int/news-room/fact-sheets/detail/obesity-and-overweight" target="_blank" rel="noopener">ארגון הבריאות העולמי: עודף משקל והשמנה</a> · <a href="https://www.cbs.gov.il/he/mediarelease/DocLib/2024/244/19_24_244b.pdf" target="_blank" rel="noopener">הלמ"ס, לפי אתר משרד הבריאות (2024)</a> · <a href="https://www.gov.il/BlobFolder/reports/anthropometric-measurements/he/units_nutrition_anthropometric-measurements-dieticians-guide.pdf" target="_blank" rel="noopener">מדריך המדידות של משרד הבריאות</a> · <a href="https://me.health.gov.il/parenting/raising-children/testing-and-diagnoses-in-children/growth-assessment-at-school/" target="_blank" rel="noopener">משרד הבריאות: הערכת גדילה בבית הספר</a> · <a href="https://www.cdc.gov/bmi/adult-calculator/bmi-categories.html" target="_blank" rel="noopener">CDC: טווחי BMI למבוגרים</a> · <a href="https://www.cdc.gov/bmi/child-teen-calculator/bmi-categories.html" target="_blank" rel="noopener">CDC: טווחי BMI לילדים ולנוער</a> · <a href="https://www.cdc.gov/bmi/faq/index.html" target="_blank" rel="noopener">CDC: שאלות ותשובות על BMI</a> · <a href="https://www.cdc.gov/maternal-infant-health/pregnancy-weight/index.html" target="_blank" rel="noopener">CDC: עלייה במשקל בהריון</a>. המידע כאן כללי ואינו תחליף לייעוץ רפואי.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">שאלות ותשובות</h2>
+  <details><summary>איך מחשבים BMI?</summary><p>מחלקים את המשקל בקילוגרמים בגובה במטרים בריבוע. למשל 70 ק״ג ו-1.70 מטר: 70 חלקי 2.89, יוצא 24.2.</p></details>
+  <details><summary>מה BMI תקין?</summary><p>למבוגרים, BMI בין 18.5 ל-24.9 נחשב תקין. מ-25 עד 29.9 עודף משקל, ומ-30 ומעלה השמנה. מעל גיל 65 הטווחים אחרים.</p></details>
+  <details><summary>מה BMI תקין מעל גיל 65?</summary><p>לפי הלמ״ס בשם משרד הבריאות: בגילאי 65 עד 74 התקין הוא 22 עד 26.9, ומגיל 75 ומעלה 23.01 עד 27.9.</p></details>
+  <details><summary>האם המחשבון מתאים לילדים?</summary><p>לא. אצל ילדים ונוער משווים את ה-BMI לאחוזונים לפי גיל ומין. שואלים את רופא הילדים או אחות בית הספר.</p></details>
+  <details><summary>יש הבדל בין גברים לנשים?</summary><p>בטבלת ה-BMI למבוגרים הטווחים זהים. בהיקף מותניים הסף שונה: מ-88 ס״מ בנשים ומ-102 ס״מ בגברים.</p></details>
+  <details><summary>BMI גבוה אומר שיש בעיה?</summary><p>לא בהכרח. BMI לא מבדיל בין שריר לשומן. זו הערכה כללית בלבד, ושואלים את הרופא.</p></details>
+  <details><summary>מה המשקל התקין לגובה 1.70?</summary><p>בערך 53 עד 72 קילו, שזה BMI בין 18.5 ל-24.9, אצל מבוגרים עד גיל 65. המחשבון מראה את הטווח לכל גובה.</p></details>
+  <details><summary>BMI מתאים בהריון?</summary><p>לא להערכת המשקל בזמן ההריון. ה-BMI שלפני ההריון משמש לקביעת העלייה המומלצת במשקל, ואת זה בודקים עם הרופא או האחות.</p></details>
+  <details><summary>המחשבון בחינם?</summary><p>כן. בחינם, בלי הגבלה, בלי הרשמה, בלי פרסומות.</p></details>
+  <details><summary>המידע נשמר אצלכם?</summary><p>לא. החישוב נעשה במכשיר שלכם. הגובה והמשקל האחרונים נשמרים בדפדפן שלכם בלבד, כדי שיופיעו בפעם הבאה.</p></details>
+  <p>ראו גם: <a class="gold" href="/kelim/briut/diata-ketogenit/">דיאטה קטוגנית</a></p>
+</section>
+<!--/seo-txt-->

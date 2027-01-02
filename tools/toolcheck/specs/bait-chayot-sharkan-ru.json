@@ -1,0 +1,14 @@
+{
+ "page": "/bait/chayot/sharkan/ru/",
+ "inherit": false,
+ "steps": [
+  {
+   "click": "[data-g73-c]"
+  }
+ ],
+ "expect": {
+  "selector": "[data-count]",
+  "matches": "Отмечено: 1 из"
+ },
+ "timeout": 30
+}

@@ -1,0 +1,17 @@
+{
+ "allow_console": [
+  "INFO: Created TensorFlow Lite"
+ ],
+ "page": "/nefesh/raash-lavan/pt/",
+ "steps": [
+  {
+   "click": "#main > div:nth-child(1) > p:nth-child(3) > button:nth-child(1)"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "★ Nos favoritos"
+ },
+ "inherit": false,
+ "timeout": 20
+}

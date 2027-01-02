@@ -1,0 +1,80 @@
+<!--meta {
+ "site": "kesef",
+ "nav": "tchumim",
+ "lang": "pt",
+ "crumb_root": "Ferramentas grátis",
+ "tool": "kesef_chashmal_pt",
+ "title": "Calculadora de eletricidade: veja o custo de cada aparelho",
+ "description": "Quanta eletricidade gasta o ar-condicionado ou o aquecedor? Escolha um aparelho e veja o custo por mês e por ano com a tarifa de 2026.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/nosim.css\"><link rel=\"stylesheet\" href=\"/assets/kesef-chashmal.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Como se calcula quanto custa usar um aparelho elétrico?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Divida a potência em watts por 1.000, multiplique pelas horas de uso e pelos dias do mês, e você obterá os kWh. Multiplique pela tarifa de 63,52 agorot por kWh, IVA incluído, e você obterá o custo.\"}}, {\"@type\": \"Question\", \"name\": \"Qual é a tarifa residencial por kWh em 2026?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"A partir de 1 de julho de 2026: 53,83 agorot antes do IVA e 63,52 agorot com IVA, segundo a companhia elétrica. A tarifa é fixada pela Autoridade de Eletricidade.\"}}, {\"@type\": \"Question\", \"name\": \"Quanto custa usar o ar-condicionado?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Um ar-condicionado de 1.000 watts que funciona uma hora custa cerca de 64 agorot. 6 horas por dia, 30 dias, custam cerca de 114 ₪ por mês. A potência real depende do modelo e da temperatura.\"}}, {\"@type\": \"Question\", \"name\": \"Qual aparelho de casa consome mais eletricidade?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Os de aquecimento e climatização: ar-condicionado, aquecedor elétrico, forno, chaleira elétrica e secadora. A geladeira consome muito porque funciona o tempo todo.\"}}, {\"@type\": \"Question\", \"name\": \"Há uma tarifa diferente conforme a hora do dia?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Na tarifa residencial normal, não. Ela é igual em todas as horas. Existem planos especiais; os detalhes são informados pela companhia elétrica.\"}}, {\"@type\": \"Question\", \"name\": \"A calculadora inclui a taxa fixa?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Não. A taxa fixa não depende do consumo: cerca de 30,17 ₪ por fatura bimestral com medidor monofásico, IVA incluído.\"}}, {\"@type\": \"Question\", \"name\": \"A calculadora é grátis e meus dados são guardados?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"É grátis, sem limite, sem cadastro e sem anúncios. O cálculo é feito no seu navegador e os dados não são enviados a nenhum servidor.\"}}]}</script>",
+ "foot": "<script src=\"/assets/kesef-chashmal-pt.js\" defer></script>",
+ "og_title": "Quanto custa o seu aparelho? Calcule",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Calculadora financeira: calcule na hora",
+   "/kesef/"
+  ],
+  [
+   "Calculadora de eletricidade",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Calculadora de eletricidade</h1>
+  <p class="sub">Escolha um aparelho, altere a potência e as horas, e veja quanto custa por mês e por ano com a tarifa residencial.</p>
+</header>
+
+<div class="tool" id="ch-tool">
+  <div class="field"><label for="ch-dev">Escolha um aparelho</label><select id="ch-dev"></select></div>
+  <div class="ns-grid2">
+    <div class="field"><label for="ch-w">Potência (watts)</label><input id="ch-w" type="text" inputmode="decimal" autocomplete="off" dir="ltr" aria-describedby="ch-w-h"><small id="ch-w-h">Aparece na etiqueta do aparelho.</small></div>
+    <div class="field"><label for="ch-h">Horas de uso por dia</label><input id="ch-h" type="text" inputmode="decimal" autocomplete="off" dir="ltr"></div>
+  </div>
+  <div class="field"><label for="ch-d">Dias por mês</label><input id="ch-d" type="text" inputmode="numeric" autocomplete="off" dir="ltr"></div>
+  <div id="ch-out" hidden>
+    <div class="ns-res" aria-live="polite"><span>Custo de eletricidade por mês:</span><br><b class="ns-big" id="ch-month"></b><br><span>Com a tarifa residencial de 63,52 agorot por kWh, IVA incluído</span></div>
+    <div class="ch-kpi"><div><span>Consumo por mês</span><b id="ch-kwh"></b></div><div><span>Custo por ano</span><b id="ch-year"></b></div><div><span>Custo por hora de uso</span><b id="ch-hour"></b></div></div>
+    <p class="ch-actions"><button type="button" class="btn btn-line btn-sm" id="ch-copy">Copiar o resultado</button> <span id="ch-copied" role="status"></span></p>
+  </div>
+  <p class="disclaimer">Apenas uma estimativa: as potências dos aparelhos são típicas e podem ser alteradas, e a tarifa é a da companhia elétrica desde 1.7.2026. Na conta real podem aparecer cobranças adicionais.</p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Calculadora de eletricidade:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar a ferramenta para um amigo</a></div>
+  <nav class="gr-links" aria-label="Ferramentas relacionadas"><a href="/bait/mazgan/pt/">❄️ Custo do ar-condicionado</a> · <a href="/kesef/delek/pt/">⛽ Combustível</a> · <a href="/kesef/taktziv/pt/">Orçamento</a> · <a href="/kesef/bruto-neto/pt/">💼 Bruto e líquido</a> · <a href="/kesef/tsua/pt/">📈 Rendimento</a> · <a href="/kesef/">Todas as ferramentas de dinheiro</a></nav>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+<h2 id="seo-h">Calculadora de eletricidade: quanto custa cada aparelho de casa</h2>
+  <p>A conta de luz chega como um único valor, e é difícil saber o que é o vilão. A calculadora de eletricidade acima mostra quanto custa cada aparelho conforme a sua potência, as horas de uso e a tarifa residencial da companhia elétrica. Escolha um aparelho, ajuste os dados à realidade da sua casa e obtenha o custo por hora, por mês e por ano. A ferramenta é grátis, sem cadastro e sem anúncios, e o cálculo é feito no seu navegador.</p>
+  <h2>Como se calcula o consumo e o custo de eletricidade</h2>
+  <p>A eletricidade é medida em quilowatts-hora, kWh. Uma potência de 1.000 watts que funciona por uma hora consome um kWh. A fórmula: potência em watts dividida por 1.000, multiplicada pelas horas por dia e pelos dias por mês, e obtêm-se os kWh do mês. Multiplica-se pela tarifa e obtém-se o custo. Um ar-condicionado de 1.000 watts que funciona 6 horas por dia, 30 dias, consome 180 kWh e custa cerca de 114 ₪ por mês.</p>
+  <h2>A tarifa residencial em 2026</h2>
+  <p>A partir de 1 de julho de 2026, a tarifa residencial é de 53,83 agorot por kWh antes do IVA, e de 63,52 agorot com IVA de 18%. A tarifa é fixada pela Autoridade de Eletricidade, e a calculadora usa a tarifa com IVA, que é o que se paga na prática. A tarifa é igual em todas as horas, então não é preciso distinguir entre dia e noite. Quando a tarifa mudar, use o valor atualizado do site da companhia elétrica.</p>
+  <h3>A taxa fixa</h3>
+  <p>Além do consumo, cada cliente paga uma taxa fixa: distribuição e fornecimento. Para um cliente bimestral com medidor monofásico são cerca de 30,17 ₪ por fatura bimestral, IVA incluído (11,76 ₪ de distribuição e 18,41 ₪ de fornecimento). Ela não depende de quanta eletricidade é consumida, então a calculadora não a inclui no custo do aparelho.</p>
+  <h2>Quanto custam os aparelhos de casa</h2>
+  <p>A tabela mostra uma estimativa conforme a potência típica e o uso médio, com tarifa de 63,52 agorot por kWh:</p>
+  <table class="ns-tbl"><thead><tr><th scope="col">Aparelho</th><th scope="col">Potência</th><th scope="col">Uso</th><th scope="col">kWh por mês</th><th scope="col">Custo por mês</th></tr></thead><tbody><tr><td>Ar-condicionado</td><td>1.000 watts</td><td>6 horas por dia</td><td>180</td><td>114.3 ₪</td></tr><tr><td>Aquecedor de água elétrico</td><td>3.000 watts</td><td>1,5 hora por dia</td><td>135</td><td>85.8 ₪</td></tr><tr><td>Geladeira com freezer</td><td>100 watts em média</td><td>24 horas</td><td>72</td><td>45.7 ₪</td></tr><tr><td>Forno elétrico</td><td>2.000 watts</td><td>uma hora, 20 dias</td><td>40</td><td>25.4 ₪</td></tr><tr><td>Computador de mesa</td><td>200 watts</td><td>5 horas por dia</td><td>30</td><td>19.1 ₪</td></tr><tr><td>Televisão</td><td>100 watts</td><td>4 horas por dia</td><td>12</td><td>7.6 ₪</td></tr><tr><td>Uma máquina de lavar roupa</td><td>500 watts</td><td>1,5 hora, 12 usos</td><td>9</td><td>5.7 ₪</td></tr></tbody></table>
+  <p>Os aparelhos que produzem calor, como o ar-condicionado, o aquecedor, o forno, a chaleira elétrica e a secadora, são os grandes consumidores. Os aparelhos pequenos, como um carregador ou uma lâmpada LED, quase não aparecem na conta.</p>
+  <h2>Como saber a potência de um aparelho</h2>
+  <p>A potência está escrita na etiqueta da parte traseira do aparelho ou no manual, em watts ou quilowatts. Um ar-condicionado às vezes indica a potência de refrigeração em cavalos-vapor ou em BTU, e o consumo elétrico real é menor e depende do modelo e da temperatura. Uma geladeira funciona de forma intermitente, por isso sua potência média é menor que a da etiqueta. Os valores da lista são típicos, apenas para estimativa, e não são um dado oficial, então você pode alterá-los nos campos. Para uma medição exata, use um medidor de consumo que se conecta à tomada.</p>
+  <h2>Como reduzir a conta de luz</h2>
+  <p>A forma mais eficaz é concentrar-se nos grandes consumidores: ligar o aquecedor só quando for necessário, com um temporizador, ajustar o ar-condicionado para 24 graus em vez de 20, limpar o filtro, não deixar aparelhos em stand-by e trocar as lâmpadas antigas por LED. Veja também <a href="/bait/mazgan/pt/">quanto custa usar o ar-condicionado</a>, e o gasto com combustível do carro em <a href="/kesef/delek/pt/">Calculadora de combustível</a>.</p>
+  <h2>Calculadora de eletricidade e conta mensal</h2>
+  <p>A calculadora estima um aparelho de cada vez. Para estimar uma conta completa, some os custos de vários aparelhos e acrescente a taxa fixa. A comparação com a conta real mostrará se algo consome mais do que o esperado. Para administrar os gastos de toda a casa, use a <a href="/kesef/taktziv/pt/">calculadora de orçamento</a>, e para revisar como o aumento de gastos afeta o salário, use a <a href="/kesef/bruto-neto/pt/">Bruto a neto</a>. Se você está pensando em instalar painéis solares ou em economizar a longo prazo, pode calcular o retorno em <a href="/kesef/tsua/pt/">Calculadora de rendimento</a>.</p>
+  <h2>Fontes dos dados</h2>
+  <p>A tarifa conforme a página <a href="https://www.iec.co.il/content/tariffs/contentpages/homeelectricitytariff" rel="noopener" target="_blank">da tarifa residencial da companhia elétrica</a>, vigente desde 1 de julho de 2026 e verificada em 3 de dezembro de 2026. As tarifas são fixadas pela Autoridade de Eletricidade. As potências são valores típicos para estimativa. O cálculo é apenas uma estimativa, e na conta real podem aparecer cobranças adicionais.</p>
+  <p>A ferramenta faz parte do projeto de ferramentas de Gilad Rachamim, um projeto de chéssed sem fins lucrativos.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Perguntas e respostas</h2>
+  <details><summary>Como se calcula quanto custa usar um aparelho elétrico?</summary><p>Divida a potência em watts por 1.000, multiplique pelas horas de uso e pelos dias do mês, e você obterá os kWh. Multiplique pela tarifa de 63,52 agorot por kWh, IVA incluído, e você obterá o custo.</p></details>
+  <details><summary>Qual é a tarifa residencial por kWh em 2026?</summary><p>A partir de 1 de julho de 2026: 53,83 agorot antes do IVA e 63,52 agorot com IVA, segundo a companhia elétrica. A tarifa é fixada pela Autoridade de Eletricidade.</p></details>
+  <details><summary>Quanto custa usar o ar-condicionado?</summary><p>Um ar-condicionado de 1.000 watts que funciona uma hora custa cerca de 64 agorot. 6 horas por dia, 30 dias, custam cerca de 114 ₪ por mês. A potência real depende do modelo e da temperatura.</p></details>
+  <details><summary>Qual aparelho de casa consome mais eletricidade?</summary><p>Os de aquecimento e climatização: ar-condicionado, aquecedor elétrico, forno, chaleira elétrica e secadora. A geladeira consome muito porque funciona o tempo todo.</p></details>
+  <details><summary>Há uma tarifa diferente conforme a hora do dia?</summary><p>Na tarifa residencial normal, não. Ela é igual em todas as horas. Existem planos especiais; os detalhes são informados pela companhia elétrica.</p></details>
+  <details><summary>A calculadora inclui a taxa fixa?</summary><p>Não. A taxa fixa não depende do consumo: cerca de 30,17 ₪ por fatura bimestral com medidor monofásico, IVA incluído.</p></details>
+  <details><summary>A calculadora é grátis e meus dados são guardados?</summary><p>É grátis, sem limite, sem cadastro e sem anúncios. O cálculo é feito no seu navegador e os dados não são enviados a nenhum servidor.</p></details>
+</section>
+<!--/seo-txt-->

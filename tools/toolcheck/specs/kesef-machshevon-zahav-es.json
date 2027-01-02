@@ -1,0 +1,30 @@
+{
+ "allow_console": [
+  "INFO: Created TensorFlow Lite"
+ ],
+ "page": "/kesef/machshevon-zahav/es/",
+ "steps": [
+  {
+   "fill": "#g91-weight",
+   "value": "5"
+  },
+  {
+   "select": "#g91-karat",
+   "value": "585"
+  },
+  {
+   "fill": "#g91-price",
+   "value": "5"
+  },
+  {
+   "fill": "#g91-pay",
+   "value": "5"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "Valor del oro en la pieza:"
+ },
+ "inherit": false,
+ "timeout": 20
+}

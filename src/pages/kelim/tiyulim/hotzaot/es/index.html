@@ -1,0 +1,100 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "es",
+ "crumb_root": "Herramientas gratis",
+ "tool": "tiyulim_hotzaot_es",
+ "title": "Dividir gastos entre amigos: calcule quién paga",
+ "description": "Dividir gastos entre amigos en un viaje, cabaña o piso compartido: anote quién pagó qué y vea quién debe a quién. Úselo gratis.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/tiyulim.css\"><link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿Cómo se calcula quién le debe a quién después de un viaje?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Anote a los amigos y los gastos: en qué, cuánto y quién pagó. La herramienta calcula quién le transfiere a quién, con la menor cantidad de transferencias.\"}}, {\"@type\": \"Question\", \"name\": \"¿Qué hacer si no todos participaron en un gasto?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"En cada gasto desmarque a quien no participó, y se divide solo entre los demás.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cómo se divide cuando hay familias de distinto tamaño?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Anote un nombre por cada persona que paga una parte, por ejemplo cuatro nombres para una familia de cuatro, y al final sume las transferencias de la familia. Si se acordó una parte por familia, anote un solo nombre.\"}}, {\"@type\": \"Question\", \"name\": \"¿La herramienta transfiere dinero?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. Solo calcula. Las transferencias las hacen ustedes, como les resulte cómodo.\"}}, {\"@type\": \"Question\", \"name\": \"¿Hay que registrarse o descargar una aplicación?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. La herramienta funciona en el navegador del celular o de la computadora, gratis, sin registro y sin anuncios, y los datos se guardan solo en el celular.\"}}, {\"@type\": \"Question\", \"name\": \"¿Sirve también para un piso compartido?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Anoten las cuentas y las compras compartidas del mes, y la herramienta muestra quién le transfiere a quién.\"}}, {\"@type\": \"Question\", \"name\": \"¿Qué pasa con un anticipo pagado antes del viaje?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Anótelo como un gasto normal, a nombre de quien pagó. Es parte del viaje igual que la gasolina y el supermercado.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cuántas transferencias habrá al final?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Como máximo, una menos que la cantidad de amigos. En un grupo de seis, no más de cinco transferencias, y por lo general menos.\"}}]}</script>",
+ "foot": "<script src=\"/assets/tiyulim-hotzaot-es.js\" defer></script>",
+ "og_title": "Dividir gastos entre amigos: calcule quién paga",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Herramientas para paseos y viajes",
+   "/kelim/tiyulim/es/"
+  ],
+  [
+   "División de gastos",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Dividir gastos entre amigos</h1>
+  <p class="sub">Uno pagó la cabaña, otro la gasolina, la tercera el supermercado. Anote quién pagó qué, y la herramienta dice quién le transfiere a quién, con la menor cantidad de transferencias. Sin discusiones y sin calculadora.</p>
+</header>
+<div class="tool">
+  <div class="ty-note" id="hz-demo" hidden><span>Este es un ejemplo con nombres inventados. Cámbielo por su viaje, o bórrelo y empiece.</span><button class="btn btn-line btn-sm" type="button" id="hz-demo-x">Borrar y empezar</button></div>
+  <form class="k-form" id="hz-form" novalidate>
+    <div class="field"><label for="hz-title">¿De qué es la cuenta? <span class="opt">(opcional)</span></label><input id="hz-title" type="text" maxlength="60" placeholder="Fin de semana en el norte"></div>
+    <p class="res" id="hz-msg" aria-live="polite"></p>
+  </form>
+  <section class="ty-sec"><h2>Los amigos</h2>
+    <div id="hz-people"></div>
+    <div class="ty-tools" style="margin-top:.4rem"><button class="btn btn-line btn-sm" type="button" id="hz-padd">+ Agregar un amigo</button></div></section>
+  <section class="ty-sec"><h2>Los gastos</h2>
+    <p class="ty-hint">En qué, cuánto y quién pagó. Si no todos participaron, desmarque a quienes no.</p>
+    <div id="hz-list"></div>
+    <div class="ty-tools" style="margin-top:.4rem"><button class="btn btn-line btn-sm" type="button" id="hz-add">+ Agregar un gasto</button></div></section>
+  <section class="ty-sec"><h2>Quién le transfiere a quién</h2>
+    <div class="ty-sum" id="hz-sum"></div>
+    <div class="ty-tr" id="hz-tr"></div>
+    <p class="ty-hint" style="margin-top:.8rem">El saldo de cada uno (más = recibe, menos = transfiere):</p>
+    <div class="ty-bal" id="hz-bal"></div></section>
+  <div class="ty-tools">
+    <a class="btn btn-gold btn-sm" href="#" id="hz-wa" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar al grupo</a>
+    <button class="btn btn-line btn-sm" type="button" id="hz-copy">Copiar</button>
+  </div>
+  <p class="disclaimer">La herramienta solo calcula lo que usted escribe, y no transfiere dinero. Las transferencias hágalas como les resulte cómodo. Todo se guarda solo en este celular.</p>
+  <p class="k-next no-print">Más para el viaje: 🎒 <a class="gold" href="/kelim/tiyulim/tziyud/es/">Lista de equipo</a> · 🗺️ <a class="gold" href="/kelim/tiyulim/maslul/es/">Itinerario diario</a> · 🎁 <a class="gold" href="/bait/matana/es/">Regalo en grupo</a></p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="División de gastos entre amigos: anote quién pagó qué, y la herramienta dice quién le transfiere a quién, con la menor cantidad de transferencias. Gratis:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar la herramienta a un amigo</a></div>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">División de gastos entre amigos, sin discusiones</h2>
+  <p>Uno pagó la cabaña, otro la gasolina y la tercera el supermercado. Al final del viaje nadie recuerda quién le debe a quién, y cada uno calcula un poco distinto. La herramienta sirve para amigos que salen de viaje, familias que viajan juntas de vacaciones, compañeros de piso y cualquier grupo que paga en conjunto. Es gratis, sin registro y sin anuncios.</p>
+  <h3>Cómo se usa</h3>
+  <p>Al entrar aparece un ejemplo con nombres inventados, para que se entienda cómo funciona. Cámbielo por su viaje, o bórrelo y empiece. Anote a los amigos y después cada gasto: en qué, cuánto y quién pagó. Si no todos participaron en un gasto, desmarque a quienes no, por ejemplo quien no comió en el restaurante. La herramienta calcula el saldo de cada uno y muestra quién le transfiere a quién.</p>
+  <h3>Un ejemplo con números: cuatro amigos, un fin de semana en el norte</h3>
+  <p>Noam pagó 1,200 ₪ por la cabaña, Yael pagó 400 ₪ de gasolina y Tal pagó 400 ₪ en el supermercado. Ori no pagó nada. En total 2,000 ₪, es decir, 500 ₪ por persona.</p>
+  <ul>
+    <li>Noam pagó 700 ₪ más de lo que le correspondía, así que le deben 700 ₪.</li>
+    <li>Yael y Tal pagaron cada uno 100 ₪ de menos, y cada uno transfiere 100 ₪ a Noam.</li>
+    <li>Ori le transfiere 500 ₪ a Noam.</li>
+  </ul>
+  <p>Tres transferencias y todos quedan al día. Sin tabla, sin calculadora y sin «un momento, ¿quién pagó el café?».</p>
+  <h3>Qué significa el mínimo de transferencias</h3>
+  <p>En lugar de que cada uno le devuelva a cada uno, la herramienta ordena la cuenta para que haya la menor cantidad posible de transferencias. Cada vez, quien más debe le transfiere a quien más le deben. En un grupo de seis amigos hay quince parejas posibles, pero nunca se necesitan más de cinco transferencias, y por lo general menos.</p>
+  <h3>Un gasto en el que no todos participaron</h3>
+  <p>No todo gasto es de todos. Quien no tomó vino no tiene que pagarlo, y quien llegó recién el segundo día no paga la primera noche. Junto a cada gasto elija entre quiénes se divide, y la cuenta se actualiza sola. Conviene acordarlo en el grupo antes del viaje, y no al final, cuando todos están cansados.</p>
+  <h3>Familias con niños y parejas</h3>
+  <p>La herramienta divide cada gasto en partes iguales entre los nombres marcados en él. Si quieren que una familia de cuatro pague cuatro partes, anoten cuatro nombres, por ejemplo «Cohen 1» hasta «Cohen 4», y al final sumen sus transferencias. Si se decidió que cada familia paga una sola parte, anoten un nombre por familia. Lo principal es decidirlo de antemano, para que nadie se sienta perjudicado.</p>
+  <h3>Errores comunes en la división de gastos</h3>
+  <ul>
+    <li>Anotar solo al final del viaje. Lo más fácil es anotar cada gasto en el celular apenas se paga.</li>
+    <li>Olvidar el anticipo de la cabaña pagado semanas antes. También es un gasto del viaje.</li>
+    <li>Redondear cada gasto por separado. Es mejor anotar el monto exacto y redondear solo al transferir.</li>
+    <li>Dividir también lo que no todos aceptaron. Si un gasto grande no se acordó, conviene preguntar en el grupo.</li>
+  </ul>
+  <h3>Qué acordar en el grupo antes de salir</h3>
+  <p>Tres preguntas cortas evitan la mayoría de las discusiones. Primero, qué se divide entre todos y qué paga cada uno por su cuenta, por ejemplo recuerdos, cigarrillos o alcohol. Segundo, cómo se cuentan los niños: parte entera, o solo los adultos. Y tercero, quién se encarga de anotar los gastos en la herramienta. Cuando una persona anota todo y al final envía el resumen al grupo, no se olvida ningún gasto y todos ven los mismos números.</p>
+  <h3>Para un piso compartido</h3>
+  <p>En un piso compartido anoten las cuentas y las compras del mes: electricidad, agua, internet, productos de limpieza y compras para la casa. A fin de mes vean quién le transfiere a quién y empiecen una cuenta nueva. Así no se arrastran pequeñas deudas de un mes a otro.</p>
+  <h3>Compartir y privacidad</h3>
+  <p>El resumen se envía al grupo por WhatsApp o se copia. La herramienta solo calcula lo que usted escribe, y no transfiere dinero: las transferencias hágalas como les resulte cómodo, por Bit, PayBox o en efectivo. Todo se guarda solo en este celular. Para el mismo viaje también hay <a class="gold" href="/kelim/tiyulim/maslul/es/">Itinerario diario</a>, <a class="gold" href="/kelim/tiyulim/ochel/es/">Menú y lista de compras</a>  y <a class="gold" href="/kelim/tiyulim/tziyud/es/">Lista de equipo</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Preguntas y respuestas</h2>
+  <details><summary>¿Cómo se calcula quién le debe a quién después de un viaje?</summary><p>Anote a los amigos y los gastos: en qué, cuánto y quién pagó. La herramienta calcula quién le transfiere a quién, con la menor cantidad de transferencias.</p></details>
+  <details><summary>¿Qué hacer si no todos participaron en un gasto?</summary><p>En cada gasto desmarque a quien no participó, y se divide solo entre los demás.</p></details>
+  <details><summary>¿Cómo se divide cuando hay familias de distinto tamaño?</summary><p>Anote un nombre por cada persona que paga una parte, por ejemplo cuatro nombres para una familia de cuatro, y al final sume las transferencias de la familia. Si se acordó una parte por familia, anote un solo nombre.</p></details>
+  <details><summary>¿La herramienta transfiere dinero?</summary><p>No. Solo calcula. Las transferencias las hacen ustedes, como les resulte cómodo.</p></details>
+  <details><summary>¿Hay que registrarse o descargar una aplicación?</summary><p>No. La herramienta funciona en el navegador del celular o de la computadora, gratis, sin registro y sin anuncios, y los datos se guardan solo en el celular.</p></details>
+  <details><summary>¿Sirve también para un piso compartido?</summary><p>Sí. Anoten las cuentas y las compras compartidas del mes, y la herramienta muestra quién le transfiere a quién.</p></details>
+  <details><summary>¿Qué pasa con un anticipo pagado antes del viaje?</summary><p>Anótelo como un gasto normal, a nombre de quien pagó. Es parte del viaje igual que la gasolina y el supermercado.</p></details>
+  <details><summary>¿Cuántas transferencias habrá al final?</summary><p>Como máximo, una menos que la cantidad de amigos. En un grupo de seis, no más de cinco transferencias, y por lo general menos.</p></details>
+</section>
+<!--/seo-txt-->

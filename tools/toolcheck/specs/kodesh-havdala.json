@@ -1,0 +1,31 @@
+{
+ "page": "/kodesh/havdala/",
+ "steps": [
+  {
+   "select": "#hv-city",
+   "value": "haifa"
+  }
+ ],
+ "expect": {
+  "selector": "#hv-res",
+  "matches": "\\d{1,2}:\\d{2}"
+ },
+ "mock": [
+  {
+   "url": "*i.ytimg.com/*",
+   "body": "",
+   "content_type": "image/jpeg"
+  }
+ ],
+ "inherit": false,
+ "heavy": [
+  {
+   "block": "*/kodesh-havdala-worker.js*",
+   "error": {
+    "selector": "#hv-res",
+    "matches": "טוען את הזמן"
+   },
+   "within": 30
+  }
+ ]
+}

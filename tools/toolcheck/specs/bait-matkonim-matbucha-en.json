@@ -1,0 +1,14 @@
+{
+ "page": "/bait/matkonim/matbucha/en/",
+ "steps": [
+  {
+   "fill": "[data-g73-n]",
+   "value": "5"
+  }
+ ],
+ "expect": {
+  "selector": "[data-items]",
+  "contains": "2½ 1 kilo ripe tomatoes"
+ },
+ "inherit": false
+}

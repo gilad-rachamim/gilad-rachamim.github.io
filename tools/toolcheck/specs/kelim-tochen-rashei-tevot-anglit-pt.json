@@ -1,0 +1,14 @@
+{
+ "page": "/kelim/tochen/rashei-tevot/anglit/pt/",
+ "steps": [
+  {
+   "fill": "#g92-q",
+   "value": "Ana"
+  }
+ ],
+ "expect": {
+  "selector": "body > main:nth-child(7) > section:nth-child(2) > div:nth-child(1) > div:nth-child(1) > p:nth-child(3)",
+  "contains": "Não encontrado. Tente uma ou duas letras, ou uma palavra em"
+ },
+ "inherit": false
+}

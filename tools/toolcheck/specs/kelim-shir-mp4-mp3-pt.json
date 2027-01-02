@@ -1,0 +1,26 @@
+{
+ "allow_console": [
+  "INFO: Created TensorFlow Lite"
+ ],
+ "page": "/kelim/shir/mp4-mp3/pt/",
+ "steps": [
+  {
+   "upload": "#mm-file",
+   "file": "fixtures/tamlul-speech.wav"
+  },
+  {
+   "select": "#mm-q",
+   "value": "192"
+  },
+  {
+   "select": "#mm-ch",
+   "value": "1"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "tamlul-speech.wav ·"
+ },
+ "inherit": false,
+ "timeout": 20
+}

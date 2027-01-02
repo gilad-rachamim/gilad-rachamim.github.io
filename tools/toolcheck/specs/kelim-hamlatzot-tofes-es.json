@@ -1,0 +1,12 @@
+{
+ "page": "/kelim/hamlatzot/es/",
+ "steps": [
+  {
+   "click": "#hm-form [data-w=\"wa\"]"
+  }
+ ],
+ "expect": {
+  "selector": "#hm-err",
+  "matches": "Escriba unas palabras"
+ }
+}

@@ -1,0 +1,38 @@
+/* ערכה "מפוארת" לדף מתנה אישי (brand.json: "lux"). זהב על שנהב. צבעים: --hk-c (זהב כהה), --hk-c2 (זהב בהיר). */
+body.hk-lux{--lx-gold:linear-gradient(115deg,#7a5612,#b58b32 28%,#e9cc78 47%,#ac8026 62%,#cda64a 82%,#785410);
+  background:radial-gradient(90% 420px at 50% 0,#f6ecd3,transparent 75%),#fdfaf3!important;margin:0}
+body.hk-lux .hk-top,body.hk-lux .hk-more,body.hk-lux .hk-card,body.hk-lux .hk-lang,body.hk-lux .hk-ext-tip{display:none!important}
+body.hk-lux header.k-hero.lx-hero{max-width:42rem;margin:0 auto;padding:1rem .8rem .4rem;text-align:center;background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;overflow:visible}
+body.hk-lux header.k-hero.lx-hero:before,body.hk-lux header.k-hero.lx-hero:after{content:none!important}
+body.hk-lux .lx-frame{position:relative;padding:1.4rem 1rem 1.5rem;border:3px solid transparent;border-radius:26px;
+  background:linear-gradient(#fffdf8,#fffaf0) padding-box,var(--lx-gold) border-box;box-shadow:0 22px 55px rgba(122,86,18,.2)}
+body.hk-lux .lx-frame:before{content:"";position:absolute;inset:7px;border:1px solid #d9bd78;border-radius:19px;pointer-events:none}
+body.hk-lux .lx-frame>*{position:relative}
+body.hk-lux .lx-kick{margin:0 0 .8rem;color:#7a5612;font-weight:700;font-size:.95rem;letter-spacing:.02em}
+body.hk-lux .lx-logo{display:block;margin:0 auto;width:176px;height:176px;border-radius:50%;box-shadow:0 12px 34px rgba(122,86,18,.28)}
+body.hk-lux header.lx-hero h1{display:block;width:auto;max-width:none;margin:1.1rem 0 .3rem!important;padding:0!important;text-align:center!important;font-family:"Frank Ruhl Libre",FrankRuhlLibre,Georgia,serif;font-weight:800;
+  font-size:clamp(2.1rem,10vw,3.2rem)!important;line-height:1.15;color:#2a200e!important}
+body.hk-lux header.lx-hero h1:after{content:"✦";display:block;font-size:1.1rem;line-height:1;margin-top:.55rem;color:#a87f24}
+body.hk-lux .lx-sub{margin:.4rem auto 0;color:#5a461c;font-size:1.18rem;max-width:26rem}
+body.hk-lux .lx-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:.45rem;margin:1rem 0 0;padding:0;list-style:none}
+body.hk-lux .lx-chips li{margin:0;padding:.3rem .85rem;border:1px solid #c9a453;border-radius:999px;background:#fff;color:#6b4c0f;font-weight:700;font-size:.92rem}
+body.hk-lux .hk-stage{display:none!important}
+body.hk-lux .tool{max-width:42rem;margin-inline:auto}
+body.hk-lux .tool .panel,body.hk-lux .tool .res{background:#fff!important;border:1.5px solid #e2cc94!important;border-radius:20px;box-shadow:0 10px 30px rgba(122,86,18,.09)}
+body.hk-lux .tool .tl-pick label.up{border:2px dashed #b58b32;background:#fffaee;color:#2a200e;font-weight:800}
+body.hk-lux .btn-gold,body.hk-lux .big-btn{background:linear-gradient(115deg,#6f4e0f,#93701f 50%,#6f4e0f)!important;border-color:#6f4e0f!important;color:#fff!important}
+body.hk-lux .lx-steps,body.hk-lux .lx-letter{max-width:42rem;width:calc(100% - 1.4rem);box-sizing:border-box;margin:1.4rem auto;padding:1.4rem 1.1rem;border-radius:22px;text-align:center}
+body.hk-lux .lx-steps{background:#fff;border:1.5px solid #e2cc94}
+body.hk-lux .lx-steps h2,body.hk-lux .lx-letter h2{margin:0 0 .8rem;font-family:"Frank Ruhl Libre",FrankRuhlLibre,Georgia,serif;font-size:1.55rem;color:#6b4c0f;border:0}
+body.hk-lux .lx-steps ol{list-style:none;counter-reset:lx;margin:0;padding:0;display:grid;gap:.7rem;text-align:right}
+body.hk-lux .lx-steps li{counter-increment:lx;display:grid;grid-template-columns:2.6rem 1fr;column-gap:.7rem;align-items:center;margin:0}
+body.hk-lux .lx-steps li:before{content:counter(lx);grid-row:span 2;width:2.6rem;height:2.6rem;border-radius:50%;display:grid;place-items:center;background:#7a5612;color:#fff;font-weight:900;font-size:1.15rem}
+body.hk-lux .lx-steps b{color:#2a200e}
+body.hk-lux .lx-steps span{color:#55472a;font-size:.98rem}
+body.hk-lux .lx-letter{border:3px solid transparent;background:linear-gradient(#fffaf0,#fdf3dc) padding-box,var(--lx-gold) border-box;box-shadow:0 18px 44px rgba(122,86,18,.18)}
+body.hk-lux .lx-letter p{margin:.4rem auto;color:#3a2e17;font-size:1.13rem;line-height:1.7;max-width:30rem}
+body.hk-lux .lx-letter .lx-sign{margin-top:.9rem;font-family:"Frank Ruhl Libre",FrankRuhlLibre,Georgia,serif;font-weight:800;font-size:1.35rem;color:#6b4c0f}
+body.hk-lux .lx-save{margin-top:.8rem;min-height:3.2rem;width:100%;max-width:22rem;border:0;border-radius:999px;background:#6f4e0f;color:#fff;font-family:inherit;font-size:1.15rem;font-weight:800;cursor:pointer;box-shadow:0 10px 24px rgba(111,78,15,.35)}
+body.hk-lux .lx-save:focus-visible{outline:3px solid #2a200e;outline-offset:3px}
+body.hk-lux .lx-letter .lx-hint{font-size:.92rem;color:#5a461c}
+@media print{body.hk-lux .lx-steps,body.hk-lux .lx-letter{display:none}}

@@ -1,0 +1,74 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "es",
+ "crumb_root": "Herramientas gratis",
+ "tool": "limudim_shetach_meshulash_es",
+ "title": "Área del triángulo: calculadora, calcúlela ya",
+ "description": "Área del triángulo por base y altura, tres lados, dos lados y ángulo o coordenadas, con fórmula y pasos. Calcule gratis y sin registro.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/gal15.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿Cuál es la fórmula para calcular área de un triángulo?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Área de un triángulo = (base × altura) ÷ 2, donde la altura es perpendicular a la base.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cómo se calcula área de un triángulo cuando solo hay tres lados?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Se usa la fórmula de Herón: se calcula el semiperímetro s, y el área es la raíz de s(s−a)(s−b)(s−c).\"}}, {\"@type\": \"Question\", \"name\": \"¿Cómo se calcula área de un triángulo con un ángulo?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Si se conocen dos lados y el ángulo entre ellos, el área es ½ × a × b × sin del ángulo.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cómo se calcula área de un triángulo a partir de puntos?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Se sustituyen las coordenadas en la fórmula x1(y2−y3) + x2(y3−y1) + x3(y1−y2), se toma el valor absoluto y se divide entre dos.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cómo se calcula la altura de un triángulo?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Altura = (2 × área) ÷ base. Si se conocen los tres lados, calcule el área con la fórmula de Herón y luego halle la altura.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cuál es el área de un triángulo equilátero?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Área = (a² × √3) ÷ 4, donde a es la longitud del lado.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cómo se calcula área de un triángulo cuando es rectángulo?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Se multiplican los dos catetos y se divide entre dos.\"}}, {\"@type\": \"Question\", \"name\": \"¿Se puede elegir cualquier lado como base?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí, pero hay que usar la altura que cae sobre ese mismo lado. El resultado será igual.\"}}, {\"@type\": \"Question\", \"name\": \"¿En qué unidades se expresa el área?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"En unidades de longitud al cuadrado: si los lados están en centímetros, el área va en centímetros cuadrados.\"}}, {\"@type\": \"Question\", \"name\": \"¿Por qué a veces la calculadora dice que un triángulo no existe?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Porque en todo triángulo la suma de dos lados debe ser mayor que el tercero. De lo contrario, los lados no cierran una figura.\"}}, {\"@type\": \"Question\", \"name\": \"¿Es gratis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí, sin registro, sin anuncios y sin límites.\"}}]}</script>",
+ "foot": "<script src=\"/assets/gal15-es.js\" defer></script>",
+ "og_title": "Área del triángulo: calculadora, calcúlela ya",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Herramientas de estudio online: úselas gratis",
+   "/limudim/es/"
+  ],
+  [
+   "Área de un triángulo",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Área del triángulo: calculadora y fórmulas</h1>
+  <p class="chesed-line" style="background:#0a5cff;color:#fff;font-weight:700;border-radius:12px;padding:10px 14px;margin:10px 0;text-align:center">Proyecto de jésed (bondad): gratis, sin límites, sin registro y sin anuncios. Y cientos de herramientas más de regalo.</p>
+  <p class="sub">Elija qué datos tiene y obtenga el área con el procedimiento. Por ejemplo: base 8 y altura 5 dan un área de 20.</p>
+</header>
+
+<section class="k-sec g15" data-g15="triangle">
+  <div class="g15-f"><label>Datos que tengo <select data-mode><option value="bh">Base y altura</option><option value="sss">Tres lados (Herón)</option><option value="sas">Dos lados y el ángulo entre ellos</option><option value="xy">Tres vértices (coordenadas)</option></select></label></div>
+  <div class="g15-f" data-pane="bh"><label>Base <input type="number" step="any" min="0" inputmode="decimal" data-b value="8" ></label><label>Alto <input type="number" step="any" min="0" inputmode="decimal" data-h value="5" ></label></div>
+  <div class="g15-f" data-pane="sss" hidden><label>Lado a <input type="number" step="any" min="0" inputmode="decimal" data-sa value="7" ></label><label>Lado b <input type="number" step="any" min="0" inputmode="decimal" data-sb value="8" ></label><label>Lado c <input type="number" step="any" min="0" inputmode="decimal" data-sc value="9" ></label></div>
+  <div class="g15-f" data-pane="sas" hidden><label>Lado a <input type="number" step="any" min="0" inputmode="decimal" data-p value="7" ></label><label>Lado b <input type="number" step="any" min="0" inputmode="decimal" data-q value="10" ></label><label>Ángulo (grados) <input type="number" step="any" min="0" inputmode="decimal" data-g value="40" max="179"></label></div>
+  <div class="g15-f" data-pane="xy" hidden><label>x1 <input type="number" step="any" data-x1 value="0"></label><label>y1 <input type="number" step="any" data-y1 value="0"></label><label>x2 <input type="number" step="any" data-x2 value="6"></label><label>y2 <input type="number" step="any" data-y2 value="0"></label><label>x3 <input type="number" step="any" data-x3 value="2"></label><label>y3 <input type="number" step="any" data-y3 value="5"></label></div>
+  <div class="g15-out" data-out aria-live="polite"></div>
+</section>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt">
+<h2>La fórmula básica</h2>
+  <p>Área de un triángulo es igual a la mitad del producto de la base por la altura: área = (base × altura) ÷ 2. La base es uno de los lados y la altura es el segmento perpendicular a la base que sale del vértice opuesto. Puede elegir cualquier lado como base, siempre que use la altura que le corresponde. En todos los casos el resultado es el mismo.</p>
+<h2>Por qué la mitad</h2>
+  <p>Un triángulo es exactamente la mitad de un paralelogramo con la misma base y la misma altura. Si copia el triángulo, lo voltea y lo une por un lado, obtiene un paralelogramo cuya área es base por altura. Por eso el área del triángulo es la mitad. Este razonamiento explica la fórmula, y no solo permite memorizarla.</p>
+<h2>Tres lados y la fórmula de Herón</h2>
+  <p>Cuando no hay altura y solo se tienen las longitudes de los lados, se usa la fórmula de Herón. Se calcula el semiperímetro s = (a + b + c) ÷ 2, y el área es la raíz de s por (s−a) por (s−b) por (s−c). La fórmula sirve para cualquier triángulo, no solo el rectángulo. Si la suma de dos lados es menor o igual que el tercero, ese triángulo no existe, y la calculadora lo indicará.</p>
+<h2>Dos lados y un ángulo</h2>
+  <p>Cuando se conocen dos lados y el ángulo entre ellos, el área es la mitad del producto de los lados por el seno del ángulo: ½ × a × b × sin(γ). Es una fórmula cómoda en geometría y trigonometría, y se calcula en grados. Note que el ángulo debe estar entre los dos lados conocidos y no frente a uno de ellos. Así se obtiene el área sin medir la altura.</p>
+<h2>Área con coordenadas</h2>
+  <p>Si se conocen los tres puntos en un sistema de ejes, se puede calcular el área sin las longitudes de los lados. La fórmula es el valor absoluto de x1(y2−y3) + x2(y3−y1) + x3(y1−y2), dividido entre dos. Es útil en mapas, en planificación y en problemas de geometría analítica, y el resultado no depende del orden en que escriba los puntos.</p>
+<h2>Triángulo rectángulo, isósceles y equilátero</h2>
+  <p>En un triángulo rectángulo puede elegir los dos catetos como base y altura: área = ½ × cateto × cateto. En un triángulo equilátero de lado a, la altura es a√3/2 y el área a²√3/4. En un triángulo isósceles, la altura sobre la base se halla con el teorema de Pitágoras, y luego se usa la fórmula básica.</p>
+<h2>Errores comunes</h2>
+  <p>El error más común es usar un lado inclinado como altura. La altura siempre es perpendicular a la base y en la mayoría de los casos es más corta que el lado. Otro error es olvidar dividir entre dos y obtener el doble del área. Y hay quien mezcla unidades: si la base está en metros y la altura en centímetros, hay que convertir primero. El área sale en unidades cuadradas, por ejemplo centímetros cuadrados.</p>
+<h2>Usos cotidianos</h2>
+  <p>Calcular el área de un techo inclinado, una esquina triangular del jardín, tela para una ventana o una baldosa triangular. Y para los exámenes: en matemáticas y en las pruebas de admisión a menudo preguntan por un triángulo dentro de una figura mayor. Quien recuerda las dos fórmulas, base y altura o Herón, puede resolver casi cualquier pregunta.</p>
+<h2>Más herramientas</h2>
+  <p><a class="gold" href="/limudim/es/">Todas las herramientas de estudio</a> · <a class="gold" href="/limudim/pitagoras/es/">Teorema de Pitágoras</a> · <a class="gold" href="/limudim/hekef-maagal/es/">Perímetro del círculo</a> · <a class="gold" href="/limudim/shetach-trapez/es/">Área del trapecio</a> · <a class="gold" href="/limudim/shvarim/es/">Calculadora de fracciones</a> · <a class="gold" href="/limudim/machshevon/es/">Calculadora</a> · <a class="gold" href="/limudim/matematika/">Matemáticas</a></p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Preguntas y respuestas</h2>
+  <details><summary>¿Cuál es la fórmula para calcular área de un triángulo?</summary><p>Área de un triángulo = (base × altura) ÷ 2, donde la altura es perpendicular a la base.</p></details>
+  <details><summary>¿Cómo se calcula área de un triángulo cuando solo hay tres lados?</summary><p>Se usa la fórmula de Herón: se calcula el semiperímetro s, y el área es la raíz de s(s−a)(s−b)(s−c).</p></details>
+  <details><summary>¿Cómo se calcula área de un triángulo con un ángulo?</summary><p>Si se conocen dos lados y el ángulo entre ellos, el área es ½ × a × b × sin del ángulo.</p></details>
+  <details><summary>¿Cómo se calcula área de un triángulo a partir de puntos?</summary><p>Se sustituyen las coordenadas en la fórmula x1(y2−y3) + x2(y3−y1) + x3(y1−y2), se toma el valor absoluto y se divide entre dos.</p></details>
+  <details><summary>¿Cómo se calcula la altura de un triángulo?</summary><p>Altura = (2 × área) ÷ base. Si se conocen los tres lados, calcule el área con la fórmula de Herón y luego halle la altura.</p></details>
+  <details><summary>¿Cuál es el área de un triángulo equilátero?</summary><p>Área = (a² × √3) ÷ 4, donde a es la longitud del lado.</p></details>
+  <details><summary>¿Cómo se calcula área de un triángulo cuando es rectángulo?</summary><p>Se multiplican los dos catetos y se divide entre dos.</p></details>
+  <details><summary>¿Se puede elegir cualquier lado como base?</summary><p>Sí, pero hay que usar la altura que cae sobre ese mismo lado. El resultado será igual.</p></details>
+  <details><summary>¿En qué unidades se expresa el área?</summary><p>En unidades de longitud al cuadrado: si los lados están en centímetros, el área va en centímetros cuadrados.</p></details>
+  <details><summary>¿Por qué a veces la calculadora dice que un triángulo no existe?</summary><p>Porque en todo triángulo la suma de dos lados debe ser mayor que el tercero. De lo contrario, los lados no cierran una figura.</p></details>
+  <details><summary>¿Es gratis?</summary><p>Sí, sin registro, sin anuncios y sin límites.</p></details>
+</section>
+<!--/seo-txt-->

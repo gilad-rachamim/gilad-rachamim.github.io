@@ -1,0 +1,14 @@
+{
+ "page": "/kodesh/kibudim-brit/pt/",
+ "inherit": false,
+ "steps": [
+  {
+   "fill": "#bt-family",
+   "value": "Família Barak"
+  }
+ ],
+ "expect": {
+  "selector": "#bt-card",
+  "matches": "(?s)^(?=.*Família Barak)(?=.*Gerador gratuito)"
+ }
+}

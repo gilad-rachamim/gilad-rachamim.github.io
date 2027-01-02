@@ -1,0 +1,32 @@
+Copyright (c) 2026 Gilad Rachamim Aviad (גילעד רחמים אביעד). All rights reserved.
+
+כל הזכויות שמורות © 2026 גילעד רחמים אביעד.
+
+This repository and the website built from it (https://gilad-rachamim.github.io/),
+including all text, design, images, audio, video and source code, are the
+exclusive property of the copyright holder.
+
+No license is granted. You may view the website and share links to it.
+You may NOT copy, reproduce, modify, distribute, republish, or create
+derivative works from any part of this repository or website, in whole or
+in part, without prior written permission from the copyright holder.
+
+The source code being publicly visible on GitHub does not grant any right
+to use it.
+
+אין להעתיק, לשכפל, לשנות, להפיץ או לפרסם שום חלק מהמאגר או מהאתר
+(טקסטים, עיצוב, תמונות, הקלטות, סרטונים וקוד) בלי אישור מראש ובכתב.
+מותר לצפות באתר ולשתף קישורים אליו.
+
+Contact / ליצירת קשר: gilad4049@gmail.com
+
+Exception - third-party and open-source parts:
+Third-party components (for example in assets/vendor/) are under their own
+licenses. JavaScript files marked "SPDX-License-Identifier: GPL-3.0-or-later",
+and the inline scripts that use the @hebcal libraries, are under
+GPL-3.0-or-later (see assets/vendor/hebcal-bundle/LICENSE.txt). Everything above
+does not restrict any right granted by those licenses. Texts, design, images,
+audio and video remain all rights reserved.
+
+יוצא מן הכלל: רכיבים של צד שלישי וקוד שמסומן ברישיון קוד פתוח – לפי הרישיון
+שלהם. הטקסטים, העיצוב, התמונות, ההקלטות והסרטונים נשארים בכל הזכויות שמורות.

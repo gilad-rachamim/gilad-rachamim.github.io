@@ -1,0 +1,13 @@
+{
+ "page": "/limudim/mivne-haozen/",
+ "steps": [
+  {
+   "click": "button[data-part=\"pinna\"]"
+  }
+ ],
+ "expect": {
+  "selector": ".g109h-info",
+  "contains": "אפרכסת: החלק שרואים בצד הראש. היא קולטת "
+ },
+ "timeout": 30
+}

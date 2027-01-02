@@ -1,0 +1,72 @@
+<!--meta {
+ "site": "esek",
+ "nav": "prospekt",
+ "lang": "es",
+ "crumb_root": "Herramientas gratis",
+ "tool": "esek_prospekt_es",
+ "title": "Diseño de folletos gratis: créelo y descárguelo",
+ "description": "Diseño de folletos gratis: complete un formulario breve y reciba un folleto o volante con QR para descargar, compartir e imprimir en PDF.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/mizam.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿Cómo hacer un folleto uno mismo y gratis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Complete nombre, explicación y ventajas, elija colores y descargue una imagen o un PDF. Sin registro y sin pago.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cuánto cuesta un diseño de folleto?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Aquí es gratis. Con un diseñador el precio depende del alcance, y conviene pedir un presupuesto antes.\"}}, {\"@type\": \"Question\", \"name\": \"¿Se puede guardar como PDF?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Pulse imprimir y en la ventana elija «Guardar como PDF».\"}}, {\"@type\": \"Question\", \"name\": \"¿Puedo agregar logotipo y código QR?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Puede elegir un símbolo y agregar un enlace que se convierte en código QR al pie de la página.\"}}, {\"@type\": \"Question\", \"name\": \"¿Sirve también para una asociación o un proyecto de jésed?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. El primer ejemplo de la página es justamente un proyecto así.\"}}, {\"@type\": \"Question\", \"name\": \"¿Ustedes guardan la información?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. Todo queda en su navegador.\"}}]}</script>",
+ "foot": "<script src=\"/assets/kcard-es.js\" defer></script><script src=\"/assets/vendor/qrcodejs/qrcode-1.0.0.min.js\" defer></script><script src=\"/assets/mizam-core-es.js\" defer></script><script src=\"/assets/mizam-prospekt-es.js\" defer></script>",
+ "og_title": "Diseño de folletos gratis: créelo y descárguelo",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Diseño de folleto",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Diseño de folletos gratis: folleto y volante</h1>
+  <p class="sub">Complete un formulario breve y la página diseñada se arma sola. Para descargar, para el estado y para imprimir.</p>
+</header>
+<div class="tool">
+<form class="k-form lead-form" onsubmit="return false">
+<span class="mz-label" id="pr-tpl-l">Empiece con una plantilla lista</span><div class="mz-picks" id="pr-tpl" role="group" aria-labelledby="pr-tpl-l"></div>
+<div class="field"><label for="pr-logo">¿Tiene logotipo? Súbalo (queda en su equipo)</label><input id="pr-logo" type="file" accept="image/*"><button type="button" class="btn btn-line btn-sm" id="pr-logo-x" hidden>Quitar el logo</button></div>
+<div class="es-row"><div class="field"><label for="pr-name">Nombre del negocio o proyecto</label><input id="pr-name" type="text" maxlength="30" placeholder="" value="La Casa Abierta"></div><div class="field"><label for="pr-slogan">Línea debajo del nombre</label><input id="pr-slogan" type="text" maxlength="60" placeholder="" value="Un lugar cálido para todos"></div></div>
+<div class="field"><label for="pr-about">Sobre el proyecto en pocas frases</label><textarea id="pr-about" rows="3" maxlength="260" placeholder="">Abrimos una casa en el barrio para quien necesite una comida caliente, alguien que escuche y buena compañía. Invitamos a voluntarios de todas las edades a sumarse.</textarea></div>
+<div class="es-row"><div class="field"><label for="pr-b1">Ventaja 1</label><input id="pr-b1" type="text" maxlength="60" placeholder="" value="Comida caliente dos veces por semana"></div><div class="field"><label for="pr-b2">Ventaja 2</label><input id="pr-b2" type="text" maxlength="60" placeholder="" value="Sin inscripción y sin pago"></div></div><div class="es-row"><div class="field"><label for="pr-b3">Ventaja 3</label><input id="pr-b3" type="text" maxlength="60" placeholder="" value="Un equipo de voluntarios acompaña"></div><div class="field"><label for="pr-b4">Ventaja 4</label><input id="pr-b4" type="text" maxlength="60" placeholder="" value="Entrada accesible para todos"></div></div>
+<div class="es-row"><div class="field"><label for="pr-cta">Llamada a la acción</label><input id="pr-cta" type="text" maxlength="30" placeholder="" value="¡Venga a sumarse!"></div><div class="field"><label for="pr-contact">Teléfono, dirección o correo</label><input id="pr-contact" type="text" maxlength="70" placeholder="" value="050-0000000 · calle HaGefen 3"></div></div>
+<div class="field"><label for="pr-link">Enlace (aparecerá como código QR)</label><input id="pr-link" type="url" maxlength="200" placeholder="https://" dir="ltr"></div>
+<div class="field"><label for="pr-size">Tamaño</label><select id="pr-size"><option value="a4">Hoja A4 (para imprimir)</option><option value="story">Vertical (estado)</option><option value="square">Cuadrado (grupos, publicación)</option></select></div>
+<span class="mz-label" id="pr-pals-l">Colores</span><div class="mz-picks" id="pr-pals" role="group" aria-labelledby="pr-pals-l"></div>
+<span class="mz-label" id="pr-icons-l">Símbolo</span><div class="mz-picks" id="pr-icons" role="group" aria-labelledby="pr-icons-l"></div>
+<span class="mz-label" id="pr-look-l">Orden de las ventajas</span><div class="mz-picks" id="pr-look" role="group" aria-labelledby="pr-look-l"></div>
+</form>
+<canvas id="pr-canvas" class="mz-canvas" width="1240" height="1754" role="img" aria-label="Vista del folleto"></canvas>
+<div class="share-row"><button type="button" class="btn btn-gold btn-sm" id="pr-share"><svg class="ic"><use href="#wa"/></svg> Compartir</button> <button type="button" class="btn btn-gold btn-sm" id="pr-dl">Descargar imagen</button> <button type="button" class="btn btn-line btn-sm" id="pr-print">🖨️ Imprimir / PDF</button></div>
+<p class="mz-label">Mismo nombre y mismos colores, siga con un clic:</p><div class="mz-next"><a class="btn btn-line" href="/esek/animatzia/es/">🎬 Video animado</a><a class="btn btn-line" href="/esek/status/es/">📱 Estado para publicar</a><a class="btn btn-line" href="/esek/logo/es/">✒️ Logotipo</a><a class="btn btn-line" href="/esek/tmunat-profil/es/">🙂 Foto de perfil</a></div>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+<h2 id="seo-h">Folleto para un negocio o proyecto: así se hace bien</h2>
+<h3>Cómo diseñar un folleto para su negocio</h3>
+<p>Complete el formulario y la página se arma mientras escribe: el nombre grande arriba, una línea que explica qué son, unas frases, hasta cuatro ventajas, un botón de llamada a la acción, datos de contacto y código QR. Descárguelo como imagen, compártalo por WhatsApp, o imprímalo y guárdelo en PDF. Un diseño de folleto así lleva unos minutos en vez de varios días.</p>
+<h3>Qué no puede faltar en un folleto</h3>
+<ul><li><b>Un título claro</b>: el nombre del negocio y qué se recibe, que se entienda en tres segundos.</li><li><b>Tres o cuatro ventajas</b>, cortas, en el lenguaje del cliente.</li><li><b>Una prueba</b>: trayectoria, cantidad de clientes o una recomendación breve en la línea de explicación.</li><li><b>Una sola acción</b>: llamar, inscribirse o ir.</li><li><b>Cómo llegar</b>: teléfono, dirección y código QR.</li></ul>
+<h3>Folleto, volante, boletín y anuncio: cuál es la diferencia</h3>
+<p><b>El folleto</b> presenta un negocio, proyecto o producto con cierta amplitud, en una hoja o un cuadernillo. <b>El volante</b> es una hoja corta para repartir, con un solo mensaje y una oferta. <b>El boletín</b> trae más contenido para leer. <b>El anuncio</b> es una imagen para publicar en internet o en el periódico.</p>
+<p>En esta herramienta el mismo contenido sirve en tres tamaños: A4 para el folleto impreso, vertical para el estado y cuadrado para los grupos. Para un anuncio de oferta con precio está <a class="gold" href="/esek/mivtza/es/">Anuncio de oferta</a>.</p>
+<h3>Consejos de redacción</h3>
+<p>Escriba en segunda persona y diríjase al lector: «reciba», «venga». Empiece por el problema o el beneficio y no por la historia del negocio. Frases cortas. Una buena ventaja es la que se puede comprobar: «entrega en un día» es mejor que «excelente servicio».</p>
+<p>Antes de imprimir, lea la hoja en voz alta, marque el número que escribió y escanee el código QR con el celular.</p>
+<h3>Ejemplo: folleto para un pequeño negocio que empieza de cero</h3>
+<p>Supongamos que abrió una panadería casera. Arriba escriba el nombre de la panadería y debajo una línea: «Jalot y horneados frescos, hechos la misma mañana». En la explicación cuente en tres frases quiénes son, cómo empezaron y para quién es: familias del barrio, invitados de Shabat y eventos pequeños. En las ventajas escriba cosas comprobables: pedidos hasta el miércoles por la noche, envío en el barrio el viernes, opción sin azúcar y precio conocido de antemano.</p>
+<p>En la llamada a la acción escriba «Pedidos por WhatsApp» y agregue el número y un enlace que se convierte en código QR. Así quien recibe la hoja en la mano escanea y envía un mensaje sin escribir nada. Después de una semana conviene preguntar a los clientes nuevos cómo llegaron, y ajustar el texto según lo que recuerden de la hoja.</p>
+<h3>Cómo imprimir</h3>
+<p>Pulse «Imprimir / PDF» y en la ventana de impresión elija una impresora, o «Guardar como PDF» para enviar a una imprenta o por correo. El archivo sale en tamaño A4 con calidad de 150 puntos por pulgada, suficiente para una hoja y para colgar en una cartelera.</p>
+<h3>Complete el paquete de su proyecto</h3>
+<p>Empezamos el <a class="gold" href="/esek/logo/es/">Diseño de logotipo gratis</a>, siga con <a class="gold" href="/esek/animatzia/es/">video promocional</a> y a la <a class="gold" href="/esek/tmunat-profil/es/">Foto de perfil</a>. Para los clientes está <a class="gold" href="/kelim/mismach/hatzaat-mechir/es/">Presupuesto</a>, <a class="gold" href="/esek/qr/es/">QR diseñado</a>  y <a class="gold" href="/esek/tfutsa/es/">La lista de difusión</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+<h2 id="seo-faq-h">Preguntas y respuestas</h2>
+<details><summary>¿Cómo hacer un folleto uno mismo y gratis?</summary><p>Complete nombre, explicación y ventajas, elija colores y descargue una imagen o un PDF. Sin registro y sin pago.</p></details>
+<details><summary>¿Cuánto cuesta un diseño de folleto?</summary><p>Aquí es gratis. Con un diseñador el precio depende del alcance, y conviene pedir un presupuesto antes.</p></details>
+<details><summary>¿Se puede guardar como PDF?</summary><p>Sí. Pulse imprimir y en la ventana elija «Guardar como PDF».</p></details>
+<details><summary>¿Puedo agregar logotipo y código QR?</summary><p>Puede elegir un símbolo y agregar un enlace que se convierte en código QR al pie de la página.</p></details>
+<details><summary>¿Sirve también para una asociación o un proyecto de jésed?</summary><p>Sí. El primer ejemplo de la página es justamente un proyecto así.</p></details>
+<details><summary>¿Ustedes guardan la información?</summary><p>No. Todo queda en su navegador.</p></details>
+</section>
+<!--/seo-txt-->

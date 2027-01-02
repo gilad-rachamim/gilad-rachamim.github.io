@@ -1,0 +1,12 @@
+{
+ "page": "/kodesh/seder-tu-bishvat/pt/",
+ "steps": [
+  {
+   "click": "[data-set-n=\"ash\"]"
+  }
+ ],
+ "expect": {
+  "selector": "[data-n=\"ash\"]",
+  "contains": "בּוֹרֵא פְּרִי הַגָּפֶן"
+ }
+}

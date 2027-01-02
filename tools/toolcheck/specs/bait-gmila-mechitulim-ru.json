@@ -1,0 +1,17 @@
+{
+ "page": "/bait/gmila-mechitulim/ru/",
+ "inherit": false,
+ "steps": [
+  {
+   "click": "input[type=\"checkbox\"]"
+  },
+  {
+   "click": "[data-check]"
+  }
+ ],
+ "expect": {
+  "selector": "[data-status]",
+  "matches": "[А-Яа-я]"
+ },
+ "timeout": 30
+}

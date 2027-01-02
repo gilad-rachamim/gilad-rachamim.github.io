@@ -1,0 +1,30 @@
+{
+ "page": "/limudim/histabrut-mutnet/pt/",
+ "steps": [
+  {
+   "fill": "[data-g52-in=\"ab\"]",
+   "value": "0.15"
+  },
+  {
+   "fill": "[data-g52-in=\"b\"]",
+   "value": "0.6"
+  },
+  {
+   "fill": "[data-g52-in=\"a\"]",
+   "value": "0.02"
+  },
+  {
+   "fill": "[data-g52-in=\"ba\"]",
+   "value": "0.9"
+  },
+  {
+   "fill": "[data-g52-in=\"bn\"]",
+   "value": "0.1"
+  }
+ ],
+ "expect": {
+  "selector": ".g52-out",
+  "matches": "P\\(A\\|B\\) = 0\\.25 \\(25%\\)[\\s\\S]*P\\(B\\) = 0\\.116 \\(11\\.6%\\) · P\\(A\\|B\\) = 0\\.1552 \\(15\\.52%\\)"
+ },
+ "inherit": false
+}

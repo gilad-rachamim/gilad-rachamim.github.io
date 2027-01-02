@@ -1,0 +1,133 @@
+/* דפי /mohel/ בשפת העיצוב של האתר (17.12.2026): כחול עמוק, רקע כחלחל, אזורים ברורים, כפתורי זהב.
+   נטען אחרי site.css ואחרי הסגנון של כל דף. ההדפסה לא משתנה (הכול בתוך screen). */
+@media screen{
+:root{
+  --ink:#e3edff;--ink-2:#fff;--cream:#001a5c;--parchment:#0b1330;--body:#1e2a4a;--muted:#3d4b70;
+  --gold:#0847c4;--gold-hi:#06358f;--gold-soft:#4a5a82;--line:#b8c6e8;--cta:#ffc400;
+  --shadow:0 8px 22px rgba(0,26,92,.14);color-scheme:light;
+}
+html{background:#e3edff}
+html body{background:#e3edff;color:var(--parchment)}
+
+/* אזורים כהים (ראש, כותרת, יצירת קשר, תחתית): טקסט בהיר על כחול עמוק */
+.topbar,header.hero,.contact,.site-foot,.dock,.band-glow{
+  --ink:#001a5c;--ink-2:#0a2f8f;--cream:#fff;--parchment:#fff;--body:#e8eeff;--muted:#dbe4ff;
+  --gold:#ffd23f;--gold-hi:#ffe27a;--gold-soft:#ffd23f;--line:rgba(255,255,255,.25);color-scheme:dark;
+}
+.topbar{background:#001a5c;border-bottom:0;box-shadow:0 3px 0 #ffc400;color:#fff}
+.topnav a[aria-current=page]{color:#ffd23f;border-color:#ffd23f}
+.dock{background:#001a5c;border-top:3px solid #ffc400}
+
+header.hero{background:radial-gradient(circle at 85% 0,#1a46c4,#001a5c 65%);color:#fff;border-radius:24px;width:calc(100% - 1.2rem);margin:.8rem auto;padding:2.6rem .9rem 2rem;box-shadow:var(--shadow)}
+header.hero::before{display:none}
+header.hero :is(h1,.sub,p){color:#fff}
+header.hero .slogan{color:#ffd23f}
+header.hero h1{font-weight:900}
+
+.crumbs a{color:#06358f;text-decoration:underline;text-underline-offset:.2em}
+
+/* אזורים לבנים עם מסגרת ברורה */
+main section:not(section section,.contact,.hero,.band,.band-light section,.band-glow section),
+main>.wrap:not(:has(section),.contact){
+  background:#fff;box-shadow:0 0 0 2px #4a5a82,var(--shadow);border-radius:22px;border:0;
+  padding:1.4rem .9rem;margin:1.1rem auto;
+}
+main>section:not(.contact,.hero,.band),main>.wrap:not(:has(section),.contact){width:calc(100% - 1.2rem)}
+main section section{border-top-color:#b8c6e8}
+main :is(h2){color:var(--cream);font-weight:900}
+main h3{color:var(--cream)}
+main section :is(.card,.story,.four div,.cert,.quote,.tip,.panel,.hz-songs,.hz-row,.hz-bl li,.stat){background:#eef4ff;border-color:#4a5a82}
+main section .hz-stats .stat.on{background:#dbe7ff;border-color:#0847c4}
+.card,.panel,.story,.four div,.cert,.quote{background:#eef4ff;border-color:#4a5a82}
+a.card:hover{background:#dbe7ff;border-color:#001a5c}
+.tip{background:#fff6d6;border-inline-start:6px solid #ffc400}
+.tip p,.tip{color:#1e2a4a}
+.tip b{color:#001a5c}
+.quote p,.bigquote{color:#001a5c}
+
+/* שאלות ותשובות */
+main details{background:#f3f7ff;border:2px solid #c3d2f5;border-radius:16px;padding:.8rem .9rem;margin:.7rem 0}
+main details:first-of-type{border-top:2px solid #c3d2f5}
+main details[open]{background:#eef4ff;border-color:#001a5c}
+main summary{color:#001a5c;font-weight:800;align-items:center;min-height:44px}
+summary::after{color:#0847c4;font-weight:900}
+
+/* כפתורים */
+.btn:not(.btn-sm){border-radius:14px}
+.btn-gold,.topnav .wa,.skip{background:#ffc400;color:#14100a;box-shadow:0 4px 0 #a97c00;font-weight:800}
+.btn-gold:is(:hover,:focus-visible){background:#ffd84d;color:#14100a}
+main .btn-gold:not(.btn-sm){min-height:56px;font-size:1.15rem}
+.btn-line{border:2px solid #001a5c;color:#001a5c;background:#fff;font-weight:700}
+.btn-line:is(:hover,:focus-visible){background:#eef4ff;border-color:#0847c4;color:#001a5c}
+:is(header.hero,.contact,.dock,.topbar,.band-glow) .btn-line{border-color:#fff;color:#fff;background:transparent}
+:is(header.hero,.contact,.dock,.topbar,.band-glow) .btn-line:hover{background:rgba(255,255,255,.14);color:#fff}
+
+/* טפסים */
+.field :is(input,select,textarea),.hz .field textarea,.hz-guest textarea,.hz-admin textarea,.hz-admin input[type=url]{background:#fff;color:#0b1330;border:2px solid #4a5a82}
+.field :is(input,select){min-height:52px}
+.field input::placeholder,textarea::placeholder{color:#56648a}
+.field :is(input,select,textarea):focus{background:#fff;border-color:#0847c4}
+.field input[type=date],.field input[type=time]{color-scheme:light}
+.field select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5 11 1.5' fill='none' stroke='%23001a5c' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:left .95rem center;background-size:.8rem}
+.field select option{background:#fff;color:#0b1330}
+.radios label,.hz-choice,.hz-tabs button{border:2px solid #4a5a82;background:#fff;color:#0b1330}
+.radios label:has(input:checked),.hz-choice:has(input:checked){background:#dbe7ff;border-color:#001a5c;color:#001a5c}
+.hz-tabs button[aria-pressed=true]{background:#001a5c;color:#fff;border-color:#001a5c}
+.gr-lang a[aria-current=page]{color:#14100a;border-color:#a97c00}
+.gr-lang a:hover{background:#dbe7ff}
+.gr-lang a[aria-current=page]:hover{background:#ffd84d}
+
+/* יצירת קשר ותחתית */
+.contact{background:radial-gradient(circle at 85% 0,#1a46c4,#001a5c 65%);color:#fff;border-radius:24px;width:calc(100% - 1.2rem);margin:1.1rem auto;box-shadow:var(--shadow)}
+.contact h2{color:#ffd23f}
+.contact p,.contact .phone .wa-tag{color:#e8eeff}
+.contact .phone{color:#fff}
+.site-foot{background:#001a5c;color:#dbe4ff;border-radius:24px;width:calc(100% - 1.2rem);margin:1.1rem auto .8rem}
+.site-foot a:hover{color:#fff}
+
+/* מדורים מתחלפים בדף הבית של המוהל */
+.band-light{background:none;border:0;color:#0b1330;--gold:#0847c4;--gold-hi:#06358f;--gold-soft:#4a5a82;--cream:#001a5c;--parchment:#0b1330;--body:#1e2a4a;--muted:#3d4b70;--ink:#e3edff;--line:#b8c6e8}
+.band-light>.wrap{background:#fff;box-shadow:0 0 0 2px #4a5a82,var(--shadow);border-radius:22px;width:calc(100% - 1.2rem);margin:1.1rem auto;padding:.4rem .9rem}
+.band-light .btn-gold{background:#ffc400;color:#14100a}
+.band-light .btn-line{border-color:#001a5c;color:#001a5c}
+.band-light .quote,.band-light .four div{background:#eef4ff;border-color:#4a5a82}
+.band-light .path li::before{background:#fff}
+.band-light>.wrap section{background:none;box-shadow:none;border-radius:0;padding:2.2rem 0;margin:0}
+.band-light>.wrap section+section{border-top:2px solid #c3d2f5}
+.band-glow{background:radial-gradient(circle at 50% 0,#1a46c4,#001a5c 70%);color:#fff;border-radius:24px;width:calc(100% - 1.2rem);margin:1.1rem auto}
+.band-glow h2{color:#ffd23f}
+.band-glow :is(.btn-gold){background:#ffc400;color:#14100a}
+.heartcard{background:#fff;border:3px solid #c9981f}
+.heartcard :is(h2,.blessing){color:#001a5c}
+.heartcard p{color:#1e2a4a}
+.bigquote{background:#eef4ff!important}
+.path li::before{background:#fff;border-width:2px}
+.path li:not(:last-child)::after{background:#8b9cc7}
+
+/* צבעים בהירים שנכתבו ישירות בדפים (נועדו לרקע כהה) */
+main .nusach pre{color:#0b1330;background:#eef4ff}
+main .lp .sub,main .sub{color:var(--body)}
+header.hero .sub,header.hero.lp .sub,.band-glow .sub{color:#fff}
+main :is(.kb-err,.pt-err,.hz-err,.hz-danger),.chip.no{color:#a3231a}
+.chip.yes{color:#1d6b2a;border-color:#2e7d32}
+.chip.no,.hz-danger{border-color:#a3231a}
+.mk-alert.strong{border-color:#a9530a;background:#fdeedd}
+.hz-mini canvas,.hz-preview canvas,#hz-guest-canvas,.hz-poster canvas,.guide .peek img{box-shadow:0 10px 24px rgba(0,26,92,.25)}
+.yt{border:0;box-shadow:0 0 0 3px #001a5c,0 14px 30px rgba(0,26,92,.28)}
+.yt .yt-play{background:#000}
+.yt .yt-btn{background:#ffc400}
+.yt .yt-btn svg{fill:#14100a}
+
+/* טקסט קרם שנכתב ישירות (נועד לרקע כהה) */
+main :is(.lead,.lead b,blockquote,.quote,.quote p){color:#0b1330}
+.band-glow :is(.lead,.lead b,blockquote,.quote,.quote p,p){color:#fff}
+.free{color:#14100a;background:#ffc400}
+.meter{background:#fff;border-bottom:2px solid #4a5a82}
+.meter .track{background:#dbe4ff}
+.kcard{background:#fff;border:0;box-shadow:0 0 0 2px #4a5a82,var(--shadow);width:calc(100% - 1.2rem)}
+.kcard::before{display:none}
+:is(.kcard,main section) .phone{color:#001a5c}
+:is(.kcard,main section) .phone .wa-tag{color:#3d4b70}
+.contact .phone{color:#fff}
+.contact .phone .wa-tag{color:#e8eeff}
+}

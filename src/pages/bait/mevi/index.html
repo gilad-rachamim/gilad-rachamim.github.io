@@ -1,0 +1,88 @@
+<!--meta {
+ "site": "bait",
+ "nav": "mevi",
+ "tool": "bait_mevi",
+ "title": "מי מביא מה – רשימה לאירוע שכל אחד נרשם אליה מהווטסאפ | כלים למשפחה ולבית",
+ "description": "מי מביא מה: על האש, מסיבת כיתה, שבת משפחתית או פיקניק: יוצרים רשימה של מה צריך, שולחים לקבוצה, וכל אחד נרשם בטלפון למה שהוא מביא.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"איך עושים רשימה של מי מביא מה בווטסאפ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"יוצרים רשימה בדף, שולחים את הקישור לקבוצה, וכל אחד נכנס, כותב את השם ליד מה שהוא מביא ושולח עדכון.\"}}, {\"@type\": \"Question\", \"name\": \"צריך להוריד אפליקציה?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"לא. הכול עובד מהקישור, בלי הרשמה.\"}}, {\"@type\": \"Question\", \"name\": \"איך יודעים מה הרשימה העדכנית?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"פותחים תמיד את הקישור מההודעה האחרונה בקבוצה.\"}}, {\"@type\": \"Question\", \"name\": \"הרשימה נשמרת אצלכם?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"לא. היא נמצאת רק בתוך הקישור.\"}}, {\"@type\": \"Question\", \"name\": \"מה מביאים לעל האש עם חברים?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"בשר, לחמניות, סלטים, רטבים, פחמים, שתייה, קרח וכלים חד-פעמיים. בכלי יש תבנית מוכנה לעל האש, וכל אחד נרשם למה שהוא מביא.\"}}, {\"@type\": \"Question\", \"name\": \"איך לא מגיעים עם חמש עוגות ובלי סלט?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"כותבים ברשימה כמויות לכל פריט, וכל אחד נרשם לפריט מסוים. כך רואים מה כבר תפוס ומה עוד חסר.\"}}]}</script>",
+ "og_title": "מי מביא מה? רשימה לאירוע, ישר מהווטסאפ",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "מי מביא מה",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>מי מביא מה</h1>
+  <p class="sub">יוצרים רשימה, שולחים לקבוצה, וכל אחד נרשם בטלפון. בלי אפליקציה ובלי הרשמה.</p>
+</header>
+<div class="tool bt" id="mv-root">
+  <div id="mv-edit" hidden>
+    <h2>האירוע</h2>
+    <div style="display:grid;gap:.5rem">
+      <input id="mv-t" type="text" maxlength="60" placeholder="מה האירוע? (למשל: על האש אצל דני)" aria-label="שם האירוע">
+      <input id="mv-w" type="text" maxlength="80" placeholder="מתי ואיפה? (לא חובה)" aria-label="מתי ואיפה">
+    </div>
+    <h2>להתחיל מתבנית <small>או לכתוב לבד</small></h2>
+    <div class="chips" id="mv-tpl"></div>
+    <h2>מה צריך</h2>
+    <ul class="mv-list" id="mv-items"></ul>
+    <form class="row" id="mv-add" style="margin-top:.6rem">
+      <input id="mv-new" type="text" maxlength="200" placeholder="עוד פריט…" aria-label="פריט חדש" autocomplete="off">
+      <button class="btn btn-gold" type="submit">+</button>
+    </form>
+    <div class="tools"><button class="btn btn-gold" type="button" id="mv-go">מוכן, לרשימה ←</button></div>
+  </div>
+
+  <div id="mv-view" hidden>
+    <div class="mv-head"><h2 id="mv-title"></h2><p id="mv-when"></p><p id="mv-count" style="color:var(--gold);font-family:var(--serif);font-size:1.1rem"></p></div>
+    <div class="row" style="margin-top:.8rem"><label class="no-flex" for="mv-me" style="color:var(--cream);font-weight:600">השם שלי</label><input id="mv-me" type="text" maxlength="20" placeholder="איך יופיע ברשימה" autocomplete="given-name"></div>
+    <ul class="mv-list" id="mv-list"></ul>
+    <form class="row" id="mv-mine" style="margin-top:.7rem">
+      <input id="mv-mine-n" type="text" maxlength="50" placeholder="אביא גם משהו שלא ברשימה…" aria-label="פריט שאני מביא/ה" autocomplete="off">
+      <button class="btn btn-line" type="submit">להוסיף</button>
+    </form>
+    <div class="mv-banner" id="mv-nudge" hidden>כדי שכולם יראו את הרשימה המעודכנת, שולחים אותה לקבוצה. אפשר לפתוח את הקבוצה ולהדביק.</div>
+    <div class="tools">
+      <a class="btn btn-gold" href="#" id="mv-wa" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> לשלוח עדכון לקבוצה</a>
+      <button class="btn btn-line btn-sm" type="button" id="mv-copy">להעתיק קישור</button>
+      <button class="btn btn-line btn-sm" type="button" id="mv-editbtn">לערוך את הרשימה</button>
+      <button class="btn btn-line btn-sm" type="button" id="mv-newev">אירוע חדש</button>
+    </div>
+  </div>
+
+  <div class="box">
+    <b style="color:var(--cream)">איך זה עובד בלי אפליקציה?</b>
+    <p class="muted" style="margin-top:.3rem">כל הרשימה נמצאת בתוך הקישור עצמו. מי שנרשם לוחץ "לשלוח עדכון לקבוצה", ונשלחת הודעה חדשה עם הרשימה המלאה וקישור מעודכן. לכן חשוב לפתוח תמיד את הקישור מההודעה <b>האחרונה</b> בקבוצה. שום דבר לא נשמר אצלנו.</p>
+  </div>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="מי מביא מה? רשימה לאירוע שכל אחד נרשם אליה מהווטסאפ. בחינם, בלי הרשמה:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> לשלוח את הכלי לחבר</a></div>
+</div>
+<p class="k-next no-print">🏢 מסיבת שכנים או סעודה בבניין? <a href="/bait/hodaa-ladayarim/">הודעה לדיירים לתלייה בלובי ולשליחה בווטסאפ</a>.</p>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">רשימת מי מביא מה, ישר מהקבוצה</h2>
+  <p>על האש, מסיבת כיתה, שבת משפחתית או פיקניק, ובקבוצה כבר יש מאה הודעות של "אני מביא שתייה". כאן יוצרים רשימה אחת של מה צריך, שולחים לקבוצה, וכל אחד נרשם בטלפון למה שהוא מביא.</p>
+  <h3>מתחילים מתבנית</h3>
+  <p>יש תבניות מוכנות, או כותבים לבד מה צריך. כל אחד כותב את השם שלו ליד מה שהוא מביא, ורואים מה עוד חסר.</p>
+  <h3>בלי אפליקציה ובלי הרשמה</h3>
+  <p>כל הרשימה נמצאת בתוך הקישור עצמו. מי שנרשם לוחץ "לשלוח עדכון לקבוצה", ונשלחת הודעה חדשה עם הרשימה המלאה וקישור מעודכן. לכן תמיד פותחים את הקישור מההודעה האחרונה. שום דבר לא נשמר אצלנו.</p>
+  <p>מתכננים שבת עם אורחים? <a class="gold" href="/bait/shabat/">מתכנן שבת ואורחים</a>. אוספים כסף למתנה? <a class="gold" href="/bait/matana/">מתנה קבוצתית</a>.</p>
+  <h3>מה בדרך כלל צריך: רשימות מוכנות</h3>
+  <p><b>על האש:</b> בשר ועוף, לחמניות ופיתות, סלטים, רטבים, פחמים ומדליק, שתייה, קרח, צלחות וכוסות חד-פעמיות, שקיות זבל. <b>פיקניק כיתתי:</b> שמיכות, פירות חתוכים, עוגות, שתייה, חטיפים, מגבונים וכדור. <b>שבת משפחתית:</b> חלות, יין לקידוש, סלטים, מנה עיקרית, תוספות, קינוח ופירות. מתחילים מאחת התבניות בכלי, מוחקים מה שלא צריך ומוסיפים מה שחסר.</p>
+  <h3>שלושה טיפים לרשימה שעובדת</h3>
+  <p>כותבים כמויות ("2 סלטים", "שתייה ל-30 איש"), כדי שלא יגיעו חמש עוגות ואף סלט. מוסיפים גם את הדברים שקל לשכוח: מלח, סכו"ם, מצית, שקיות זבל. ושולחים את הרשימה כמה ימים מראש, ואת העדכון האחרון יום לפני, כדי שכל אחד יראה מה נשאר פתוח.</p>
+  <h3>מי מביא מה לשבת, לפיקניק ולמסיבת כיתה</h3>
+  <p>הרשימה מתאימה לכל אירוע שבו כל אחד תורם משהו: ארוחת שבת משפחתית, פיקניק, מסיבת סוף שנה בגן, ערב חברים או שבת חתן. שולחים קישור אחד לקבוצת הווטסאפ, וכל אחד מסמן מה הוא מביא – כך לא מגיעות חמש עוגות ואף סלט.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">שאלות ותשובות</h2>
+  <details><summary>איך עושים רשימה של מי מביא מה בווטסאפ?</summary><p>יוצרים רשימה בדף, שולחים את הקישור לקבוצה, וכל אחד נכנס, כותב את השם ליד מה שהוא מביא ושולח עדכון.</p></details>
+  <details><summary>צריך להוריד אפליקציה?</summary><p>לא. הכול עובד מהקישור, בלי הרשמה.</p></details>
+  <details><summary>איך יודעים מה הרשימה העדכנית?</summary><p>פותחים תמיד את הקישור מההודעה האחרונה בקבוצה.</p></details>
+  <details><summary>הרשימה נשמרת אצלכם?</summary><p>לא. היא נמצאת רק בתוך הקישור.</p></details>
+  <details><summary>מה מביאים לעל האש עם חברים?</summary><p>בשר, לחמניות, סלטים, רטבים, פחמים, שתייה, קרח וכלים חד-פעמיים. בכלי יש תבנית מוכנה לעל האש, וכל אחד נרשם למה שהוא מביא.</p></details>
+  <details><summary>איך לא מגיעים עם חמש עוגות ובלי סלט?</summary><p>כותבים ברשימה כמויות לכל פריט, וכל אחד נרשם לפריט מסוים. כך רואים מה כבר תפוס ומה עוד חסר.</p></details>
+</section>
+<!--/seo-txt-->

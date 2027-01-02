@@ -1,0 +1,17 @@
+{
+ "steps": [
+  {
+   "fill": "#hk-form [name=\"name\"]",
+   "value": "Moshé ben Lea"
+  },
+  {
+   "click": "#hk-kind [value=\"refua\"]"
+  }
+ ],
+ "inherit": false,
+ "page": "/kelim/shiduchim/hakdasha/en/",
+ "expect": {
+  "selector": "#hk-preview",
+  "contains": "Today The site is dedicated Fo"
+ }
+}

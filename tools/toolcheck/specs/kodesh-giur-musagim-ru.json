@@ -1,0 +1,15 @@
+{
+ "page": "/kodesh/giur/musagim/ru/",
+ "inherit": false,
+ "steps": [
+  {
+   "fill": "#ms-q",
+   "value": "Мезуза"
+  }
+ ],
+ "expect": {
+  "selector": "#ms-c",
+  "matches": "\\d"
+ },
+ "timeout": 30
+}

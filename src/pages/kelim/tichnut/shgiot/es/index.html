@@ -1,0 +1,101 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "es",
+ "crumb_root": "Herramientas gratis",
+ "tool": "tichnut_shgiot_es",
+ "title": "CUDA out of memory: resuelva su error gratis",
+ "description": "CUDA out of memory y otros errores de Python y PyTorch: pegue el mensaje, entienda la causa y aplique la solución. Gratis y sin registro.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><style>.tn-code{width:100%;min-height:9rem;direction:ltr;text-align:left;font-family:ui-monospace,Consolas,monospace;font-size:.88rem;line-height:1.5;padding:.7rem .8rem;border:1px solid var(--line);border-radius:12px;background:rgba(0,0,0,.25);color:var(--parchment);resize:vertical;white-space:pre}.tn-lab{display:block;margin:.2rem 0 .35rem;color:var(--cream);font-weight:600}.sh-ex{display:flex;flex-wrap:wrap;gap:.35rem;margin:.6rem 0}.sh-ex button{border:1px solid var(--line);border-radius:99px;background:none;color:var(--body);padding:.3rem .8rem;font:inherit;font-size:.88rem;cursor:pointer}.sh-ex button:hover{border-color:var(--gold);color:var(--cream)}.tn-btns{display:flex;flex-wrap:wrap;gap:.45rem;margin:.6rem 0}.sh-where{margin-top:1rem;color:var(--parchment)}.sh-where b{color:var(--gold)}.sh-last{margin-top:.4rem;padding:.5rem .7rem;border-right:3px solid #f0a39b;background:rgba(240,163,155,.08);color:#f0c2bb;font-family:ui-monospace,Consolas,monospace;font-size:.85rem;text-align:left;word-break:break-word;border-radius:6px}.sh-card{margin-top:.9rem;padding:1rem;border:1px solid var(--gold-soft);border-radius:14px;background:rgba(216,179,95,.06)}.sh-card h3{color:var(--cream);font-size:1.25rem;margin-bottom:.4rem}.sh-card h4{color:var(--gold);margin:.8rem 0 .3rem;font-size:1rem}.sh-card p,.sh-card li{color:var(--parchment);line-height:1.65}.sh-card ol{padding-left:1.3rem;display:grid;gap:.25rem}.sh-card pre{direction:ltr;text-align:left;font-family:ui-monospace,Consolas,monospace;font-size:.85rem;padding:.6rem .7rem;border-radius:10px;background:rgba(0,0,0,.3);color:var(--parchment);overflow-x:auto;margin-bottom:.6rem;unicode-bidi:plaintext}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿Qué hacer ante CUDA out of memory?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Reduzca el batch, cargue el modelo con menor precisión (8 o 4 bits), revise con nvidia-smi si otro proceso está ocupando la memoria y, solo en inferencia, envuelva el código con torch.no_grad().\"}}, {\"@type\": \"Question\", \"name\": \"¿Se envía mi código a un servidor?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. Todo se ejecuta en el navegador a partir de un diccionario fijo. No se envía nada.\"}}, {\"@type\": \"Question\", \"name\": \"¿Y si la herramienta no reconoce el error?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Le indica que no lo reconoció y no inventa ninguna explicación. Puede buscar en la web la última línea del error.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cómo encuentra la línea que falla?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Lee el traceback y busca la última línea que está en su código, y no en una biblioteca.\"}}, {\"@type\": \"Question\", \"name\": \"¿Esta página es gratis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Aquí todo es gratis, sin registro y sin anuncios.\"}}, {\"@type\": \"Question\", \"name\": \"¿Por qué aparece «No module named» si ya instalé el paquete?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Casi siempre la instalación fue a parar a otro Python, por ejemplo otro entorno virtual. Instale con python -m pip install seguido del nombre del paquete, para que la instalación llegue al Python que ejecuta el código.\"}}, {\"@type\": \"Question\", \"name\": \"¿Qué significa device-side assert triggered?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Un error ocurrido dentro de la tarjeta. En la mayoría de los casos es una etiqueta fuera de rango en la función de pérdida. Vuelva a ejecutar con CUDA_LAUNCH_BLOCKING=1 para ver la línea exacta.\"}}, {\"@type\": \"Question\", \"name\": \"¿Por qué empty_cache no libera la memoria?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Porque torch.cuda.empty_cache() solo libera la memoria que ya ningún tensor retiene. Los tensores que aún existen en variables siguen ocupando espacio: elimínelos con del o reduzca el batch.\"}}]}</script>",
+ "foot": "<script src=\"/assets/tichnut-data-es.js\" defer></script><script src=\"/assets/tichnut-shgiot-es.js\" defer></script>",
+ "og_title": "CUDA out of memory: resuelva su error gratis",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Programación",
+   "/kelim/tichnut/es/"
+  ],
+  [
+   "Explicación de errores",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>CUDA out of memory: entienda y resuelva el error</h1>
+  <p class="sub">¿Se cayó su código y apareció un muro de texto rojo en inglés? Péguelo aquí y vea, en español sencillo, qué pasó, en qué parte del código y qué revisar.</p>
+</header>
+<div class="tool">
+  <label class="tn-lab" for="sh-in">Mensaje de error (Python, PyTorch o CUDA)</label>
+  <textarea id="sh-in" class="tn-code" spellcheck="false" autocomplete="off"></textarea>
+  <div class="sh-ex" id="sh-ex"><span class="note">Ejemplos:</span>
+    <button type="button" data-ex="oom">CUDA out of memory</button>
+    <button type="button" data-ex="dev">cuda vs cpu</button>
+    <button type="button" data-ex="none">NoneType</button>
+    <button type="button" data-ex="mod">No module named</button>
+  </div>
+  <div class="tn-btns">
+    <button class="btn btn-gold btn-sm" type="button" id="sh-go">Explicar</button>
+    <button class="btn btn-line btn-sm" type="button" id="sh-clear">Borrar</button>
+  </div>
+  <div id="sh-out" aria-live="polite"></div>
+  <div class="share-row">
+    <a class="btn btn-gold btn-sm" href="#" id="sh-wa" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar la explicación</a>
+  </div>
+  <p class="disclaimer">La herramienta reconoce <span id="sh-n">0</span> errores comunes y funciona con un diccionario fijo en su navegador: el código y el error no se envían a ningún lado, ni siquiera a una IA. Cuando no reconoce un error, lo dice, sin inventar nada.</p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="¿Se cayó su código? Pegue el error de Python o CUDA y reciba una explicación en español. Gratis:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar la herramienta a un amigo</a></div>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">¿Qué significa este mensaje de error? Explicación en español para Python, PyTorch y CUDA</h2>
+  <p>Su código se cayó y apareció un muro de texto rojo en inglés. Pegue el mensaje de error y vea, en español sencillo, qué pasó, en qué archivo y en qué línea de su código, qué revisar y un ejemplo de corrección.</p>
+  <h3>Errores comunes</h3>
+  <p>CUDA out of memory, errores de cuda contra cpu, NoneType, No module named, índice fuera de rango dentro de la tarjeta y otros. Junto a algunas explicaciones aparece un enlace a una herramienta útil, por ejemplo la <a class="gold" href="/kelim/tichnut/vram/es/">calculadora de VRAM</a> cuando la memoria está llena.</p>
+  <p>La herramienta funciona con un diccionario fijo en su navegador. El código y el error no se envían a ningún lado, ni siquiera a una IA. Cuando no reconoce un error, lo dice y no inventa nada. Vea también: <a class="gold" href="/kelim/tichnut/pkudot/es/">generador de comandos de GPU</a>.</p>
+  <h3>Cómo usarla</h3>
+  <p>Copie todo el mensaje de error, incluidas las líneas que están arriba (el traceback), y péguelo. Haga clic en «Explicar». También puede hacer clic en uno de los errores comunes debajo del cuadro de texto para ver un ejemplo.</p>
+  <h3>Cómo leer un traceback</h3>
+  <p>Un error de Python se lee de abajo hacia arriba: la última línea dice qué pasó, y las líneas de arriba muestran el recorrido dentro del código. El archivo importante suele ser el último de la lista que es suyo, y no el de una biblioteca. La herramienta le señala esa línea.</p>
+  <h3>Errores que reconoce la herramienta</h3>
+  <p>CUDA out of memory, tensores en cuda y en cpu en la misma operación, NoneType, No module named, índice fuera de rango y otros. Cuando la herramienta no reconoce un error, lo dice con franqueza y no inventa ninguna explicación. El código no se envía a ningún lado, ni siquiera a una IA.</p>
+  <h3>Gratis y sin registro</h3>
+  <p>Sin suscripción, sin versión premium y sin anuncios. La herramienta se hizo como un acto de jésed (bondad), para todos los que la necesiten, y funciona en su navegador. La mejor manera de ayudar es enviar el enlace a alguien a quien pueda ahorrarle tiempo, o <a class="gold" href="/kelim/bakasha/es/">contarnos qué falta</a>.</p>
+  <h3>Qué pegar</h3>
+  <p>Todo el traceback, desde la primera hasta la última línea.</p>
+<h3>Seis errores de programación que todo programador de Python encuentra, y qué significan</h3>
+  <ul style="color:var(--body);line-height:1.8;margin:0 0 .9rem;padding-inline-start:1.2rem">
+    <li><code>ModuleNotFoundError: No module named 'torch'</code> – el paquete no está instalado en el entorno que ejecuta el código. Lo más común es que lo haya instalado para otro Python. Instale con <code>python -m pip install torch</code>, para que la instalación vaya exactamente al Python que ejecuta el código.</li>
+    <li><code>AttributeError: 'NoneType' object has no attribute ...</code> – una variable que usted creía llena contiene <code>None</code>. Trampa clásica: <code>a = a.sort()</code>. La función ordena la lista en el mismo lugar y devuelve <code>None</code>, y así <code>a</code> queda sobrescrita.</li>
+    <li><code>IndexError: list index out of range</code> – pidió un elemento que no existe. En una lista de 5 elementos, el último índice es 4, y no 5.</li>
+    <li><code>TypeError: can only concatenate str (not "int") to str</code> – está sumando texto con un número. Envuelva el número con <code>str()</code>, o use una f-string.</li>
+    <li><code>RuntimeError: Expected all tensors to be on the same device</code> – una parte de los datos está en la tarjeta gráfica y otra en el procesador. Mueva todo al mismo lugar con <code>.to(device)</code>, tanto el modelo como las entradas.</li>
+    <li><code>CUDA error: device-side assert triggered</code> – algo falló dentro de la tarjeta; lo más común es una etiqueta fuera de rango, por ejemplo class 10 en un modelo de 10 categorías (0 a 9).</li>
+  </ul>
+  <h3>Truco para errores de CUDA: ejecutar con CUDA_LAUNCH_BLOCKING</h3>
+  <p>La tarjeta gráfica trabaja en paralelo con el procesador, por eso un error de CUDA a veces aparece en una línea posterior a la que lo causó. Vuelva a ejecutar con <code>CUDA_LAUNCH_BLOCKING=1 python train.py</code>, y cada operación esperará a que termine la anterior: así el traceback señala la línea verdadera. Es lento, así que úselo solo para diagnosticar.</p>
+  <h3>Qué evitar al manejar errores</h3>
+  <p>Evite envolver todo con <code>try</code> y <code>except: pass</code>. El error desaparece, pero el bug sigue ahí y reaparece más tarde, en otro lugar. Del mismo modo, <code>torch.cuda.empty_cache()</code> no resuelve la falta de memoria: solo libera la memoria que ya ningún tensor usa. Para liberar de verdad, elimine las variables grandes con <code>del</code>, o reduzca el batch.</p>
+  <p>Este explicador es gratis, sin registro y sin anuncios. Para ver el código ejecutarse línea por línea y entender dónde un valor se vuelve <code>None</code>, está <a class="gold" href="/kelim/tichnut/tzaad/es/">el ejecutor paso a paso</a>.</p>
+</section>
+<section class="k-sec seo-txt" aria-labelledby="seo-list-h">
+  <h2 id="seo-list-h">Lista de mensajes de error que reconoce la herramienta</h2>
+  <p>El diccionario de la herramienta cubre dos familias de errores. Del lado de la GPU y PyTorch: memoria de la tarjeta agotada (VRAM), falla de una aserción dentro de la tarjeta (device-side assert), tensores en dispositivos distintos (CPU y GPU), dimensiones de tensores incompatibles, PyTorch que no ve la tarjeta gráfica, código no compilado para la generación de la tarjeta, acceso ilegal a la memoria, kernel que pide demasiados recursos, número de tarjeta inexistente, errores de cuDNN y NCCL, tipos de números incompatibles (dtype), falta de gradiente y backward llamado dos veces sobre el mismo cálculo.</p>
+  <p>Del lado de Python: indentación, cadena de texto sin cerrar, dos puntos faltantes, paréntesis sin cerrar, error de sintaxis, biblioteca no instalada, nombre que no existe en una biblioteca, variable igual a None, atributo inexistente, nombre no definido, número incorrecto de parámetros, tipos incompatibles en una operación, llamada a un objeto que no es una función, corchetes sobre algo que no es una lista, clave que no existe en un diccionario, índice fuera de rango, texto que no se puede convertir en número, cantidad de variables distinta de la cantidad de valores, división por cero, archivo no encontrado, falta de permisos, problema de codificación, JSON no válido y función que se llama a sí misma sin fin.</p>
+  <h3>Qué muestra la herramienta</h3>
+  <p>Para cada error reconocido, la herramienta muestra el nombre del archivo, la línea y la función de su código donde ocurrió, la última línea del error, la explicación de lo que pasó, una lista de cosas para revisar y, en varios errores, un ejemplo de código corregido. En algunos, un enlace lleva a una herramienta útil, como la calculadora de VRAM, la comparación de tarjetas o el formateador de JSON.</p>
+  <h3>En qué idioma pegar el error</h3>
+  <p>Los mensajes de error de Python, PyTorch y CUDA están escritos en inglés. Péguelos tal cual, sin traducirlos, para que la herramienta los reconozca: la explicación es la que aparece en español.</p>
+</section>
+
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Preguntas y respuestas</h2>
+  <details><summary>¿Qué hacer ante CUDA out of memory?</summary><p>Reduzca el batch, cargue el modelo con menor precisión (8 o 4 bits), revise con nvidia-smi si otro proceso está ocupando la memoria y, solo en inferencia, envuelva el código con torch.no_grad().</p></details>
+  <details><summary>¿Se envía mi código a un servidor?</summary><p>No. Todo se ejecuta en el navegador a partir de un diccionario fijo. No se envía nada.</p></details>
+  <details><summary>¿Y si la herramienta no reconoce el error?</summary><p>Le indica que no lo reconoció y no inventa ninguna explicación. Puede buscar en la web la última línea del error.</p></details>
+  <details><summary>¿Cómo encuentra la línea que falla?</summary><p>Lee el traceback y busca la última línea que está en su código, y no en una biblioteca.</p></details>
+  <details><summary>¿Esta página es gratis?</summary><p>Sí. Aquí todo es gratis, sin registro y sin anuncios.</p></details>
+  <details><summary>¿Por qué aparece «No module named» si ya instalé el paquete?</summary><p>Casi siempre la instalación fue a parar a otro Python, por ejemplo otro entorno virtual. Instale con python -m pip install seguido del nombre del paquete, para que la instalación llegue al Python que ejecuta el código.</p></details>
+  <details><summary>¿Qué significa device-side assert triggered?</summary><p>Un error ocurrido dentro de la tarjeta. En la mayoría de los casos es una etiqueta fuera de rango en la función de pérdida. Vuelva a ejecutar con CUDA_LAUNCH_BLOCKING=1 para ver la línea exacta.</p></details>
+  <details><summary>¿Por qué empty_cache no libera la memoria?</summary><p>Porque torch.cuda.empty_cache() solo libera la memoria que ya ningún tensor retiene. Los tensores que aún existen en variables siguen ocupando espacio: elimínelos con del o reduzca el batch.</p></details>
+</section>
+<!--/seo-txt-->

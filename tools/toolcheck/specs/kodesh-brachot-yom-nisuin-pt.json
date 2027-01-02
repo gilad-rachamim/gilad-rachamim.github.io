@@ -1,0 +1,25 @@
+{
+ "page": "/kodesh/brachot/yom-nisuin/pt/",
+ "steps": [
+  {
+   "fill": "body > main:nth-child(7) > section:nth-child(2) > div:nth-child(1) > div:nth-child(3) > label:nth-child(1) > input:nth-child(1)",
+   "value": "Ana"
+  },
+  {
+   "fill": "body > main:nth-child(7) > section:nth-child(2) > div:nth-child(1) > div:nth-child(3) > label:nth-child(2) > input:nth-child(1)",
+   "value": "8"
+  },
+  {
+   "fill": "body > main:nth-child(7) > section:nth-child(2) > div:nth-child(1) > div:nth-child(3) > label:nth-child(3) > input:nth-child(1)",
+   "value": "Ana"
+  },
+  {
+   "click": "body > main:nth-child(7) > section:nth-child(2) > div:nth-child(1) > div:nth-child(2) > button:nth-child(1)"
+  }
+ ],
+ "expect": {
+  "selector": "body > main:nth-child(7) > section:nth-child(2) > div:nth-child(1) > div:nth-child(4)",
+  "contains": "Ana, depois de 8 anos você continua sendo a primeira pessoa"
+ },
+ "inherit": false
+}

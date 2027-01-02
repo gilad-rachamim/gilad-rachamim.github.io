@@ -1,0 +1,15 @@
+{
+ "page": "/kodesh/shavua/ru/",
+ "inherit": false,
+ "steps": [
+  {
+   "fill": "#sv-body",
+   "value": "Праотец Авраам слышит повеление, в котором нет адреса. Он встаёт и идёт в дорогу без страха."
+  }
+ ],
+ "expect": {
+  "selector": "#sv-pick",
+  "contains": "Праотец Авраам слышит повеление"
+ },
+ "timeout": 40
+}

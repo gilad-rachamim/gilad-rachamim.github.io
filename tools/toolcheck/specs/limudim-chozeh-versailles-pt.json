@@ -1,0 +1,13 @@
+{
+ "page": "/limudim/chozeh-versailles/pt/",
+ "steps": [
+  {
+   "click": ".g109g-q button >> nth=1"
+  }
+ ],
+ "expect": {
+  "selector": ".g109g-score",
+  "contains": "Correto! Na primeira tentativa: 1 de 1"
+ },
+ "timeout": 30
+}

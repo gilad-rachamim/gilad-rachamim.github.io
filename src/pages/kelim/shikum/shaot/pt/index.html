@@ -1,0 +1,135 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "pt",
+ "crumb_root": "Ferramentas grátis",
+ "tool": "shikum_shaot_pt",
+ "title": "Planilha mensal de cuidador: assine no celular e envie em PDF",
+ "description": "Relatório mensal de horas do cuidador domiciliar: preencha por dia, assinem na tela e envie o PDF por e-mail ou WhatsApp. Grátis, dados no celular.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/shikum.css\"><link rel=\"stylesheet\" href=\"/assets/shikum-shaot.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Como enviar a planilha do cuidador sem scanner?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Preencha as horas no celular, os dois assinam com o dedo, e toque para criar um PDF. Envie o arquivo por e-mail ou WhatsApp.\"}}, {\"@type\": \"Question\", \"name\": \"A assinatura com o dedo é aceita?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Na maioria dos lugares que aceitam um relatório escaneado – sim, pois é a mesma assinatura do papel. Vale perguntar uma vez ao atendente que recebe o relatório.\"}}, {\"@type\": \"Question\", \"name\": \"Os dados são enviados para algum lugar?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Não. Tudo fica no seu celular até você enviar o PDF.\"}}, {\"@type\": \"Question\", \"name\": \"Preciso preencher tudo de novo todo mês?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Não. Seus dados e o horário regular ficam salvos, e você preenche o mês inteiro com um toque. Você só corrige os dias que foram diferentes.\"}}, {\"@type\": \"Question\", \"name\": \"Esta página é grátis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. Tudo aqui é grátis, sem cadastro e sem anúncios.\"}}, {\"@type\": \"Question\", \"name\": \"Funciona também no celular?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. A página abre no navegador do celular e do computador, e não há nada para instalar.\"}}]}</script>",
+ "foot": "<script src=\"/assets/shikum-shaot-pt.js\" defer></script>",
+ "og_title": "Planilha de cuidador – sem imprimir e sem scanner",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Direitos e reabilitação",
+   "/kelim/shikum/pt/"
+  ],
+  [
+   "Relatório de horas de cuidador",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero no-print">
+  <h1>Planilha mensal de cuidador</h1>
+  <p class="sub">Relatório de horas de acompanhante ou planilha de horas de cuidador domiciliar? Imprimir, preencher à mão, assinar, escanear e enviar todo mês? Aqui você preenche no celular, os dois assinam com o dedo, e você recebe um PDF organizado para enviar por e-mail.</p>
+</header>
+<div class="tool no-print">
+  <div class="ts-size" role="group" aria-labelledby="sh-size-l"><span class="t" id="sh-size-l">Tamanho do texto:</span><button type="button" data-size="1" aria-pressed="false">Normal</button><button type="button" data-size="2" aria-pressed="true">Grande</button><button type="button" data-size="3" aria-pressed="false">Muito grande</button></div>
+  <div class="sk-note" id="sh-demo" hidden><span>Este é um exemplo, para você ver como fica. Quando você digitar os seus próprios nomes, o exemplo será apagado.</span><button class="btn btn-line btn-sm" type="button" id="sh-demo-x">Começar um relatório em branco</button></div>
+
+  <section class="ts-step">
+    <h2><span class="n">1</span> Dados <small>Salvo para o próximo mês</small></h2>
+    <fieldset class="ts-kind"><legend>Qual relatório?</legend>
+      <label><input type="radio" name="sh-kind" value="liva"> <span><b>Relatório de horas de acompanhante</b><small>Pessoa elegível e acompanhante. Até 3 registros de entrada e saída por dia, mais deslocamento. Como o formulário da empresa de acompanhantes.</small></span></label>
+      <label><input type="radio" name="sh-kind" value="siud"> <span><b>Cuidador domiciliar</b><small>Empregador e trabalhador. Horas por dia.</small></span></label>
+    </fieldset>
+    <div class="k-form">
+      <div class="sk-two">
+        <div class="field"><label for="sh-emp">Nome <span data-role="r1"></span> <span class="opt">(nome + sobrenome)</span></label><input id="sh-emp" type="text" maxlength="60" autocomplete="off"></div>
+        <div class="field"><label for="sh-emp-tel">Telefone <span data-role="r1"></span></label><input id="sh-emp-tel" type="tel" inputmode="tel" maxlength="20" dir="ltr" autocomplete="off"></div>
+      </div>
+      <div class="sk-two">
+        <div class="field"><label for="sh-emp-addr">Endereço <span data-role="r1"></span></label><input id="sh-emp-addr" type="text" maxlength="80" autocomplete="off" placeholder="Rua, número, cidade"></div>
+        <div class="field"><label for="sh-emp-id">Número de identidade <span data-role="r1"></span> <span class="opt">(se o formulário exigir)</span></label><input id="sh-emp-id" type="text" inputmode="numeric" maxlength="12" autocomplete="off"></div>
+      </div>
+      <div class="sk-two ts-gap">
+        <div class="field"><label for="sh-wrk">Nome <span data-role="r2"></span> <span class="opt">(nome + sobrenome)</span></label><input id="sh-wrk" type="text" maxlength="60" autocomplete="off"></div>
+        <div class="field"><label for="sh-wrk-tel">Telefone <span data-role="r2"></span></label><input id="sh-wrk-tel" type="tel" inputmode="tel" maxlength="20" dir="ltr" autocomplete="off"></div>
+      </div>
+      <div class="sk-two">
+        <div class="field"><label for="sh-wrk-addr">Endereço <span data-role="r2"></span></label><input id="sh-wrk-addr" type="text" maxlength="80" autocomplete="off" placeholder="Rua, número, cidade"></div>
+        <div class="field"><label for="sh-wrk-id" id="sh-wrk-id-l">Número do documento de identidade / passaporte do trabalhador <span class="opt" id="sh-wrk-id-o">(se o formulário exigir)</span></label><input id="sh-wrk-id" type="text" maxlength="14" autocomplete="off"></div>
+      </div>
+      <div class="sk-two">
+        <div class="field"><label for="sh-to">Empresa / organização / área <span class="opt">(opcional)</span></label><input id="sh-to" type="text" maxlength="60" placeholder="Empresa de acompanhantes / Departamento de Reabilitação / Bituach Leumi"></div>
+        <div class="field"><label for="sh-mail">E-mail para envio <span class="opt">(opcional)</span></label><input id="sh-mail" type="email" maxlength="80" dir="ltr" autocomplete="off"></div>
+      </div>
+      <div class="field"><label for="sh-month">Qual mês?</label><input id="sh-month" type="month"></div>
+    </div>
+  </section>
+
+  <section class="ts-step">
+    <h2><span class="n">2</span> Horário regular <small>Preenche o mês inteiro com um toque</small></h2>
+    <div class="ts-week" id="sh-week"></div>
+    <div class="sk-tools"><button class="btn btn-gold btn-sm" type="button" id="sh-fill">Preencher o mês a partir do horário</button></div>
+  </section>
+
+  <section class="ts-step">
+    <h2><span class="n">3</span> Horas efetivas <small>Corrija apenas os dias que foram diferentes</small></h2>
+    <div class="ts-sum" id="sh-sum" aria-live="polite" aria-atomic="true"></div>
+    <div class="ts-days" id="sh-days"></div>
+  </section>
+
+  <section class="ts-step">
+    <h2><span class="n">4</span> Assinaturas <small>Com o dedo, na tela</small></h2>
+    <p class="ts-decl"><span data-role="r1"></span> confirma com a assinatura que<span data-role="r2"></span> trabalhou conforme detalhado, e<span data-role="r2"></span> confirma com a assinatura que realizou o trabalho conforme detalhado.</p>
+    <p class="ts-hint" id="sh-sig-help">Assine com o dedo ou o mouse dentro da caixa branca. Difícil desenhar? Digite seu nome no campo abaixo e toque em "Assinar digitando".</p>
+    <div class="ts-sigs">
+      <div class="ts-sig" role="group" aria-labelledby="sh-sig1-l"><p class="lb" id="sh-sig1-l">Assinatura de <span data-role="r1"></span> <span id="sh-emp-n"></span></p><canvas id="sh-sig1" width="600" height="220" role="img" aria-label="Primeiro campo de assinatura" aria-describedby="sh-sig-help"></canvas>
+        <div class="ts-type"><label class="vh" for="sh-sig1-t">Nome digitado para a primeira assinatura</label><input id="sh-sig1-t" type="text" maxlength="40" placeholder="Ou digite um nome" autocomplete="off"><button class="linkish" type="button" data-type="sh-sig1">Assinar digitando</button></div>
+        <button class="linkish" type="button" data-clear="sh-sig1" aria-label="Limpar a primeira assinatura">Limpar</button><p class="ts-st" id="sh-sig1-st" aria-live="polite"></p></div>
+      <div class="ts-sig" role="group" aria-labelledby="sh-sig2-l"><p class="lb" id="sh-sig2-l">Assinatura de <span data-role="r2"></span> <span id="sh-wrk-n"></span></p><canvas id="sh-sig2" width="600" height="220" role="img" aria-label="Segundo campo de assinatura" aria-describedby="sh-sig-help"></canvas>
+        <div class="ts-type"><label class="vh" for="sh-sig2-t">Nome digitado para a segunda assinatura</label><input id="sh-sig2-t" type="text" maxlength="40" placeholder="Ou digite um nome" autocomplete="off"><button class="linkish" type="button" data-type="sh-sig2">Assinar digitando</button></div>
+        <button class="linkish" type="button" data-clear="sh-sig2" aria-label="Limpar a segunda assinatura">Limpar</button><p class="ts-st" id="sh-sig2-st" aria-live="polite"></p></div>
+    </div>
+    <p class="ts-hint">As assinaturas não são salvas. Você assina de novo todo mês, como no papel.</p>
+  </section>
+
+  <section class="ts-step">
+    <h2><span class="n">5</span> Enviar</h2>
+    <div class="ts-tips" id="sh-liva-tips" hidden>
+      <p>O formulário da empresa de acompanhantes diz: <b>Enviar até o dia 25 de cada mês</b>, e confirmar por telefone que o relatório chegou. Um relatório sem as duas assinaturas, ou sem os dados da pessoa elegível e do acompanhante, não é aceito. E guarde uma cópia para você.</p>
+      <div class="sk-tools"><a class="btn btn-line btn-sm" id="sh-cal" href="#" target="_blank" rel="noopener">📅 Lembrete mensal no calendário (dia 23)</a><a class="btn btn-line btn-sm" href="/kelim/machshev/fax/">📠 Pediram fax? Envie um fax pelo seu celular</a></div>
+    </div>
+    <div class="sk-tools">
+      <button class="btn btn-gold" type="button" id="sh-pdf">📄 Criar PDF</button>
+      <button class="btn btn-line btn-sm" type="button" id="sh-print">🖨️ Imprimir</button>
+    </div>
+    <div class="ts-out" id="sh-out" hidden>
+      <p class="res" id="sh-msg" aria-live="polite"></p>
+      <div class="sk-tools">
+        <button class="btn btn-gold" type="button" id="sh-share" hidden>📤 Enviar (e-mail / WhatsApp)</button>
+        <a class="btn btn-line btn-sm" id="sh-dl" href="#" download hidden>⬇️ Baixar o PDF</a>
+        <a class="btn btn-line btn-sm" id="sh-mailto" href="#" hidden>✉️ Abrir um e-mail com o texto</a>
+      </div>
+    </div>
+  </section>
+
+  <p class="disclaimer">A ferramenta ajuda você a preencher e enviar. Ela não determina elegibilidade, pagamento nem quantas horas são aprovadas. Vale perguntar uma vez se quem recebe o relatório aceita um PDF com assinatura na tela. Tudo fica salvo apenas neste celular.</p>
+  <aside class="shutaf no-print" style="margin:1.2rem 0;padding:.95rem 1.1rem;border:1px solid var(--line);border-inline-start:4px solid var(--gold);border-radius:.9rem;background:rgba(201,165,92,.07);line-height:1.7"><b>🤝 Os direitos em si – no Shikum App (em hebraico)</b><br>Quantas horas de acompanhante você tem direito? Confira com a <a class="gold" href="https://shikum.app/escort-hours" target="_blank" rel="noopener">calculadora de horas de acompanhante</a> no Shikum App (em hebraico), o site parceiro sobre direitos de veteranos deficientes das FDI.</aside>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Planilha mensal de cuidador: preencha no celular, assine com o dedo e envie em PDF. Sem imprimir e sem scanner, grátis:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envie a ferramenta para um amigo</a><a class="btn btn-line btn-sm" href="/kelim/bakasha/pt/">Seu formulário é diferente? Me conte</a></div>
+</div>
+
+<h2 class="ts-prevh no-print">Assim vai ficar o relatório</h2>
+<div class="ts-paperwrap"><div class="ts-paper" id="sh-paper"></div></div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt no-print" aria-labelledby="seo-h">
+  <h2 id="seo-h">Planilha de horas de cuidador domiciliar, sem imprimir e sem scanner</h2>
+  <p>Quem emprega um cuidador ou cuidadora domiciliar precisa informar as horas de trabalho todo mês: preencher um formulário, assinar, escanear e enviar por e-mail. Para uma pessoa com deficiência ou uma pessoa idosa, impressora e scanner são um obstáculo de verdade.</p>
+  <h3>Como funciona</h3>
+  <p>Informe os nomes e o horário regular uma vez (quais dias, e de que horas a que horas). Todo mês toque em "Preencher o mês", corrija os dias que foram diferentes, o empregador e o trabalhador assinam com o dedo, e você recebe um PDF organizado com a tabela de dias, o total de horas e as assinaturas. Envie por e-mail ou WhatsApp direto do seu celular.</p>
+  <p>A ferramenta não determina elegibilidade nem quantas horas são aprovadas. Pergunte sobre isso à instituição que cuida do seu caso. Mais ferramentas: <a class="gold" href="/kelim/shikum/yoman/pt/">Registro de contatos</a> e <a class="gold" href="/kelim/shikum/tik/pt/">Pasta de documentos</a>.</p>
+</section>
+<section class="k-sec seo-faq no-print" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Perguntas e respostas</h2>
+  <details><summary>Como enviar a planilha do cuidador sem scanner?</summary><p>Preencha as horas no celular, os dois assinam com o dedo, e toque para criar um PDF. Envie o arquivo por e-mail ou WhatsApp.</p></details>
+  <details><summary>A assinatura com o dedo é aceita?</summary><p>Na maioria dos lugares que aceitam um relatório escaneado – sim, pois é a mesma assinatura do papel. Vale perguntar uma vez ao atendente que recebe o relatório.</p></details>
+  <details><summary>Os dados são enviados para algum lugar?</summary><p>Não. Tudo fica no seu celular até você enviar o PDF.</p></details>
+  <details><summary>Preciso preencher tudo de novo todo mês?</summary><p>Não. Seus dados e o horário regular ficam salvos, e você preenche o mês inteiro com um toque. Você só corrige os dias que foram diferentes.</p></details>
+  <details><summary>Esta página é grátis?</summary><p>Sim. Tudo aqui é grátis, sem cadastro e sem anúncios.</p></details>
+  <details><summary>Funciona também no celular?</summary><p>Sim. A página abre no navegador do celular e do computador, e não há nada para instalar.</p></details>
+</section>
+<!--/seo-txt-->

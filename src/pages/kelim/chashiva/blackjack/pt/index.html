@@ -1,0 +1,78 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "pt",
+ "crumb_root": "Ferramentas grátis",
+ "tool": "chashiva_blackjack_pt",
+ "title": "Blackjack (21) por pontos: jogue sem dinheiro agora",
+ "description": "Blackjack (21) só por pontos, sem dinheiro e sem apostas. Desafio diário com 20 mãos e o mesmo baralho para todos. Jogue agora!",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/chashiva.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Quais são as regras do blackjack?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Você recebe duas cartas e pode pedir mais ou parar. Se passar de 21, perde a mão. Figuras valem 10, e o ás vale 11 ou 1. O crupiê pede cartas até 17.\"}}, {\"@type\": \"Question\", \"name\": \"O que são dobrar e dividir?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Dobrar: você dobra sua aposta e recebe exatamente uma carta. Dividir: um par vira duas mãos separadas.\"}}, {\"@type\": \"Question\", \"name\": \"Há dinheiro de verdade aqui?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Não. Só pontos, que não valem nada fora do jogo.\"}}, {\"@type\": \"Question\", \"name\": \"O que é o desafio diário?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"O mesmo baralho para todos os jogadores hoje, com 20 mãos. No final, você pode enviar a um amigo um desafio com o mesmo baralho.\"}}, {\"@type\": \"Question\", \"name\": \"Há apostas com dinheiro aqui?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Não. Você joga só por pontos, sem dinheiro de verdade e sem links para sites de apostas.\"}}]}</script>",
+ "foot": "<script src=\"/assets/chashiva-pt.js\" defer></script><script src=\"/assets/chashiva-blackjack-pt.js\" defer></script>",
+ "og_title": "Blackjack por pontos: quem termina com mais?",
+ "priority": "0.6",
+ "crumbs": [
+  [
+   "Jogos de raciocínio",
+   "/kelim/chashiva/pt/"
+  ],
+  [
+   "Blackjack",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Blackjack (21) por pontos (em hebraico)</h1>
+  <p class="sub">Chegue o mais perto possível de 21 sem ultrapassar. Um jogo de raciocínio e de cálculo de riscos, só por pontos.</p>
+</header>
+<div class="tool">
+  <p class="ch-note">🪙 <b>Somente por pontos.</b> Não há dinheiro de verdade aqui, nem apostas, nem links para sites de apostas. Os pontos não valem nada fora do jogo.</p>
+  <div class="ch-tabs" id="bj-tabs" role="tablist"><button type="button" role="tab" data-m="daily" aria-selected="true">⭐ Desafio diário</button><button type="button" role="tab" data-m="free" aria-selected="false">🃏 Jogo livre</button></div>
+  <p class="ch-weekline" id="ch-weekline"></p>
+  <div class="ch-vsbanner" id="ch-vsbanner" hidden></div>
+  <div class="ch-bar"><span id="bj-hand"></span><span>🪙 <b id="bj-pts">1,000</b> Pontos</span></div>
+  <div class="ch-felt" id="bj-table">
+    <h3>Crupiê <span class="bj-tot" id="bj-dtot"></span></h3>
+    <div class="bj-cards" id="bj-dealer"></div>
+    <h3 style="margin-top:.8rem">Você</h3>
+    <div id="bj-hands"></div>
+  </div>
+  <div id="bj-betbox"><p class="ch-hint">Quantos pontos você quer apostar nesta mão?</p><div class="ch-chips" id="bj-bets"></div></div>
+  <div class="ch-tools"><button type="button" id="bj-deal" class="on">🃏 Distribuir</button><button type="button" id="bj-hit" hidden>➕ Pedir carta</button><button type="button" id="bj-stand" hidden>✋ Parar</button><button type="button" id="bj-dbl" hidden>✖️2 Dobrar</button><button type="button" id="bj-split" hidden>✂️ Dividir</button><button type="button" id="bj-hint" hidden>💡 Qual é a melhor jogada?</button></div>
+  <p class="ch-msg" id="bj-msg" aria-live="polite"></p>
+  <div id="bj-win"></div>
+  <details class="ch-how"><summary>Como jogar?</summary><ul>
+    <li>Você recebe duas cartas. Peça mais cartas ("Pedir carta") ou pare. Se passar de 21, você perde a mão.</li>
+    <li>Figuras valem 10, e o ás vale 11 ou 1 (o que for melhor para você).</li>
+    <li>O crupiê pede cartas até chegar a pelo menos 17. Quem estiver mais perto de 21 vence.</li>
+    <li>Um blackjack (um ás + um 10 como as duas primeiras cartas) paga 1,5 vez. "Dobrar" = você dobra sua aposta e recebe exatamente uma carta. "Dividir" = um par vira duas mãos.</li>
+    <li><b>Desafio diário:</b> O mesmo baralho para todos hoje, 20 mãos, começando com 1.000. No final, você pode desafiar um amigo com exatamente o mesmo baralho.</li>
+    <li>"💡 Qual é a melhor jogada?" mostra o que diz a estratégia básica. É assim que você aprende a calcular riscos.</li>
+  </ul></details>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Blackjack em hebraico: pense, não aposte</h2>
+  <p>No blackjack (21), você tenta chegar o mais perto possível de 21 sem ultrapassar. É um jogo de cálculo de riscos, e aqui ele é jogado só por pontos: sem dinheiro de verdade, sem apostas e sem links para sites de apostas.</p>
+  <h3>Desafio diário</h3>
+  <p>Todo dia há um baralho para todos: 20 mãos, começando com 1.000 pontos. No final, você pode desafiar um amigo pelo WhatsApp com exatamente o mesmo baralho e ver quem jogou melhor. Também há jogo livre ilimitado.</p>
+  <h3>Aprenda a calcular riscos</h3>
+  <p>O botão "Qual é a melhor jogada?" mostra o que a estratégia básica recomenda fazer com a sua mão: pedir carta, parar, dobrar ou dividir. É assim que você aprende a pensar em probabilidades. Mais jogos de cartas: <a class="gold" href="/kelim/chashiva/poker/pt/">Pôquer por pontos</a> e o <a class="gold" href="/kelim/chashiva/reviiot/pt/">Combinações</a>.</p>
+  <h3>Como jogar uma mão</h3>
+  <p>Toque em "Distribuir" e você recebe duas cartas. O crupiê recebe duas, e uma delas fica virada para cima. Depois, você decide: "Pedir carta" adiciona uma carta, "Parar" mantém o que você tem, "Dobrar" dobra sua aposta e recebe apenas uma carta, e "Dividir" separa um par em duas mãos. Ao final, o crupiê joga pela regra fixa e revela quem venceu.</p>
+  <h3>Sem dinheiro, e bom para o cérebro</h3>
+  <p>O jogo foi criado como um jogo de raciocínio: você calcula a chance de passar de 21 e a melhor jogada com base na carta virada do crupiê. O botão "Qual é a melhor jogada?" ensina a estratégia básica enquanto você joga. Não há dinheiro aqui, nem anúncios de apostas, e os pontos não valem nada fora do jogo.</p>
+  <h3>Desafio diário contra um amigo</h3>
+  <p>No desafio diário, todos recebem o mesmo baralho: 20 mãos e 1.000 pontos para começar. Após a última mão, você vê seu resultado e envia a um amigo um link para o mesmo baralho exato. Assim, vocês comparam quem tomou decisões melhores, e não quem teve sorte.</p>
+  <h3>Quanto custa?</h3>
+  <p>Nada. O site foi criado como um ato de bondade (chéssed), sem anúncios e sem coleta de dados pessoais, e não é preciso se cadastrar. Se a ferramenta ajudou você, envie para um amigo. E se faltar algo, <a class="gold" href="/kelim/bakasha/pt/">escreva para nós dizendo qual ferramenta construir</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Perguntas e respostas</h2>
+  <details><summary>Quais são as regras do blackjack?</summary><p>Você recebe duas cartas e pode pedir mais ou parar. Se passar de 21, perde a mão. Figuras valem 10, e o ás vale 11 ou 1. O crupiê pede cartas até 17.</p></details>
+  <details><summary>O que são dobrar e dividir?</summary><p>Dobrar: você dobra sua aposta e recebe exatamente uma carta. Dividir: um par vira duas mãos separadas.</p></details>
+  <details><summary>Há dinheiro de verdade aqui?</summary><p>Não. Só pontos, que não valem nada fora do jogo.</p></details>
+  <details><summary>O que é o desafio diário?</summary><p>O mesmo baralho para todos os jogadores hoje, com 20 mãos. No final, você pode enviar a um amigo um desafio com o mesmo baralho.</p></details>
+  <details><summary>Há apostas com dinheiro aqui?</summary><p>Não. Você joga só por pontos, sem dinheiro de verdade e sem links para sites de apostas.</p></details>
+</section>
+<!--/seo-txt-->

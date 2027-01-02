@@ -1,0 +1,103 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "pt",
+ "crumb_root": "Ferramentas grátis",
+ "tool": "biyutz_pt",
+ "title": "Calculadora de ovulação e dias férteis: calcule já",
+ "description": "Calculadora de ovulação (em hebraico): veja dias férteis e quando começar os testes, mesmo com ciclo irregular. Seus dados ficam só no seu celular.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/mishpacha.css\"><link rel=\"stylesheet\" href=\"/assets/herayon.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Como se calcula a ovulação?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Ao primeiro dia da última menstruação soma-se a duração do ciclo e subtraem-se 14 dias. Em um ciclo de 28 dias, por volta do dia 14.\"}}, {\"@type\": \"Question\", \"name\": \"Quais são os dias férteis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Aproximadamente de cinco dias antes da ovulação até um dia depois.\"}}, {\"@type\": \"Question\", \"name\": \"Quando fazer o teste de ovulação?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Alguns dias antes da ovulação estimada. Em um ciclo de 28 dias, começa-se no dia 11 e faz-se todo dia até dar positivo.\"}}, {\"@type\": \"Question\", \"name\": \"Como funciona o teste de ovulação?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Detecta na urina um aumento do hormônio LH, que chega um ou dois dias antes da ovulação. Após um resultado positivo, a ovulação é esperada em 24 a 36 horas.\"}}, {\"@type\": \"Question\", \"name\": \"Dá para usar a calculadora para evitar a gravidez?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Não. É apenas uma estimativa e não um método contraceptivo.\"}}, {\"@type\": \"Question\", \"name\": \"Quantos dias depois da menstruação ocorre a ovulação?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Depende da duração do ciclo. Em um ciclo de 28 dias, a ovulação acontece por volta do dia 14 contado do início da menstruação, ou seja, cerca de nove dias depois que o sangramento termina.\"}}, {\"@type\": \"Question\", \"name\": \"Dá para sentir a ovulação?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Algumas mulheres sentem uma leve dor de um lado ou um corrimento elástico, e muitas não sentem nada.\"}}, {\"@type\": \"Question\", \"name\": \"O que fazer quando o ciclo é irregular?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Marque \\\"Meu ciclo é irregular\\\" e digite o ciclo mais curto e o mais longo. Também vale consultar o médico ou a médica.\"}}]}</script>",
+ "foot": "<script src=\"/assets/biyutz-pt.js\" defer></script>",
+ "og_title": "Calculadora de ovulação e dias férteis",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Gravidez e parto",
+   "/kelim/herayon/pt/"
+  ],
+  [
+   "Calculadora de ovulação",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Calculadora de ovulação e dias férteis</h1>
+  <p class="sub">Digite o primeiro dia da sua última menstruação e a duração do ciclo, e obtenha a ovulação estimada, os dias férteis e quando começar os testes de ovulação. Com calendário mensal e data hebraica.</p>
+</header>
+<div class="tool">
+  <form class="k-form" id="bz-form" novalidate>
+    <div class="field"><label for="bz-date">Primeiro dia da última menstruação</label><input id="bz-date" type="date" required></div>
+    <div class="field" id="bz-reg"><label for="bz-cycle">Duração do ciclo (em dias)</label><input id="bz-cycle" type="number" min="21" max="40" value="28" inputmode="numeric"><span class="opt">Do primeiro dia de uma menstruação ao primeiro dia da seguinte. Não tem certeza? Deixe 28.</span></div>
+    <label class="bz-chk"><input type="checkbox" id="bz-irr"> Meu ciclo é irregular</label>
+    <div class="bz-two" id="bz-irrf" hidden>
+      <div class="field"><label for="bz-short">O ciclo mais curto</label><input id="bz-short" type="number" min="21" max="40" value="26" inputmode="numeric"></div>
+      <div class="field"><label for="bz-long">O ciclo mais longo</label><input id="bz-long" type="number" min="21" max="40" value="32" inputmode="numeric"></div>
+    </div>
+    <button class="btn btn-gold btn-block" type="submit">Calcular</button>
+    <p class="note" id="bz-err" aria-live="polite"></p>
+  </form>
+  <div id="bz-res" hidden aria-live="polite">
+    <div class="bz-out"></div>
+    <div id="bz-cal"></div>
+    <div class="bz-leg"><span><i class="l-p1"></i>Dia 1 do ciclo</span><span><i class="l-tst"></i>Dias de teste de ovulação</span><span><i class="l-fert"></i>Dias férteis</span><span><i class="l-ov"></i>Ovulação estimada</span></div>
+  </div>
+  <p class="hr-safe">🔒 As datas ficam salvas somente no seu celular e não são enviadas a lugar nenhum.</p>
+  <p class="note">Ovula antes da tevilá (imersão no mikvê)? Há soluções; consulte uma médica e um rabino ou uma assessora de halachá.</p>
+  <p class="disclaimer">É apenas uma estimativa e não um método contraceptivo. Se depois de um ano não se obtiver a gravidez (ou depois de meio ano, se tiver mais de 35 anos), consulte um médico ou uma médica. As informações são gerais e não substituem uma médica nem um rabino.</p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Calculadora de ovulação: dias férteis, quando fazer o teste de ovulação e calendário mensal com data hebraica. Sem anúncios:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar para uma amiga</a></div>
+</div>
+<section class="k-sec" aria-labelledby="lh-h">
+  <h2 id="lh-h">Como funciona o teste de ovulação?</h2>
+  <p>O teste de ovulação caseiro mede na urina um hormônio chamado LH. Um ou dois dias antes da ovulação, a quantidade desse hormônio sobe de repente: é o "pico" que o teste procura. Quando o teste dá positivo, a ovulação costuma ocorrer em até 24 a 36 horas, e esses são os melhores dias para buscar a gravidez.</p>
+  <ol class="bz-steps">
+    <li>Comece na data que a calculadora indica, alguns dias antes da ovulação estimada. Em um ciclo de 28 dias, é o dia 11.</li>
+    <li>Faça uma vez por dia, no mesmo horário todos os dias, conforme as instruções do kit que você comprou.</li>
+    <li>Não beba muita água antes do teste, para que a urina não fique diluída.</li>
+    <li>Como saber se o resultado é positivo: conforme as instruções do kit. Cada kit é um pouco diferente.</li>
+    <li>Continue até obter um resultado positivo. Um kit normal costuma trazer de 5 a 7 testes.</li>
+  </ol>
+  <p>Os testes acertam aproximadamente 9 em cada 10 vezes. Com um ciclo irregular é possível não detectar o pico, e vale consultar o médico ou a médica. Há medicamentos que afetam o resultado: se você está em tratamento com medicamentos para a fertilidade, pergunte ao seu médico ou à sua médica como fazer o teste.</p>
+</section>
+<section class="k-sec" aria-labelledby="more-h">
+  <h2 id="more-h">Mais sobre este tema</h2>
+  <div class="dom">
+    <a href="/kelim/herayon/pt/"><span class="badge">Novo</span><b>Calculadora de gravidez e data provável do parto</b><span>Em que semana você está, a data provável do parto e uma página para cada semana.</span></a>
+    <a href="/kelim/briut/rofe/pt/"><span class="badge">Aberto</span><b>Preparar-se para a consulta médica</b><span>Perguntas e uma lista organizada, para não esquecer nada na consulta.</span></a>
+  </div>
+</section>
+<section class="k-sec hr-src" aria-labelledby="src-h"><h2 id="src-h">Fontes</h2><ul><li><a href="https://www.nhs.uk/conditions/periods/fertility-in-the-menstrual-cycle/" target="_blank" rel="noopener">NHS: fertilidade no ciclo menstrual (em inglês)</a></li><li><a href="https://www.nhs.uk/pregnancy/trying-for-a-baby/trying-to-get-pregnant/" target="_blank" rel="noopener">NHS: como tentar engravidar (em inglês)</a></li><li><a href="https://www.maccabi4u.co.il/maccabi_circles/fertility/ovulation_signs/" target="_blank" rel="noopener">Maccabi: sinais de ovulação (em hebraico)</a></li><li><a href="https://my.clevelandclinic.org/health/articles/23439-ovulation" target="_blank" rel="noopener">Cleveland Clinic: ovulação (em inglês)</a></li><li><a href="https://www.fda.gov/medical-devices/home-use-tests/ovulation-urine-test" target="_blank" rel="noopener">FDA: teste de ovulação na urina (em inglês)</a></li><li><a href="https://medlineplus.gov/ency/article/007062.htm" target="_blank" rel="noopener">MedlinePlus: exame de LH na urina (em inglês)</a></li><li><a href="https://www.acog.org/womens-health/faqs/evaluating-infertility" target="_blank" rel="noopener">ACOG: avaliação da fertilidade (em inglês)</a></li><li><a href="https://www.nhs.uk/conditions/infertility/" target="_blank" rel="noopener">NHS: fertilidade (em inglês)</a></li></ul></section>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Quando ocorre a ovulação?</h2>
+  <p>A ovulação costuma acontecer cerca de 14 dias antes da próxima menstruação. Por isso, em um ciclo de 28 dias a ovulação é esperada por volta do dia 14, e em um ciclo de 32 dias, por volta do dia 18. A calculadora pega o primeiro dia da última menstruação, soma a duração do ciclo e subtrai 14 dias. É uma estimativa: na maioria das mulheres a ovulação ocorre entre 10 e 16 dias antes da próxima menstruação.</p>
+  <h3>Dias de ovulação e janela fértil</h3>
+  <p>O óvulo vive cerca de 12 a 24 horas após a ovulação, mas os espermatozoides podem viver vários dias. Por isso, a janela fértil começa cerca de cinco dias antes da ovulação e termina por volta de um dia depois. No calendário mensal, esses dias aparecem em verde, e o dia estimado de ovulação, em dourado.</p>
+  <h3>Quando fazer o teste de ovulação?</h3>
+  <p>Para não perder o pico hormonal, começa-se a fazer o teste alguns dias antes da ovulação estimada. Em um ciclo de 28 dias, começa-se no dia 11. A calculadora determina o dia de início de acordo com a duração do seu ciclo e marca em azul os dias de teste.</p>
+  <h3>Ciclo irregular</h3>
+  <p>Se o ciclo muda de um mês para o outro, marque "Meu ciclo é irregular" e digite o ciclo mais curto e o mais longo. A calculadora inicia os testes com base no ciclo mais curto, para não chegar tarde, e mostra uma faixa mais ampla de dias férteis. Com um ciclo irregular, vale consultar o médico ou a médica.</p>
+  <h3>Quando consultar o médico?</h3>
+  <p>Se depois de um ano de tentativas a gravidez não acontecer, consulte um médico ou uma médica. Se você tem mais de 35 anos, consulte após seis meses, e com mais de 40 anos vale consultar desde o início. Um ciclo muito irregular também é um bom motivo para consultar.</p>
+  <h3>Sinais de ovulação no corpo</h3>
+  <p>Algumas mulheres sentem, por volta da ovulação, um corrimento transparente e elástico, uma leve dor de um lado do baixo ventre, sensibilidade nos seios ou um pequeno aumento do desejo. Depois da ovulação, a temperatura da manhã sobe alguns décimos de grau. Os sinais não aparecem em todas, então complementam o cálculo e não o substituem.</p>
+  <h3>Dias de ovulação conforme a duração do ciclo</h3>
+  <table><tr><th>Duração do ciclo</th><th>Ovulação estimada</th><th>Dias férteis</th></tr><tr><td>24 dias</td><td>Dia 10</td><td>Dias 5 a 11</td></tr><tr><td>26 dias</td><td>Dia 12</td><td>Dias 7 a 13</td></tr><tr><td>28 dias</td><td>Dia 14</td><td>Dias 9 a 15</td></tr><tr><td>30 dias</td><td>Dia 16</td><td>Dias 11 a 17</td></tr><tr><td>32 dias</td><td>Dia 18</td><td>Dias 13 a 19</td></tr><tr><td>35 dias</td><td>Dia 21</td><td>Dias 16 a 22</td></tr></table>
+  <h3>Para aumentar as chances de gravidez</h3>
+  <p>Não é preciso mirar em um único dia. Ter relações a cada um ou dois dias durante a janela fértil cobre também um erro no cálculo. Vale começar o ácido fólico já na fase de tentativas, conforme a orientação do médico ou da médica, e evitar fumar. Se há uma doença crônica ou medicamentos de uso habitual, consulte antes da gravidez.</p>
+  <p>Para a data da próxima menstruação e uma tabela de meio ano à frente, veja a <a class="gold" href="/kelim/herayon/machzor/pt/">calculadora menstrual</a>.</p>
+  <h3>Sem anúncios e com recato</h3>
+  <p>A calculadora foi criada para o público religioso e para toda mulher: sem anúncios, sem recomendações de marcas e com uma linguagem delicada. As datas ficam guardadas só no seu celular, e você pode voltar à página todo mês e calcular de novo conforme o novo ciclo. A ferramenta faz parte do projeto de ferramentas de Gilad Rachamim.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Perguntas e respostas</h2>
+  <details><summary>Como se calcula a ovulação?</summary><p>Ao primeiro dia da última menstruação soma-se a duração do ciclo e subtraem-se 14 dias. Em um ciclo de 28 dias, por volta do dia 14.</p></details>
+  <details><summary>Quais são os dias férteis?</summary><p>Aproximadamente de cinco dias antes da ovulação até um dia depois.</p></details>
+  <details><summary>Quando fazer o teste de ovulação?</summary><p>Alguns dias antes da ovulação estimada. Em um ciclo de 28 dias, começa-se no dia 11 e faz-se todo dia até dar positivo.</p></details>
+  <details><summary>Como funciona o teste de ovulação?</summary><p>Detecta na urina um aumento do hormônio LH, que chega um ou dois dias antes da ovulação. Após um resultado positivo, a ovulação é esperada em 24 a 36 horas.</p></details>
+  <details><summary>Dá para usar a calculadora para evitar a gravidez?</summary><p>Não. É apenas uma estimativa e não um método contraceptivo.</p></details>
+  <details><summary>Quantos dias depois da menstruação ocorre a ovulação?</summary><p>Depende da duração do ciclo. Em um ciclo de 28 dias, a ovulação acontece por volta do dia 14 contado do início da menstruação, ou seja, cerca de nove dias depois que o sangramento termina.</p></details>
+  <details><summary>Dá para sentir a ovulação?</summary><p>Algumas mulheres sentem uma leve dor de um lado ou um corrimento elástico, e muitas não sentem nada.</p></details>
+  <details><summary>O que fazer quando o ciclo é irregular?</summary><p>Marque "Meu ciclo é irregular" e digite o ciclo mais curto e o mais longo. Também vale consultar o médico ou a médica.</p></details>
+</section>
+<!--/seo-txt-->

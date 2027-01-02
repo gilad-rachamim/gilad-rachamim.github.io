@@ -1,0 +1,13 @@
+{
+ "page": "/kodesh/chayal/pt/",
+ "steps": [
+  {
+   "fill": "#ch-unit",
+   "value": "Unidade Golani 13"
+  }
+ ],
+ "expect": {
+  "selector": "#ch-preview",
+  "contains": "Unidade Golani 13"
+ }
+}

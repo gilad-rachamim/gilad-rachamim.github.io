@@ -1,0 +1,84 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "pt",
+ "crumb_root": "Ferramentas grátis",
+ "tool": "limudim_pirouk_gormim_pt",
+ "title": "Fatoração em fatores primos: calcule com escada",
+ "description": "Fatoração em fatores primos na hora, com escada de divisão, todos os divisores, MDC e MMC. Calcule grátis e sem cadastro.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/gal17.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Como se decompõe um número em fatores primos?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Divide-se repetidamente pelo menor primo possível até chegar a 1.\"}}, {\"@type\": \"Question\", \"name\": \"O que é um número primo?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Um número maior que 1 que só é divisível por 1 e por ele mesmo.\"}}, {\"@type\": \"Question\", \"name\": \"1 é um número primo?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Não. Um primo deve ser maior que 1.\"}}, {\"@type\": \"Question\", \"name\": \"Como se acha o máximo divisor comum?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Fatoram-se os dois números e tomam-se os fatores comuns com o menor expoente.\"}}, {\"@type\": \"Question\", \"name\": \"Como se acha o mínimo múltiplo comum?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Tomam-se todos os fatores com o maior expoente, ou multiplica-se e divide-se pelo máximo divisor comum.\"}}, {\"@type\": \"Question\", \"name\": \"Até que número a ferramenta funciona?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Até um trilhão.\"}}, {\"@type\": \"Question\", \"name\": \"É grátis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim, sem cadastro, sem anúncios e sem limites.\"}}]}</script>",
+ "foot": "<script src=\"/assets/gal20-pt.js\" defer></script>",
+ "og_title": "Fatoração em fatores primos: calcule com escada",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Ferramentas de estudo online: use de graça",
+   "/limudim/"
+  ],
+  [
+   "Fatoração",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Fatoração em fatores primos: calculadora</h1>
+  <p class="chesed-line" style="background:#0a5cff;color:#fff;font-weight:700;border-radius:12px;padding:10px 14px;margin:10px 0;text-align:center">Projeto de chéssed (bondade): de graça, sem limites, sem cadastro e sem anúncios. E centenas de outras ferramentas de presente.</p>
+  <p class="sub">Digite um número e obtenha a fatoração e o procedimento. No exemplo: 360 é 2³ × 3² × 5.</p>
+</header>
+
+<section class="k-sec g17" data-g20="factor">
+  <div class="g17-f"><label>O que calcular <select data-mode><option value="one">Fatorar um número</option><option value="two">MDC e MMC de dois números</option></select></label></div>
+  <div class="g17-f"><label>Número <input type="number" step="1" min="2" inputmode="numeric" data-n value="360"></label><label data-pane="two" hidden>Segundo número <input type="number" step="1" min="2" inputmode="numeric" data-m value="84"></label></div>
+  <div class="g17-out" data-out aria-live="polite"></div>
+</section>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt">
+<h2>O que é fatoração?</h2>
+  <p>Fatoração em fatores primos é escrever um número inteiro como produto de números primos. Um primo é um número maior que 1 que só é divisível por 1 e por ele mesmo, como 2, 3, 5, 7 e 11. Todo inteiro maior que 1 tem uma única fatoração, a menos da ordem dos fatores, e isso se chama teorema fundamental da aritmética.</p>
+<h2>Como usar a ferramenta</h2>
+  <p>Digite um número inteiro entre 2 e um trilhão, e a ferramenta mostra a fatoração, a escada de divisão passo a passo e todos os divisores do número. No segundo modo, digitam-se dois números e obtêm-se o máximo divisor comum e o mínimo múltiplo comum, junto com a fatoração de cada um.</p>
+<h2>A escada de divisão</h2>
+  <p>Divida o número pelo menor primo que o divida e continue com o quociente até chegar a 1. 84 dividido por 2 é 42, por 2 é 21, por 3 é 7, e por 7 é 1. Por isso 84 é igual a 2² × 3 × 7. Anotam-se os primos pelos quais dividimos, e essa é a fatoração.</p>
+<h2>A árvore de fatores</h2>
+  <p>Outra forma é separar o número em dois fatores quaisquer e depois separar cada um, até que todos os ramos terminem em primos. 60 é 6 vezes 10, 6 é 2 vezes 3, e 10 é 2 vezes 5. Resulta 2² × 3 × 5. Mesmo que você escolha outra primeira separação, o resultado final é o mesmo.</p>
+<h2>Critérios de divisibilidade</h2>
+  <p>Para fatorar rápido: um número é divisível por 2 se o último algarismo é par. Por 3 se a soma dos algarismos é divisível por 3. Por 5 se termina em 0 ou 5. Por 9 se a soma dos algarismos é divisível por 9. Por 10 se termina em 0. Esses critérios poupam divisões de teste desnecessárias.</p>
+<h2>Até onde é preciso testar</h2>
+  <p>Se um número não tem divisores primos até sua raiz quadrada, ele é primo. Por exemplo, para testar 97 basta tentar com 2, 3, 5 e 7, porque a raiz é menor que 10. Por isso até números relativamente grandes se fatoram rápido, desde que não tenham dois fatores primos enormes.</p>
+<h2>Máximo divisor comum</h2>
+  <p>O máximo divisor comum é o maior número que divide os dois sem deixar resto. Fatore cada um e tome os fatores comuns, cada um com o menor expoente. Para 360 e 84, os comuns são 2² e 3, então a resposta é 12. Serve para simplificar frações.</p>
+<h2>Mínimo múltiplo comum</h2>
+  <p>O mínimo múltiplo comum é o menor número divisível pelos dois. Tomam-se todos os fatores, cada um com o maior expoente. Você também pode multiplicar os dois números e dividir pelo máximo divisor comum. Usa-se para achar um denominador comum ao somar frações com denominadores diferentes.</p>
+<h2>Todos os divisores e quantos são</h2>
+  <p>Com a fatoração podem-se contar os divisores: soma-se 1 a cada expoente e multiplica-se. 360, que é 2³ × 3² × 5¹, tem (3+1)(2+1)(1+1), ou seja, 24 divisores. A ferramenta os mostra todos em ordem quando são até 200.</p>
+<h2>Por que é importante</h2>
+  <p>Fatoração serve para simplificar frações, achar um denominador comum, resolver equações e enigmas de divisão igualitária. Também a criptografia na internet se baseia no fato de ser fácil multiplicar dois primos grandes, mas muito difícil fatorar o produto. Esta ferramenta é adequada para números de tarefas escolares e da vida cotidiana.</p>
+<h2>Fatoração de expressões algébricas</h2>
+  <p>Em álgebra usa-se a mesma palavra ao colocar fator comum em evidência ou fatorar um trinômio, como x² - 5x + 6 = (x - 2)(x - 3). Isso faz a ferramenta de equações de segundo grau. Esta ferramenta fatora somente números inteiros.</p>
+<h2>Simplificar frações com a fatoração</h2>
+  <p>Para simplificar 84/360, fatore ambos, risque os fatores comuns e obterá 7/30. É o mesmo que dividir numerador e denominador pelo máximo divisor comum, 12. Ao calcular de cabeça, convém começar com fatores pequenos como 2 e 3 e seguir até não restarem comuns.</p>
+<h2>Enigmas de divisão igualitária</h2>
+  <p>Há 48 maçãs e 180 chocolates, e é preciso repartí-los em sacolas iguais sem que sobre nada. O maior número de sacolas é o máximo divisor comum, 12, e cada sacola leva 4 maçãs e 15 chocolates. E o enigma inverso: dois ônibus saem a cada 12 e a cada 18 minutos; quando voltarão a sair juntos? Pelo mínimo múltiplo comum, depois de 36 minutos.</p>
+<h2>Primos entre si</h2>
+  <p>Dois números são primos entre si quando seu máximo divisor comum é 1, como 8 e 15, embora nenhum seja primo. Uma fração cujo numerador e denominador são primos entre si não pode ser simplificada. O mínimo múltiplo comum de números primos entre si é simplesmente o produto deles.</p>
+<h2>Quadrado e cubo perfeitos</h2>
+  <p>Com a fatoração reconhece-se um quadrado perfeito: todos os expoentes são pares. 144 é 2⁴ × 3², então sua raiz é 2² × 3, que é 12. Um cubo perfeito é um número cujos expoentes são todos divisíveis por três, como 216, que é 2³ × 3³. Assim também se simplificam raízes: tiram-se para fora da raiz os pares de fatores.</p>
+<h2>Erros comuns</h2>
+  <p>Anotar um fator que não é primo, como 4 ou 6, e parar cedo demais. Esquecer um fator quando ele se repete várias vezes. Tratar 1 como primo, embora não seja. E confundir o máximo divisor comum com o mínimo múltiplo comum.</p>
+<h2>Mais ferramentas</h2>
+  <p><a class="gold" href="/limudim/pt/">Todas as ferramentas de estudo</a> · <a class="gold" href="/limudim/mispar-rishoni/">Números primos (em hebraico)</a> · <a class="gold" href="/limudim/shvarim/pt/">Frações</a> · <a class="gold" href="/limudim/chaluka/pt/">Divisão longa</a> · <a class="gold" href="/limudim/luach-hakefel/pt/">Tabuada</a> · <a class="gold" href="/limudim/mishvaa-ribuit/pt/">Equação quadrática</a></p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Perguntas e respostas</h2>
+  <details><summary>Como se decompõe um número em fatores primos?</summary><p>Divide-se repetidamente pelo menor primo possível até chegar a 1.</p></details>
+  <details><summary>O que é um número primo?</summary><p>Um número maior que 1 que só é divisível por 1 e por ele mesmo.</p></details>
+  <details><summary>1 é um número primo?</summary><p>Não. Um primo deve ser maior que 1.</p></details>
+  <details><summary>Como se acha o máximo divisor comum?</summary><p>Fatoram-se os dois números e tomam-se os fatores comuns com o menor expoente.</p></details>
+  <details><summary>Como se acha o mínimo múltiplo comum?</summary><p>Tomam-se todos os fatores com o maior expoente, ou multiplica-se e divide-se pelo máximo divisor comum.</p></details>
+  <details><summary>Até que número a ferramenta funciona?</summary><p>Até um trilhão.</p></details>
+  <details><summary>É grátis?</summary><p>Sim, sem cadastro, sem anúncios e sem limites.</p></details>
+  <p>Veja também: <a class="gold" href="/limudim/kombinatorika/pt/">Combinatória</a></p>
+</section>
+<!--/seo-txt-->

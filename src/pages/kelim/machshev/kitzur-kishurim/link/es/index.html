@@ -1,0 +1,124 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "es",
+ "crumb_root": "Herramientas gratis",
+ "tool": "machshev_kitzur_link_es",
+ "title": "Acortar enlaces gratis para Instagram y TikTok: úselo",
+ "description": "Acortar enlaces gratis: pegue un enlace largo y reciba uno corto con nombre propio para su bio. Sin registro ni anuncios. Pruébelo.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/machshev-kitzur.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿Cómo hacer acortar enlace para Instagram?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Pegue el enlace largo en el campo de arriba, elija un nombre propio si quiere y haga clic en \\\"Acortar\\\". Copie el enlace corto y péguelo en la bio.\"}}, {\"@type\": \"Question\", \"name\": \"¿Se puede cambiar adónde lleva el enlace sin cambiarlo en la bio?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. \\\"Editar destino\\\" en la tarjeta del enlace cambia la dirección a la que lleva, y el enlace corto queda igual.\"}}, {\"@type\": \"Question\", \"name\": \"¿El enlace corto es realmente gratis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. No hay pago, registro ni anuncios, y el enlace no vence.\"}}, {\"@type\": \"Question\", \"name\": \"¿Se puede usar un enlace en hebreo?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí, puede elegir un nombre en hebreo. En algunas aplicaciones se verá como una secuencia de porcentajes al copiarlo, por eso un nombre en inglés se ve más limpio en todas partes.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cómo veo cuántos hicieron clic en el enlace?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Haga clic en \\\"Clics\\\" en la tarjeta del enlace y verá el total, los últimos 7 días y un gráfico de 30 días.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cuántos enlaces se pueden acortar a la vez?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Hasta 20, en la pestaña \\\"Varios enlaces\\\", uno por línea.\"}}, {\"@type\": \"Question\", \"name\": \"¿El enlace funcionará también en TikTok y Facebook?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Es un enlace normal que abre el destino, por eso funciona en cualquier aplicación, sitio y mensaje.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cómo borro un enlace que creé?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"En la tarjeta del enlace haga clic en \\\"Borrar\\\". Quien lo abra después verá un aviso de que fue borrado.\"}}]}</script>",
+ "foot": "<script src=\"/assets/vendor/qrcodejs/qrcode-1.0.0.min.js\" integrity=\"sha512-CNgIRecGo7nphbeZ04Sc13ka07paqdeTu0WR1IM4kNcpmBAUSHSQX0FslNhTDadL4O5SAGapGt4FodqL8My0mA==\" crossorigin=\"anonymous\" referrerpolicy=\"no-referrer\" defer></script><script src=\"/assets/machshev-kitzur-es.js\" defer></script>",
+ "og_title": "Acortar enlaces gratis para Instagram y TikTok: úselo",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Computadora y celular",
+   "/kelim/machshev/es/"
+  ],
+  [
+   "Acortar enlaces",
+   "/kelim/machshev/kitzur-kishurim/es/"
+  ],
+  [
+   "Acortar enlace",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Acortar enlaces gratis para Instagram y TikTok</h1>
+  <p class="sub">Un enlace largo se convierte en uno corto con nombre propio, listo para la bio de Instagram, TikTok y los mensajes. Y el enlace queda para siempre.</p>
+</header>
+<div class="tool" id="kz-app" data-mode="one">
+  <p class="kz-safe">🔗 Gratis, sin registro, sin anuncios y sin límite. El enlace corto no caduca, y puede ver cuántos hicieron clic.</p>
+  <div class="tabs" id="kz-tabs" role="tablist">
+    <button type="button" role="tab" data-mode="one" aria-selected="true">Un enlace</button>
+    <button type="button" role="tab" data-mode="many" aria-selected="false">Varios enlaces</button>
+    <button type="button" role="tab" data-mode="wa" aria-selected="false">WhatsApp</button>
+  </div>
+  <p id="kz-live" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)"></p>
+
+  <div class="kz-pane" data-pane="one">
+    <form id="kz-form" novalidate>
+      <label for="kz-url">Pegue aquí el enlace largo</label>
+      <div class="kz-row"><input id="kz-url" type="url" dir="ltr" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://..."><button type="button" class="btn btn-line btn-sm" id="kz-paste">Pegar</button></div>
+      <label for="kz-alias">Nombre propio para el enlace (opcional)</label>
+      <div class="kz-row"><span>s.hakelim.com/</span><input id="kz-alias" type="text" dir="ltr" maxlength="30" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Ej.: menu"></div>
+      <p class="kz-hint" id="kz-alias-msg" aria-live="polite"></p>
+      <button type="submit" class="btn btn-gold kz-go" id="kz-go">Acortar el enlace</button>
+    </form>
+  </div>
+
+  <div class="kz-pane" data-pane="many" hidden>
+    <form id="kz-many-form" novalidate>
+      <label for="kz-many-in">Un enlace por línea (hasta 20)</label>
+      <textarea id="kz-many-in" dir="ltr" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://...&#10;https://..."></textarea>
+      <button type="submit" class="btn btn-gold kz-go" id="kz-many-go">Acortar todos</button>
+    </form>
+  </div>
+
+  <div class="kz-pane" data-pane="wa" hidden>
+    <form id="kz-wa-form" novalidate>
+      <label for="kz-wa-phone">Número de teléfono de WhatsApp</label>
+      <input id="kz-wa-phone" type="tel" dir="ltr" inputmode="tel" autocomplete="off" placeholder="050-1234567">
+      <label for="kz-wa-msg">Mensaje preparado (opcional)</label>
+      <textarea id="kz-wa-msg" autocomplete="off" placeholder="Hola, quisiera más información sobre..."></textarea>
+      <label for="kz-wa-alias">Nombre propio para el enlace (opcional)</label>
+      <input id="kz-wa-alias" type="text" dir="ltr" maxlength="30" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Ej.: whatsapp-ron">
+      <button type="submit" class="btn btn-gold kz-go" id="kz-wa-go">Crear enlace corto de WhatsApp</button>
+    </form>
+  </div>
+
+  <p class="kz-err" id="kz-err" role="alert" hidden></p>
+  <div id="kz-out"></div>
+
+  <section id="kz-mine" hidden>
+    <h2 class="kz-h2">Mis enlaces</h2>
+    <p class="kz-hint">La lista se guarda solo en este navegador. Para administrar desde otro dispositivo use el «enlace de administración» de cada tarjeta.</p>
+    <div id="kz-list"></div>
+  </section>
+
+  <details class="kz-rep">
+    <summary>Denunciar un enlace corto peligroso o engañoso</summary>
+    <form id="kz-rep-form" novalidate>
+      <label for="kz-rep-code">El enlace corto que quiere denunciar</label>
+      <input id="kz-rep-code" type="text" dir="ltr" autocomplete="off" placeholder="s.hakelim.com/...">
+      <button type="submit" class="btn btn-line btn-sm" style="margin-top:.6rem">Enviar denuncia</button>
+      <p class="kz-hint" id="kz-rep-msg" aria-live="polite"></p>
+    </form>
+  </details>
+  <p class="note"><a href="/esek/qr/es/">¿Necesita un código QR con colores y logo? →</a></p>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Cómo hacer acortar enlace para las redes sociales</h2>
+  <p>La mayoría busca acortar enlace cuando solo tiene un lugar donde escribirlo: la bio de Instagram, el perfil de TikTok, la descripción de un video o un mensaje en un grupo. En todos esos lugares un enlace largo, con signos de interrogación, porcentajes y números, se ve desordenado y espanta. En esta página pegue el enlace y en un segundo tendrá uno corto y ordenado para copiar y pegar. Todo gratis, sin registro y sin anuncios.</p>
+  <h3>Enlace para la bio de Instagram</h3>
+  <p>En Instagram se puede mostrar una sola dirección en la bio, así que tiene que rendir. Elija un nombre propio, por ejemplo el del negocio o de la página, y el enlace se verá como un nombre y no como una secuencia de letras. Cuando haya una nueva promoción no necesita tocar la bio: entre en "Editar destino" y cambie adónde lleva el enlace; el enlace corto sigue igual.</p>
+  <h3>Enlace para el perfil de TikTok</h3>
+  <p>En TikTok el enlace del perfil a veces es la única forma de llevar gente a la tienda, a un formulario o a un grupo. Un enlace corto es fácil de escribir, incluso para quien ve el video en un celular y tiene que escribirlo en otro dispositivo. Y si le agrega un código QR, puede mostrarlo en el propio video.</p>
+  <h3>Enlace en Facebook y en grupos</h3>
+  <p>En grupos de Facebook y publicaciones se comparten enlaces a eventos, formularios de inscripción y documentos. Un enlace corto deja más lugar para el texto y menos riesgo de que se corte. Si lo usa en varios lugares, puede crear un enlace para cada uno y así ver dónde hicieron más clic.</p>
+  <h3>Acortar enlaces: varios a la vez</h3>
+  <p>Quien prepara una lista de enlaces, por ejemplo para un boletín o una tabla, puede ir a la pestaña "Varios enlaces" y pegar hasta 20 enlaces, uno por línea. Recibe una tabla con el enlace original y el corto, y un botón para copiarlos todos. El enlace que no sirve queda marcado y los demás se acortan normalmente.</p>
+  <h3>¿Quién hizo clic? Conteo de clics sin cuenta</h3>
+  <p>Cada enlace tiene un botón "Clics" con el total, los últimos 7 días y un gráfico de 30 días. Así sabe si la publicación trajo gente o no, sin entrar a ningún servicio. Los bots de vistas previas no se cuentan.</p>
+  <h3>Enlace corto en hebreo</h3>
+  <p>Puede elegir un nombre en hebreo, como s.hakelim.com/<span lang="he" dir="rtl">מבצע</span>, y no solo en inglés. En algunas aplicaciones un enlace en hebreo se muestra tal cual, y en otras se convierte en una secuencia de porcentajes al copiarlo. Si le importa que se vea limpio en todas partes, elija un nombre en inglés. La página comprueba mientras escribe si el nombre está libre.</p>
+  <h3>Consejos para un buen nombre de enlace</h3>
+  <p>Un nombre corto y claro funciona mejor: el del negocio, el de la campaña o la palabra que usted dice en voz alta. Puede usar guion, pero no al principio ni al final. Evite nombres de grandes empresas, porque están bloqueados para que nadie las suplante. Y guarde el "enlace de gestión" de cada enlace que le importe, para poder editarlo desde otro dispositivo.</p>
+  <p>Más sobre la herramienta completa, incluido el código QR, la vista previa y el reporte de un enlace peligroso, en <a href="/kelim/machshev/kitzur-kishurim/es/">Acortador de enlaces</a>. Quien quiera enviar un enlace a WhatsApp encontrará <a href="/kelim/machshev/kitzur-kishurim/whatsapp/es/">acortar un enlace de WhatsApp</a>, y también <a href="/kelim/machshev/kitzur-kishurim/url/es/">Acortar dirección web</a>. Para un código QR imprimible hay una <a href="/esek/qr/es/">herramienta aparte</a>, y sobre lo que se guarda y lo que no, en <a href="/kelim/pratiut/es/">la página de privacidad</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Preguntas y respuestas</h2>
+  <details><summary>¿Cómo hacer acortar enlace para Instagram?</summary><p>Pegue el enlace largo en el campo de arriba, elija un nombre propio si quiere y haga clic en "Acortar". Copie el enlace corto y péguelo en la bio.</p></details>
+  <details><summary>¿Se puede cambiar adónde lleva el enlace sin cambiarlo en la bio?</summary><p>Sí. "Editar destino" en la tarjeta del enlace cambia la dirección a la que lleva, y el enlace corto queda igual.</p></details>
+  <details><summary>¿El enlace corto es realmente gratis?</summary><p>Sí. No hay pago, registro ni anuncios, y el enlace no vence.</p></details>
+  <details><summary>¿Se puede usar un enlace en hebreo?</summary><p>Sí, puede elegir un nombre en hebreo. En algunas aplicaciones se verá como una secuencia de porcentajes al copiarlo, por eso un nombre en inglés se ve más limpio en todas partes.</p></details>
+  <details><summary>¿Cómo veo cuántos hicieron clic en el enlace?</summary><p>Haga clic en "Clics" en la tarjeta del enlace y verá el total, los últimos 7 días y un gráfico de 30 días.</p></details>
+  <details><summary>¿Cuántos enlaces se pueden acortar a la vez?</summary><p>Hasta 20, en la pestaña "Varios enlaces", uno por línea.</p></details>
+  <details><summary>¿El enlace funcionará también en TikTok y Facebook?</summary><p>Sí. Es un enlace normal que abre el destino, por eso funciona en cualquier aplicación, sitio y mensaje.</p></details>
+  <details><summary>¿Cómo borro un enlace que creé?</summary><p>En la tarjeta del enlace haga clic en "Borrar". Quien lo abra después verá un aviso de que fue borrado.</p></details>
+</section>
+<!--/seo-txt-->

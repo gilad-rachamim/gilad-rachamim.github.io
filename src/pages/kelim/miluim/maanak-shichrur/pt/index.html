@@ -1,0 +1,90 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "pt",
+ "crumb_root": "Ferramentas grátis",
+ "tool": "miluim_maanak_shichrur_pt",
+ "title": "Bolsa de Dispensa e Depósito do IDF 2026 | Gilad Rachamim",
+ "description": "Calculadora grátis de bolsa de dispensa e depósito 2026: combate, apoio ou retaguarda, por meses servidos e valores do Ministério da Defesa. Sem cadastro nem anúncios.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/nosim.css\"><link rel=\"stylesheet\" href=\"/assets/miluim-maanak-shichrur.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Quanto recebe de auxílio de desligamento um soldado de combate?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"₪687,61 por cada mês de serviço de combate, com os valores de outubro de 2026. Um soldado de combate com 28 meses em função de combate e 4 meses de treinamento contados como apoio ao combate recebe um auxílio de cerca de ₪21.543, mais um depósito de cerca de ₪31.158.\"}}, {\"@type\": \"Question\", \"name\": \"Quanto recebe de auxílio de desligamento um soldado de apoio ao combate?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"₪572,60 por mês de serviço, mais um depósito de ₪828,67 por mês.\"}}, {\"@type\": \"Question\", \"name\": \"Quanto você recebe pelo serviço na retaguarda ou no serviço nacional?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Um auxílio de ₪457,58 e um depósito de ₪662,94 por mês de serviço. Por 24 meses, isso dá cerca de ₪10.982 de auxílio e cerca de ₪15.911 de depósito.\"}}, {\"@type\": \"Question\", \"name\": \"Quando você recebe o auxílio de desligamento?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Em até 60 dias após o fim do serviço, na conta bancária em que seu pagamento era depositado. Soldados sozinhos (sem família em Israel) recebem um adiantamento em 14 a 30 dias.\"}}, {\"@type\": \"Question\", \"name\": \"Para que o depósito pessoal pode ser usado?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Estudos, formação profissional, seu próprio negócio, aulas de direção, casamento e compra de apartamento ou terreno. Após 5 anos, o saldo vai para sua conta bancária para qualquer finalidade.\"}}, {\"@type\": \"Question\", \"name\": \"Quem tem direito ao auxílio de desligamento?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Quem completou pelo menos 12 meses de serviço, ou foi desligado por motivos de saúde mesmo tendo servido menos. Quem completou o serviço nacional-civil também tem direito.\"}}, {\"@type\": \"Question\", \"name\": \"A calculadora é grátis e meus dados são salvos?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"É grátis, ilimitada, sem cadastro e sem anúncios. O cálculo é feito no seu navegador, e seus dados não são enviados a nenhum servidor.\"}}]}</script>",
+ "foot": "<script src=\"/assets/miluim-maanak-shichrur-pt.js\" defer></script>",
+ "og_title": "Quanto de bolsa de dispensa e depósito você tem direito?",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Exército e reserva",
+   "/kelim/miluim/pt/"
+  ],
+  [
+   "Bolsa de dispensa",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Calculadora de Bolsa de Dispensa e Depósito 2026</h1>
+  <p class="sub">Informe quantos meses você serviu em cada função e veja quanto de bolsa de dispensa e depósito pessoal você tem direito.</p>
+</header>
+
+<div class="tool" id="ms-tool">
+  <div class="field"><label for="ms-sex">Eu servi como</label><select id="ms-sex"><option value="m">Soldado do sexo masculino (depósito de até 32 meses)</option><option value="f">Soldado do sexo feminino (depósito de até 24 meses)</option></select></div>
+  <p class="ms-lead">Quantos meses você realmente serviu em cada tipo de serviço:</p>
+  <div class="ns-grid2">
+    <div class="field"><label for="ms-lochem">Meses como soldado de combate</label><input id="ms-lochem" type="text" inputmode="numeric" autocomplete="off" value="28" dir="ltr" aria-describedby="ms-lochem-h"><small id="ms-lochem-h">Os 4 meses de treinamento dos soldados de combate contam como apoio ao combate.</small></div>
+    <div class="field"><label for="ms-tomech">Meses como apoio ao combate</label><input id="ms-tomech" type="text" inputmode="numeric" autocomplete="off" value="4" dir="ltr" aria-describedby="ms-tomech-h"><small id="ms-tomech-h">Os 2 meses de treinamento dos soldados de apoio ao combate contam como "outros".</small></div>
+    <div class="field"><label for="ms-acher">Meses em outra função ou no serviço nacional</label><input id="ms-acher" type="text" inputmode="numeric" autocomplete="off" value="0" dir="ltr"></div>
+  </div>
+  <details class="ms-more"><summary>Trilhas civis</summary><div class="ns-grid2">
+    <div class="field"><label for="ms-beinaim">Meses na trilha civil intermediária</label><input id="ms-beinaim" type="text" inputmode="numeric" autocomplete="off" value="0" dir="ltr"></div>
+    <div class="field"><label for="ms-mefutzal">Meses na trilha civil dividida</label><input id="ms-mefutzal" type="text" inputmode="numeric" autocomplete="off" value="0" dir="ltr"></div>
+  </div></details>
+  <p class="ms-check"><input type="checkbox" id="ms-med"> <label for="ms-med">Fui dispensado por motivos de saúde antes de 12 meses</label></p>
+  <p id="ms-warn" class="ma-note" role="alert" hidden></p>
+  <div id="ms-out" hidden>
+    <div class="ns-res" aria-live="polite"><span>Bolsa de dispensa e depósito pessoal, somados:</span><br><b class="ns-big" id="ms-total"></b><br><span>Segundo a <b id="ms-months"></b> Meses de serviço</span></div>
+    <div class="ms-kpi"><div><span>Bolsa de dispensa (para qualquer finalidade)</span><b id="ms-grant"></b></div><div><span>Depósito pessoal</span><b id="ms-dep"></b></div></div>
+    <p class="ms-actions"><button type="button" class="btn btn-line btn-sm" id="ms-copy">Copiar o resultado</button> <span id="ms-copied" role="status"></span></p>
+  </div>
+  <p class="disclaimer">Apenas uma estimativa, com base no site do Departamento de Soldados Dispensados e Reservistas. O valor real é determinado pelo relatório do IDF e aparece na sua conta pessoal. Isto não é aconselhamento jurídico.</p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Calculadora de Bolsa de Dispensa e Depósito 2026:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envie a ferramenta para um amigo</a></div>
+  <nav class="gr-links" aria-label="Ferramentas relacionadas"><a href="/kelim/miluim/tagmul/pt/">🪖 Pagamento por serviço de reserva</a> · <a href="/kelim/miluim/yamim/pt/">Contador de dias de serviço de reserva</a> · <a href="/kesef/taktziv/pt/">Orçamento</a> · <a href="/kesef/ribit-dribit/">Juros compostos</a> · <a href="/kelim/miluim/pt/">Todas as ferramentas de exército e serviço de reserva</a></nav>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+<h2 id="seo-h">Calculadora de Bolsa de Dispensa e Depósito 2026: quanto dinheiro você recebe após a dispensa</h2>
+  <p>Todo soldado dispensado que cumpriu pelo menos 12 meses de serviço recebe duas somas do Departamento de Soldados Dispensados e Reservistas do Ministério da Defesa: uma bolsa de dispensa, transferida para a sua conta bancária e que pode ser usada para qualquer finalidade, e um depósito pessoal, destinado a fins específicos durante os primeiros cinco anos. A calculadora de bolsa de dispensa acima calcula os dois por tipo de serviço e número de meses, usando os valores atualizados para outubro de 2026. É grátis, sem cadastro, sem login na sua conta pessoal e sem anúncios.</p>
+  <h2>Quanto de bolsa de dispensa você recebe por mês de serviço</h2>
+  <p>A bolsa depende da duração real do serviço e do tipo de serviço. Multiplique o valor mensal pelo número de meses servidos em cada tipo e some os resultados:</p>
+  <table class="ns-tbl"><thead><tr><th scope="col">Tipo de serviço</th><th scope="col">Bolsa de dispensa por mês</th><th scope="col">Depósito pessoal por mês</th></tr></thead><tbody><tr><td>Soldados de combate</td><td>687.61 ₪</td><td>994.41 ₪</td></tr><tr><td>Apoio ao combate</td><td>572.60 ₪</td><td>828.67 ₪</td></tr><tr><td>Outra função (retaguarda) e serviço nacional-civil</td><td>457.58 ₪</td><td>662.94 ₪</td></tr><tr><td>Trilha civil intermediária</td><td>343.80 ₪</td><td>497.27 ₪</td></tr><tr><td>Trilha civil dividida</td><td>228.79 ₪</td><td>331.51 ₪</td></tr></tbody></table>
+  <h2>Exemplos de cálculo da bolsa e do depósito</h2>
+  <p>Um soldado de combate que serviu 32 meses, incluindo 4 meses de treinamento que contam como apoio ao combate: uma bolsa de cerca de ₪21.543 e um depósito de cerca de ₪31.158, cerca de ₪52.700 no total. Uma soldado do sexo feminino que serviu 24 meses em função de retaguarda: uma bolsa de cerca de ₪10.982 e um depósito de cerca de ₪15.911. Uma mulher que completa 24 meses de serviço nacional recebe os mesmos valores que uma soldado do sexo feminino em função "outros".</p>
+  <h2>Qual é a diferença entre a bolsa de dispensa e o depósito pessoal</h2>
+  <p>A bolsa de dispensa é dinheiro sem restrições. Ela é transferida diretamente para a conta bancária em que o seu salário foi depositado durante o serviço, e você pode usá-la para qualquer finalidade. O depósito pessoal é um valor reservado para você para fins definidos por lei, e somente após cinco anos o que não tiver sido usado é transferido para a sua conta, para qualquer finalidade.</p>
+  <h2>Quando você recebe a bolsa de dispensa</h2>
+  <p>A bolsa é transferida em até 60 dias após o fim do serviço, por isso mantenha sua conta bancária ativa nesse período. Soldados sozinhos recebem um adiantamento da bolsa entre 14 e 30 dias após a dispensa. Se passaram 60 dias e o dinheiro não chegou, ligue para a central do departamento pelo número *5266.</p>
+  <h2>Para que você pode usar o dinheiro do depósito</h2>
+  <p>O depósito pode ser usado a partir do 14º dia após o fim do serviço, para seis finalidades: estudos acadêmicos e exame psicométrico, cursos e treinamentos profissionais, financiamento do seu próprio negócio, aulas de direção, casamento, e compra de apartamento, casa ou terreno para construir uma moradia. O dinheiro só pode ser usado dentro de Israel. Cinco anos após a dispensa, o saldo é transferido automaticamente para a conta bancária cadastrada na sua conta pessoal.</p>
+  <h2>Quem tem direito à bolsa e ao depósito</h2>
+  <p>Têm direito os soldados dispensados e os que completaram o serviço nacional-civil com pelo menos 12 meses de serviço. Quem foi dispensado por motivos de saúde tem direito mesmo após servir menos. Na calculadora, marque a caixa correspondente e o cálculo funcionará também para um serviço mais curto.</p>
+  <h2>Como os meses de serviço são contados</h2>
+  <p>Contam os meses que você realmente serviu, excluindo os períodos que a lei define como não contáveis. Os meses de treinamento no início do serviço às vezes são classificados de forma diferente da função: os quatro meses de treinamento dos soldados de combate contam como apoio ao combate, e os dois meses de treinamento dos soldados de apoio ao combate contam como outros serviços. O serviço obrigatório adicional (Shasan) também conta, e o Shalat (serviço não remunerado) pode completar o período até 32 meses para soldado do sexo masculino e 24 para soldado do sexo feminino. O depósito é pago por até 32 meses de serviço para soldado do sexo masculino e até 24 para soldado do sexo feminino.</p>
+  <h2>A calculadora difere do valor que recebi</h2>
+  <p>O IDF envia ao departamento um relatório sobre a duração e o tipo do seu serviço. Se o relatório não corresponder ao serviço que você prestou, por exemplo, se você foi soldado de combate mas consta como apoio ao combate, pode recorrer pela administração "Sha'ar La'atid" (Portão para o Futuro) do IDF. Os valores exatos definidos para você aparecem na sua conta pessoal cerca de uma semana após o fim do serviço.</p>
+  <h2>Mais ferramentas para soldados dispensados e reservistas</h2>
+  <p>Após a dispensa, vale a pena montar um  <a href="/kesef/taktziv/pt/">orçamento mensal</a>, e verificar quanto o depósito pode crescer se for deixado intocado, com a <a href="/kesef/ribit-dribit/">calculadora de juros compostos</a>. Soldados dispensados também têm direito a <a href="/kesef/nekudot-zikui/">Pontos de crédito tributário</a> sobre o imposto de renda. Se você voltar ao serviço de reserva, há uma  <a href="/kelim/miluim/tagmul/pt/">calculadora de pagamento por serviço de reserva</a> e <a href="/kelim/miluim/yamim/pt/">Contador de dias de serviço de reserva</a>, e as demais ferramentas estão na <a href="/kelim/miluim/pt/">página de exército e serviço de reserva</a>.</p>
+  <h2>Fontes dos dados</h2>
+  <p>Os dados vêm do site do Departamento de Soldados Dispensados e Reservistas do Ministério da Defesa: a página <a href="https://www.hachvana.mod.gov.il/GrantAndDeposit/Pages/Grant.aspx" rel="noopener" target="_blank">Bolsa de dispensa</a> e a página <a href="https://www.hachvana.mod.gov.il/GrantAndDeposit/DepositUpTo5" rel="noopener" target="_blank">Depósito pessoal de até 5 anos</a>, com valores atualizados para outubro de 2026. Foram verificados em 3 de dezembro de 2026. Para os valores realmente definidos para você, faça login na sua conta pessoal no site do departamento.</p>
+  <p>A calculadora é grátis, ilimitada, sem cadastro e sem anúncios, e o cálculo é feito no seu navegador. Ela faz parte do projeto de ferramentas de Gilad Rachamim, uma iniciativa sem fins lucrativos de chéssed (bondade).</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Perguntas e respostas</h2>
+  <details><summary>Quanto recebe de auxílio de desligamento um soldado de combate?</summary><p>₪687,61 por cada mês de serviço de combate, com os valores de outubro de 2026. Um soldado de combate com 28 meses em função de combate e 4 meses de treinamento contados como apoio ao combate recebe um auxílio de cerca de ₪21.543, mais um depósito de cerca de ₪31.158.</p></details>
+  <details><summary>Quanto recebe de auxílio de desligamento um soldado de apoio ao combate?</summary><p>₪572,60 por mês de serviço, mais um depósito de ₪828,67 por mês.</p></details>
+  <details><summary>Quanto você recebe pelo serviço na retaguarda ou no serviço nacional?</summary><p>Um auxílio de ₪457,58 e um depósito de ₪662,94 por mês de serviço. Por 24 meses, isso dá cerca de ₪10.982 de auxílio e cerca de ₪15.911 de depósito.</p></details>
+  <details><summary>Quando você recebe o auxílio de desligamento?</summary><p>Em até 60 dias após o fim do serviço, na conta bancária em que seu pagamento era depositado. Soldados sozinhos (sem família em Israel) recebem um adiantamento em 14 a 30 dias.</p></details>
+  <details><summary>Para que o depósito pessoal pode ser usado?</summary><p>Estudos, formação profissional, seu próprio negócio, aulas de direção, casamento e compra de apartamento ou terreno. Após 5 anos, o saldo vai para sua conta bancária para qualquer finalidade.</p></details>
+  <details><summary>Quem tem direito ao auxílio de desligamento?</summary><p>Quem completou pelo menos 12 meses de serviço, ou foi desligado por motivos de saúde mesmo tendo servido menos. Quem completou o serviço nacional-civil também tem direito.</p></details>
+  <details><summary>A calculadora é grátis e meus dados são salvos?</summary><p>É grátis, ilimitada, sem cadastro e sem anúncios. O cálculo é feito no seu navegador, e seus dados não são enviados a nenhum servidor.</p></details>
+</section>
+<!--/seo-txt-->

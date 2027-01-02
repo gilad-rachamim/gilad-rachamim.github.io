@@ -1,0 +1,14 @@
+{
+ "page": "/kelim/chashiva/galgal/pt/",
+ "steps": [
+  {
+   "click": "#gr-form > div:nth-child(4) > div:nth-child(2) > button:nth-child(2)"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "Sim ou não?"
+ },
+ "inherit": false,
+ "timeout": 20
+}

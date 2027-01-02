@@ -1,0 +1,43 @@
+{
+ "page": "/kodesh/mekorot/pt/",
+ "inherit": false,
+ "steps": [
+  {
+   "fill": "#mk-list",
+   "value": "Berachot 2a"
+  },
+  {
+   "click": "#mk-go"
+  }
+ ],
+ "expect": {
+  "selector": "#mk-status",
+  "matches": "Todas as fontes foram encontradas"
+ },
+ "mock": [
+  {
+   "url": "*sefaria.org/*",
+   "json": {
+    "heRef": "ברכות ב׳ א",
+    "ref": "Berakhot 2a",
+    "versions": [
+     {
+      "text": [
+       "מאימתי קורין את שמע בערבית"
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "heavy": [
+  {
+   "block": "*sefaria.org/*",
+   "error": {
+    "selector": "#mk-status",
+    "matches_pt": "Encontradas 0 de 1"
+   },
+   "within": 60
+  }
+ ]
+}

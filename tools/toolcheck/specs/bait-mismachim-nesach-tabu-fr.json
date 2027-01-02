@@ -1,0 +1,22 @@
+{
+ "allow_console": [
+  "INFO: Created TensorFlow Lite"
+ ],
+ "page": "/bait/mismachim/nesach-tabu/fr/",
+ "steps": [
+  {
+   "select": "#g99-why",
+   "value": "rent"
+  },
+  {
+   "select": "#g99-where",
+   "value": "yosh"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "Joignez un formulaire de deman"
+ },
+ "inherit": false,
+ "timeout": 20
+}

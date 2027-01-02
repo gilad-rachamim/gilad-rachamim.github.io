@@ -1,0 +1,89 @@
+<!--meta {
+ "site": "kesef",
+ "nav": "tchumim",
+ "lang": "pt",
+ "crumb_root": "Ferramentas grátis",
+ "tool": "kesef_dmey_leida_pt",
+ "title": "Calculadora de auxílio-maternidade 2026: calcule já",
+ "description": "Calcule grátis o auxílio-maternidade 2026 pelo salário e os meses de trabalho: valor por dia, dias e total, pelo Bituaj Leumí. Sem cadastro.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/nosim.css\"><link rel=\"stylesheet\" href=\"/assets/kesef-dmey-leida.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Quanto de auxílio-maternidade se recebe por dia em 2026?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"O maior entre o salário dos últimos 3 meses dividido por 90 e o dos últimos 6 meses dividido por 180, até um teto de 1.752,33 ₪ por dia. Por exemplo, um salário de 15.000 ₪ por mês dá 500 ₪ por dia.\"}}, {\"@type\": \"Question\", \"name\": \"Quantas semanas se recebe o auxílio-maternidade?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"15 semanas (105 dias) com direito completo e 8 semanas (56 dias) com direito parcial. No parto de gêmeos, somam-se 3 semanas por cada filho adicional com direito completo e 2 com direito parcial.\"}}, {\"@type\": \"Question\", \"name\": \"Quantos meses de trabalho são necessários para receber o auxílio?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Para o direito completo: 10 dos 14 meses anteriores a parar de trabalhar, ou 15 de 22. Para o direito parcial: 6 dos 14 meses. Não precisam ser consecutivos.\"}}, {\"@type\": \"Question\", \"name\": \"Qual é o teto do auxílio-maternidade?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"1.752,33 ₪ por dia, cerca de 52.570 ₪ por mês, no valor vigente desde 1 de janeiro de 2026. Quem tem salário maior recebe o teto.\"}}, {\"@type\": \"Question\", \"name\": \"O auxílio-maternidade é bruto ou líquido?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Bruto. Do auxílio são descontados o imposto de renda, a contribuição ao Bituaj Leumí e o seguro-saúde, então o que entra na conta é menor.\"}}, {\"@type\": \"Question\", \"name\": \"A calculadora serve para trabalhadoras autônomas?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Não. Para uma trabalhadora autônoma, o valor é fixado conforme as antecipações e o acerto de imposto, então convém usar o simulador do Bituaj Leumí.\"}}, {\"@type\": \"Question\", \"name\": \"A calculadora é grátis e meus dados são guardados?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"É grátis, sem limite, sem cadastro e sem anúncios. O cálculo é feito no seu navegador e os dados não são enviados a nenhum servidor.\"}}]}</script>",
+ "foot": "<script src=\"/assets/kesef-dmey-leida-pt.js\" defer></script>",
+ "og_title": "Quanto de auxílio-maternidade você tem direito?",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Calculadora financeira: calcule na hora",
+   "/kesef/"
+  ],
+  [
+   "Calculadora de auxílio-maternidade",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Calculadora de auxílio-maternidade 2026</h1>
+  <p class="sub">Digite seu salário e seus meses de trabalho, e veja quanto de auxílio-maternidade você recebe por dia, quantos dias e quanto no total. Valores brutos, antes dos descontos.</p>
+</header>
+
+<div class="tool" id="dl-tool">
+  <div class="field"><label for="dl-m3">Salário bruto mensal médio dos últimos 3 meses completos (₪)</label><input id="dl-m3" type="text" inputmode="decimal" autocomplete="off" value="15000" dir="ltr" aria-describedby="dl-m3-h"><small id="dl-m3-h">Os 3 meses completos anteriores a parar de trabalhar, como nos holerites.</small></div>
+  <div class="field"><label for="dl-m6">Salário bruto mensal médio dos últimos 6 meses completos (₪)</label><input id="dl-m6" type="text" inputmode="decimal" autocomplete="off" value="15000" dir="ltr" aria-describedby="dl-m6-h"><small id="dl-m6-h">O Bituaj Leumí (Seguro Nacional de Israel) paga conforme o maior dos dois cálculos. Se o salário não mudou, digite o mesmo valor.</small></div>
+  <div class="ns-grid2">
+    <div class="field"><label for="dl-m14">Meses de trabalho nos 14 meses anteriores a parar de trabalhar</label><input id="dl-m14" type="text" inputmode="numeric" autocomplete="off" value="12" dir="ltr"></div>
+    <div class="field"><label for="dl-m22">Meses de trabalho nos 22 meses anteriores a parar de trabalhar</label><input id="dl-m22" type="text" inputmode="numeric" autocomplete="off" value="20" dir="ltr"></div>
+  </div>
+  <div class="field"><label for="dl-kids">Quantos filhos nasceram (gêmeos: 2)</label><input id="dl-kids" type="text" inputmode="numeric" autocomplete="off" value="1" dir="ltr"></div>
+  <p id="dl-warn" class="ma-note" role="alert" hidden></p>
+  <div id="dl-out" hidden>
+    <div class="ns-res" aria-live="polite"><span>Auxílio-maternidade por dia, bruto:</span><br><b class="ns-big" id="dl-day"></b><br><span id="dl-daysub"></span></div>
+    <div class="dl-kpi"><div><span>Dias com direito</span><b id="dl-days"></b></div><div><span>Total</span><b id="dl-total"></b></div></div>
+    <p class="dl-actions">Aproximadamente <b id="dl-month"></b> por mês (30 dias), antes de descontar o imposto de renda e as contribuições.</p>
+    <p class="dl-actions"><button type="button" class="btn btn-line btn-sm" id="dl-copy">Copiar o resultado</button> <span id="dl-copied" role="status"></span></p>
+  </div>
+  <p class="disclaimer">Apenas uma estimativa para empregadas assalariadas, bruta, antes dos descontos, conforme o site do Bituaj Leumí. O valor real é determinado pelo Bituaj Leumí. Isto não é consultoria jurídica.</p>
+  <p class="disclaimer">Atualizado para 2026. Atualizaremos os dados de 2027 quando forem publicados oficialmente.</p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Calculadora de auxílio-maternidade 2026:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar a ferramenta para um amigo</a></div>
+  <nav class="gr-links" aria-label="Ferramentas relacionadas"><a href="/kesef/bruto-neto/pt/">💼 Bruto e líquido</a> · <a href="/kesef/nekudot-zikui/">pontos de crédito (em hebraico)</a> · <a href="/kesef/pitzuyim-pitorin/">📄 Indenização por demissão</a> · <a href="/kesef/yeladim/pt/">👶 Poupança por filho</a> · <a href="/kesef/taktziv/pt/">Orçamento</a> · <a href="/kesef/">Todas as ferramentas de dinheiro</a></nav>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+<h2 id="seo-h">Calculadora de auxílio-maternidade 2026: quanto se recebe e por quanto tempo</h2>
+  <p>Uma mulher que dá à luz e tem direito ao auxílio-maternidade recebe do Bituaj Leumí um pagamento diário no lugar do salário, durante 15 semanas com direito completo ou 8 semanas com direito parcial. A calculadora acima obtém o valor diário, o número de dias de direito e o total conforme as regras de 2026, sem cadastro e sem anúncios. O valor é bruto e o cálculo é para assalariadas. As trabalhadoras autônomas são calculadas de outra forma, e mais abaixo se explica como.</p>
+  <h2>Quanto de auxílio-maternidade se recebe por dia</h2>
+  <p>O valor diário é o maior de dois cálculos: o salário dos 3 meses completos e consecutivos anteriores a parar de trabalhar dividido por 90, ou o salário dos 6 meses completos e consecutivos anteriores a parar de trabalhar dividido por 180. Um salário alto nos últimos três meses, por exemplo após um aumento, favorece o primeiro cálculo, e um salário que caiu favorece o segundo. Nada acima do teto é contado.</p>
+  <h3>O teto diário em 2026</h3>
+  <p>A partir de 1 de janeiro de 2026, o teto diário é de 1.752,33 ₪ por dia, ou seja, cerca de 52.570 ₪ em um mês de 30 dias. Quem tem um salário mensal mais alto recebe o teto, e a diferença não é paga.</p>
+  <h2>Quantas semanas são pagas: 15 ou 8</h2>
+  <p>Quem cumpre todo o período de qualificação tem direito a 15 semanas, que são 105 dias de direito. Quem cumpre o período parcial tem direito a 8 semanas, que são 56 dias de direito. No parto de gêmeos ou mais, somam-se, por cada filho adicional, 3 semanas com direito completo e 2 semanas com direito parcial. A internação da mãe ou do bebê pode estender o período, e em situações especiais (por exemplo, um filho com deficiência complexa reconhecida) há um suplemento. A calculadora não calcula essas extensões.</p>
+  <h2>Período de qualificação: quantos meses de trabalho são necessários</h2>
+  <p>O direito ao auxílio-maternidade depende dos meses em que você trabalhou e pelos quais foram pagas contribuições ao Bituaj Leumí:</p>
+  <table class="ns-tbl"><thead><tr><th scope="col">Direito</th><th scope="col">Meses de trabalho necessários</th><th scope="col">Shavuot</th></tr></thead><tbody><tr><td>Completo</td><td>10 dos 14 meses anteriores a parar de trabalhar, ou 15 de 22</td><td>15</td></tr><tr><td>Parcial</td><td>6 dos 14 meses anteriores a parar de trabalhar</td><td>8</td></tr></tbody></table>
+  <p>Não precisam ser consecutivos, e parte de um mês conta como mês de trabalho. Trabalho no exterior, serviço militar e serviço nacional podem contar no período de qualificação, conforme as regras do Bituaj Leumí. A calculadora verifica a qualificação conforme os meses informados e, se não houver direito, mostrará uma explicação e valores apenas de exemplo.</p>
+  <h2>Exemplos conforme o salário</h2>
+  <p>Com salário fixo e direito completo de 105 dias:</p>
+  <table class="ns-tbl"><thead><tr><th scope="col">Salário mensal</th><th scope="col">Auxílio por dia</th><th scope="col">Por mês (30 dias)</th><th scope="col">Total por 105 dias</th></tr></thead><tbody><tr><td>8,000 ₪</td><td>266.67 ₪</td><td>8,000 ₪</td><td>28,000 ₪</td></tr><tr><td>12,000 ₪</td><td>400.00 ₪</td><td>12,000 ₪</td><td>42,000 ₪</td></tr><tr><td>15,000 ₪</td><td>500.00 ₪</td><td>15,000 ₪</td><td>52,500 ₪</td></tr><tr><td>20,000 ₪</td><td>666.67 ₪</td><td>20,000 ₪</td><td>70,000 ₪</td></tr><tr><td>30,000 ₪</td><td>1,000.00 ₪</td><td>30,000 ₪</td><td>105,000 ₪</td></tr><tr><td>60,000 ₪</td><td>1.752,33 ₪ (teto)</td><td>52,570 ₪</td><td>183,995 ₪</td></tr></tbody></table>
+  <p>Com um salário de até cerca de 52.000 ₪ por mês, o auxílio-maternidade é aproximadamente igual ao salário bruto, então a diferença na conta bancária se deve sobretudo aos descontos.</p>
+  <h2>O que é descontado do auxílio-maternidade</h2>
+  <p>O auxílio-maternidade é uma renda tributável. Dele são descontados o imposto de renda, as contribuições ao Bituaj Leumí e o seguro-saúde. Por isso, o que entra na conta é menor que o valor mostrado pela calculadora. Para estimar o líquido, você pode comparar com a calculadora <a href="/kesef/bruto-neto/pt/">Bruto a neto</a>, e revisar <a href="/kesef/nekudot-zikui/">pontos de crédito (em hebraico)</a> os direitos que correspondem à mãe depois do parto.</p>
+  <h2>Trabalhadoras autônomas: como é calculado</h2>
+  <p>Uma trabalhadora autônoma tem direito se estava registrada como tal no Bituaj Leumí e pagou as contribuições até o dia em que parou de trabalhar; além disso, qualquer dívida com o Bituaj Leumí deve estar regularizada. O valor é fixado conforme as antecipações pagas nos três meses anteriores a parar de trabalhar, comparadas com o acerto do ano anterior, se houver, e quando chega o acerto do ano do parto o cálculo é refeito. Esta calculadora não calcula para autônomas, então convém usar o simulador do Bituaj Leumí.</p>
+  <h2>O que mais vale revisar depois do parto</h2>
+  <p>Durante a licença também se mantêm direitos do empregador: acúmulo de férias e indenização, e em alguns acordos coletivos também contribuições para a previdência. Os direitos ao término do emprego podem ser vistos em <a href="/kesef/pitzuyim-pitorin/">a calculadora de indenização por demissão (em hebraico)</a>, e o custo do novo bebê no planejamento <a href="/kesef/taktziv/pt/">Orçamento</a> familiar. Para poupar para a criança desde o primeiro dia, use a <a href="/kesef/yeladim/pt/">calculadora de poupança por filho</a>.</p>
+  <h2>Fontes dos dados</h2>
+  <p>Os dados vêm do site do <a href="https://www.btl.gov.il/benefits/maternity/Childbirth_Allowance/Pages/ShiureyLeda.aspx" rel="noopener" target="_blank">Bituaj Leumí: valor do auxílio-maternidade</a> (valor vigente desde 01/01/2026), a página <a href="https://www.btl.gov.il/benefits/maternity/Childbirth_Allowance/Pages/default.aspx" rel="noopener" target="_blank">Auxílio-maternidade</a> e as páginas de condições de direito e período de qualificação. Foram verificados em 3 de dezembro de 2026. Se os valores mudarem durante o ano, use os do site do Bituaj Leumí; também é possível verificar no simulador oficial.</p>
+  <p>A calculadora é grátis, sem limite, sem cadastro e sem anúncios, e o cálculo é feito no seu navegador. Faz parte do projeto de ferramentas de Gilad Rachamim, uma obra de chéssed (bondade) sem fins lucrativos.</p>
+<p>Veja também: <a class="gold" href="/kesef/chufshat-leida-lagever/pt/">Licença-paternidade</a></p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Perguntas e respostas</h2>
+  <details><summary>Quanto de auxílio-maternidade se recebe por dia em 2026?</summary><p>O maior entre o salário dos últimos 3 meses dividido por 90 e o dos últimos 6 meses dividido por 180, até um teto de 1.752,33 ₪ por dia. Por exemplo, um salário de 15.000 ₪ por mês dá 500 ₪ por dia.</p></details>
+  <details><summary>Quantas semanas se recebe o auxílio-maternidade?</summary><p>15 semanas (105 dias) com direito completo e 8 semanas (56 dias) com direito parcial. No parto de gêmeos, somam-se 3 semanas por cada filho adicional com direito completo e 2 com direito parcial.</p></details>
+  <details><summary>Quantos meses de trabalho são necessários para receber o auxílio?</summary><p>Para o direito completo: 10 dos 14 meses anteriores a parar de trabalhar, ou 15 de 22. Para o direito parcial: 6 dos 14 meses. Não precisam ser consecutivos.</p></details>
+  <details><summary>Qual é o teto do auxílio-maternidade?</summary><p>1.752,33 ₪ por dia, cerca de 52.570 ₪ por mês, no valor vigente desde 1 de janeiro de 2026. Quem tem salário maior recebe o teto.</p></details>
+  <details><summary>O auxílio-maternidade é bruto ou líquido?</summary><p>Bruto. Do auxílio são descontados o imposto de renda, a contribuição ao Bituaj Leumí e o seguro-saúde, então o que entra na conta é menor.</p></details>
+  <details><summary>A calculadora serve para trabalhadoras autônomas?</summary><p>Não. Para uma trabalhadora autônoma, o valor é fixado conforme as antecipações e o acerto de imposto, então convém usar o simulador do Bituaj Leumí.</p></details>
+  <details><summary>A calculadora é grátis e meus dados são guardados?</summary><p>É grátis, sem limite, sem cadastro e sem anúncios. O cálculo é feito no seu navegador e os dados não são enviados a nenhum servidor.</p></details>
+</section>
+<!--/seo-txt-->

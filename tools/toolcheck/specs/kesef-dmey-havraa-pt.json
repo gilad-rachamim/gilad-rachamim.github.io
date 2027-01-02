@@ -1,0 +1,19 @@
+{
+ "page": "/kesef/dmey-havraa/pt/",
+ "inherit": false,
+ "steps": [
+  {
+   "fill": "#hv-start",
+   "value": "2019-03-01"
+  },
+  {
+   "fill": "#hv-end",
+   "value": "2025-03-01"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "17.157"
+ },
+ "timeout": 30
+}

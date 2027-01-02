@@ -1,0 +1,24 @@
+{
+ "page": "/kelim/shir/milim/en/",
+ "inherit": false,
+ "steps": [
+  {
+   "click": "#sm-start"
+  },
+  {
+   "fill": "#sm-topic",
+   "value": "Zerem 77"
+  }
+ ],
+ "expect": {
+  "selector": "#sm-topic",
+  "contains": "Zerem 77"
+ },
+ "unused_vendor": [
+  "assets/vendor/frequencywords-he/",
+  "assets/vendor/frequencywords-en/",
+  "assets/vendor/frequencywords-es/",
+  "assets/vendor/frequencywords-fr/",
+  "assets/vendor/frequencywords-pt/"
+ ]
+}

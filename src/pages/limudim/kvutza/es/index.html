@@ -1,0 +1,116 @@
+<!--meta {
+ "site": "limudim",
+ "nav": "kvutza",
+ "lang": "es",
+ "crumb_root": "Herramientas gratis",
+ "tool": "kvutza_es",
+ "title": "Mishnayot en grupo: repártalas y termínelas juntos",
+ "description": "Mishnayot en grupo: elija todo el Shas, un orden, un tratado o un libro del Tanaj, reparta en partes iguales y comparta el enlace por WhatsApp.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿Por qué no hay una marca compartida para todos?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Una marca que todos vean exige un servidor que guarde el estado, y entonces también los nombres y datos de las personas quedan con nosotros. Aquí elegimos el camino simple y privado: todo el reparto está dentro del enlace, y quien termina avisa por WhatsApp con un toque. El organizador marca ✓ en su equipo y envía una actualización al grupo cuando quiere. Para terminar Tehilim hay una herramienta con marca compartida: Siyum de Tehilim con un enlace .\"}}, {\"@type\": \"Question\", \"name\": \"¿Cómo se reparte la Mishná por la elevación del alma entre la familia?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Elija la Mishná completa o una parte, escriba los nombres y reciba un reparto y un enlace para el grupo.\"}}, {\"@type\": \"Question\", \"name\": \"¿El reparto es equitativo?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Si pide que no se corte un tratado por la mitad, las partes quedan menos iguales.\"}}, {\"@type\": \"Question\", \"name\": \"¿Por qué no hay una marca compartida para todos?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Para no guardar nombres en un servidor. La lista solo está en el enlace.\"}}, {\"@type\": \"Question\", \"name\": \"¿Se puede imprimir una hoja de siyum?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cuántos tratados tiene la Mishná completa?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"63 tratados, en 523 capítulos, en seis órdenes.\"}}, {\"@type\": \"Question\", \"name\": \"¿En cuánto tiempo se puede terminar la Mishná en grupo?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Depende de cuántas personas sean. Con treinta personas a cada una le tocan unos dos capítulos al día durante una semana, así que se puede terminar para el shloshim con comodidad.\"}}]}</script>",
+ "foot": "<script src=\"/assets/limudim-data-es.js\"></script><script src=\"/assets/limudim-ilui-es.js\"></script>",
+ "og_title": "Mishnayot en grupo: repártalas y termínelas juntos",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Estudio en grupo",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero no-print">
+  <h1>Mishnayot en grupo: estudien y terminen juntos</h1>
+  <p class="sub">Una familia, amigos o una sinagoga se reparten la Mishná o el Tanaj, y cada uno estudia su parte. Terminan juntos.</p>
+</header>
+
+<div class="tool">
+  <div id="kv-out" hidden>
+    <div id="kv-view"></div>
+    <div class="panel no-print">
+      <div class="btns">
+        <a class="btn btn-gold" id="kv-wa" href="#" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar al grupo</a>
+        <button class="btn btn-line" type="button" id="kv-print">Imprimir hoja de siyum</button>
+      </div>
+      <div class="btns"><button class="linkish" type="button" id="kv-copy">Copiar el enlace</button><button class="linkish" type="button" id="kv-again">Nuevo reparto</button></div>
+      <p class="status" id="kv-copy-st" aria-live="polite"></p>
+      <p class="note" id="kv-admin-tip" hidden>Cada vez que cambie un nombre, envíe de nuevo al grupo. El último mensaje del grupo es la lista actualizada.</p>
+    </div>
+    <details class="panel no-print">
+      <summary><b>¿Por qué no hay una marca compartida para todos?</b></summary>
+      <p class="note">Una marca que todos vean exige un servidor que guarde el estado, y entonces también los nombres y datos de las personas quedan con nosotros. Aquí elegimos el camino simple y privado: todo el reparto está dentro del enlace, y quien termina avisa por WhatsApp con un toque. El organizador marca <span lang="he" dir="rtl">✓</span> en su equipo y envía una actualización al grupo cuando quiere. Para terminar Tehilim hay una herramienta con marca compartida: <a class="gold" href="/kodesh/tehillim/">Siyum de Tehilim con un enlace</a>.</p>
+    </details>
+  </div>
+
+  <form class="panel no-print" id="kv-new" novalidate>
+    <div id="kv-form" style="display:grid;gap:.9rem">
+      <h2>Nuevo reparto</h2>
+      <div class="row2">
+        <div class="field"><label for="kv-what">Qué estudiar</label><select id="kv-what"><option value="mishnah">Mishná</option><option value="tanakh">Tanaj</option><option value="other">Otro libro</option></select></div>
+        <div class="field" id="kv-part-w"><label for="kv-part">Qué parte</label><select id="kv-part"></select></div>
+      </div>
+      <div id="kv-other" hidden style="display:grid;gap:.9rem">
+        <div class="field"><label for="kv-oname">Nombre del libro</label><input id="kv-oname" type="text" maxlength="50" placeholder="Por ejemplo: Zóhar, parashá Bereshit"></div>
+        <div class="row2">
+          <div class="field"><label for="kv-ocount">Cuánto tiene</label><input id="kv-ocount" type="number" min="1" max="5000" inputmode="numeric" placeholder="Por ejemplo 40"></div>
+          <div class="field"><label for="kv-ounit">De qué</label><select id="kv-ounit"><option>Capítulos</option><option>Hojas (daf)</option><option>Simanim</option><option>Páginas</option></select></div>
+        </div>
+      </div>
+      <label class="check"><input type="checkbox" id="kv-whole" checked> <span>No cortar un tratado o libro por la mitad <span class="opt">(las partes quedan menos iguales)</span></span></label>
+      <div class="field"><label for="kv-how">Cómo repartir</label><select id="kv-how"><option value="names">Por los nombres de los participantes</option><option value="count">En cierto número de partes, y los nombres después</option></select></div>
+      <div class="field" id="kv-names-w"><label for="kv-names">Los nombres, uno por línea</label><textarea id="kv-names" rows="5" placeholder="Papá
+David
+Mijal
+Familia Levi"></textarea></div>
+      <div class="field" id="kv-count-w" hidden><label for="kv-count">Cuántas partes</label><input id="kv-count" type="number" min="1" max="300" value="30" inputmode="numeric"></div>
+      <div class="field"><label for="kv-title">Nombre del estudio <span class="opt">(opcional)</span></label><input id="kv-title" type="text" maxlength="60" placeholder="Mishná completa de la sinagoga"></div>
+      <details><summary class="gold">Dedicar el estudio <span class="opt">(opcional)</span></summary>
+        <div style="display:grid;gap:.9rem;margin-top:.7rem">
+          <div class="field"><label for="kv-k">Por qué motivo</label><select id="kv-k"><option value="niftar">Por la elevación del alma de</option><option value="refua">Por la salud de</option><option value="hatzlacha">Por el éxito de</option><option value="zchut">Por el mérito de</option></select></div>
+          <div class="field"><label for="kv-n">El nombre</label><input id="kv-n" type="text" maxlength="50" autocomplete="off"></div>
+          <div class="row2">
+            <div class="field"><label for="kv-bb">Hijo / hija</label><select id="kv-bb"><option>Hijo</option><option>Hija</option></select></div>
+            <div class="field"><label for="kv-par">Nombre del padre o la madre</label><input id="kv-par" type="text" maxlength="40" autocomplete="off"></div>
+          </div>
+        </div>
+      </details>
+      <div class="row2">
+        <div class="field"><label for="kv-goal">Terminar antes del <span class="opt">(opcional)</span></label><input id="kv-goal" type="date"></div>
+        <div class="field"><label for="kv-by">Quién organiza <span class="opt">(opcional)</span></label><input id="kv-by" type="text" maxlength="40" placeholder="Familia Cohen"></div>
+      </div>
+      <p class="status" id="kv-st" aria-live="polite"></p>
+      <button class="btn btn-gold btn-block" type="submit">Repartir y obtener el enlace</button>
+    </div>
+  </form>
+
+  <div class="no-print">
+    <p class="local-note">🔒 Sin registro y sin servidor. Los nombres solo están en el enlace que usted envía.</p>
+    <div class="share-row"><a class="btn btn-gold btn-sm" href="#" data-share-tool="wa" data-text="Estudio en grupo: repartan la Mishná o el Tanaj entre todos y terminen juntos" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar a un amigo por WhatsApp</a></div>
+    <p class="disclaimer"><a class="gold" href="/limudim/es/">Todas las herramientas de estudio</a> · Gratis · Sin registro</p>
+  </div>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Repartan la Mishná o el Tanaj entre todos y terminen juntos</h2>
+  <p>Elija qué estudiar: la Mishná completa, un orden, un tratado o un libro del Tanaj, u otro libro. Escriba los nombres de los participantes, o el número de partes y los nombres después, y reciba un reparto equitativo. Puede pedir que no se corte un tratado o libro por la mitad.</p>
+  <h3>Para la familia y la sinagoga</h3>
+  <p>Añada un nombre al estudio, una dedicatoria por la elevación del alma o por la salud, la fecha de finalización y quién organiza. Envíe el enlace al grupo e imprima una hoja de siyum. Cada vez que cambie un nombre, envíelo de nuevo, y el último mensaje del grupo es la lista actualizada.</p>
+  <p>Sin registro y sin servidor: los nombres solo están en el enlace que usted envía. Para el estudio de una sola persona: <a class="gold" href="/limudim/ilui/es/">Mishná según las letras del nombre</a>.</p>
+  <h3>Cuándo se reparte un estudio en grupo</h3>
+  <p>Lo más común: terminar la Mishná para el shloshim o la azkará, cuando la familia y los amigos se reparten la Mishná completa para terminarla antes del día fijado. También: terminar Tehilim o el Tanaj por la salud de alguien, estudiar por el mérito de un soldado, terminar un tratado en la sinagoga antes de una fiesta, o el estudio compartido de una clase en la yeshivá. La Mishná tiene 63 tratados y 523 capítulos, así que al repartir entre veinte o treinta personas, cada una recibe una parte que se puede terminar en pocos días.</p>
+  <h3>Qué se envía al grupo</h3>
+  <p>Un solo mensaje con el nombre del estudio, la dedicatoria, la fecha de finalización y el reparto: junto a cada nombre, lo que estudia. Quien quiera cambiar de parte se lo pide al organizador, y este envía la lista actualizada. El día de la conclusión se imprime la hoja de siyum con todos los nombres. Para el estudio de una persona existe <a class="gold" href="/limudim/ilui/es/">estudio por la elevación del alma y por el mérito</a>.</p>
+  <h3>Terminar a tiempo</h3>
+  <p>Vea quién terminó y qué queda, y envíe un recordatorio.</p>
+  <h3>Para el shloshim y la azkará</h3>
+  <p>Reparta la Mishná entre la familia, y cada uno sabe qué le toca.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Preguntas y respuestas</h2>
+  <details><summary>¿Cómo se reparte la Mishná por la elevación del alma entre la familia?</summary><p>Elija la Mishná completa o una parte, escriba los nombres y reciba un reparto y un enlace para el grupo.</p></details>
+  <details><summary>¿El reparto es equitativo?</summary><p>Sí. Si pide que no se corte un tratado por la mitad, las partes quedan menos iguales.</p></details>
+  <details><summary>¿Por qué no hay una marca compartida para todos?</summary><p>Para no guardar nombres en un servidor. La lista solo está en el enlace.</p></details>
+  <details><summary>¿Se puede imprimir una hoja de siyum?</summary><p>Sí.</p></details>
+  <details><summary>¿Cuántos tratados tiene la Mishná completa?</summary><p>63 tratados, en 523 capítulos, en seis órdenes.</p></details>
+  <details><summary>¿En cuánto tiempo se puede terminar la Mishná en grupo?</summary><p>Depende de cuántas personas sean. Con treinta personas a cada una le tocan unos dos capítulos al día durante una semana, así que se puede terminar para el shloshim con comodidad.</p></details>
+</section>
+<!--/seo-txt-->
+<p style="max-width:40rem;margin:1.2rem auto;padding:0 1rem;text-align:center">Un cuestionario para la clase con sus preguntas: <a href="/limudim/kahoot/es/">Pegar y obtener el archivo listo</a>.</p>

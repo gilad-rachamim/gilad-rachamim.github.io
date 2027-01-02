@@ -1,0 +1,101 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "tool": "eruim_hachana",
+ "title": "צ'ק ליסט לחתונה ולאירוע: תקציב, משימות ותשלומים | הכלים של גילעד רחמים",
+ "description": "צ'ק ליסט לחתונה ולאירוע: כלי חינם להכנת חתונה, בר מצווה או ברית: רשימת ספקים והוצאות עם מה שכבר שולם ומה נשאר, ומשימות מסודרות לפי חודש לפני, שבוע לפני.",
+ "og_title": "תקציב ומשימות לאירוע",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "כלים לאירועים ולשמחות",
+   "/kelim/eruim/"
+  ],
+  [
+   "תקציב ומשימות",
+   null
+  ]
+ ],
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/eruim.css\"><script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"איך בונים תקציב לחתונה?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"רושמים כל הוצאה עם הספק והמחיר, מעדכנים מה שולם, ומשווים לסכום הכולל שהחלטתם. הכלי סוכם לבד ומראה כמה נשאר לשלם.\"}},{\"@type\":\"Question\",\"name\":\"מה צריך לעשות שבוע לפני החתונה?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"בכלי יש רשימת משימות לפי זמנים: חודש לפני, שבוע לפני, יום לפני וביום עצמו. אפשר להוסיף משימות משלכם.\"}},{\"@type\":\"Question\",\"name\":\"הכלי נותן ייעוץ כספי?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"לא. הוא רק סוכם את מה שאתם כותבים ומזכיר מה לעשות.\"}},{\"@type\":\"Question\",\"name\":\"הנתונים נשמרים אצלכם?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"לא. הכול נשמר רק בטלפון שלכם.\"}},{\"@type\":\"Question\",\"name\":\"הכלי מראה כמה נשאר לשלם?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"כן. לכל הוצאה כותבים כמה עולה וכמה כבר שולם, והכלי מחבר ומראה כמה נשאר.\"}},{\"@type\":\"Question\",\"name\":\"הדף הזה בחינם?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"כן. הכול כאן בחינם, בלי הרשמה ובלי פרסומות.\"}}]}</script>",
+ "foot": "<script src=\"/assets/eruim-hachana.js\" defer></script>"
+} -->
+<header class="k-hero no-print">
+  <h1>צ'ק ליסט לחתונה ולאירוע: תקציב ומשימות עד השמחה</h1>
+  <p class="sub">מה צריך, ממי, כמה עולה ומה כבר שולם. ומה עושים חודש לפני, שבוע לפני ויום לפני – כדי שביום השמחה לא יהיה צריך לזכור כלום.</p>
+</header>
+<div class="tool no-print">
+  <div class="er-note" id="hc-demo" hidden><span>זו דוגמה עם שמות וסכומים בדויים, כדי שיהיה ברור איך זה נראה. כותבים את שלכם, או מנקים ומתחילים.</span><button class="btn btn-line btn-sm" type="button" id="hc-demo-x">לנקות ולהתחיל</button></div>
+  <div class="k-form">
+    <div class="er-two">
+      <div class="field"><label for="hc-title">איזו שמחה?</label><input id="hc-title" type="text" maxlength="70" placeholder="החתונה של נועה ואביתר"></div>
+      <div class="field"><label for="hc-date">התאריך של השמחה</label><input id="hc-date" type="date"></div>
+    </div>
+    <div class="field"><label for="hc-budget">כמה החלטתם להוציא בסך הכול? <span class="opt">(לא חובה)</span></label><input id="hc-budget" type="number" min="0" step="1" inputmode="numeric" placeholder="למשל 60000"></div>
+  </div>
+  <section class="er-sec"><h2>הוצאות וספקים</h2>
+    <div class="er-sum" id="hc-sum"></div>
+    <form class="k-form" id="hc-form" novalidate>
+      <div class="er-two">
+        <div class="field"><label for="hc-what">מה</label><input id="hc-what" type="text" maxlength="50" placeholder="צלם" list="hc-whats"></div>
+        <div class="field"><label for="hc-who">ממי <span class="opt">(ספק)</span></label><input id="hc-who" type="text" maxlength="50" placeholder="סטודיו אור"></div>
+      </div>
+      <div class="er-two">
+        <div class="field"><label for="hc-cost">כמה עולה</label><input id="hc-cost" type="number" min="0" step="1" inputmode="numeric"></div>
+        <div class="field"><label for="hc-paid">כמה כבר שולם</label><input id="hc-paid" type="number" min="0" step="1" inputmode="numeric" placeholder="0"></div>
+      </div>
+      <datalist id="hc-whats"><option value="אולם וקייטרינג"><option value="צלם"><option value="די-ג'יי ומוזיקה"><option value="הזמנות"><option value="שמלה וחליפה"><option value="איפור ושיער"><option value="פרחים ועיצוב"><option value="טבעות"><option value="הסעות"><option value="מתנות לאורחים"></datalist>
+      <button class="btn btn-gold btn-block" type="submit">להוסיף הוצאה</button>
+      <p class="res" id="hc-msg" aria-live="polite"></p>
+    </form>
+    <div id="hc-list"></div>
+  </section>
+  <section class="er-sec"><h2>מה עושים ומתי</h2>
+    <p class="er-hint" id="hc-when"></p>
+    <div id="hc-phases"></div>
+    <form class="k-form" id="hc-tform" novalidate>
+      <div class="er-two">
+        <div class="field"><label for="hc-task">משימה חדשה</label><input id="hc-task" type="text" maxlength="80" placeholder="לאשר תפריט עם האולם"></div>
+        <div class="field"><label for="hc-phase">מתי</label><select id="hc-phase"><option value="m">חודש לפני</option><option value="w">שבוע לפני</option><option value="d">יום לפני</option><option value="h">ביום עצמו</option></select></div>
+      </div>
+      <button class="btn btn-line btn-block" type="submit">+ להוסיף משימה</button>
+    </form>
+  </section>
+  <div class="er-tools">
+    <a class="btn btn-gold btn-sm" href="#" id="hc-wa" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> לשלוח סיכום</a>
+    <button class="btn btn-line btn-sm" type="button" id="hc-print">להדפיס</button>
+  </div>
+</div>
+<div id="hc-card" class="er-card t-lavan"></div>
+<div class="tool no-print">
+  <p class="disclaimer">כל הסכומים הם מה שאתם כותבים. הכלי רק סוכם ומזכיר – הוא לא נותן ייעוץ כספי ולא ממליץ על ספקים. הכול נשמר רק בטלפון הזה.</p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="תקציב ומשימות לאירוע: מה צריך, כמה עולה, מה שולם, ומה עושים חודש, שבוע ויום לפני. בחינם:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> לשלוח את הכלי לחבר</a></div>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">תקציב לחתונה ולאירוע, בלי אקסל</h2>
+  <p>לפני חתונה, בר מצווה או ברית יש עשרות ספקים, תשלומים ומשימות. הכלי שם הכול בדף אחד: מה צריך, ממי, כמה עולה, כמה כבר שולם וכמה נשאר.</p>
+  <h3>הוצאות וספקים</h3>
+  <p>כותבים כל הוצאה: אולם, צלם, תקליטן, הזמנות, שמלה. ליד כל אחת: הספק, המחיר ומה כבר שולם. אפשר לכתוב גם את התקציב הכולל שהחלטתם. הסכומים הם מה שאתם כותבים, והכלי לא ממליץ על ספקים.</p>
+  <h3>מה עושים ומתי</h3>
+  <p>משימות מסודרות לפי חודש לפני, שבוע לפני, יום לפני וביום עצמו, עם התאריכים לפי יום השמחה. ככה ביום עצמו לא צריך לזכור כלום.</p>
+  <h3>משתפים ומדפיסים</h3>
+  <p>שולחים סיכום בווטסאפ לבן או לבת הזוג ולהורים, או מדפיסים. עוד לאירוע: <a class="gold" href="/kelim/eruim/tochnit/">תוכנית האירוע</a>, <a class="gold" href="/kelim/eruim/hoshava/">סידור הושבה</a> ו<a class="gold" href="/kelim/eruim/hazmana/">הזמנות בחינם</a>.</p>
+  <h3>איך בונים תקציב לאירוע</h3>
+  <p>מתחילים מהסכום הכולל שהחלטתם, אם יש. אחר כך מוסיפים כל הוצאה עם הספק והמחיר, וכשמשלמים מקדמה כותבים כמה שולם. הכלי מחבר הכול ומראה כמה ההוצאות ביחד, כמה כבר שולם וכמה נשאר לשלם. אפשר גם להדפיס את הכול.</p>
+  <h3>משימות לפי זמן</h3>
+  <p>לכל משימה בוחרים מתי: חודש לפני, שבוע לפני, יום לפני או ביום עצמו. התאריך מחושב לפי יום השמחה, כך שרואים עד מתי צריך לסגור כל דבר. ביום עצמו, הרשימה של היום מראה מה עוד נשאר.</p>
+  <h3>לשתף את מי שעוזר</h3>
+  <p>שולחים סיכום בווטסאפ לבן או לבת הזוג ולהורים, או מדפיסים. הכול נשמר בטלפון, בלי הרשמה, ואף אחד לא רואה את הסכומים חוץ מכם.</p>
+  <h3>כמה זה עולה?</h3>
+  <p>כלום. האתר נבנה כחסד, בלי פרסומות ובלי איסוף פרטים, ואין צורך להירשם. אם הכלי עזר לכם, שלחו אותו לחבר. ואם חסר לכם משהו, <a class="gold" href="/kelim/bakasha/">כתבו לנו איזה כלי לבנות</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">שאלות ותשובות</h2>
+  <details><summary>איך בונים תקציב לחתונה?</summary><p>רושמים כל הוצאה עם הספק והמחיר, מעדכנים מה שולם, ומשווים לסכום הכולל שהחלטתם. הכלי סוכם לבד ומראה כמה נשאר לשלם.</p></details>
+  <details><summary>מה צריך לעשות שבוע לפני החתונה?</summary><p>בכלי יש רשימת משימות לפי זמנים: חודש לפני, שבוע לפני, יום לפני וביום עצמו. אפשר להוסיף משימות משלכם.</p></details>
+  <details><summary>הכלי נותן ייעוץ כספי?</summary><p>לא. הוא רק סוכם את מה שאתם כותבים ומזכיר מה לעשות.</p></details>
+  <details><summary>הנתונים נשמרים אצלכם?</summary><p>לא. הכול נשמר רק בטלפון שלכם.</p></details>
+  <details><summary>הכלי מראה כמה נשאר לשלם?</summary><p>כן. לכל הוצאה כותבים כמה עולה וכמה כבר שולם, והכלי מחבר ומראה כמה נשאר.</p></details>
+  <details><summary>הדף הזה בחינם?</summary><p>כן. הכול כאן בחינם, בלי הרשמה ובלי פרסומות.</p></details>
+</section>
+<!--/seo-txt-->

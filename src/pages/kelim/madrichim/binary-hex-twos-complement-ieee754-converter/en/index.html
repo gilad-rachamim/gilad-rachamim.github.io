@@ -1,0 +1,49 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "watch_binary_hex_twos_complement_ieee754_converter_en",
+ "title": "Binary Hex Converter: Convert a Number Now",
+ "description": "Binary hex converter with two's complement, overflow and IEEE-754. Watch the demo and try it in your browser, free, with no sign-up.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\">",
+ "og_title": "Watch: convert a number to binary, hex and two's complement",
+ "priority": "0.5",
+ "crumbs": [
+  [
+   "Video guides",
+   "/kelim/madrichim/en/"
+  ],
+  [
+   "Bases and bits",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Binary and Hex Converter: How Numbers Are Stored</h1>
+  <p class="sub">The video shows the same number in several bases, and the bits of a float.</p>
+</header>
+<!--watch-demo:tichnut_bits-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">What you type and what you see</h2>
+  <p>The video shows how to type a number in decimal, binary, hex or octal and get all the bases at once. Choose a width of 8, 16, 32 or 64 bits and see the two's complement representation, with a warning when overflow occurs.</p>
+  <h2>Three concepts in brief</h2>
+  <p>The explanations appear at around second 11. In binary, each digit is a power of 2: 1011 is 8+2+1, which is 11. Each hex digit equals four bits, so it's easy to switch between them.</p>
+  <p>In two's complement, a negative number is stored like this: flip all the bits and add 1. In 8 bits, minus 1 is 11111111, and the range is from minus 128 to 127.</p>
+  <h2>Why 0.1 isn't exact</h2>
+  <p>A 32-bit float is divided into a sign bit, an exponent and a fraction. 0.1 is an infinite fraction in binary, and only 23 bits of the fraction are stored. That's why comparing two floats can fail, which is a common mistake in code.</p>
+  <p>It's good for a computer architecture course, homework and a bug whose cause isn't clear. The display is for float. In a double the method is the same, with 11 bits for the exponent and 52 for the fraction.</p>
+  <h2>A small exercise to try</h2>
+  <p>Choose an 8-bit width, type 127 and look at the bits. Then type 200 and see the overflow warning and what will actually be stored. An experiment like this teaches faster than a textbook definition, and explains bugs where a positive number suddenly turns negative.</p>
+  <p>The converter is useful for students, but also for programmers trying to understand a strange value that shows up while debugging. The page also links to a complexity calculator, a sorting animation and a truth table for a logic course. You can send the link to a classmate.</p>
+  <p>The video states the goal in one sentence: to understand how a number is really stored in memory, not just get a conversion result. It's worth comparing the bases side by side, because that way you see right away which hex digit matches which bits.</p>
+  <h2>Questions and answers</h2>
+  <h3>What is overflow?</h3>
+  <p>When the number is too big for the chosen width, for example 200 in a signed 8-bit char. The tool warns you and shows what will actually be stored.</p>
+  <h3>Do I need to install anything?</h3>
+  <p>No. The tool runs in your browser, free and with no sign-up.</p>
+  <h3>How do you convert binary to decimal?</h3>
+  <p>Add up the powers of 2 in the places where there's a 1, or type it into the tool and see right away.</p>
+  <p>Try it now: <a class="gold" href="/kelim/tichnut/bits/en/">Convert a number and check the bits</a>.</p>
+</section>

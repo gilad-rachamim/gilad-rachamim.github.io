@@ -1,0 +1,14 @@
+{
+ "page": "/kodesh/hagalat-kelim/pt/",
+ "inherit": false,
+ "steps": [
+  {
+   "click": "[data-hk-pick=\"Micro-ondas\"]"
+  }
+ ],
+ "expect": {
+  "selector": "[data-hk=res]",
+  "contains": "Micro-ondas"
+ },
+ "timeout": 30
+}

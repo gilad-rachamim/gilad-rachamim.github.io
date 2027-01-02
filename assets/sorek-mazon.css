@@ -1,0 +1,40 @@
+/* סורק מזון לפי ברקוד */
+#sm-app{max-width:640px;margin-inline:auto}
+#sm-app fieldset,#sm-app section{margin-block:14px;border-radius:12px;padding:12px;border:1px solid #8a7a52}
+#sm-app .sm-btns{display:flex;flex-wrap:wrap;gap:8px;margin-block:10px;justify-content:center}
+#sm-app button,#sm-app .btn,#sm-app .sm-file{min-height:44px;cursor:pointer}
+#sm-app #sm-code{min-height:44px;font-size:1.1rem;padding:6px 10px;width:100%;max-width:280px;direction:ltr;text-align:center}
+#sm-app .sm-file{display:inline-flex;align-items:center;gap:6px;text-decoration:underline}
+#sm-video{width:100%;max-height:55vh;border-radius:12px;background:#000}
+.sm-search{text-align:center;margin-block:10px}
+#sm-app #sm-q{min-height:44px;width:100%;max-width:420px;font-size:1.05rem;padding:6px 10px}
+#sm-q-list{list-style:none;padding:0;display:grid;gap:6px;margin:6px 0}
+#sm-q-list button{width:100%;text-align:start;padding:6px 10px;border-radius:8px;border:1px solid #8a7a52;background:#fff;color:#1d1d1d}
+.sm-info{min-height:1.4em;font-weight:600;text-align:center}
+.sm-info.warn{color:#a02020}.sm-info.ok{color:#1d6b2f}
+#sm-res,#sm-cmp{background:#fff;color:#1d1d1d}
+#sm-res h2,#sm-res h3,#sm-cmp h2{color:#1d1d1d;margin-block:8px}
+#sm-res a,#sm-res .sm-btns .btn-line,#sm-cmp a{color:#0b4f8a}
+.sm-head{display:flex;gap:12px;align-items:center}
+.sm-head img{object-fit:contain;border-radius:8px}
+.sm-tag{background:#fff2c2;color:#4a3800;border-radius:8px;padding:4px 10px;font-weight:700;display:inline-block}
+.sm-sub,.sm-src{font-size:.9rem;color:#444}
+.sm-red{list-style:none;padding:0;display:grid;gap:8px}
+.sm-red li{background:#b3261e;color:#fff;border-radius:10px;padding:8px 12px}
+.sm-red li b{display:block;font-size:1.1rem}
+.sm-my{background:#fdecea;color:#7a1710;border:2px solid #b3261e;border-radius:10px;padding:8px 28px}
+.sm-ok{background:#e6f4ea;color:#14532d;border-radius:10px;padding:8px 12px}
+.sm-miss{color:#6b4500;font-weight:600}
+.sm-grades{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.sm-grades span{border-radius:8px;padding:4px 10px;font-weight:700}
+.sm-ns-a{background:#0b6b3a;color:#fff}.sm-ns-b{background:#2f6f1e;color:#fff}.sm-ns-c{background:#ffd23f;color:#1d1d1d}
+.sm-ns-d{background:#a94f00;color:#fff}.sm-ns-e{background:#b3261e;color:#fff}
+.sm-nova{background:#e8e8e8;color:#1d1d1d}
+.sm-t{width:100%;border-collapse:collapse;margin-block:8px}
+.sm-t caption{text-align:start;font-weight:700}
+.sm-t th,.sm-t td{border-bottom:1px solid #ddd;padding:6px;text-align:start}
+.sm-prefs{display:flex;flex-wrap:wrap;gap:6px 16px}
+.sm-prefs label{display:inline-flex;gap:6px;align-items:center;min-height:36px}
+#sm-hist{list-style:none;padding:0;display:grid;gap:6px}
+#sm-hist button{width:100%;text-align:start;padding:6px 10px;border-radius:8px;border:1px solid #8a7a52;background:#fff;color:#1d1d1d}
+@media print{.topbar,.site-foot,.crumbs,.no-print,.seo-txt,.k-hero .sub,#sm-app form,#sm-app fieldset,#sm-hist-box,#sm-res .sm-btns,.sm-info{display:none!important}}

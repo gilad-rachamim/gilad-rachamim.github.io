@@ -1,0 +1,15 @@
+{
+ "page": "/kodesh/giur/en/brit-mila-lager/",
+ "steps": [
+  {
+   "click": "[data-k=\"q1\"]"
+  },
+  {
+   "click": "[data-k=\"q3\"]"
+  }
+ ],
+ "expect": {
+  "selector": "#bm-pc",
+  "matches": "2 of 6 \\(33%\\)"
+ }
+}

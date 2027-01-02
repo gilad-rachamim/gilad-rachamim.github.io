@@ -1,0 +1,14 @@
+{
+ "page": "/kodesh/tzitzit/en/",
+ "inherit": false,
+ "steps": [
+  {
+   "click": "[data-pk-pick=\"Blessing on tzitzit\"]"
+  }
+ ],
+ "expect": {
+  "selector": "[data-pk=\"res\"]",
+  "matches": "\\S[\\s\\S]{60}"
+ },
+ "timeout": 30
+}

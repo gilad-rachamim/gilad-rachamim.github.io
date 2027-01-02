@@ -1,0 +1,31 @@
+/* הזמנה להפרשת חלה (/kelim/eruim/hazmana/hafrashat-challah/) */
+.ch-hero{padding:.7rem 1rem .5rem}
+.ch-hero h1{font-size:clamp(1.5rem,6.6vw,2.5rem)}
+.ch-wrap{max-width:38rem;margin:0 auto;padding:0 .9rem}
+#ch-canvas{display:block;margin:0 auto;max-width:100%;max-height:36vh;max-height:36svh;width:auto;height:auto;border-radius:10px;box-shadow:0 6px 24px rgba(0,0,0,.35)}
+.ch-actions{display:flex;gap:.5rem;margin-top:.6rem}
+.ch-actions>*{flex:1;justify-content:center;min-height:3rem;text-align:center}
+.ch-msg{color:var(--parchment);text-align:center;min-height:1.5rem;margin:.3rem 0}
+.ch-form{display:grid;gap:.75rem}
+.ch-form label,.ch-form legend{display:block;color:var(--cream);font-weight:600;margin-bottom:.25rem}
+.ch-form fieldset{border:0;padding:0;margin:0;min-width:0}
+.ch-form input:not([type=checkbox]),.ch-form textarea{width:100%;min-width:0;font:inherit;font-size:1.05rem;color:#fff;color-scheme:dark;background:#0b1716;border:1px solid var(--gold-soft);border-radius:10px;padding:.55rem .7rem;min-height:2.9rem}
+.ch-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.6rem}
+.ch-chips{display:flex;flex-wrap:wrap;gap:.4rem}
+.ch-chips button{font:inherit;color:var(--cream);background:transparent;border:1px solid var(--line);border-radius:2rem;cursor:pointer;min-height:2.75rem;padding:.3rem .9rem}
+.ch-chips button[aria-pressed=true]{border-color:var(--gold);background:rgba(216,179,95,.2);font-weight:700}
+.ch-check{display:flex!important;align-items:center;gap:.5rem;min-height:2.75rem;font-weight:400!important}
+.ch-check input{width:1.3rem;height:1.3rem;flex:none}
+.ch-more{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center}
+.ch-nusachim{display:grid;gap:.8rem}
+.ch-nusach{border:1px solid var(--line);border-radius:14px;padding:.9rem 1rem}
+.ch-ntext{white-space:pre-line}
+.ch-bracha{font-family:var(--serif);font-size:1.4rem!important;line-height:1.8;text-align:center;color:var(--cream)!important;border:1px solid var(--gold-soft);border-radius:14px;padding:1rem}
+#ch-printimg{display:none}
+@media print{
+  @page{size:A4;margin:8mm}
+  body *{visibility:hidden}
+  #ch-printimg{display:block;visibility:visible;position:absolute;top:0;left:0;right:0;margin:0 auto;width:100%;max-width:190mm;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  html,body{height:auto;background:#fff!important}
+  .topbar,.site-foot,.crumbs,.no-print,footer,.seo-txt,.seo-faq,.rel,.rel-sec,.fb,.ch-form,.ch-actions{display:none!important}
+}

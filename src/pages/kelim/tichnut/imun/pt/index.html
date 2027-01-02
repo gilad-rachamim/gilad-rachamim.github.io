@@ -1,0 +1,100 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "pt",
+ "crumb_root": "Ferramentas grátis",
+ "tool": "tichnut_imun_pt",
+ "title": "Calculadora de treinamento de IA: horas e custo por GPU",
+ "description": "Calcule o tempo e o custo de treinar um modelo de IA: informe tamanho do modelo, volume de dados, LoRA ou treino completo e uma placa NVIDIA.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><style>.tn-row{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}.tn-r3{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem}.tn-ltr{direction:ltr;text-align:left}.tn-modes{display:flex;flex-wrap:wrap;gap:.4rem;margin:.3rem 0 .8rem}.tn-modes label{flex:1;min-width:7rem;position:relative;border:1px solid var(--line);border-radius:12px;padding:.5rem .6rem;text-align:center;cursor:pointer;color:var(--body)}.tn-modes input{position:absolute;opacity:0;width:1px;height:1px;inset:0}.tn-modes label:has(input:checked){border-color:var(--gold);color:var(--cream);background:rgba(216,179,95,.1)}.im-res{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-top:1rem}.im-res div{padding:.9rem;border:1px solid var(--gold-soft);border-radius:14px;text-align:center;background:rgba(216,179,95,.07)}.im-res b{display:block;font-family:var(--serif);font-size:2rem;color:var(--cream);line-height:1.15}.im-res span{color:var(--body);font-size:.9rem}.im-sub{margin-top:.5rem;color:var(--muted);font-size:.9rem;text-align:center}.im-mem{margin-top:.6rem;color:#f0c2bb}.im-mem:empty{display:none}.im-cmp{list-style:none;display:grid;gap:.35rem;margin-top:.5rem}.im-cmp li{display:grid;grid-template-columns:1fr auto;gap:.15rem .6rem;color:var(--parchment);font-size:.93rem}.im-cmp li.me span,.im-cmp li.me b{color:var(--gold);font-weight:700}.im-cmp b{font-weight:400}.im-cmp i{grid-column:1/-1;height:.35rem;border-radius:99px;background:var(--gold-soft)}.im-cmp li.me i{background:var(--cta,var(--gold))}.tn-h{margin-top:1.3rem;color:var(--cream);font-size:1.15rem}input[type=range]{width:100%;accent-color:var(--gold)}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Quanto tempo leva o treinamento com LoRA?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Depende do tamanho do modelo, da quantidade de dados e da placa. Informe os detalhes e obtenha uma estimativa em horas.\"}}, {\"@type\": \"Question\", \"name\": \"Como saber quanto vai custar na nuvem?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Informe o preço por hora que você vê no provedor. 0 significa que é a sua própria placa.\"}}, {\"@type\": \"Question\", \"name\": \"A estimativa é precisa?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Não. O comprimento da sequência, a biblioteca, a comunicação entre placas e os checkpoints mudam o quadro.\"}}, {\"@type\": \"Question\", \"name\": \"O que é MFU no treinamento?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"A porcentagem da potência teórica da placa que é de fato usada no treinamento. Normalmente de 30% a 50%. Quanto maior, mais curto é o treinamento.\"}}, {\"@type\": \"Question\", \"name\": \"Esta página é grátis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. Tudo aqui é grátis, sem cadastro e sem anúncios.\"}}, {\"@type\": \"Question\", \"name\": \"Funciona também no celular?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. A página abre no navegador do celular e do computador, e não há nada para instalar.\"}}, {\"@type\": \"Question\", \"name\": \"Como converter uma quantidade de exemplos em uma quantidade de tokens?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Multiplique a quantidade de exemplos pelo comprimento médio de um exemplo em tokens e depois pelo número de passadas sobre os dados (épocas). 10.000 exemplos de 500 tokens em três passadas são 15 milhões de tokens.\"}}, {\"@type\": \"Question\", \"name\": \"Quantas épocas são necessárias no treinamento com LoRA?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Uma a três passadas sobre os dados costumam bastar. Mais do que isso deixa o treinamento mais longo e pode fazer o modelo memorizar os exemplos em vez de aprender com eles.\"}}, {\"@type\": \"Question\", \"name\": \"Qual é a diferença entre LoRA e QLoRA em tempo e custo?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"O QLoRA economiza muita memória, porque o modelo fica na memória comprimido em 4 bits, então uma placa menor e mais barata basta. Costuma ser um pouco mais lento que o LoRA na mesma placa.\"}}]}</script>",
+ "foot": "<script src=\"/assets/tichnut-data-pt.js\" defer></script><script src=\"/assets/tichnut-imun-pt.js\" defer></script>",
+ "og_title": "Quanto tempo e dinheiro o treinamento do modelo vai levar?",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Ferramentas para desenvolvedores",
+   "/kelim/tichnut/pt/"
+  ],
+  [
+   "Tempo e custo de treinamento",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Calculadora de tempo e custo de treinamento de modelos de IA</h1>
+  <p class="sub">Quantas horas o treinamento do modelo vai levar, em qual placa e quanto custará na nuvem. Planeje antes de alugar uma placa.</p>
+</header>
+<div class="tool">
+  <form class="k-form" id="im-form" novalidate>
+    <div class="field"><label for="im-model">Modelo</label><select id="im-model"></select></div>
+    <div class="field" id="im-Pbox" hidden><label for="im-P">Parâmetros (bilhões)</label><input id="im-P" type="number" min="0.01" step="0.1" class="tn-ltr"></div>
+    <div class="field"><label>Tipo de treinamento</label>
+      <div class="tn-modes">
+        <label><input type="radio" name="im-mode" value="lora">LoRA / QLoRA</label>
+        <label><input type="radio" name="im-mode" value="full">Treinamento completo</label>
+      </div>
+    </div>
+    <div class="field"><label>Quantidade de dados</label>
+      <div class="tn-modes">
+        <label><input type="radio" name="im-in" value="ex">Por exemplos</label>
+        <label><input type="radio" name="im-in" value="tok">Por tokens</label>
+      </div>
+    </div>
+    <div class="tn-r3" id="im-exbox">
+      <div class="field"><label for="im-ex">Exemplos</label><input id="im-ex" type="number" min="0" class="tn-ltr"></div>
+      <div class="field"><label for="im-len">Tokens por exemplo</label><input id="im-len" type="number" min="1" class="tn-ltr"></div>
+      <div class="field"><label for="im-ep">Epochs</label><input id="im-ep" type="number" min="0.1" step="0.5" class="tn-ltr"></div>
+    </div>
+    <div class="field" id="im-tokbox" hidden><label for="im-tok">Tokens (bilhões, incluindo todas as épocas)</label><input id="im-tok" type="number" min="0" step="0.1" class="tn-ltr"></div>
+    <div class="tn-row">
+      <div class="field"><label for="im-gpu">Placa de vídeo</label><select id="im-gpu"></select></div>
+      <div class="field"><label for="im-n">Número de placas</label><input id="im-n" type="number" min="1" max="1024" class="tn-ltr"></div>
+    </div>
+    <div class="field"><label for="im-mfu">Utilização real (MFU): <b id="im-mfu-v"></b></label><input id="im-mfu" type="range" min="10" max="70" step="5"><p class="note">Quanto da potência teórica é de fato usada. 30%–50% é o normal; placas domésticas e QLoRA costumam atingir menos.</p></div>
+    <div class="field"><label for="im-price">Preço por hora de uma placa (USD)</label><input id="im-price" type="number" min="0" step="0.1" class="tn-ltr"><p class="note">Os preços variam entre provedores e de uma hora para outra, então informe o preço que você vê. 0 = sem custo (sua própria placa).</p></div>
+  </form>
+  <div class="im-res">
+    <div><b id="im-h">—</b><span>Tempo estimado</span></div>
+    <div><b id="im-cost">—</b><span id="im-cost-l"></span></div>
+  </div>
+  <p class="im-sub" id="im-sub"></p>
+  <p class="im-mem" id="im-mem"></p>
+  <h2 class="tn-h">O mesmo trabalho em outras placas</h2>
+  <ul class="im-cmp" id="im-cmp"></ul>
+  <div class="share-row">
+    <a class="btn btn-gold btn-sm" href="#" id="im-wa" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar a estimativa</a>
+    <button class="btn btn-line btn-sm" type="button" id="im-reset">Voltar ao exemplo</button>
+  </div>
+  <p class="disclaimer">O cálculo: treinamento completo ≈ 6 × parâmetros × tokens operações, LoRA ≈ 4 ×. Dividido pela potência da placa (BF16, sem sparsity) vezes a utilização. Esta é uma estimativa apenas para planejamento: na prática, o comprimento da sequência, a biblioteca, a comunicação entre placas, o carregamento dos dados e os checkpoints mudam o quadro. O custo se baseia somente no preço que você informou.</p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Uma calculadora de tempo e custo para treinar um modelo de IA em placas NVIDIA. Grátis:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envie a ferramenta para um amigo</a></div>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Quanto tempo e dinheiro vai custar treinar um modelo de IA</h2>
+  <p>Informe o tamanho do modelo, LoRA ou treinamento completo e a quantidade de dados: por número de exemplos ou por tokens. Escolha uma placa NVIDIA e o número de placas, e veja uma estimativa de horas de treinamento. Se você informar um preço por hora, também obtém um custo estimado na nuvem.</p>
+  <h3>Como é calculado</h3>
+  <p>O treinamento completo equivale a cerca de 6 vezes parâmetros vezes tokens em operações, e o LoRA a cerca de dois terços disso. Isso é dividido pela potência da placa e pela porcentagem de utilização real (MFU), normalmente de 30% a 50%. Na parte de baixo: o mesmo trabalho em 14 placas.</p>
+  <p>Esta é uma estimativa para planejar antes de alugar uma placa, não um orçamento de preço. Os preços variam entre provedores. Verifique se o modelo cabe na memória: <a class="gold" href="/kelim/tichnut/vram/pt/">Calculadora de VRAM</a>.</p>
+  <h3>LoRA, QLoRA ou treinamento completo</h3>
+  <p>O treinamento completo altera todos os pesos e exige mais memória e tempo. O LoRA treina apenas pequenas camadas adicionadas ao modelo, por isso é mais rápido e mais barato. O QLoRA faz o mesmo sobre um modelo comprimido em 4 bits, então você consegue treinar um modelo grande em uma única placa.</p>
+  <h3>Uma placa cara pode sair barata</h3>
+  <p>Na parte de baixo você vê o mesmo trabalho em 14 placas. Às vezes, uma placa que custa mais por hora termina tão rápido que o custo total fica menor. Vale informar o preço por hora do seu provedor e comparar.</p>
+  <h3>Quando é útil</h3>
+  <p>Antes de alugar um servidor na nuvem, para saber se é uma questão de horas ou de dias; ao planejar um projeto final ou uma pesquisa; e ao escolher entre LoRA e treinamento completo. A estimativa mostra uma ordem de grandeza, não um preço final.</p>
+  <h3>Por que é grátis</h3>
+  <p>As ferramentas de Gilad Rachamim são feitas como um ato de chessed (bondade): sem pagamento, sem anúncios e sem cadastro, para que todos possam usar. Se quiser ajudar, envie a página para um amigo que ela possa ajudar. Sentiu falta de uma ferramenta? Você pode <a class="gold" href="/kelim/bakasha/pt/">pedir uma nova ferramenta</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Perguntas e respostas</h2>
+  <details><summary>Quanto tempo leva o treinamento com LoRA?</summary><p>Depende do tamanho do modelo, da quantidade de dados e da placa. Informe os detalhes e obtenha uma estimativa em horas.</p></details>
+  <details><summary>Como saber quanto vai custar na nuvem?</summary><p>Informe o preço por hora que você vê no provedor. 0 significa que é a sua própria placa.</p></details>
+  <details><summary>A estimativa é precisa?</summary><p>Não. O comprimento da sequência, a biblioteca, a comunicação entre placas e os checkpoints mudam o quadro.</p></details>
+  <details><summary>O que é MFU no treinamento?</summary><p>A porcentagem da potência teórica da placa que é de fato usada no treinamento. Normalmente de 30% a 50%. Quanto maior, mais curto é o treinamento.</p></details>
+  <details><summary>Esta página é grátis?</summary><p>Sim. Tudo aqui é grátis, sem cadastro e sem anúncios.</p></details>
+  <details><summary>Funciona também no celular?</summary><p>Sim. A página abre no navegador do celular e do computador, e não há nada para instalar.</p></details>
+  <details><summary>Como converter uma quantidade de exemplos em uma quantidade de tokens?</summary><p>Multiplique a quantidade de exemplos pelo comprimento médio de um exemplo em tokens e depois pelo número de passadas sobre os dados (épocas). 10.000 exemplos de 500 tokens em três passadas são 15 milhões de tokens.</p></details>
+  <details><summary>Quantas épocas são necessárias no treinamento com LoRA?</summary><p>Uma a três passadas sobre os dados costumam bastar. Mais do que isso deixa o treinamento mais longo e pode fazer o modelo memorizar os exemplos em vez de aprender com eles.</p></details>
+  <details><summary>Qual é a diferença entre LoRA e QLoRA em tempo e custo?</summary><p>O QLoRA economiza muita memória, porque o modelo fica na memória comprimido em 4 bits, então uma placa menor e mais barata basta. Costuma ser um pouco mais lento que o LoRA na mesma placa.</p></details>
+</section>
+<!--/seo-txt-->

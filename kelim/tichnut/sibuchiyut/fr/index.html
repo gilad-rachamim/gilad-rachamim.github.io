@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="utf-8"><script src="/assets/hk/50825dc033.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Complexité algorithmique : calculateur Big-O et tableaux – Calculez maintenant</title>
+<meta name="description" content="Complexité algorithmique : choisissez n et comparez les temps. Calculez maintenant. Projet solidaire 100 % gratuit : sans inscription, sans pub.">
+<link rel="canonical" href="https://hakelim.com/kelim/tichnut/sibuchiyut/fr/">
+<meta name="robots" content="max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Outils gratuits · hakelim.com">
+<meta property="og:title" content="Big-O en chiffres : combien de temps ça prend vraiment ?">
+<meta property="og:description" content="Complexité algorithmique : choisissez n et comparez les temps. Nombre d’opérations de O(log n) jusqu’à O(2ⁿ).">
+<meta property="og:image" content="https://gilad-rachamim.github.io/hakelim-media-c/assets/og/kelim-tichnut-sibuchiyut-fr.jpg?v=6">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Big-O en chiffres : combien de temps ça prend vraiment ?">
+<meta property="og:url" content="https://hakelim.com/kelim/tichnut/sibuchiyut/fr/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="/assets/icon-kelim-192.png?v=fed82887" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/icon-kelim-180.png?v=c5c7b63f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Outils gratuits">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<link rel="manifest" href="/kelim/manifest.webmanifest">
+<link rel="preload" href="/assets/fonts/Assistant-wght.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="/assets/fonts/FrankRuhlLibre-wght.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=20b6dc74">
+
+<link rel="stylesheet" href="/assets/kelim.css?v=aae84442">
+<link rel="stylesheet" href="/assets/theme.css?v=d2bbc432">
+<script src="/assets/hk/9aa463b822.js"></script>
+<script src="/assets/track.js?v=82cf3e75" defer></script>
+<script src="/assets/hk/a6d223494d.js"></script>
+<link rel="stylesheet" href="/assets/seo-txt.css?v=354cc78c"><style>.tn-ltr{direction:ltr;text-align:left}.tn-row{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}input[type=range]{width:100%;accent-color:var(--gold);direction:ltr}.sb-n{display:flex;align-items:center;gap:.6rem}.sb-n b{font-family:var(--serif);font-size:1.6rem;color:var(--cream);direction:ltr;min-width:7rem;text-align:center}.sb-t{width:100%;border-collapse:collapse;margin-top:1rem;font-size:.92rem}.sb-t th,.sb-t td{padding:.45rem .35rem;border-bottom:1px solid var(--line);color:var(--parchment);text-align:right}.sb-t thead th{color:var(--muted);font-weight:400;font-size:.82rem}.sb-t tbody th{color:var(--cream);font-family:ui-monospace,Consolas,monospace;white-space:nowrap;text-align:left}.sb-t tr.ok td:nth-child(3){color:#9fd39b}.sb-t tr.bad td:nth-child(3){color:#f0a39b}.sb-t tr.ex td{color:var(--muted);font-size:.8rem;padding-top:0;border-bottom:1px solid var(--line)}.sb-t tr.ok,.sb-t tr.bad{border-bottom:0}.sb-t tr.ok td,.sb-t tr.ok th,.sb-t tr.bad td,.sb-t tr.bad th{border-bottom:0}.tn-h{margin-top:1.6rem;color:var(--cream);font-size:1.2rem}.sb-cs{overflow-x:auto;margin-top:.5rem}.sb-cs table{width:100%;border-collapse:collapse;font-size:.88rem;min-width:30rem}.sb-cs th,.sb-cs td{padding:.4rem .35rem;border-bottom:1px solid var(--line);text-align:center;color:var(--parchment)}.sb-cs thead th{color:var(--gold);font-weight:600}.sb-cs tbody th{text-align:right;color:var(--cream);font-weight:600}.sb-cs td{direction:ltr;font-family:ui-monospace,Consolas,monospace;font-size:.82rem}.sb-cs td.g{color:#9fd39b}.sb-cs td.r{color:#f0a39b}@media print{.topbar,.site-foot,.crumbs,.no-print{display:none!important}body{background:#fff}.sb-cs th,.sb-cs td,.sb-t th,.sb-t td{color:#000}}</style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Qu’est-ce que la complexité en temps ?", "acceptedAnswer": {"@type": "Answer", "text": "C’est la façon dont le temps augmente quand l’entrée grandit. O(n) augmente au même rythme, O(n²) au carré. Dans le calculateur, vous le voyez en secondes."}}, {"@type": "Question", "name": "Jusqu’à quel n une solution en O(n²) passe-t-elle en une seconde ?", "acceptedAnswer": {"@type": "Answer", "text": "Environ 10 000 en C++, avec 10⁸ opérations par seconde. Le calculateur donne le résultat pour les valeurs que vous choisissez."}}, {"@type": "Question", "name": "Quelle est la complexité d’une table de hachage ?", "acceptedAnswer": {"@type": "Answer", "text": "La recherche, l’insertion et la suppression sont en O(1) en moyenne. C’est indiqué dans le tableau, avec des remarques."}}, {"@type": "Question", "name": "Peut-on imprimer ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui, il y a un bouton « Imprimer la fiche récapitulative »."}}, {"@type": "Question", "name": "Cette page est-elle gratuite ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui. Tout est gratuit ici, sans inscription et sans publicité."}}, {"@type": "Question", "name": "Est-ce que ça marche aussi sur téléphone ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui. La page s’ouvre dans le navigateur du téléphone comme de l’ordinateur, et il n’y a rien à installer."}}, {"@type": "Question", "name": "Comment connaître la complexité de mon code ?", "acceptedAnswer": {"@type": "Answer", "text": "On compte les boucles imbriquées. Une seule boucle sur tous les éléments est en O(n), deux boucles imbriquées en O(n²), et une division en deux à chaque étape en O(log n). Faites aussi attention aux opérations qui paraissent simples, comme une recherche dans une liste, qui sont elles-mêmes en O(n)."}}, {"@type": "Question", "name": "Quelle est la différence entre O(n log n) et O(n²) en chiffres ?", "acceptedAnswer": {"@type": "Answer", "text": "Pour n = un million, O(n log n) représente environ 20 millions d’opérations, moins d’une seconde. O(n²) représente mille milliards d’opérations, plusieurs heures même dans un langage rapide."}}]}</script><link rel="stylesheet" href="/assets/yukra.css?v=61ac0d02"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Outils gratuits", "item": "https://hakelim.com/kelim/fr/"}, {"@type": "ListItem", "position": 2, "name": "Programmation (en hébreu)", "item": "https://hakelim.com/kelim/tichnut/"}, {"@type": "ListItem", "position": 3, "name": "Complexité Big-O", "item": "https://hakelim.com/kelim/tichnut/sibuchiyut/fr/"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Complexité algorithmique : calculateur Big-O selon n", "description": "Complexité algorithmique : choisissez n et voyez le nombre d'opérations et le temps de O(log n), O(n), O(n log n), O(n²) et O(2ⁿ). Gratuit, sans inscription.", "url": "https://hakelim.com/kelim/tichnut/sibuchiyut/fr/", "inLanguage": "fr", "applicationCategory": "EducationalApplication", "operatingSystem": "Any", "browserRequirements": "Sur n’importe quel navigateur, téléphone ou ordinateur, sans installation.", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "ILS"}, "author": {"@type": "Person", "name": "Gilad Rachamim", "url": "https://hakelim.com/kelim/#mi"}, "publisher": {"@type": "Person", "name": "Gilad Rachamim", "url": "https://hakelim.com/kelim/#mi"}, "isPartOf": {"@type": "WebSite", "name": "hakelim.com", "url": "https://hakelim.com/kelim/"}}</script><link rel="alternate" hreflang="he" href="https://hakelim.com/kelim/tichnut/sibuchiyut/"><link rel="alternate" hreflang="en" href="https://hakelim.com/kelim/tichnut/sibuchiyut/en/"><link rel="alternate" hreflang="fr" href="https://hakelim.com/kelim/tichnut/sibuchiyut/fr/"><link rel="alternate" hreflang="ru" href="https://hakelim.com/kelim/tichnut/sibuchiyut/ru/"><link rel="alternate" hreflang="es" href="https://hakelim.com/kelim/tichnut/sibuchiyut/es/"><link rel="alternate" hreflang="pt" href="https://hakelim.com/kelim/tichnut/sibuchiyut/pt/"><link rel="alternate" hreflang="x-default" href="https://hakelim.com/kelim/tichnut/sibuchiyut/en/">
+<link rel="stylesheet" href="/assets/itzuv.css?v=83415f2c"><script src="/assets/itzuv.js?v=204d5d28" defer></script><!-- in-app: באפליקציות Google Play (TWA) בלי מכירה, תשלום ותרומה (כללי Play Billing). באתר הרגיל אין שום שינוי.
+     טקסט או קוביה שצריך להסתיר רק באפליקציה: class="no-app". דף שכולו מכירה: להוסיף לביטוי ההפניה. -->
+<script src="/assets/hk/240cbb01cb.js"></script>
+<link rel="stylesheet" href="/assets/hk/fa9ee89b74.css">
+<!-- בלי כלים רפואיים באפליקציה: הצהרת הבריאות ב-Play (דחייה 17.12.2026), וחשבון אישי לא רשאי להצהיר על אפליקציה רפואית -->
+<link rel="stylesheet" href="/assets/hk/f6d4a1c3d6.css">
+</head>
+<body class="site-kelim tool-v2 hk-iz" data-site="kelim" data-tool="tichnut_sibuchiyut_fr" data-home="/kelim/">
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+  <!-- איורי קו בזהב – מצוירים לאתר של גילעד רחמים המוהל. שימוש: <svg class="ic"><use href="/assets/icons.svg#kos"/></svg> -->
+  <symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.7 11.7 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></symbol>
+</svg>
+
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="topbar">
+  <div class="in">
+    <a class="brand" href="/kelim/fr/" aria-label="Outils gratuits – Page d’accueil du projet d’outils gratuits"><img src="/assets/icon-kelim-192.png?v=fed82887" alt="" width="192" height="192"><b>Outils gratuits</b></a>
+    <nav class="topnav" aria-label="Navigation principale"><a href="/fr/">Tous les outils</a><a href="https://wa.me/972584049049?text=Bonjour%20Gilad%20Rachamim%2C%20j%E2%80%99utilise%20le%20site%20d%E2%80%99outils%20et%20je%20voulais%20vous%20%C3%A9crire%C2%A0%3A%20" rel="noopener">Écrire à Gilad Rachamim</a></nav>
+    </div>
+</header>
+<nav class="hk-lang no-print" dir="ltr" aria-label="Choisir une langue"><a href="/kelim/tichnut/sibuchiyut/" lang="he" hreflang="he" data-real>עברית</a><a href="/kelim/tichnut/sibuchiyut/en/" lang="en" hreflang="en" data-real>English</a><a href="/kelim/tichnut/sibuchiyut/fr/" lang="fr" hreflang="fr" data-real aria-current="page">Français</a><a href="/kelim/tichnut/sibuchiyut/ru/" lang="ru" hreflang="ru" data-real>Русский</a><a href="/kelim/tichnut/sibuchiyut/es/" lang="es" hreflang="es" data-real>Español</a><a href="/kelim/tichnut/sibuchiyut/pt/" lang="pt" hreflang="pt" data-real>Português</a></nav>
+<script src="/assets/lang-hint.js?v=ff1d2571" defer></script>
+<nav class="crumbs" aria-label="Fil d’Ariane"><a href="/kelim/fr/">Outils gratuits</a><span><a href="/kelim/tichnut/">Programmation (en hébreu)</a></span><span>Complexité Big-O</span></nav>
+<main id="main">
+<header class="k-hero">
+<img class="hk-art no-print" src="/assets/i3d-screen.webp" width="440" height="300" alt="" decoding="async">
+
+  <h1>Complexité algorithmique : calculateur Big-O selon n</h1><p class="k-perks no-print"><button class="k-favtop" type="button" data-fav aria-pressed="false">☆ Ajouter aux favoris</button></p>
+  <p class="sub">O(n²) paraît abstrait, jusqu’à ce qu’on voie que pour un million d’éléments, cela représente presque 3 heures. Choisissez n, voyez la différence et jusqu’à quelle taille la solution tient dans le temps imparti.</p>
+</header>
+<div class="tool">
+  <div class="field no-print"><label for="sb-n">Taille de l’entrée n</label>
+    <div class="sb-n"><input id="sb-n" type="range" min="0" max="9" step="0.01"><b id="sb-n-v"></b></div>
+  </div>
+  <div class="tn-row no-print">
+    <div class="field"><label for="sb-nn">ou saisissez n</label><input id="sb-nn" type="number" min="1" class="tn-ltr"></div>
+    <div class="field"><label for="sb-lim">Limite de temps (secondes)</label><input id="sb-lim" type="number" min="0.001" step="0.5" class="tn-ltr"></div>
+  </div>
+  <div class="field no-print"><label for="sb-ops">Nombre d’opérations simples par seconde</label><select id="sb-ops"><option value="10000000">10 millions – Python</option><option value="100000000">100 millions – Java / C++ (estimation courante)</option><option value="1000000000">1 milliard – C++ très rapide</option></select></div>
+  <table class="sb-t">
+    <thead><tr><th>Complexité</th><th>Opérations</th><th>Temps</th><th>n maximal en<span id="sb-lim-l"></span> s</th></tr></thead>
+    <tbody id="sb-rows"></tbody>
+  </table>
+
+  <h2 class="tn-h">Structures de données : coût de chaque opération</h2>
+  <div class="sb-cs"><table>
+    <thead><tr><th>Structure</th><th>Accès</th><th>Recherche</th><th>Insertion</th><th>Suppression</th></tr></thead>
+    <tbody>
+      <tr><th>Tableau</th><td class="g">O(1)</td><td>O(n)</td><td>O(n)</td><td>O(n)</td></tr>
+      <tr><th>Tableau dynamique (fin)</th><td class="g">O(1)</td><td>O(n)</td><td class="g">O(1)*</td><td class="g">O(1)</td></tr>
+      <tr><th>Liste chaînée</th><td>O(n)</td><td>O(n)</td><td class="g">O(1)**</td><td class="g">O(1)**</td></tr>
+      <tr><th>Pile / file</th><td>O(n)</td><td>O(n)</td><td class="g">O(1)</td><td class="g">O(1)</td></tr>
+      <tr><th>Table de hachage</th><td>—</td><td class="g">O(1)*</td><td class="g">O(1)*</td><td class="g">O(1)*</td></tr>
+      <tr><th>Arbre de recherche équilibré</th><td>O(log n)</td><td>O(log n)</td><td>O(log n)</td><td>O(log n)</td></tr>
+      <tr><th>Arbre de recherche non équilibré</th><td class="r">O(n)</td><td class="r">O(n)</td><td class="r">O(n)</td><td class="r">O(n)</td></tr>
+      <tr><th>Tas (heap)</th><td>O(1) min.</td><td>O(n)</td><td>O(log n)</td><td>O(log n)</td></tr>
+    </tbody></table></div>
+  <p class="note">* En moyenne / amorti. ** Quand on détient déjà un pointeur vers l’emplacement. Pour l’arbre non équilibré : le pire cas.</p>
+
+  <h2 class="tn-h">Tris</h2>
+  <div class="sb-cs"><table>
+    <thead><tr><th>Tri</th><th>Meilleur cas</th><th>Moyen</th><th>Pire cas</th><th>Mémoire</th><th>Stable</th></tr></thead>
+    <tbody>
+      <tr><th>Tri à bulles / par insertion</th><td class="g">O(n)</td><td class="r">O(n²)</td><td class="r">O(n²)</td><td class="g">O(1)</td><td>✓</td></tr>
+      <tr><th>Selection</th><td class="r">O(n²)</td><td class="r">O(n²)</td><td class="r">O(n²)</td><td class="g">O(1)</td><td>✗</td></tr>
+      <tr><th>Merge sort</th><td>O(n log n)</td><td>O(n log n)</td><td>O(n log n)</td><td>O(n)</td><td>✓</td></tr>
+      <tr><th>Quick sort</th><td>O(n log n)</td><td>O(n log n)</td><td class="r">O(n²)</td><td>O(log n)</td><td>✗</td></tr>
+      <tr><th>Heap sort</th><td>O(n log n)</td><td>O(n log n)</td><td>O(n log n)</td><td class="g">O(1)</td><td>✗</td></tr>
+      <tr><th>Tri par dénombrement / par base</th><td class="g">O(n+k)</td><td class="g">O(n+k)</td><td class="g">O(n+k)</td><td>O(n+k)</td><td>✓</td></tr>
+    </tbody></table></div>
+  <p class="note">Stable = les éléments égaux gardent leur ordre. k = plage des valeurs. Aucun tri par comparaison n’est plus rapide que O(n log n) dans le pire cas.</p>
+  <p class="disclaimer">Les temps sont des ordres de grandeur : les constantes, le cache et le langage influencent beaucoup le résultat. La règle d’« environ 10⁸ opérations par seconde » est courante en concours et en examen.</p>
+  <div class="share-row no-print">
+    <button class="btn btn-line btn-sm" type="button" id="sb-print">Imprimer la fiche récapitulative</button>
+    <a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Big-O en chiffres + tableaux des structures de données et des tris, pour un cours d’algorithmique ou des entretiens. Gratuit :" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envoyer à un ami de la fac</a>
+  </div>
+</div>
+<!--seo-txt-->
+<div class="chesed no-print" role="note"><p class="chesed-t"><b>✓ Gratuit</b><b>✓ Sans limites</b><b>✓ Sans publicité</b></p><p class="chesed-s">Beaucoup d’outils de ce genre en ligne sont limités et remplis de publicités. Pas ici : sans inscription et sans publicité, par désir de faire le bien (hessed).</p></div>
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Big-O en chiffres : combien de temps ça prendra vraiment ? ?</h2>
+  <p>Choisissez la taille de l’entrée n, une limite de temps et le nombre d’opérations par seconde (Python, Java et C++, ou C++ rapide). Le tableau montre, pour chaque complexité, de O(log n) à O(2ⁿ), le nombre d’opérations, le temps, et jusqu’à quel n on reste dans le temps imparti.</p>
+  <h3>Tableaux pour réviser</h3>
+  <p>La page contient un tableau des structures de données : le coût de l’accès, de la recherche, de l’insertion et de la suppression dans un tableau, une liste chaînée, une table de hachage, un arbre et un tas. Il y a aussi un tableau des tris : meilleur cas, cas moyen et pire cas, mémoire et stabilité. Vous pouvez imprimer une fiche récapitulative.</p>
+  <p>Les temps sont des ordres de grandeur, et la règle d’environ 10⁸ opérations par seconde est courante en concours et en examen. Pour voir un tri à l’œuvre : <a class="gold" href="/kelim/tichnut/miunim/fr/">les tris en mouvement</a>. Pour vous entraîner : <a class="gold" href="/kelim/tichnut/simulator/fr/">simulateur d’entretien</a>.</p>
+  <h3>Exemple</h3>
+  <p>Prenons n = 100 000 et une limite d’une seconde. O(n log n) représente environ 1,7 million d’opérations, qui passent vite dans n’importe quel langage. O(n²) représente 10 milliards d’opérations, qui ne passeront pas en une seconde, même en C++. C’est ainsi qu’on sait à l’avance si l’algorithme passera, avant d’écrire du code. Cela évite beaucoup d’essais et d’erreurs.</p>
+  <h3>Pour un examen, un concours ou un entretien</h3>
+  <p>En entretien d’embauche et dans les concours de programmation, on demande quelle est la complexité de la solution et si elle passera dans la limite de temps. Le tableau y répond en chiffres, et les tableaux des structures de données et des tris donnent ce qu’il faut retenir par cœur.</p>
+  <h3>Python, Java ou C++</h3>
+  <p>La vitesse dépend du langage : Python est plus lent, Java et C++ sont plus rapides. Choisissez votre langage et le tableau se met à jour. Les chiffres sont des ordres de grandeur, pas la mesure d’un ordinateur précis.</p>
+  <h3>Pourquoi c’est gratuit</h3>
+  <p>Les outils de Gilad Rachamim sont créés comme un acte de bienfaisance (hessed) : sans paiement, sans publicité et sans inscription, pour que chacun puisse les utiliser. Pour aider, envoyez cette page à un ami à qui elle peut servir. Il vous manque un outil ? Vous pouvez <a class="gold" href="/kelim/bakasha/fr/">demander un nouvel outil</a>.</p>
+<h3>Comment repérer la complexité dans le code</h3>
+  <ul style="color:var(--body);line-height:1.8;margin:0 0 .9rem;padding-inline-start:1.2rem">
+    <li>Une seule boucle qui parcourt tous les éléments : O(n).</li>
+    <li>Une boucle dans une boucle, toutes deux sur tous les éléments : O(n²). Par exemple, tester chaque paire possible.</li>
+    <li>Une boucle qui divise l’intervalle en deux à chaque étape, comme la recherche binaire : O(log n). Pour un million d’éléments, cela ne fait qu’environ 20 étapes.</li>
+    <li>Un tri, ou une division en moitiés où chaque niveau parcourt tous les éléments : O(n log n).</li>
+    <li>Une récursion qui s’appelle deux fois à chaque étape, comme le Fibonacci naïf : O(2ⁿ). Dès n = 50, elle ne se terminera pas.</li>
+  </ul>
+  <h3>Un piège fréquent : un O(n²) caché dans une seule ligne</h3>
+  <p>Le code <code>for x in a: if x in b: ...</code> ressemble à une seule boucle. Mais si <code>b</code> est une liste, le test <code>x in b</code> parcourt toute la liste, et le tout est en O(n²). Transformez <code>b</code> en ensemble avec <code>set(b)</code>, et le test tombe à O(1) en moyenne. Il en va de même pour <code>list.pop(0)</code> en Python : il décale tous les éléments, donc pour une file, utilisez<code>collections.deque</code>.</p>
+  <h3>La mémoire compte aussi dans la complexité</h3>
+  <p>Outre le temps, il y a la complexité en espace : la quantité de mémoire dont l’algorithme a besoin. Un tri fusion classique demande O(n) de mémoire supplémentaire, et un tri par tas se contente de O(1). Une matrice n sur n occupe O(n²), et pour n = 100 000 cela fait déjà dix milliards de cases, bien plus que ce que contient la mémoire d’un ordinateur ordinaire.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions et réponses</h2>
+  <details><summary>Qu’est-ce que la complexité en temps ?</summary><p>C’est la façon dont le temps augmente quand l’entrée grandit. O(n) augmente au même rythme, O(n²) au carré. Dans le calculateur, vous le voyez en secondes.</p></details>
+  <details><summary>Jusqu’à quel n une solution en O(n²) passe-t-elle en une seconde ?</summary><p>Environ 10 000 en C++, avec 10⁸ opérations par seconde. Le calculateur donne le résultat pour les valeurs que vous choisissez.</p></details>
+  <details><summary>Quelle est la complexité d’une table de hachage ?</summary><p>La recherche, l’insertion et la suppression sont en O(1) en moyenne. C’est indiqué dans le tableau, avec des remarques.</p></details>
+  <details><summary>Peut-on imprimer ?</summary><p>Oui, il y a un bouton « Imprimer la fiche récapitulative ».</p></details>
+  <details><summary>Cette page est-elle gratuite ?</summary><p>Oui. Tout est gratuit ici, sans inscription et sans publicité.</p></details>
+  <details><summary>Est-ce que ça marche aussi sur téléphone ?</summary><p>Oui. La page s’ouvre dans le navigateur du téléphone comme de l’ordinateur, et il n’y a rien à installer.</p></details>
+  <details><summary>Comment connaître la complexité de mon code ?</summary><p>On compte les boucles imbriquées. Une seule boucle sur tous les éléments est en O(n), deux boucles imbriquées en O(n²), et une division en deux à chaque étape en O(log n). Faites aussi attention aux opérations qui paraissent simples, comme une recherche dans une liste, qui sont elles-mêmes en O(n).</p></details>
+  <details><summary>Quelle est la différence entre O(n log n) et O(n²) en chiffres ?</summary><p>Pour n = un million, O(n log n) représente environ 20 millions d’opérations, moins d’une seconde. O(n²) représente mille milliards d’opérations, plusieurs heures même dans un langage rapide.</p></details>
+</section>
+<!--/seo-txt-->
+
+<section class="k-sec rel no-print" aria-labelledby="rel-h">
+  <h2 id="rel-h">D’autres outils gratuits qui peuvent vous aider</h2>
+  <div class="dom"><a href="/kelim/chashiva/bedichot/fr/"><b>Blagues drôles et propres : 58 blagues gratuites et sans limite</b><span>Blagues drôles et propres à raconter devant tous : 58 courtes, à tirer au hasard et envoyer…</span></a><a href="/kelim/chashiva/bedichot/keresh/fr/"><b>Blagues nulles</b><span>Blagues nulles et propres à réponse cachée : animaux, objets, jeux de mots. Posez la question…</span></a><a href="/kelim/chashiva/bedichot/yeladim/fr/"><b>Blagues pour enfants : 27 blagues à mourir de rire</b><span>Blagues pour enfants courtes et propres : école, animaux et toc toc. La chute est cachée…</span></a><a href="/kelim/chashiva/bingo/fr/"><b>Cartes de bingo à imprimer – générateur en ligne</b><span>Cartes de bingo à imprimer : générateur gratuit, 30 cartes différentes en un clic, avec vos…</span></a></div>
+  <p class="rel-all"><a class="gold" href="/kelim/fr/">Tous les outils de la rubrique “Outils du quotidien” →</a></p>
+</section>
+<link rel="stylesheet" href="/assets/hk/238e583e49.css"><nav class="rel-sec no-print" aria-labelledby="rel-h"><h2 id="rel-h">Plus sur ce sujet</h2><ul><li><a href="/kelim/tichnut/simulator/fr/">Exercice Python ? Codez en JavaScript, testé</a></li><li><a href="/kelim/tichnut/sql/fr/">Exercices SQL en ligne gratuits : du SELECT au JOIN</a></li><li><a href="/kelim/tichnut/tzaad/fr/">Python Tutor en ligne</a></li><li><a href="/kelim/tichnut/vram/fr/">Calculateur VRAM LLM</a></li><li><a href="/kelim/tipul-post-trauma/fr/">Traitement du stress post-traumatique en Israël</a></li><li><a href="/kelim/tiyulim/chof-kalia/fr/">Plage de Kalya</a></li><li><a href="/kelim/tiyulim/fr/">Liste de voyage à imprimer et outils pour toutes vos sorties</a></li><li><a href="/kelim/tiyulim/gan-leumi-caesarea/fr/">Parc national de Césarée</a></li><li><a href="/kelim/tiyulim/hotzaot/fr/">Partage des dépenses entre amis</a></li><li><a href="/kelim/tiyulim/maslul/fr/">Planificateur d'itinéraire de voyage, jour par jour</a></li></ul></nav>
+
+<section class="founder-band no-print no-app" aria-labelledby="founder-h"><h2 id="founder-h">Pourquoi tout est gratuit ici</h2><p>Je m’appelle Gilad Rachamim. Invalide de Tsahal, je vis avec un grave stress post-traumatique de combat. Depuis ma blessure à la guerre, même la vie quotidienne la plus simple est devenue difficile. Avec Claude, je me suis fabriqué de petits outils qui m’ont rendu mon quotidien. Quand j’ai vu à quel point cela aidait, j’ai décidé de tout mettre à la disposition de tous : gratuitement, sans limites, sans inscription, sans publicité. Un projet de hessed, à but non lucratif.</p><p>Je suis l’auteur de trois livres (en hébreu) : <a class="gold" href="/kelim/chanut/sefer-halom-krav/">un témoignage sur le trauma de guerre</a>, <a class="gold" href="/kelim/chanut/sefer-kesef-lezugot/fr/">Vivre comme un milliardaire dès le plus jeune âge</a> et <a class="gold" href="/kelim/chanut/hasuper-al-shebach/fr/">Le Super en vous</a>.</p><p>Dans le cadre du projet, j’ai créé plus de 30 applications de hessed, gratuites et sans publicité : 20 sont déjà sur Google Play, les autres arrivent.</p><p>Tout voir : <a class="gold" href="/kelim/">tous les outils</a> · <a class="gold" href="/kelim/apps/fr/">les applications</a> · <a class="gold" href="/kelim/chanut/fr/">les livres et la boutique</a></p><p>Je fais tout cela seul. Si vous voulez soutenir le projet et en faire partie, vous êtes les bienvenus : <a class="gold" href="/kelim/shutafim/fr/">partenaires du projet</a>.</p><p>Je n’ai pas toujours la force de répondre, mais je lis chaque mot gentil, et il me donne plus de force que vous ne l’imaginez.</p><p class="follow-h">Nous suivre, c’est aussi être partenaire du projet, sans rien payer</p><div class="follow-row"><a class="btn btn-line" href="https://www.youtube.com/channel/UCOvIQu0Ha6vUeegvR-vK6-Q?sub_confirmation=1" target="_blank" rel="noopener" data-founder="follow_youtube">YouTube</a><a class="btn btn-line" href="https://www.instagram.com/hakelim.gilad/" target="_blank" rel="noopener" data-founder="follow_instagram">Instagram</a><a class="btn btn-line" href="https://www.facebook.com/1394494510419888" target="_blank" rel="noopener" data-founder="follow_facebook">Facebook</a></div><div class="founder-btns"><a class="btn btn-gold" href="https://wa.me/972584049049?text=Gilad%20Rachamim%2C%20j%E2%80%99ai%20utilis%C3%A9%20%C2%AB%C2%A0Complexit%C3%A9%20Big-O%C2%A0%C2%BB%20sur%20le%20site%20d%E2%80%99outils%20et%20je%20voulais%20vous%20dire%20merci.%20Ce%20que%20vous%20faites%20pour%20tout%20le%20monde%2C%20%C3%A0%20partir%20de%20ce%20que%20vous%20avez%20v%C3%A9cu%2C%20est%20%C3%A9mouvant%20et%20donne%20de%20la%20force%20%F0%9F%92%9A%20%28%23atar-tichnut_sibuchiyut_fr%29" target="_blank" rel="noopener" data-founder="praise">💚 Envoyer un mot gentil à Gilad Rachamim</a><a class="btn btn-line" href="/kelim/bakasha/?utm_source=founder" data-founder="bakasha">🛠 Il vous manque un outil ? Je le créerai</a></div><p class="founder-note">Inutile d’attendre une réponse. Vos mots ont déjà fait leur effet 💚</p><p class="founder-gift">Chaque partenaire du projet, quel que soit le montant, reçoit de ma part un beau cadeau : envoyez-moi le mot <span lang="he" dir="rtl">שותף</span> (partenaire) sur WhatsApp.</p><div class="founder-btns"><a class="btn btn-line" href="https://wa.me/972584049049?text=Partenaire%20%F0%9F%92%9A%20J%27ai%20rejoint%20le%20projet%20des%20outils%20comme%20partenaire%20%28%23shutaf-tichnut_sibuchiyut_fr%29" target="_blank" rel="noopener" data-shutaf-wa="tichnut_sibuchiyut_fr">🎁 Envoyez-moi : partenaire</a></div></section>
+</main>
+<section class="fb no-print" id="fb"><div class="in"><p class="fb-q">Vous connaissez quelqu’un que cela pourrait aider ? Envoyez-lui cette page.</p><p><a class="btn btn-gold btn-sm" href="https://wa.me/?text=Un%20outil%20gratuit%2C%20sans%20inscription%20et%20sans%20publicit%C3%A9%C2%A0%3A%20https%3A//hakelim.com/kelim/tichnut/sibuchiyut/fr/" target="_blank" rel="noopener">💬 Partager sur WhatsApp</a></p><p class="fb-note"><a class="gold" href="https://wa.me/972584049049?text=Bonjour%20Gilad%20Rachamim%2C%20voici%20une%20suggestion%20au%20sujet%20du%20site%20d%E2%80%99outils%C2%A0%3A%20" target="_blank" rel="noopener">Il manque quelque chose ou ce n’est pas clair ? Dites-le-moi sur WhatsApp</a></p></div></section>
+<footer class="site-foot ft"><div class="cols"><div><b>Contact</b><a href="https://wa.me/972584049049?text=Bonjour%20Gilad%20Rachamim%2C%20j%E2%80%99utilise%20le%20site%20d%E2%80%99outils%20et%20je%20voulais%20vous%20%C3%A9crire%C2%A0%3A%20"><span dir="ltr" style="white-space:nowrap">058-404-9049</span> (WhatsApp)</a><a href="mailto:gilad4049@gmail.com">gilad4049@gmail.com</a></div><div><b>Liens</b><a href="/fr/">Tous les outils</a><a href="/kelim/" hreflang="he">Tous les outils gratuits en hébreu</a><a href="/kelim/fr/pratiut/">Confidentialité</a><a href="/kelim/fr/takanon/">Conditions d’utilisation</a><a href="/kelim/fr/negishut/">Accessibilité</a></div></div><ul class="ft-promise"><li>✓ Gratuit</li><li>✓ Sans publicité</li><li>✓ Sans inscription</li><li>✓ Fonctionne sur téléphone et ordinateur</li></ul><div class="end"><span>Réalisé par Gilad Rachamim Aviad, invalide de Tsahal souffrant d’un grave stress post-traumatique de combat. Un projet de hessed, à but non lucratif.</span><span><a class="ft-up" href="#" data-ft="up">Haut de page ↑</a></span></div></footer>
+<script src="/assets/hk/97e22785a5.js"></script>
+<div class="install-bar" id="install-bar" role="region" aria-label="Installer comme application" hidden><span data-install-text>📲 Ajoutez-le à votre écran d’accueil, comme une application.</span><button class="btn btn-gold btn-sm" type="button" data-install>Installer</button><button class="x" type="button" data-install-close aria-label="Fermer">×</button></div>
+<script src="/assets/kelim.js?v=e0e1da7b" defer></script>
+<script src="/assets/hk-ux.js?v=9e9e2b6c" defer></script>
+<script src="/assets/fx.js?v=e47e380f" defer></script>
+<script src="/assets/tichnut-data.js?v=e078235f" defer></script><script src="/assets/tichnut-sibuchiyut.js?v=d2cfeff6" defer></script>
+</body>
+</html>

@@ -1,0 +1,132 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "es",
+ "crumb_root": "Herramientas gratis",
+ "tool": "briut_sorek_mazon_es",
+ "title": "Escáner de códigos de barras: verifique ahora",
+ "description": "Escáner de códigos de barras de alimentos: azúcar, sodio y alérgenos. Verifique ahora el producto que tiene en la mano, sin instalar nada. Es gratis y sin registro.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/sorek-mazon.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿El escáner es gratuito?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Gratis, sin límites, sin registro y sin anuncios. Es un proyecto de jésed (bondad). No hay versión de pago ni función bloqueada: las advertencias de alérgenos, el historial y la comparación están abiertos a todos.\"}}, {\"@type\": \"Question\", \"name\": \"¿Necesito instalar una aplicación?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. El escáner funciona en el navegador de su teléfono o computadora. Puede agregar la página a la pantalla de inicio y abrirla como una aplicación.\"}}, {\"@type\": \"Question\", \"name\": \"¿De dónde provienen los datos?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"De Open Food Facts, una base de datos abierta de alimentos completada por voluntarios de todo el mundo. Por eso algunos productos están completos, otros parcialmente y otros todavía no aparecen. Puede agregar un producto o corregir un valor.\"}}, {\"@type\": \"Question\", \"name\": \"¿Por qué no hay una puntuación del 1 al 100?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Porque a muchos productos en Israel les faltan datos, y una puntuación así daría una apariencia de precisión que no tendría. Mostramos lo que figura en la base de datos, el Nutri-Score cuando existe, y las tres comparaciones con los umbrales de la etiqueta roja.\"}}, {\"@type\": \"Question\", \"name\": \"¿Qué pasa si no se encuentra el producto?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Revise que haya escrito todos los dígitos debajo del código de barras. Si el producto realmente no está, toque el enlace para agregarlo en Open Food Facts y, mientras tanto, lea la etiqueta del envase.\"}}, {\"@type\": \"Question\", \"name\": \"¿Puedo confiar en las advertencias de alérgenos?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. La advertencia se basa en lo que alguien escribió en la base de datos. Si un alérgeno no aparece, eso no significa que no esté en el producto. Toda persona con alergia o enfermedad celíaca debe leer la etiqueta del envase en cada compra.\"}}, {\"@type\": \"Question\", \"name\": \"El escaneo con la cámara no funciona. ¿Qué debo hacer?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Permita que el navegador acceda a la cámara, acerque el teléfono hasta que el código de barras ocupe la mayor parte de la pantalla y manténgalo firme con buena luz. También puede tomar una foto del código de barras y seleccionarla, o simplemente escribir el número.\"}}, {\"@type\": \"Question\", \"name\": \"¿Qué se guarda y dónde?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Su historial de productos y su configuración se guardan solo en el navegador de su dispositivo. Las imágenes de la cámara no se envían a ningún lado. Solo se envía el número del código de barras a Open Food Facts para obtener el producto.\"}}, {\"@type\": \"Question\", \"name\": \"¿Funciona sin internet?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Los productos que ya escaneó se guardan en su historial y se pueden volver a abrir una vez cargada la página. Un producto nuevo requiere conexión.\"}}]}</script>",
+ "foot": "<script src=\"/assets/sorek-mazon-es.js\" defer></script>",
+ "og_title": "Escáner de códigos de barras: gratis, verifique ahora",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Salud",
+   "/kelim/briut/es/"
+  ],
+  [
+   "Escáner de códigos de barras",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Escáner de códigos de barras: revisión gratis</h1>
+  <p class="sub">Escanee el código de barras o escriba el número para ver azúcar, grasa saturada, sodio y alérgenos. Sin instalar ni registro: escanee ahora.</p>
+</header>
+
+<div class="tool" id="sm-app">
+  <form id="sm-form">
+    <div class="sm-btns">
+      <button type="button" class="btn btn-gold" id="sm-cam">📷 Escanear con la cámara</button>
+      <label class="sm-file">🖼️ Elegir una imagen del código de barras <input type="file" id="sm-file" accept="image/*" hidden></label>
+    </div>
+    <div id="sm-view" hidden><video id="sm-video" muted playsinline aria-label="Vista de la cámara"></video><div class="sm-btns"><button type="button" class="btn btn-line" id="sm-stop">Detener el escaneo</button></div></div>
+    <div class="sm-btns">
+      <label for="sm-code">Número de código de barras</label>
+      <input id="sm-code" inputmode="numeric" autocomplete="off" maxlength="20" placeholder="7290000066318">
+      <button type="submit" class="btn btn-gold">Verificar</button>
+    </div>
+    <div class="sm-search">
+      <label for="sm-q">O busque por nombre</label>
+      <input id="sm-q" type="search" autocomplete="off" placeholder="Por ejemplo: Bamba, queso cottage, Nutella">
+      <p class="sm-sub" id="sm-q-info" role="status" aria-live="polite"></p>
+      <ul id="sm-q-list"></ul>
+    </div>
+    <p class="sm-info" id="sm-info" role="status" aria-live="polite">Puede probar:</p>
+    <div class="sm-btns">
+      <button type="button" class="btn btn-line btn-sm" data-sm-ex="7290004131074">Leche Tnuva</button>
+      <button type="button" class="btn btn-line btn-sm" data-sm-ex="7290000066318">Bamba</button>
+      <button type="button" class="btn btn-line btn-sm" data-sm-ex="3017620422003">Crema de cacao para untar</button>
+      <button type="button" class="btn btn-line btn-sm" data-sm-ex="5449000000996">Cola</button>
+    </div>
+  </form>
+
+  <section id="sm-res" aria-live="polite" aria-label="Resultado" hidden></section>
+  <section id="sm-cmp" aria-label="Comparación" hidden></section>
+
+  <fieldset>
+    <legend>Avisarme sobre</legend>
+    <div class="sm-prefs"><label><input type="checkbox" name="sm-pref" value="en:gluten"> <span>Gluten</span></label><label><input type="checkbox" name="sm-pref" value="en:milk"> <span>Leche</span></label><label><input type="checkbox" name="sm-pref" value="en:eggs"> <span>Huevos</span></label><label><input type="checkbox" name="sm-pref" value="en:peanuts"> <span>Maníes</span></label><label><input type="checkbox" name="sm-pref" value="en:nuts"> <span>Frutos secos</span></label><label><input type="checkbox" name="sm-pref" value="en:soybeans"> <span>Soja</span></label><label><input type="checkbox" name="sm-pref" value="en:sesame-seeds"> <span>Sésamo</span></label><label><input type="checkbox" name="sm-pref" value="en:fish"> <span>Pescado</span></label><label><input type="checkbox" name="sm-pref" value="vegan"> <span>Vegano</span></label><label><input type="checkbox" name="sm-pref" value="palm"> <span>Sin aceite de palma</span></label></div>
+    <p class="sm-sub">Las advertencias se basan solo en la base de datos. Si tiene alergia o enfermedad celíaca, lea siempre la etiqueta.</p>
+  </fieldset>
+
+  <section id="sm-hist-box" aria-labelledby="sm-hist-h" hidden>
+    <h2 id="sm-hist-h">Productos que ha consultado</h2>
+    <ul id="sm-hist"></ul>
+    <div class="sm-btns"><button type="button" class="btn btn-line btn-sm" id="sm-clear">Borrar historial</button></div>
+  </section>
+  <noscript><p>Para usar el escáner, debe habilitar JavaScript en su navegador.</p></noscript>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt">
+<h2>Consulta de un producto alimenticio por código de barras: qué muestran los resultados</h2>
+<p>Al escanear el código de barras del envase, la página solo envía el número a Open Food Facts y muestra lo que allí figura: nombre del producto y fabricante, valores nutricionales por 100 g o 100 ml, Nutri-Score si está disponible, nivel de procesamiento NOVA, alérgenos, aditivos alimentarios y la lista de ingredientes. Si falta un valor, aparece "Sin datos". No completamos con suposiciones ni adivinamos.</p>
+<p>Si busca una aplicación para revisar productos en el supermercado, o una alternativa gratuita a Yuka, aquí obtiene lo básico sin descargar nada. Las advertencias de alérgenos y de preferencias, que algunas aplicaciones reservan para suscriptores, están abiertas a todos aquí.</p>
+
+<h2>Etiqueta roja: azúcar, sodio y grasa saturada</h2>
+<p>En Israel, los productos que superan ciertos umbrales deben llevar una etiqueta de advertencia roja. El escáner compara los valores de la base de datos con esos umbrales y muestra el número y el umbral uno al lado del otro para que pueda verificar el cálculo:</p>
+<table class="sm-t"><caption>Umbrales de la etiqueta roja</caption><thead><tr><th scope="col">Componente</th><th scope="col">Alimento (por 100 g)</th><th scope="col">Bebida (por 100 ml)</th></tr></thead><tbody>
+<tr><th scope="row">Azúcares</th><td>10 g</td><td>5 g</td></tr>
+<tr><th scope="row">Grasa saturada</th><td>4 g</td><td>3 g</td></tr>
+<tr><th scope="row">Sodio</th><td>400 mg</td><td>300 mg</td></tr>
+</tbody></table>
+<p>Es una comparación basada en datos de la base, no una determinación de que el envase deba llevar etiqueta. Existen excepciones, por ejemplo para productos de un solo ingrediente, y los datos de la base pueden estar desactualizados. Lo que cuenta es la etiqueta del envase. Un producto sin ninguna advertencia no es necesariamente saludable.</p>
+
+<h2>Qué es Nutri-Score y qué es NOVA</h2>
+<h3>Nutri-Score</h3>
+<p>Una calificación europea de la A a la E según la composición nutricional por 100 g. A es la mejor del grupo y E la más débil. La mayoría de los productos en Israel no lo tienen, así que cuando falta, la página lo indica.</p>
+<h3>NOVA</h3>
+<p>Una escala del 1 al 4 que describe cuánto procesamiento industrial ha sufrido un alimento. 1 es un alimento sin procesar o mínimamente procesado, como la leche o la fruta. 4 es un alimento ultraprocesado, por lo general con aditivos. No es en sí un puntaje de salud.</p>
+
+<h2>Buscar un producto por nombre</h2>
+<p>¿No tiene el envase a mano? Escriba un nombre o un fabricante en el cuadro de búsqueda, por ejemplo "cottage" u "Osem", y elija de la lista. La búsqueda abarca más de 11.000 productos etiquetados en Israel o con código de barras israelí, y funciona completamente en su dispositivo. La lista se tomó de Open Food Facts el 26 de diciembre de 2026, bajo la licencia ODbL, y usted puede <a class="gold" href="/assets/sorek-mazon-idx.json">descargarla</a>. Algunos productos están listados solo en inglés, así que también conviene probar con esa versión.</p>
+
+<h2>Cómo escanear correctamente</h2>
+<ol>
+<li>Toque "Escanear con la cámara" y permita el acceso.</li>
+<li>Sostenga el teléfono derecho frente al código de barras, con buena luz y sin reflejos sobre el plástico.</li>
+<li>El escaneo es automático y el resultado aparece de inmediato.</li>
+<li>Si la cámara no puede leerlo, elija una imagen del código de barras o escriba los dígitos.</li>
+</ol>
+
+<h2>Comparación de dos productos</h2>
+<p>Escanee un producto, toque "Comparar con otro producto", escanee un segundo producto y toque de nuevo. Aparece una tabla lado a lado: calorías, azúcar, grasa saturada, sodio y proteína. Así es fácil elegir entre dos yogures o dos cereales de desayuno del mismo estante. Compare siempre por 100 g, porque los tamaños de envase varían.</p>
+
+<h2>Lo que la herramienta no hace</h2>
+<p>No tiene una puntuación propia, no recomienda qué comprar y no sugiere un producto sustituto. El estatus de kashrut no se verifica aquí: confíe en la certificación del envase. La herramienta no conoce el precio en el supermercado.</p>
+
+<h2>Privacidad</h2>
+<p>No hay cuenta ni seguimiento de lo que come. Su historial (hasta 30 productos) y su configuración se guardan en su navegador, y puede borrarlos con un toque. Las estadísticas de visitas del sitio cuentan el uso de la herramienta, sin los códigos de barras ni la configuración. Para obtener un producto, el número del código de barras se envía directamente desde su dispositivo a Open Food Facts, como en cualquier visita a otro sitio web.</p>
+
+<h2>Fuente de datos y licencias</h2>
+<p>Los datos provienen de <a class="gold" href="https://il.openfoodfacts.org/" rel="noopener">Open Food Facts</a>, bajo la licencia ODbL, y las imágenes bajo la licencia CC BY-SA. Cualquiera puede agregar un producto y corregir un error, y eso es lo que mejora la base de datos. Su corrección ayuda a todos los que escaneen el producto después de usted.</p>
+
+<h2>Más herramientas de salud</h2>
+<ul><li><a class="gold" href="/kelim/briut/kaloriot/es/">Calculadora de calorías</a></li><li><a class="gold" href="/kelim/briut/kaloriot/maachalim/es/">Tabla de calorías de alimentos</a></li><li><a class="gold" href="/kelim/briut/bmi/es/">Calculadora de IMC</a></li><li><a class="gold" href="/kelim/briut/tzom-lesirugin/es/">Temporizador de ayuno intermitente</a></li><li><a class="gold" href="/kelim/briut/mayim/es/">Cuánta agua beber al día</a></li><li><a class="gold" href="/kelim/machshev/sorek-qr/es/">Escáner de QR y códigos de barras</a></li><li><a class="gold" href="/kelim/briut/es/">Todas las herramientas de salud</a></li></ul>
+<p>Esta es información general y no consejo médico ni nutricional. Para un plan de comidas personal, una alergia o una enfermedad, consulte a un nutricionista o médico.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Preguntas y respuestas sobre el escaneo de productos alimenticios</h2>
+  <details><summary>¿El escáner es gratuito?</summary><p>Sí. Gratis, sin límites, sin registro y sin anuncios. Es un proyecto de jésed (bondad). No hay versión de pago ni función bloqueada: las advertencias de alérgenos, el historial y la comparación están abiertos a todos.</p></details>
+  <details><summary>¿Necesito instalar una aplicación?</summary><p>No. El escáner funciona en el navegador de su teléfono o computadora. Puede agregar la página a la pantalla de inicio y abrirla como una aplicación.</p></details>
+  <details><summary>¿De dónde provienen los datos?</summary><p>De Open Food Facts, una base de datos abierta de alimentos completada por voluntarios de todo el mundo. Por eso algunos productos están completos, otros parcialmente y otros todavía no aparecen. Puede agregar un producto o corregir un valor.</p></details>
+  <details><summary>¿Por qué no hay una puntuación del 1 al 100?</summary><p>Porque a muchos productos en Israel les faltan datos, y una puntuación así daría una apariencia de precisión que no tendría. Mostramos lo que figura en la base de datos, el Nutri-Score cuando existe, y las tres comparaciones con los umbrales de la etiqueta roja.</p></details>
+  <details><summary>¿Qué pasa si no se encuentra el producto?</summary><p>Revise que haya escrito todos los dígitos debajo del código de barras. Si el producto realmente no está, toque el enlace para agregarlo en Open Food Facts y, mientras tanto, lea la etiqueta del envase.</p></details>
+  <details><summary>¿Puedo confiar en las advertencias de alérgenos?</summary><p>No. La advertencia se basa en lo que alguien escribió en la base de datos. Si un alérgeno no aparece, eso no significa que no esté en el producto. Toda persona con alergia o enfermedad celíaca debe leer la etiqueta del envase en cada compra.</p></details>
+  <details><summary>El escaneo con la cámara no funciona. ¿Qué debo hacer?</summary><p>Permita que el navegador acceda a la cámara, acerque el teléfono hasta que el código de barras ocupe la mayor parte de la pantalla y manténgalo firme con buena luz. También puede tomar una foto del código de barras y seleccionarla, o simplemente escribir el número.</p></details>
+  <details><summary>¿Qué se guarda y dónde?</summary><p>Su historial de productos y su configuración se guardan solo en el navegador de su dispositivo. Las imágenes de la cámara no se envían a ningún lado. Solo se envía el número del código de barras a Open Food Facts para obtener el producto.</p></details>
+  <details><summary>¿Funciona sin internet?</summary><p>Los productos que ya escaneó se guardan en su historial y se pueden volver a abrir una vez cargada la página. Un producto nuevo requiere conexión.</p></details>
+</section>

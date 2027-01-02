@@ -1,0 +1,14 @@
+{
+ "page": "/kodesh/mechirat-chametz/en/",
+ "inherit": false,
+ "steps": [
+  {
+   "click": "[data-pk-pick=\"Selling utensils\"]"
+  }
+ ],
+ "expect": {
+  "selector": "[data-pk=\"res\"]",
+  "matches": "\\S[\\s\\S]{60}"
+ },
+ "timeout": 30
+}

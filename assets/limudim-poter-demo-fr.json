@@ -1,0 +1,244 @@
+{
+ "readable": true,
+ "question_text": "5. On considère la fonction f(x) = ax * ln(2x), où a est un paramètre.\na. Déterminez l'ensemble de définition de la fonction f(x).\nOn sait que le coefficient directeur de la tangente à la courbe de f(x) au point d'abscisse x = e/2 est égal à 6.\nb. Déterminez a.\nRemplacez a par 3 dans la fonction f(x) et répondez aux questions c à f.\nc. Déterminez les coordonnées du point d'intersection de la courbe de f(x) avec l'axe des abscisses.\nd. Déterminez les coordonnées de l'extremum de la fonction f(x) et précisez sa nature.\ne. Parmi les courbes I à IV figurant à la fin de l'énoncé, déterminez laquelle représente la fonction f(x) et laquelle représente la fonction dérivée f'(x). Justifiez vos réponses.\nf. Calculez l'aire du domaine délimité par la courbe de la fonction dérivée f'(x), la droite x = e et l'axe des abscisses.",
+ "topic": "Calcul différentiel et intégral - fonctions logarithmes",
+ "given": [
+  "f(x) = a * x * ln(2x)",
+  "le coefficient directeur de la tangente en x = e/2 est égal à 6"
+ ],
+ "parts": [
+  {
+   "label": "a",
+   "steps": [
+    {
+     "say": "L'expression qui figure dans le logarithme népérien doit être strictement positive."
+    },
+    {
+     "say": "Appliquons cette condition à l'expression 2x :",
+     "math": "2x > 0 \\implies x > 0"
+    }
+   ],
+   "answer": "x > 0",
+   "ask": "Déterminez l'ensemble de définition de la fonction f(x)."
+  },
+  {
+   "label": "b",
+   "steps": [
+    {
+     "say": "Dérivons la fonction f(x) à l'aide de la formule de dérivation d'un produit :"
+    },
+    {
+     "say": "Calculons la dérivée :",
+     "math": "f'(x) = a \\cdot \\ln(2x) + ax \\cdot \\frac{2}{2x} = a(\\ln(2x) + 1)"
+    },
+    {
+     "say": "Le coefficient directeur de la tangente au point d'abscisse x = e/2 est égal à 6 : remplaçons donc x par e/2 dans la dérivée et posons l'égalité avec 6 :",
+     "math": "f'\\left(\\frac{e}{2}\\right) = a\\left(\\ln\\left(2 \\cdot \\frac{e}{2}\\right) + 1\\right) = a(\\ln(e) + 1) = 2a = 6"
+    },
+    {
+     "say": "Résolvons l'équation d'inconnue a :",
+     "math": "2a = 6 \\implies a = 3"
+    }
+   ],
+   "answer": "a = 3",
+   "ask": "Déterminez a."
+  },
+  {
+   "label": "c",
+   "steps": [
+    {
+     "say": "En remplaçant a par 3 dans la fonction, on obtient :",
+     "math": "f(x) = 3x \\ln(2x)"
+    },
+    {
+     "say": "Pour trouver le point d'intersection avec l'axe des abscisses, posons f(x) = 0 :"
+    },
+    {
+     "say": "Résolvons l'équation :",
+     "math": "3x \\ln(2x) = 0"
+    },
+    {
+     "say": "Comme x > 0 sur l'ensemble de définition, x n'est pas nul, et donc :",
+     "math": "\\ln(2x) = 0 \\implies 2x = 1 \\implies x = 0.5"
+    }
+   ],
+   "answer": "(0.5, 0)",
+   "ask": "Déterminez les coordonnées du point d'intersection de la courbe de f(x) avec l'axe des abscisses."
+  },
+  {
+   "label": "d",
+   "steps": [
+    {
+     "say": "Annulons la dérivée f'(x) pour trouver les points critiques :"
+    },
+    {
+     "say": "Pour a = 3, la dérivée est :",
+     "math": "f'(x) = 3(\\ln(2x) + 1) = 0"
+    },
+    {
+     "say": "Résolvons l'équation :",
+     "math": "\\ln(2x) = -1 \\implies 2x = e^{-1} = \\frac{1}{e} \\implies x = \\frac{1}{2e} \\approx 0.184"
+    },
+    {
+     "say": "Calculons l'ordonnée de l'extremum :",
+     "math": "f\\left(\\frac{1}{2e}\\right) = 3 \\cdot \\frac{1}{2e} \\cdot \\ln\\left(2 \\cdot \\frac{1}{2e}\\right) = \\frac{3}{2e} \\cdot (-1) = -\\frac{3}{2e} \\approx -0.552"
+    },
+    {
+     "say": "Déterminons la nature de l'extremum à l'aide de la dérivée seconde :"
+    },
+    {
+     "say": "Dérivons une nouvelle fois la dérivée :",
+     "math": "f''(x) = 3 \\cdot \\frac{2}{2x} = \\frac{3}{x}"
+    },
+    {
+     "say": "Pour tout x > 0, on a f''(x) > 0 : l'extremum est donc un minimum."
+    }
+   ],
+   "answer": "(1/(2e), -3/(2e)) minimum (soit environ (0.18, -0.55), minimum)",
+   "ask": "Déterminez les coordonnées de l'extremum de la fonction f(x) et précisez sa nature."
+  },
+  {
+   "label": "e",
+   "steps": [
+    {
+     "say": "Étudions la fonction f(x) : elle est définie pour x > 0, admet un unique minimum situé dans le quatrième quadrant, en x = 1/(2e), avec une ordonnée négative, et coupe l'axe des abscisses en x = 0.5. Elle est ensuite croissante pour tout x > 0.5. Cette description correspond à la courbe I."
+    },
+    {
+     "say": "Étudions la dérivée f'(x) = 3(ln(2x) + 1) : elle est définie pour x > 0, croissante sur tout son ensemble de définition, négative pour x < 1/(2e), nulle en x = 1/(2e) et positive pour x > 1/(2e). Cette description correspond à la courbe IV."
+    }
+   ],
+   "answer": "f(x) est représentée par la courbe I et f'(x) par la courbe IV.",
+   "ask": "Parmi les courbes I à IV figurant à la fin de l'énoncé, déterminez laquelle représente la fonction f(x) et laquelle représente la fonction dérivée f'(x). Justifiez vos réponses."
+  },
+  {
+   "label": "f",
+   "steps": [
+    {
+     "say": "Le domaine est délimité par la courbe de f'(x), l'axe des abscisses et la droite x = e. Le point où la courbe de f'(x) coupe l'axe des abscisses correspond à l'extremum de f(x), c'est-à-dire x = 1/(2e)."
+    },
+    {
+     "say": "Sur l'intervalle allant de x = 1/(2e) à x = e, on a f'(x) >= 0. L'aire est donnée par l'intégrale :"
+    },
+    {
+     "say": "Calculons l'aire à l'aide du théorème fondamental de l'analyse :",
+     "math": "S = \\int_{\\frac{1}{2e}}^{e} f'(x) dx = [f(x)]_{\\frac{1}{2e}}^{e} = f(e) - f\\left(\\frac{1}{2e}\\right)"
+    },
+    {
+     "say": "Calculons la valeur de la fonction en x = e :",
+     "math": "f(e) = 3e \\cdot \\ln(2e) = 3e(\\ln 2 + 1)"
+    },
+    {
+     "say": "Remplaçons par les valeurs obtenues et calculons l'aire :",
+     "math": "S = 3e \\ln(2e) - \\left(-\\frac{3}{2e}\\right) = 3e \\ln(2e) + \\frac{3}{2e} \\approx 14.36"
+    }
+   ],
+   "answer": "3e * ln(2e) + 3/(2e) (environ 14.36)",
+   "ask": "Calculez l'aire du domaine délimité par la courbe de la fonction dérivée f'(x), la droite x = e et l'axe des abscisses."
+  }
+ ],
+ "tip": "Lorsqu'on demande de calculer une aire délimitée par la courbe de la dérivée f'(x) et l'axe des abscisses, n'oubliez pas que l'intégrale de f'(x) est la primitive f(x). Le point où la courbe de f'(x) coupe l'axe des abscisses est celui où f'(x) = 0.",
+ "checks": [
+  {
+   "part": "b",
+   "what": "Vérification du coefficient directeur de la tangente en x=e/2 pour a=3",
+   "kind": "equal",
+   "pass": true,
+   "got": 6,
+   "want": 6
+  },
+  {
+   "part": "c",
+   "what": "Vérification du point d'intersection avec l'axe des abscisses",
+   "kind": "equal",
+   "pass": true,
+   "got": 0,
+   "want": 0
+  },
+  {
+   "part": "d",
+   "what": "Vérification de l'annulation de la dérivée à l'extremum",
+   "kind": "equal",
+   "pass": true,
+   "got": 0,
+   "want": 0
+  },
+  {
+   "part": "d",
+   "what": "Vérification de l'ordonnée du minimum",
+   "kind": "equal",
+   "pass": true,
+   "got": -0.5518191617571635,
+   "want": -0.5518191617571635
+  },
+  {
+   "part": "f",
+   "what": "Calcul de l'intégrale donnant l'aire de 1/(2e) à e",
+   "kind": "integral",
+   "pass": true,
+   "got": 14.359172803224608,
+   "want": 14.35917280322546
+  }
+ ],
+ "verdict": {
+  "ok": true,
+  "parts": [
+   {
+    "label": "a",
+    "agree": true,
+    "why": "",
+    "other": "",
+    "checks_ok": 0,
+    "checks_bad": 0
+   },
+   {
+    "label": "b",
+    "agree": true,
+    "why": "",
+    "other": "",
+    "checks_ok": 1,
+    "checks_bad": 0
+   },
+   {
+    "label": "c",
+    "agree": true,
+    "why": "",
+    "other": "",
+    "checks_ok": 1,
+    "checks_bad": 0
+   },
+   {
+    "label": "d",
+    "agree": true,
+    "why": "",
+    "other": "",
+    "checks_ok": 2,
+    "checks_bad": 0
+   },
+   {
+    "label": "e",
+    "agree": true,
+    "why": "",
+    "other": "",
+    "checks_ok": 0,
+    "checks_bad": 0
+   },
+   {
+    "label": "f",
+    "agree": true,
+    "why": "",
+    "other": "",
+    "checks_ok": 1,
+    "checks_bad": 0
+   }
+  ],
+  "passed": 5,
+  "failed": 0,
+  "disagree": 0
+ },
+ "rounds": 1,
+ "models": [
+  "gemini-3.5-flash",
+  "gemini-3.5-flash"
+ ],
+ "secs": 52
+}

@@ -1,0 +1,57 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "matritzot_en",
+ "title": "Matrix Calculator with Step-by-Step Explanations",
+ "description": "Matrix calculator with explanations: multiply, add, subtract, transpose, determinant and inverse, step by step. Calculate now.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/gal73h.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"When can two matrices be multiplied?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"When the number of columns in the first equals the number of rows in the second.\"}}, {\"@type\": \"Question\", \"name\": \"Why does it say there's no inverse?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"The determinant is zero, meaning one row is a combination of the others. Check that you typed all the cells correctly.\"}}, {\"@type\": \"Question\", \"name\": \"Can I type fractions?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes, in the form 3/4, as well as decimals and negatives. The result is shown as a reduced fraction.\"}}, {\"@type\": \"Question\", \"name\": \"What's the largest size?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"5 rows and 5 columns in each matrix.\"}}, {\"@type\": \"Question\", \"name\": \"Is A times B equal to B times A?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Usually not. Swap the values and you'll see the difference.\"}}, {\"@type\": \"Question\", \"name\": \"What is the identity matrix?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"A square matrix with 1s on the main diagonal and 0s in all other cells. Multiplying by it doesn't change the matrix.\"}}, {\"@type\": \"Question\", \"name\": \"Is it really free?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. A chesed (kindness) project: free, unlimited, no sign-up and no ads.\"}}]}</script>",
+ "foot": "<script src=\"/assets/gal73h-en.js\" defer></script><script src=\"/assets/gal92b-en.js\" defer></script><link rel=\"stylesheet\" href=\"/assets/gal92b.css\">",
+ "og_title": "Matrix Calculator with Step-by-Step Explanations",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Studies",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Matrix calculator</h1>
+  <p class="chesed-line" style="background:#0a5cff;color:#fff;font-weight:700;border-radius:12px;padding:10px 14px;margin:10px 0;text-align:center">A chesed (kindness) project: free, unlimited, no sign-up and no ads. Plus hundreds more tools as a gift.</p>
+  <p class="sub">Choose an operation, fill in the cells and see the result and the method.</p>
+</header>
+
+<section class="k-sec g73" data-g73="gal92b">
+<div class="g73-card"><div class="g73-card" data-gal92b="matrix"><label class="g73-l" for="g92-op">Which operation?</label><select id="g92-op" class="g73-in" data-gal92b-op><option value="mul">Multiply A × B</option><option value="add">Add A + B</option><option value="sub">Subtract A − B</option><option value="t">Transpose of A</option><option value="det">Determinant of A</option><option value="inv">Inverse of A</option></select><div class="g92-mats"><div class="g92-mat"><b>Matrix A</b><div class="g92-size"><select aria-label="Number of rows in A" data-gal92b-ar><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option></select> rows × <select aria-label="Number of columns in A" data-gal92b-ac><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option></select> columns</div><div class="g92-scroll"><table class="g92-grid" data-gal92b-a></table></div></div><div class="g92-mat" data-gal92b-bbox><b>Matrix B</b><div class="g92-size"><select aria-label="Number of rows in B" data-gal92b-br><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option></select> rows × <select aria-label="Number of columns in B" data-gal92b-bc><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option></select> columns</div><div class="g92-scroll"><table class="g92-grid" data-gal92b-b></table></div></div></div><div class="g73-btns"><button type="button" class="g73-b g73-main" data-gal92b-go>Calculate</button><button type="button" class="g73-b" data-gal92b-clear>Clear the cells</button></div><p class="g73-status" data-gal92b-msg aria-live="polite"></p><div data-gal92b-result aria-live="polite"></div><h2 class="g73-h">The method, step by step</h2><ol class="g92-steps" data-gal92b-steps></ol></div></div>
+</section>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt">
+<h2>Matrix multiplication: row times column</h2>
+  <p>Matrix multiplication isn't cell-by-cell multiplication. To find the entry in row i and column j of the result, take row i of the first matrix and column j of the second, multiply them pair by pair in order, and add the products. That's why multiplication is defined only when the number of columns in A equals the number of rows in B. If A is 2 by 3 and B is 3 by 4, the result is 2 by 4.</p><p>This is the example that appears in the calculator when you open it:</p><div class="g92-scroll"><table class="g92-table"><tr><th>Result cell</th><th>Calculation</th><th>Value</th></tr><tr><td>Row 1, column 1</td><td><bdi dir="ltr">2·1 + 1·4</bdi></td><td>6</td></tr><tr><td>Row 1, column 2</td><td><bdi dir="ltr">2·0 + 1·2</bdi></td><td>2</td></tr><tr><td>Row 2, column 1</td><td><bdi dir="ltr">5·1 + 3·4</bdi></td><td>17</td></tr><tr><td>Row 2, column 2</td><td><bdi dir="ltr">5·0 + 3·2</bdi></td><td>6</td></tr></table></div><p>Note that order matters: usually A times B differs from B times A, and sometimes only one of the two products is defined at all.</p>
+<h2>Addition, subtraction and transpose</h2>
+  <p>You can only add and subtract two matrices of the same size, and you do it cell by cell. Transposing turns rows into columns: the entry that was in row 2, column 3 moves to row 3, column 2, and a 2 by 3 matrix becomes 3 by 2. A matrix that equals its own transpose is called symmetric. The transpose of a product equals the product of the transposes in reverse order, and you can easily check that here.</p>
+<h2>How to calculate a determinant</h2>
+  <p>A determinant is a single number associated with a square matrix. For a 2 by 2 matrix the formula is ad minus bc. For larger sizes the calculator row-reduces the matrix: it zeroes out everything below the main diagonal and then multiplies the diagonal entries. Subtracting a multiple of one row from another doesn't change the determinant, and swapping two rows flips its sign.</p><p>A zero determinant means the rows are dependent on one another, and such a matrix has no inverse.</p>
+<h2>Matrix inverse by Gauss-Jordan elimination</h2>
+  <p>The inverse of A is the matrix that, multiplied by A, gives the identity matrix. To find it, write A with the identity matrix next to it, and perform row operations on both together until A's side becomes the identity. What's formed on the other side is the inverse. Each operation is shown here with the matrix that follows it, so you can compare with the solution in your notebook and find exactly where you went wrong.</p><p>Once you have an inverse, you can check it: copy the result into B, choose multiplication, and make sure you get the identity.</p>
+<h2>Fractions, decimals and negative numbers</h2>
+  <p>In each cell you can type a whole number, a negative number, a decimal such as 0.5 or a fraction such as 2/3. The calculation uses exact fractions, with no rounding, so a third stays 1/3 and doesn't turn into 0.333. This is especially handy for checking linear algebra homework. The maximum size is 5 by 5, which covers most exercises solved by hand. Everything runs in your browser, and no number is sent to a server.</p>
+<h2>How to use the calculator for practice</h2>
+  <p>To learn rather than just copy an answer, first solve the exercise yourself on paper. Then enter the same matrices, press "Calculate" and compare line by line. If the results differ, look for the first step where you diverged. Common mistakes are a dropped minus sign, mixing up rows and columns, and forgetting to flip the sign after swapping rows. On a phone you can scroll wide matrices sideways.</p>
+<h2>More math tools</h2>
+  <p><a class="gold" href="/limudim/mishvaa-ribuit/en/">Quadratic Equation</a> · <a class="gold" href="/limudim/poter/en/">Exercise solver</a> · <a class="gold" href="/limudim/stiyat-teken/en/">Standard Deviation</a> · <a class="gold" href="/limudim/memutza/en/">Average</a> · <a class="gold" href="/limudim/matematika/">Math</a> · <a class="gold" href="/limudim/en/">All study tools</a></p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>When can two matrices be multiplied?</summary><p>When the number of columns in the first equals the number of rows in the second.</p></details>
+  <details><summary>Why does it say there's no inverse?</summary><p>The determinant is zero, meaning one row is a combination of the others. Check that you typed all the cells correctly.</p></details>
+  <details><summary>Can I type fractions?</summary><p>Yes, in the form 3/4, as well as decimals and negatives. The result is shown as a reduced fraction.</p></details>
+  <details><summary>What's the largest size?</summary><p>5 rows and 5 columns in each matrix.</p></details>
+  <details><summary>Is A times B equal to B times A?</summary><p>Usually not. Swap the values and you'll see the difference.</p></details>
+  <details><summary>What is the identity matrix?</summary><p>A square matrix with 1s on the main diagonal and 0s in all other cells. Multiplying by it doesn't change the matrix.</p></details>
+  <details><summary>Is it really free?</summary><p>Yes. A chesed (kindness) project: free, unlimited, no sign-up and no ads.</p></details>
+</section>
+<!--/seo-txt-->

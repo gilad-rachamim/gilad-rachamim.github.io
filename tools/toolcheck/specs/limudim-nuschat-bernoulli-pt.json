@@ -1,0 +1,25 @@
+{
+ "page": "/limudim/nuschat-bernoulli/pt/",
+ "steps": [
+  {
+   "fill": "[data-g49-n]",
+   "value": "5"
+  },
+  {
+   "fill": "[data-g49-k]",
+   "value": "2"
+  },
+  {
+   "fill": "[data-g49-p]",
+   "value": "0.5"
+  },
+  {
+   "click": "[data-g49-go]"
+  }
+ ],
+ "expect": {
+  "selector": "[data-g49-out]",
+  "matches": "0[.,]3125"
+ },
+ "inherit": false
+}

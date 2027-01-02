@@ -1,0 +1,92 @@
+<!--meta {
+ "site": "esek",
+ "nav": "tmchur",
+ "lang": "pt",
+ "crumb_root": "Ferramentas grátis",
+ "tool": "esek_tmchur_pt",
+ "title": "Calculadora de custo de um prato: calcule seu lucro",
+ "description": "Custo de um prato: informe ingredientes e preços e veja custo, % de matéria-prima, preço de venda com IVA e lucro. Grátis e sem cadastro. Calcule agora.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Como se calcula o preço de um prato em um restaurante?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Calcule o custo de todos os ingredientes do prato, some embalagem e perda, e divida pela porcentagem de matéria-prima desejada, em geral de 28 a 35 por cento.\"}}, {\"@type\": \"Question\", \"name\": \"Qual é uma boa porcentagem de matéria-prima?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Cerca de 30 por cento do preço de venda sem IVA. Depende do tipo de prato e do negócio.\"}}, {\"@type\": \"Question\", \"name\": \"Calcula-se com IVA?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"O custo é calculado sem IVA, e o preço do cardápio inclui IVA. A calculadora mostra os dois.\"}}, {\"@type\": \"Question\", \"name\": \"O que é a perda?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Matéria-prima que estragou, foi derramada ou ficou no prato. O valor padrão é 5 por cento e você pode alterá-lo.\"}}, {\"@type\": \"Question\", \"name\": \"Como calculo um ingrediente que compro por quilo e uso em gramas?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Digite o preço do quilo, 1000 como quantidade da embalagem e os gramas do prato. As quantidades devem estar na mesma unidade.\"}}, {\"@type\": \"Question\", \"name\": \"É grátis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. Sem cadastro, sem anúncios, e os dados ficam no celular.\"}}, {\"@type\": \"Question\", \"name\": \"Funciona também no celular?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. A página abre no navegador do celular e do computador, e não é preciso instalar nada.\"}}, {\"@type\": \"Question\", \"name\": \"Como se calcula a porcentagem de matéria-prima?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Divida o custo do prato pelo preço de venda sem IVA e multiplique por cem.\"}}, {\"@type\": \"Question\", \"name\": \"A embalagem para entrega entra no custo?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim, se o prato também for vendido com entrega. Acrescente-a no campo de embalagem.\"}}, {\"@type\": \"Question\", \"name\": \"De quanto em quanto tempo convém recalcular?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Quando um fornecedor subir o preço, e pelo menos uma vez por trimestre.\"}}, {\"@type\": \"Question\", \"name\": \"Meus dados são guardados em um servidor?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Não. Ficam guardados apenas no seu celular.\"}}]}</script>",
+ "foot": "<script src=\"/assets/esek-tmchur-pt.js\" defer></script>",
+ "og_title": "Calculadora de custo de um prato: defina seu preço",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Custo de um prato",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Calculadora de custo de um prato</h1>
+  <p class="sub">Digite o que leva o prato e quanto você pagou, e veja quanto ele custa, por qual preço vendê-lo e quanto sobra. Grátis, no celular, sem cadastro.</p>
+</header>
+<div class="tool">
+  <form class="k-form lead-form" id="tm-form" novalidate>
+    <div class="field"><label for="tm-dish">Nome do prato</label><input id="tm-dish" type="text" maxlength="60" placeholder="Por exemplo: hambúrguer de 200 gramas"></div>
+    <div class="field"><span class="lbl">Ingredientes do prato</span>
+      <div id="tm-rows" class="tm-rows"></div>
+      <button class="btn btn-line btn-sm" type="button" id="tm-add">+ Outro ingrediente</button>
+      <button class="btn btn-line btn-sm" type="button" id="tm-sample">Preencher exemplo de um hambúrguer</button>
+      <p class="es-hint">Em cada linha: o que você comprou, quanto pagou, quanto vem na embalagem e quanto vai no prato, na mesma unidade. Por exemplo, um quilo de tomates a 8 ₪ e 150 gramas no prato: preço <code>8</code>, na embalagem <code>1000</code>, no prato <code>150</code>. Se você já sabe quanto custa o ingrediente por prato, digite só o preço e deixe o resto vazio.</p>
+    </div>
+    <div class="es-row">
+      <div class="field"><label for="tm-pack">Embalagem por prato (₪)</label><input id="tm-pack" type="text" inputmode="decimal" maxlength="8" placeholder="0.80"></div>
+      <div class="field"><label for="tm-waste">Perda e desperdício (%)</label><input id="tm-waste" type="text" inputmode="decimal" maxlength="5" value="5"></div>
+    </div>
+    <div class="es-row">
+      <div class="field"><label for="tm-target">Porcentagem de matéria-prima desejada</label><input id="tm-target" type="text" inputmode="decimal" maxlength="5" value="30"></div>
+      <div class="field"><label for="tm-vat">IVA (%)</label><input id="tm-vat" type="text" inputmode="decimal" maxlength="5" value="18"></div>
+    </div>
+    <div class="es-row">
+      <div class="field"><label for="tm-price">Preço atual no cardápio, com IVA <span class="opt">(opcional)</span></label><input id="tm-price" type="text" inputmode="decimal" maxlength="8" placeholder="58"></div>
+      <div class="field"><label for="tm-qty">Quantos pratos são vendidos por mês <span class="opt">(opcional)</span></label><input id="tm-qty" type="text" inputmode="numeric" maxlength="6" placeholder="400"></div>
+    </div>
+    <button class="btn btn-gold btn-block" type="submit">Calcular o prato</button>
+    <p class="privacy">Os dados ficam no seu celular e não são enviados para lugar nenhum.</p>
+  </form>
+  <div class="res" id="tm-res" data-brand-result aria-live="polite" hidden></div>
+  <div class="share-row" id="tm-share" hidden>
+    <button class="btn btn-gold btn-sm" type="button" id="tm-copy">Copiar o resumo</button>
+    <a class="btn btn-line btn-sm" id="tm-wa" href="#" target="_blank" rel="noopener">Enviar pelo WhatsApp</a>
+  </div>
+  <p class="disclaimer">O cálculo é uma estimativa geral e não é consultoria profissional. As porcentagens de custo variam conforme o tipo de negócio, e salários, aluguel e eletricidade não entram na matéria-prima. A taxa de IVA padrão é 18%; convém verificar se está atualizada.</p>
+  <p class="disclaimer">Parte de <a class="gold" href="/esek/">Ferramentas para pequenos negócios</a>. Falta algo? <a class="gold" href="/kelim/bakasha/pt/">Conte para mim</a>.</p>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Custo de um prato: por que é o primeiro ponto a revisar</h2>
+  <p>A maioria dos pequenos negócios de comida define o preço de acordo com o que cobra o concorrente da frente. O problema é que o concorrente tem outros fornecedores, outro aluguel e outra perda. O custo de um prato mostra quanto ele custa de verdade, e daí sai o preço que deixa lucro. A calculadora faz a conta em um minuto, sem Excel.</p>
+  <h3>Como calcular o preço de um prato, passo a passo</h3>
+  <p>Anote cada ingrediente do prato, incluindo o azeite, o molho, o pão e a salada de acompanhamento. Para cada um, calcule quanto custa a quantidade usada: preço da embalagem dividido pela quantidade que ela traz, multiplicado pela quantidade no prato. Some a embalagem para entrega ou para viagem e uma pequena porcentagem de perda pelo que estraga ou fica no prato. O total é o custo do prato.</p>
+  <p>Depois, divida o custo pela porcentagem de matéria-prima que você busca. Se o prato custa 14 ₪ e você quer 30 por cento, o preço sem IVA é 14 dividido por 0,30, ou seja, cerca de 46,7 ₪. Some o IVA e você terá o preço para o cardápio.</p>
+  <h3>Qual é uma boa porcentagem de matéria-prima</h3>
+  <p>Nos negócios de comida costuma-se mirar em cerca de 30 por cento do preço de venda sem IVA, e revisar cada prato separadamente. Pizza, massa e pratos de massa costumam sair mais baixos, e os de carne e peixe, mais altos. Um prato com porcentagem alta não é necessariamente ruim: se atrai clientes e com ele se vendem bebidas e sobremesas, pode ser a ferramenta de marketing do cardápio. Por isso a calculadora mostra também o lucro por prato e o mensal.</p>
+  <h3>Preço sem IVA e com IVA</h3>
+  <p>A matéria-prima e o lucro são calculados sem IVA, porque o IVA vai para o Estado. O preço do cardápio inclui IVA. Se o cliente paga 58 ₪, a sua receita pelo prato é de apenas 49,2 ₪. A calculadora distingue os dois para que você não se confunda.</p>
+  <h3>O que fazer depois do cálculo</h3>
+  <p>Atualize o preço no <a class="gold" href="/esek/tafrit/pt/">cardápio digital</a> e imprima um QR novo para a mesa, e publique uma oferta com <a class="gold" href="/esek/mivtza/">anúncio de oferta para o status do WhatsApp</a> apenas nos pratos cujo lucro permita um desconto. Para abrir um negócio novo há <a class="gold" href="/esek/ptiha/pt/">Lista de verificação para abrir um negócio</a>, e para enviar mensagens aos clientes, <a class="gold" href="/esek/tfutsa/pt/">lista de transmissão do WhatsApp</a>. Todas as ferramentas são grátis: <a class="gold" href="/esek/">todas as ferramentas para pequenos negócios</a>.</p>
+  <h3>Erros comuns ao definir preços</h3>
+  <p>O primeiro erro é esquecer ingredientes pequenos: azeite, temperos, guardanapo, caixa e sacola. Cada um custa centavos, mas juntos podem somar vários shekels por prato. O segundo é calcular com o preço promocional de um fornecedor que não vai se repetir; calcule com o preço normal e trate a promoção como um extra. O terceiro é ignorar a perda, porque os legumes estragam e parte da comida volta no prato.</p>
+  <h3>Como usar o resultado</h3>
+  <p>O preço recomendado é um ponto de partida, não uma sentença. Compare-o com o que os clientes da região estão dispostos a pagar e, se for muito alto, veja se pode reduzir uma quantidade, trocar um ingrediente ou acrescentar um extra que justifique o preço. Um prato que vende bem e tem custo alto continua valendo a pena se traz clientes que também compram bebida e sobremesa.</p>
+  <h3>De quanto em quanto tempo recalcular</h3>
+  <p>Os preços da matéria-prima mudam, então convém repetir o cálculo sempre que um fornecedor subir o preço, e pelo menos uma vez por trimestre. A ferramenta guarda os dados no celular, então basta atualizar o que mudou.</p>
+  <p>A data de declarar está chegando? <a class="gold" href="/kelim/cheshbon/doch-maam/">Declaração de IVA a partir das notas fiscais</a>, grátis.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Perguntas e respostas</h2>
+  <details><summary>Como se calcula o preço de um prato em um restaurante?</summary><p>Calcule o custo de todos os ingredientes do prato, some embalagem e perda, e divida pela porcentagem de matéria-prima desejada, em geral de 28 a 35 por cento.</p></details>
+  <details><summary>Qual é uma boa porcentagem de matéria-prima?</summary><p>Cerca de 30 por cento do preço de venda sem IVA. Depende do tipo de prato e do negócio.</p></details>
+  <details><summary>Calcula-se com IVA?</summary><p>O custo é calculado sem IVA, e o preço do cardápio inclui IVA. A calculadora mostra os dois.</p></details>
+  <details><summary>O que é a perda?</summary><p>Matéria-prima que estragou, foi derramada ou ficou no prato. O valor padrão é 5 por cento e você pode alterá-lo.</p></details>
+  <details><summary>Como calculo um ingrediente que compro por quilo e uso em gramas?</summary><p>Digite o preço do quilo, 1000 como quantidade da embalagem e os gramas do prato. As quantidades devem estar na mesma unidade.</p></details>
+  <details><summary>É grátis?</summary><p>Sim. Sem cadastro, sem anúncios, e os dados ficam no celular.</p></details>
+  <details><summary>Funciona também no celular?</summary><p>Sim. A página abre no navegador do celular e do computador, e não é preciso instalar nada.</p></details>
+  <details><summary>Como se calcula a porcentagem de matéria-prima?</summary><p>Divida o custo do prato pelo preço de venda sem IVA e multiplique por cem.</p></details>
+  <details><summary>A embalagem para entrega entra no custo?</summary><p>Sim, se o prato também for vendido com entrega. Acrescente-a no campo de embalagem.</p></details>
+  <details><summary>De quanto em quanto tempo convém recalcular?</summary><p>Quando um fornecedor subir o preço, e pelo menos uma vez por trimestre.</p></details>
+  <details><summary>Meus dados são guardados em um servidor?</summary><p>Não. Ficam guardados apenas no seu celular.</p></details>
+</section>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "איך מתמחרים מנה במסעדה?", "acceptedAnswer": {"@type": "Answer", "text": "מחשבים את עלות כל הרכיבים במנה, מוסיפים אריזה ופחת, ומחלקים באחוז עלות חומרי הגלם הרצוי, בדרך כלל 28 עד 35 אחוז."}}, {"@type": "Question", "name": "מה אחוז עלות חומרי גלם טוב?", "acceptedAnswer": {"@type": "Answer", "text": "סביב 30 אחוז ממחיר המכירה ללא מע\"מ. תלוי בסוג המנה ובעסק."}}, {"@type": "Question", "name": "האם לחשב עם מע\"מ?", "acceptedAnswer": {"@type": "Answer", "text": "את העלות מחשבים בלי מע\"מ, ואת המחיר בתפריט כולל מע\"מ. המחשבון מציג את שניהם."}}, {"@type": "Question", "name": "מה זה פחת?", "acceptedAnswer": {"@type": "Answer", "text": "חומר גלם שהתקלקל, נשפך או נשאר בצלחת. ברירת המחדל היא 5 אחוז, ואפשר לשנות."}}, {"@type": "Question", "name": "איך מחשבים רכיב שקונים בקילו ומשתמשים בגרמים?", "acceptedAnswer": {"@type": "Answer", "text": "מכניסים את המחיר של הקילו, 1000 בכמות באריזה, ואת הגרמים שבמנה. הכמויות באותה יחידה."}}, {"@type": "Question", "name": "זה בחינם?", "acceptedAnswer": {"@type": "Answer", "text": "כן. בלי הרשמה ובלי פרסומות, והנתונים נשארים בטלפון."}}, {"@type": "Question", "name": "זה עובד גם בטלפון?", "acceptedAnswer": {"@type": "Answer", "text": "כן. הדף נפתח בדפדפן של הטלפון ושל המחשב, ולא צריך להתקין שום דבר."}}, {"@type": "Question", "name": "איך מחשבים אחוז עלות חומרי גלם?", "acceptedAnswer": {"@type": "Answer", "text": "מחלקים את עלות המנה במחיר המכירה לפני מע\"מ ומכפילים במאה."}}, {"@type": "Question", "name": "האם אריזה למשלוח נכללת בעלות?", "acceptedAnswer": {"@type": "Answer", "text": "כן, אם המנה נמכרת גם במשלוח. מוסיפים אותה בשדה האריזה."}}, {"@type": "Question", "name": "כל כמה זמן כדאי לחשב מחדש?", "acceptedAnswer": {"@type": "Answer", "text": "כשספק מעלה מחיר, ולפחות פעם ברבעון."}}, {"@type": "Question", "name": "הנתונים שלי נשמרים בשרת?", "acceptedAnswer": {"@type": "Answer", "text": "לא. הם נשמרים רק בטלפון שלכם."}}]}</script>
+<!--/seo-txt-->

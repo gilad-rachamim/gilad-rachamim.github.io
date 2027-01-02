@@ -1,0 +1,21 @@
+{
+ "page": "/limudim/psychometri/es/",
+ "steps": [
+  {
+   "select": "[data-t]",
+   "value": "spring"
+  },
+  {
+   "fill": "[data-v]",
+   "value": "40"
+  },
+  {
+   "fill": "[data-q]",
+   "value": "30"
+  }
+ ],
+ "expect": {
+  "selector": "[data-out]",
+  "matches": "(?s)688–713.*Multidisciplinario\\s*136"
+ }
+}

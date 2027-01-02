@@ -1,0 +1,13 @@
+{
+ "page": "/kelim/machshev/sisma/pt/",
+ "steps": [
+  {
+   "click": "#ss-eye"
+  }
+ ],
+ "expect": {
+  "selector": "#ss-eye",
+  "contains": "Ocultar"
+ },
+ "inherit": false
+}

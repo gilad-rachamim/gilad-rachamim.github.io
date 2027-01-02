@@ -1,0 +1,13 @@
+{
+ "page": "/kelim/chashiva/chidot/gafrurim/pt/",
+ "steps": [
+  {
+   "click": "[data-g47-solve]"
+  }
+ ],
+ "expect": {
+  "selector": "[data-g47-msg]",
+  "matches": "3\\s*\\+\\s*3\\s*=\\s*6"
+ },
+ "inherit": false
+}

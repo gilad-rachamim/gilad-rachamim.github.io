@@ -1,0 +1,46 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "watch_bubble_sort_animation_miunim_en",
+ "title": "How Bubble Sort Works Step by Step, Watch It",
+ "description": "Want to understand bubble sort, not just memorize it? Watch sorting algorithms move, compare and swap on screen, then run them yourself.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\">",
+ "og_title": "Watch: how bubble sort works, step by step",
+ "priority": "0.5",
+ "crumbs": [
+  [
+   "Video guides",
+   "/kelim/madrichim/en/"
+  ],
+  [
+   "Sorting in motion",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>How Bubble Sort and Other Sorts Work in Motion</h1>
+  <p class="sub">The video shows five sorting algorithms in action</p>
+</header>
+<!--watch-demo:tichnut_miunim-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">What's in the video</h2>
+  <p>The video shows the title Bubble Sort and Other Sorts in Motion, and from second 4 the demonstration: what each sort compares and what it swaps. From second 10.5, four points come up: understanding the difference, bubble sort in Python code, how many comparisons there really are, and what programming languages actually use.</p>
+  <h2>An experiment worth trying</h2>
+  <p>First, choose a sort: bubble, insertion, selection, merge or quick. Second, choose a random, nearly sorted, reversed or already sorted array, and a number of elements between 5 and 60. Third, press start, or move forward one step at a time and follow the comparison and swap counters.</p>
+  <p>Run insertion sort on a nearly sorted array, and then on a reversed one. The same algorithm does a very different amount of work, and so complexity turns from something you memorized into something you can see.</p>
+  <h2>How bubble sort works</h2>
+  <p>The algorithm goes over the array again and again, compares every two adjacent elements and swaps them if the order is wrong. After one pass the largest is at the end, so the inner loop gets shorter each time. An important improvement in the code: a flag that marks whether there was a swap. If there wasn't, it stops, and on a sorted array one pass is enough, meaning O(n). In the worst case there are n(n-1)/2 comparisons.</p>
+  <p>It's convenient for explaining, but slow, and no language actually uses it. The tool is suitable for a data structures course and for interview preparation.</p>
+  <p>A common mistake is to think that the number of swaps and the number of comparisons are the same thing. The tool has two separate counters, so it's worth following both. You can also change the speed: slow down to understand each step, or speed up to compare the overall picture between two sorts.</p>
+  <h2>Questions and answers</h2>
+  <h3>Which sort is the easiest to understand?</h3>
+  <p>Bubble sort. It only compares neighbors and swaps them, but it's slow. Insertion sort is like arranging cards in your hand.</p>
+  <h3>Where can I see all the complexities in a table?</h3>
+  <p>In the Big-O calculator tool linked from the page. If you want to run your own code step by step, you'll also find a link to the code runner there.</p>
+  <h3>How do I compare two sorts?</h3>
+  <p>Run the same array once with one sort and once with another, and check the comparison and swap counters at the end of each run. The difference stands out especially when the array is larger.</p>
+  <p>Try it now: <a class="gold" href="/kelim/tichnut/miunim/en/">Run a sort and watch it</a>.</p>
+</section>

@@ -1,0 +1,50 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "watch_sibuchiyut_fr",
+ "title": "Temps d'exécution d'un code selon sa complexité : voyez",
+ "description": "Choisissez n et une limite de temps, lisez le tableau de complexité, repérez le Grand O et un piège fréquent avec les listes. Regardez la vidéo et essayez gratuitement.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\">",
+ "og_title": "Voir : combien de secondes votre code mettra-t-il à s'exécuter ? Selon la complexité",
+ "priority": "0.5",
+ "crumbs": [
+  [
+   "Guides vidéo",
+   "/kelim/madrichim/fr/"
+  ],
+  [
+   "Guide de la complexité temporelle",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Guide vidéo : estimer le temps d'exécution d'un code selon sa complexité</h1>
+  <p class="sub">D'un concept abstrait à une durée que l'on peut se représenter</p>
+</header>
+<!--watch:hlPld3cDqbg-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Trois valeurs à saisir</h2>
+  <p>L'exemple qui ouvre la vidéo illustre l'écart : sur un million d'éléments, un algorithme quadratique tournera environ trois heures, alors qu'un tri efficace se terminera en moins d'une seconde.</p>
+  <p>Pour vérifier votre propre cas, indiquez la taille de l'entrée, désignée par la lettre n, le temps maximal dont vous disposez en secondes, et le nombre d'opérations que l'ordinateur effectue par seconde. Vous pouvez choisir cette dernière valeur selon le langage de programmation.</p>
+  <h2>Comment lire le tableau</h2>
+  <p>Chaque ligne représente un ordre de croissance différent et indique le nombre d'opérations, la durée d'exécution et la plus grande entrée qui tient encore dans le budget. O(1) correspond par exemple à la lecture d'un tableau par indice, et la recherche dichotomique est logarithmique. Un seul passage sur un million de valeurs prend environ dix millisecondes.</p>
+  <p>Une ligne en rouge a dépassé la limite. Deux boucles imbriquées, avec un budget d'une seconde, ne permettent de traiter que jusqu'à environ 10 000 éléments. Dans l'exemple, la complexité exponentielle atteint déjà des nombres supérieurs à l'âge de l'univers.</p>
+  <h2>Le repérer dans votre propre code</h2>
+  <p>Une simple boucle sur tous les éléments est en O(n), et une boucle à l'intérieur d'une boucle est en O(n²). Si chaque étape divise l'intervalle par deux, il s'agit d'un logarithme, et une vingtaine d'étapes suffisent pour un million. Une fonction qui s'appelle deux fois à chaque niveau croît comme 2 puissance n.</p>
+  <p>Le piège à connaître : une boucle unique contenant un test pour savoir si une valeur figure dans une liste. Ce test parcourt lui-même la liste, le résultat est donc quadratique. Convertir la liste en ensemble ramène ce test à un temps constant en moyenne.</p>
+  <p>Plus bas dans la page figurent des tableaux de structures de données et d'algorithmes de tri, ainsi qu'un bouton pour imprimer un résumé avant un examen ou un entretien. Considérez les chiffres comme une estimation approximative, car ils n'ont pas été mesurés sur votre matériel.</p>
+  <p>Les tableaux situés plus bas sur la page valent aussi le détour. Le tableau des structures de données compare le coût de quatre opérations (accès, recherche, insertion et suppression), ce qui montre qu'une structure performante sur l'une n'est pas forcément bonne pour les autres. Un tableau offre un accès rapide mais une recherche plus lente, une table de hachage effectue une recherche rapide en moyenne, et un arbre équilibré garde toutes les opérations logarithmiques. Un tableau séparé est consacré aux algorithmes de tri. Pour un étudiant qui prépare un examen, c'est un endroit où revoir la matière, et pour un programmeur dont le code bloque sur de grandes entrées, c'est un moyen de comprendre si le problème vient de l'algorithme lui-même. Dans ce cas, vérifiez d'abord quelle opération se répète dans la boucle, et seulement ensuite envisagez un ordinateur plus puissant.</p>
+  <h2>Questions et réponses</h2>
+  <h3>Les durées du tableau sont-elles exactes pour mon ordinateur ?</h3>
+  <p>Non. Elles donnent un ordre de grandeur basé sur le nombre d'opérations par seconde que vous avez choisi, et ne résultent pas d'un test sur votre ordinateur.</p>
+  <h3>Que signifie une ligne rouge ?</h3>
+  <p>Que, avec la taille d'entrée que vous avez saisie, cette complexité dépasse la limite de temps que vous avez fixée.</p>
+  <h3>Pourquoi vérifier une liste à l'intérieur d'une boucle pose-t-il problème ?</h3>
+  <p>Parce que chaque vérification parcourt la liste elle-même. Avec la boucle extérieure, cela donne du O(n²), et un ensemble permet de résoudre le problème en moyenne.</p>
+  <h3>Combien de temps faut-il pour regarder la vidéo ?</h3>
+  <p>Deux minutes et 47 secondes, y compris l'identification de la complexité à partir du code.</p>
+  <p>Vos chiffres, la réponse ici : <a class="gold" href="/kelim/tichnut/sibuchiyut/fr/">Calculateur de complexité temporelle</a>.</p>
+</section>

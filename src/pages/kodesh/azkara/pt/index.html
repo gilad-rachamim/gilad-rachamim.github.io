@@ -1,0 +1,95 @@
+<!--meta {
+ "site": "kodesh",
+ "nav": "rabanim",
+ "lang": "pt",
+ "crumb_root": "Ferramentas judaicas",
+ "tool": "azkara_pt",
+ "title": "Convite de falecimento judaico (azkará): crie o seu",
+ "description": "Convite de falecimento judaico para azkará, shloshim ou matzeivá: digite nome, data e local e baixe a imagem. Grátis. Crie o seu.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><style>#az-canvas{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line);margin-top:1rem;background:#000}.az-row{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}#kc-print{display:none}@media print{@page{size:A5;margin:0}body>*:not(#kc-print){display:none!important}#kc-print{display:block}#kc-print img{width:100%;height:auto;display:block}}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"O que escrever em um aviso de azcará?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"O nome completo do falecido ou da falecida, o tipo de azcará (shloshim, aniversário de falecimento, colocação da lápide), a data, a hora e o local, e a assinatura da família. A página organiza tudo de forma digna.\"}}, {\"@type\": \"Question\", \"name\": \"Dá para enviar o aviso pelo WhatsApp?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim, como imagem ou como texto com link de navegação até o local.\"}}, {\"@type\": \"Question\", \"name\": \"Como calcular quando são os shloshim?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Na calculadora de datas do site (em hebraico): digite a data do falecimento e receba o fim dos shloshim e o aniversário de falecimento pela data hebraica.\"}}, {\"@type\": \"Question\", \"name\": \"O aviso fica salvo com vocês?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Não. Ele é criado no seu celular e não é enviado para nós.\"}}, {\"@type\": \"Question\", \"name\": \"Posso preparar aqui um aviso de luto?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. Escolha \\\"Dias de shivá\\\", digite o nome do falecido ou da falecida, quando e onde, e receba um aviso de luto sereno para enviar pelo WhatsApp ou imprimir.\"}}, {\"@type\": \"Question\", \"name\": \"Esta página é grátis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. Tudo aqui é grátis, sem cadastro e sem anúncios.\"}}]}</script>",
+ "foot": "<script src=\"/assets/kcard-pt.js\" defer></script><script src=\"/assets/azkara-pt.js\" defer></script>",
+ "og_title": "Convite de falecimento judaico (azkará): crie o seu",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Aviso de azcará e shloshim",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Convite de falecimento judaico: azkará, shloshim e matzeivá</h1>
+  <p class="sub">Shloshim, aniversário de falecimento, colocação da lápide e os dias da shivá. Digite o nome, quando e onde, e receba um aviso digno para o WhatsApp e para imprimir.</p>
+</header>
+<div class="tool">
+  <form class="k-form lead-form" id="az-form" novalidate>
+    <div class="field"><label for="az-k">Tipo de aviso</label><select id="az-k" name="k"><option value="shloshim">Azcará de trinta dias (shloshim)</option><option value="shana">Azcará de um ano</option><option value="yahrzeit">Azcará no aniversário de falecimento</option><option value="matzeva">Colocação da lápide</option><option value="shiva">Dias de shivá</option></select></div>
+    <div class="field"><label for="az-name">Nome do falecido ou da falecida</label><input id="az-name" name="name" type="text" maxlength="50" placeholder="R. Yaakov ben Sara Cohen z&quot;l"></div>
+    <div class="field"><label for="az-rel">Linha abaixo do nome <span class="opt">(opcional)</span></label><input id="az-rel" name="rel" type="text" maxlength="60" placeholder="Nosso pai, avô e querido marido de Rachel"></div>
+    <div class="az-row">
+      <div class="field"><label for="az-date" id="az-date-l">Quando</label><input id="az-date" name="date" type="text" maxlength="50" placeholder="Terça-feira, 15 de Kislev"></div>
+      <div class="field"><label for="az-time">Hora</label><input id="az-time" name="time" type="text" maxlength="30" placeholder="16:00"></div>
+    </div>
+    <div class="field"><label for="az-place" id="az-place-l">Onde</label><input id="az-place" name="place" type="text" maxlength="70" placeholder="Cemitério Har HaMenuchot, Jerusalém"></div>
+    <div class="field"><label for="az-note">Linha adicional <span class="opt">(opcional)</span></label><input id="az-note" name="note" type="text" maxlength="80" placeholder="Depois haverá na sinagoga uma aula e palavras de Torá pela elevação da sua alma"></div>
+    <div class="field"><label for="az-family">Assinatura</label><input id="az-family" name="family" type="text" maxlength="50" placeholder="A família"></div>
+    <div class="az-row">
+      <div class="field"><label for="az-theme">Design</label><select id="az-theme" name="theme"><option value="stone">Cinza sóbrio</option><option value="paper">Branco limpo</option><option value="night">Azul escuro</option><option value="parch">Pergaminho</option></select></div>
+      <div class="field"><label for="az-size">Tamanho</label><select id="az-size" name="size"><option value="square">Quadrada (grupo)</option><option value="story">Vertical (status)</option><option value="a5">Folha A5</option></select></div>
+    </div>
+  </form>
+  <canvas id="az-canvas" width="1080" height="1080" role="img" aria-label="Pré-visualização do aviso"></canvas>
+  <div class="share-row">
+    <button class="btn btn-gold btn-sm" type="button" id="az-share"><svg class="ic"><use href="#wa"/></svg> Compartilhar a imagem</button>
+    <a class="btn btn-line btn-sm" href="https://wa.me/" id="az-wa" target="_blank" rel="noopener">Enviar como texto pelo WhatsApp</a>
+    <button class="btn btn-line btn-sm" type="button" id="az-print">Imprimir</button>
+    <button class="btn btn-line btn-sm" type="button" id="az-dl">Salvar a imagem</button>
+    <button class="btn btn-line btn-sm" type="button" id="az-text">Copiar como texto</button>
+  </div>
+  <p class="ios-tip" id="az-tip" hidden>A imagem foi salva no celular. Agora abra o WhatsApp e anexe-a a partir da galeria.</p>
+  <p class="disclaimer">A data hebraica dos shloshim e do aniversário de falecimento pode ser calculada na <a class="gold" href="/kodesh/taarichim/pt/">calculadora de datas</a>. O aviso é criado no seu celular e não fica salvo conosco.</p>
+  <p class="disclaimer">Parte de <a class="gold" href="/kodesh/pt/">Kli Kodesh</a>. Textos para consolar os enlutados: <a class="gold" href="/kodesh/brachot/pt/#nichum">Bênçãos para toda ocasião</a>. Pela elevação da alma: <a class="gold" href="/kodesh/tehillim/">leitura coletiva de Tehilim com um link (em hebraico)</a> e <a class="gold" href="/kodesh/tehillim/shem/">Tehilim conforme o nome (em hebraico)</a>.</p>
+</div>
+<!--app-dl:start-->
+<link rel="stylesheet" href="/assets/apps.css">
+<section class="k-sec ap-promo no-app no-print" id="app-dl" aria-labelledby="app-dl-h">
+  <h2 id="app-dl-h">Azcará e yahrzeit: aplicativo para Android, baixe grátis (em hebraico)</h2>
+  <div class="ap-card ap-one" style="--ap:#475569">
+    <img src="/assets/apps/icon-azkara-96.webp" srcset="/assets/apps/icon-azkara-96.webp 1x, /assets/apps/icon-azkara-192.webp 2x" width="72" height="72" loading="lazy" decoding="async" alt="Ícone do aplicativo Azcará e yahrzeit">
+    <p>Lembrete do aniversário de falecimento pela data hebraica, e a ordem de estudo</p>
+    <a class="ap-dl" href="https://play.google.com/store/apps/details?id=com.hakelim.azkara&amp;referrer=utm_source%3Dhakelim%26utm_medium%3Dtool_page%26utm_campaign%3Dazkara_app" target="_blank" rel="noopener" data-app-dl="azkara" data-mv="app_azkara_tool" aria-label="Baixar no Google Play: Azcará e yahrzeit"><span aria-hidden="true">▶</span> Baixar no Google Play</a>
+    <div class="ap-links"><a class="ap-more" href="/kelim/apps/#app-azkara">Sobre o aplicativo (em hebraico)</a></div>
+  </div>
+  <nav class="ap-pn" aria-label="Mais aplicativos"><a href="/kelim/apps/#app-miluim" data-mv="apps_prev">← Miluim: ferramentas para o reservista (em hebraico)</a><a href="/kelim/apps/pt/" data-mv="apps_all">Todos os aplicativos</a><a href="/kelim/apps/#app-sipur" data-mv="apps_next">Histórias antes de dormir (em hebraico) →</a></nav>
+</section>
+<script>if(window.hkApp||window.HakelimApp||document.documentElement.classList.contains('in-app'))document.getElementById('app-dl').remove()</script>
+<!--app-dl:end-->
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Um aviso de azcará digno em poucos minutos</h2>
+  <p>Em dias de luto não há forças para montar avisos. Aqui você digita o nome do falecido ou da falecida, quando e onde, e recebe um aviso sereno e digno: uma imagem para o grupo da família, um texto para o WhatsApp com link de navegação e uma folha para imprimir.</p>
+  <h3>Para todo tipo de azcará</h3>
+  <p>Azcará de trinta dias (shloshim), de um ano ou no aniversário de falecimento, colocação da lápide e dias de shivá. Você pode acrescentar uma linha abaixo do nome, uma linha adicional e a assinatura da família.</p>
+  <h3>Quatro designs e três tamanhos</h3>
+  <p>Cinza sóbrio, branco limpo, azul escuro ou pergaminho. Quadrada para o grupo, vertical para o status ou folha A5 para pendurar na sinagoga.</p>
+  <h3>A data hebraica</h3>
+  <p>A data dos shloshim e do aniversário de falecimento é calculada na <a class="gold" href="/kodesh/taarichim/pt/">calculadora de datas</a>. Pela elevação da alma, você pode abrir uma <a class="gold" href="/kodesh/tehillim/">leitura coletiva de Tehilim com um link (em hebraico)</a> ou recitar <a class="gold" href="/kodesh/tehillim/shem/">Tehilim conforme o nome (em hebraico)</a>.</p>
+  <h2>Aviso de luto: comunique os dias de shivá</h2>
+  <p>Nos primeiros dias é preciso avisar muitas pessoas de uma só vez onde se faz a shivá e quando se pode ir consolar. Escolha "Dias de shivá", digite o nome do falecido ou da falecida, o endereço e quando se pode ir, e receba um aviso de luto organizado. Envie-o como imagem para os grupos, ou como texto com link de navegação, para que também quem não conhece a casa a encontre.</p>
+  <h2>Aviso de azcará: shloshim, um ano e colocação da lápide</h2>
+  <p>Para a azcará, escreva quando e onde se reúnem: no cemitério, na sinagoga ou em casa. Você pode acrescentar uma linha abaixo do nome e uma linha adicional para detalhes como o horário da reza ou o transporte. No fim, assina-se em nome da família. O aviso sai quadrado para o grupo de WhatsApp, vertical para o status ou como folha A5 para pendurar.</p>
+  <h3>Sem cadastro e sem pagamento</h3>
+  <p>O aviso é criado no seu celular e não fica salvo conosco. Não há cadastro nem anúncios. A ferramenta faz parte do Kli Kodesh, ferramentas gratuitas para a comunidade. Leva poucos minutos, e você pode corrigir e enviar de novo se algum dado mudar. Há quatro designs sóbrios, e você também pode copiar o aviso apenas como texto.</p>
+<p>Veja também: <a class="gold" href="/kodesh/azkara-o-hazkara/">Azkara ou hazkara: como se escreve (em hebraico)</a></p>
+<p>Veja também: <a class="gold" href="/kodesh/hilulot/">Calendário de hilulot (em hebraico)</a></p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Perguntas e respostas</h2>
+  <details><summary>O que escrever em um aviso de azcará?</summary><p>O nome completo do falecido ou da falecida, o tipo de azcará (shloshim, aniversário de falecimento, colocação da lápide), a data, a hora e o local, e a assinatura da família. A página organiza tudo de forma digna.</p></details>
+  <details><summary>Dá para enviar o aviso pelo WhatsApp?</summary><p>Sim, como imagem ou como texto com link de navegação até o local.</p></details>
+  <details><summary>Como calcular quando são os shloshim?</summary><p>Na calculadora de datas do site (em hebraico): digite a data do falecimento e receba o fim dos shloshim e o aniversário de falecimento pela data hebraica.</p></details>
+  <details><summary>O aviso fica salvo com vocês?</summary><p>Não. Ele é criado no seu celular e não é enviado para nós.</p></details>
+  <details><summary>Posso preparar aqui um aviso de luto?</summary><p>Sim. Escolha "Dias de shivá", digite o nome do falecido ou da falecida, quando e onde, e receba um aviso de luto sereno para enviar pelo WhatsApp ou imprimir.</p></details>
+  <details><summary>Esta página é grátis?</summary><p>Sim. Tudo aqui é grátis, sem cadastro e sem anúncios.</p></details>
+</section>
+<!--/seo-txt-->

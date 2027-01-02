@@ -1,0 +1,10 @@
+#mr-tool .field label{display:block}
+.mr-kpi{display:grid;grid-template-columns:repeat(2,1fr);gap:.5rem;margin:.8rem 0;text-align:center}
+.mr-kpi div{border:1px solid var(--line);border-radius:12px;padding:.6rem .3rem;min-width:0}
+.mr-kpi span{display:block;color:var(--body);font-size:.85rem}
+.mr-kpi b{color:var(--cream);font-size:clamp(1.05rem,4.5vw,1.4rem);font-variant-numeric:tabular-nums}
+.ma-note{border:1px solid var(--gold);border-radius:10px;padding:.7rem;color:var(--cream)}
+#mr-tool caption{color:var(--cream);font-weight:700;padding:.4rem 0;text-align:start}
+#mr-tool .ns-tbl th[scope=row]{font-weight:400;text-align:start;color:var(--body)}
+.mr-actions{text-align:center;color:var(--body)}
+.seo-txt .ns-tbl{display:block;overflow-x:auto}

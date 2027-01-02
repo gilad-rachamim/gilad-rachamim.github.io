@@ -1,0 +1,18 @@
+{
+ "allow_console": [
+  "INFO: Created TensorFlow Lite"
+ ],
+ "page": "/kelim/miluim/maanak-shichrur/pt/",
+ "steps": [
+  {
+   "select": "#ms-sex",
+   "value": "f"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "O depósito é pago para até"
+ },
+ "inherit": false,
+ "timeout": 20
+}

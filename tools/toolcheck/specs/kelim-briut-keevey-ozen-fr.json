@@ -1,0 +1,14 @@
+{
+ "page": "/kelim/briut/keevey-ozen/fr/",
+ "steps": [
+  {
+   "click": "#main > section:nth-child(2) > ul:nth-child(2) > li:nth-child(1) > label:nth-child(1) > input:nth-child(1)"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "La caisse Clalit conseille de "
+ },
+ "inherit": false,
+ "timeout": 20
+}

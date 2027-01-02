@@ -1,0 +1,14 @@
+{
+ "page": "/kodesh/boker/",
+ "steps": [
+  {
+   "fill": "[data-pk=\"q\"]",
+   "value": "לא ישנתי כל הלילה"
+  }
+ ],
+ "expect": {
+  "selector": "[data-pk=\"res\"]",
+  "contains": "הרב"
+ },
+ "inherit": false
+}

@@ -1,0 +1,16 @@
+{
+ "page": "/bait/tzmachim-torfim/",
+ "steps": [
+  {
+   "click": "button[data-place=\"warm\"]"
+  },
+  {
+   "click": "button[data-exp=\"old\"]"
+  }
+ ],
+ "expect": {
+  "selector": ".g108h-pick",
+  "contains": "ההצעה שלנו"
+ },
+ "timeout": 30
+}

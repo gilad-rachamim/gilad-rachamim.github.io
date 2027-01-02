@@ -1,0 +1,14 @@
+{
+ "page": "/kodesh/levaya-kevura/es/",
+ "inherit": false,
+ "steps": [
+  {
+   "click": "[data-pk-pick=\"Posponer el funeral por alguien del extranjero\"]"
+  }
+ ],
+ "expect": {
+  "selector": "[data-pk=\"res\"]",
+  "matches": "\\S[\\s\\S]{60}"
+ },
+ "timeout": 30
+}

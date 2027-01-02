@@ -1,0 +1,13 @@
+{
+ "page": "/kodesh/sipurim/s/yoav-vehaberez/en/",
+ "steps": [
+  {
+   "click": "#st-size"
+  }
+ ],
+ "expect": {
+  "selector": "#st-size[aria-pressed=\"true\"]",
+  "contains": "Large text"
+ },
+ "inherit": false
+}

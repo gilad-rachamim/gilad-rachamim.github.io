@@ -1,0 +1,21 @@
+{
+ "page": "/kelim/machshev/mi-mitkasher/pt/",
+ "steps": [
+  {
+   "fill": "#mi-note",
+   "value": "Ana"
+  },
+  {
+   "fill": "#mr-in",
+   "value": "Ana 12 34\nBruno 56\nCarla 78"
+  },
+  {
+   "click": "#mi-paste"
+  }
+ ],
+ "expect": {
+  "selector": "#mr-in",
+  "contains": "Ana 12 34"
+ },
+ "inherit": false
+}

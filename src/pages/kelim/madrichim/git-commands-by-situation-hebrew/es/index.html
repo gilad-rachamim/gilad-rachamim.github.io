@@ -1,0 +1,48 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "es",
+ "crumb_root": "Herramientas gratis",
+ "tool": "watch_git_commands_by_situation_hebrew_es",
+ "title": "Deshacer un commit de Git sin perder trabajo",
+ "description": "¿Atascado en un conflicto de merge o confirmó el cambio en la rama equivocada? Elija su situación y obtenga comandos de Git con explicación y advertencia. Mire el video y pruébelo.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\">",
+ "og_title": "Video: deshacer un commit de Git sin perder trabajo",
+ "priority": "0.5",
+ "crumbs": [
+  [
+   "Guías en video",
+   "/kelim/madrichim/es/"
+  ],
+  [
+   "Qué hacer en Git",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Encuentre el comando de Git para lo que acaba de pasar</h1>
+  <p class="sub">El video muestra cómo elegir una situación y obtener comandos con explicación en hebreo.</p>
+</header>
+<!--watch-demo:tichnut_git-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Situaciones en lugar de una lista de comandos</h2>
+  <p>En el segundo 4, el video plantea tres percances conocidos: un archivo olvidado, un conflicto y un commit que fue a la rama equivocada. Esa es también la idea de la página. No necesita aprender Git desde cero: elija lo que pasó, o escriba en el buscador una palabra como branch (en hebreo), y vaya directo a la solución. El botón de copiar copia los comandos tal como están.</p>
+  <h2>Tres comandos para revisar el estado</h2>
+  <p>Antes de arreglar algo, mire. git status muestra qué cambió y qué está listo para confirmarse. git log --oneline muestra el historial en resumen. git reflog guarda todos los lugares por los que ha pasado HEAD, así que permite volver incluso después de un reset que parece un desastre.</p>
+  <p>Y antes de un paso riesgoso, siempre puede crear una rama de respaldo con el comando git branch backup.</p>
+  <h2>No todos los reset son iguales</h2>
+  <p>La opción soft deshace el commit y deja los cambios preparados. La opción predeterminada, mixed, los deja en los archivos sin add. En cambio, hard también borra los cambios mismos, y lo que no se confirmó se pierde.</p>
+  <p>El error grave es reescribir el historial después de un push, porque afecta a todos los que trabajan con usted. En ese caso, revert es mejor, ya que corrige con un nuevo commit.</p>
+  <h2>El ciclo de trabajo diario</h2>
+  <p>La mayor parte del tiempo con Git sigue el mismo orden. git pull trae lo que otros han hecho. Después de trabajar en los archivos, revise con git status, use git add para marcar lo que quiere guardar, guarde con git commit y un mensaje breve, y envíelo con git push. Cuando entiende el ciclo, es más fácil detectar en qué etapa algo salió mal y luego elegir la situación correspondiente en la página. El video de 28 segundos muestra la pantalla inicial. Junto a cada comando hay una explicación en hebreo, para que entienda lo que escribe.</p>
+  <p>La regla que vale recordar: mientras no haya enviado sus cambios al servidor compartido, casi todo se puede arreglar. Eso quita mucha tensión cuando algo sale mal de noche, justo antes de una entrega.</p>
+  <h2>Preguntas y respuestas</h2>
+  <h3>¿Qué significa HEAD~1?</h3>
+  <p>Un commit hacia atrás. De la misma forma, HEAD~3 significa tres commits hacia atrás.</p>
+  <h3>¿Para quién es la página?</h3>
+  <p>Para estudiantes, personas en su primer empleo y autodidactas. Es gratis y sin registro, y tiene una advertencia junto a cada comando que no se puede revertir.</p>
+  <h3>¿Se puede recuperar un commit borrado?</h3>
+  <p>En la mayoría de los casos, git reflog salva la situación, porque muestra todos los lugares por los que ha pasado HEAD. Los cambios que nunca se confirmaron y se borraron con reset hard se pierden.</p>
+  <p>Pruébelo ahora: <a class="gold" href="/kelim/tichnut/git/es/">Encuentre el comando para su situación</a>.</p>
+</section>

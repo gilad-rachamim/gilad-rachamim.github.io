@@ -1,0 +1,93 @@
+<!--meta {
+ "site": "kodesh",
+ "nav": "rabanim",
+ "lang": "ru",
+ "crumb_root": "Еврейские инструменты",
+ "tool": "azkara_ru",
+ "title": "Объявление о поминках и шиве: картинка и текст | Кли кодеш",
+ "description": "Объявление о поминках за несколько минут: впишите имя, когда и где, и получите достойную картинку для WhatsApp и лист для печати.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><style>#az-canvas{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line);margin-top:1rem;background:#000}.az-row{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}#kc-print{display:none}@media print{@page{size:A5;margin:0}body>*:not(#kc-print){display:none!important}#kc-print{display:block}#kc-print img{width:100%;height:auto;display:block}}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Что пишут в объявлении о поминках?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Полное имя покойного или покойной, вид поминовения (шлошим, годовщина, установка памятника), дату, время и место, а также подпись семьи. Страница оформит всё достойным образом.\"}}, {\"@type\": \"Question\", \"name\": \"Можно отправить объявление в WhatsApp?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да, картинкой или текстом со ссылкой на навигацию до места.\"}}, {\"@type\": \"Question\", \"name\": \"Как вычислить, когда шлошим?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"В калькуляторе дат на сайте: введите дату смерти и получите окончание шлошим и годовщину по еврейской дате.\"}}, {\"@type\": \"Question\", \"name\": \"Объявление сохраняется у вас?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Нет. Оно создаётся в вашем телефоне и нам не отправляется.\"}}, {\"@type\": \"Question\", \"name\": \"Можно сделать здесь траурное объявление?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да. Выберите «Дни шивы», напишите имя покойного или покойной, когда и где — и получите сдержанное траурное объявление для отправки в WhatsApp или печати.\"}}, {\"@type\": \"Question\", \"name\": \"Эта страница бесплатная?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Да. Всё здесь бесплатно, без регистрации и без рекламы.\"}}]}</script>",
+ "foot": "<script src=\"/assets/kcard-ru.js\" defer></script><script src=\"/assets/azkara-ru.js\" defer></script>",
+ "og_title": "Объявление о поминках и шлошим — картинка и текст для WhatsApp",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Объявление о поминках и шлошим",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Объявление о поминках: шлошим, годовщина и шива</h1>
+  <p class="sub">Шлошим (30 дней), годовщина, установка памятника и дни шивы. Впишите имя, когда и где — и получите достойное объявление для WhatsApp и для печати.</p>
+</header>
+<div class="tool">
+  <form class="k-form lead-form" id="az-form" novalidate>
+    <div class="field"><label for="az-k">Тип объявления</label><select id="az-k" name="k"><option value="shloshim">Поминовение на 30-й день (шлошим)</option><option value="shana">Поминовение через год</option><option value="yahrzeit">Поминовение в годовщину</option><option value="matzeva">Установка памятника</option><option value="shiva">Дни шивы</option></select></div>
+    <div class="field"><label for="az-name">Имя покойного или покойной</label><input id="az-name" name="name" type="text" maxlength="50" placeholder="р. Яаков бен Сара Коэн, з.л."></div>
+    <div class="field"><label for="az-rel">Строка под именем <span class="opt">(необязательно)</span></label><input id="az-rel" name="rel" type="text" maxlength="60" placeholder="Наш отец, дед и любимый муж Рахели"></div>
+    <div class="az-row">
+      <div class="field"><label for="az-date" id="az-date-l">Когда</label><input id="az-date" name="date" type="text" maxlength="50" placeholder="Вторник, 15 кислева"></div>
+      <div class="field"><label for="az-time">Время</label><input id="az-time" name="time" type="text" maxlength="30" placeholder="16:00"></div>
+    </div>
+    <div class="field"><label for="az-place" id="az-place-l">Где</label><input id="az-place" name="place" type="text" maxlength="70" placeholder="Кладбище «Ар а-Менухот», Иерусалим"></div>
+    <div class="field"><label for="az-note">Дополнительная строка <span class="opt">(необязательно)</span></label><input id="az-note" name="note" type="text" maxlength="80" placeholder="Затем урок и слова Торы в память о нём (леилуй нишмато) в синагоге"></div>
+    <div class="field"><label for="az-family">Подпись</label><input id="az-family" name="family" type="text" maxlength="50" placeholder="Семья"></div>
+    <div class="az-row">
+      <div class="field"><label for="az-theme">Оформление</label><select id="az-theme" name="theme"><option value="stone">Спокойный серый</option><option value="paper">Чистый белый</option><option value="night">Тёмно-синий</option><option value="parch">Пергамент</option></select></div>
+      <div class="field"><label for="az-size">Размер</label><select id="az-size" name="size"><option value="square">Квадрат (для группы)</option><option value="story">Вертикально (статус)</option><option value="a5">Лист A5</option></select></div>
+    </div>
+  </form>
+  <canvas id="az-canvas" width="1080" height="1080" role="img" aria-label="Предпросмотр объявления"></canvas>
+  <div class="share-row">
+    <button class="btn btn-gold btn-sm" type="button" id="az-share"><svg class="ic"><use href="#wa"/></svg> Поделиться картинкой</button>
+    <a class="btn btn-line btn-sm" href="https://wa.me/" id="az-wa" target="_blank" rel="noopener">Отправить текстом в WhatsApp</a>
+    <button class="btn btn-line btn-sm" type="button" id="az-print">Распечатать</button>
+    <button class="btn btn-line btn-sm" type="button" id="az-dl">Сохранить картинку</button>
+    <button class="btn btn-line btn-sm" type="button" id="az-text">Скопировать текстом</button>
+  </div>
+  <p class="ios-tip" id="az-tip" hidden>Картинка сохранена в телефоне. Теперь откройте WhatsApp и прикрепите её из галереи.</p>
+  <p class="disclaimer">Еврейскую дату шлошим и годовщины можно вычислить в <a class="gold" href="/kodesh/taarichim/ru/">калькуляторе дат</a>. Объявление создаётся в вашем телефоне и не сохраняется у нас.</p>
+  <p class="disclaimer">Часть раздела <a class="gold" href="/kodesh/ru/">«Кли кодеш»</a>. Слова утешения скорбящим: <a class="gold" href="/kodesh/brachot/ru/#nichum">Поздравления на любой случай</a>. В память об усопшем: <a class="gold" href="/kodesh/tehillim/ru/">сиюм Теилим по ссылке</a> и <a class="gold" href="/kodesh/tehillim/shem/">Псалмы по имени (на иврите)</a>.</p>
+</div>
+<!--app-dl:start-->
+<link rel="stylesheet" href="/assets/apps.css">
+<section class="k-sec ap-promo no-app no-print" id="app-dl" aria-labelledby="app-dl-h">
+  <h2 id="app-dl-h">«Азкара и йорцайт»: приложение для Android, скачать бесплатно</h2>
+  <div class="ap-card ap-one" style="--ap:#475569">
+    <img src="/assets/apps/icon-azkara-96.webp" srcset="/assets/apps/icon-azkara-96.webp 1x, /assets/apps/icon-azkara-192.webp 2x" width="72" height="72" loading="lazy" decoding="async" alt="Значок приложения «Азкара и йорцайт»">
+    <p>Напоминание о годовщине по еврейской дате и порядок изучения</p>
+    <a class="ap-dl" href="https://play.google.com/store/apps/details?id=com.hakelim.azkara&amp;referrer=utm_source%3Dhakelim%26utm_medium%3Dtool_page%26utm_campaign%3Dazkara_app" target="_blank" rel="noopener" data-app-dl="azkara" data-mv="app_azkara_tool" aria-label="Скачать из Google Play: «Азкара и йорцайт»"><span aria-hidden="true">▶</span> Скачать из Google Play</a>
+    <div class="ap-links"><a class="ap-more" href="/kelim/apps/ru/#app-azkara">О приложении</a></div>
+  </div>
+  <nav class="ap-pn" aria-label="Другие приложения"><a href="/kelim/apps/ru/#app-miluim" data-mv="apps_prev">→ Милуим — инструменты для резервиста</a><a href="/kelim/apps/ru/" data-mv="apps_all">Все приложения</a><a href="/kelim/apps/ru/#app-sipur" data-mv="apps_next">Сказки на ночь ←</a></nav>
+</section>
+<script>if(window.hkApp||window.HakelimApp||document.documentElement.classList.contains('in-app'))document.getElementById('app-dl').remove()</script>
+<!--app-dl:end-->
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Достойное объявление о поминках за несколько минут</h2>
+  <p>В дни траура нет сил оформлять объявления. Здесь вы вписываете имя покойного или покойной, когда и где, и получаете спокойное и достойное объявление: картинку для семейной группы, текст для WhatsApp со ссылкой на навигацию и лист для печати.</p>
+  <h3>Для любого вида поминовения</h3>
+  <p>Поминовение на 30-й день, через год, в годовщину, установка памятника и дни шивы. Можно добавить строку под именем, дополнительную строку и подпись семьи.</p>
+  <h3>Четыре оформления и три размера</h3>
+  <p>Спокойный серый, чистый белый, тёмно-синий или пергамент. Квадрат для группы, вертикальный формат для статуса или лист A5, чтобы повесить в синагоге.</p>
+  <h3>Еврейская дата</h3>
+  <p>Даты шлошим и годовщины вычисляются в <a class="gold" href="/kodesh/taarichim/ru/">калькуляторе дат</a>. В память об усопшем можно открыть <a class="gold" href="/kodesh/tehillim/ru/">сиюм Теилим по ссылке</a> или прочитать <a class="gold" href="/kodesh/tehillim/shem/">Псалмы по имени (на иврите)</a>.</p>
+  <h2>Траурное объявление: сообщение о днях шивы</h2>
+  <p>В первые дни нужно сразу сообщить многим людям, где сидят шиву и когда можно прийти утешить. Выберите «Дни шивы», напишите имя покойного или покойной, адрес и когда можно прийти — и получите аккуратное траурное объявление. Отправьте его в группы картинкой или текстом со ссылкой на навигацию, чтобы нашли дом и те, кто в нём не бывал.</p>
+  <h2>Объявление о поминовении: шлошим, год и памятник</h2>
+  <p>Для поминовения напишите, когда и где встречаетесь: на кладбище, в синагоге или дома. Можно добавить строку под именем и ещё одну с подробностями, например временем молитвы или подвозкой. Внизу подпись от имени семьи. Объявление получается квадратным для WhatsApp-группы, вертикальным для статуса или листом A5 для стены.</p>
+  <h3>Без регистрации и без оплаты</h3>
+  <p>Объявление создаётся в вашем телефоне и не сохраняется у нас. Нет ни регистрации, ни рекламы. Это часть «Кли кодеш» — бесплатных инструментов для общины. Всё занимает несколько минут, а если какая-то деталь изменилась, можно исправить и отправить заново. Есть четыре спокойных оформления, объявление можно скопировать и просто текстом.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Вопросы и ответы</h2>
+  <details><summary>Что пишут в объявлении о поминках?</summary><p>Полное имя покойного или покойной, вид поминовения (шлошим, годовщина, установка памятника), дату, время и место, а также подпись семьи. Страница оформит всё достойным образом.</p></details>
+  <details><summary>Можно отправить объявление в WhatsApp?</summary><p>Да, картинкой или текстом со ссылкой на навигацию до места.</p></details>
+  <details><summary>Как вычислить, когда шлошим?</summary><p>В калькуляторе дат на сайте: введите дату смерти и получите окончание шлошим и годовщину по еврейской дате.</p></details>
+  <details><summary>Объявление сохраняется у вас?</summary><p>Нет. Оно создаётся в вашем телефоне и нам не отправляется.</p></details>
+  <details><summary>Можно сделать здесь траурное объявление?</summary><p>Да. Выберите «Дни шивы», напишите имя покойного или покойной, когда и где — и получите сдержанное траурное объявление для отправки в WhatsApp или печати.</p></details>
+  <details><summary>Эта страница бесплатная?</summary><p>Да. Всё здесь бесплатно, без регистрации и без рекламы.</p></details>
+</section>
+<!--/seo-txt-->

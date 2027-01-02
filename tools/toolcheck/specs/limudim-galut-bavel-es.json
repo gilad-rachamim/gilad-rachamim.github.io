@@ -1,0 +1,13 @@
+{
+ "page": "/limudim/galut-bavel/es/",
+ "steps": [
+  {
+   "click": ".g110g-q button >> nth=0"
+  }
+ ],
+ "expect": {
+  "selector": ".g110g-score",
+  "contains": "Respondió correctamente el 0 de 1."
+ },
+ "timeout": 30
+}

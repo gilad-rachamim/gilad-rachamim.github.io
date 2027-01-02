@@ -1,0 +1,152 @@
+<!--meta {
+ "site": "limudim",
+ "nav": "timer",
+ "lang": "es",
+ "crumb_root": "Herramientas gratis",
+ "tool": "timer_es",
+ "title": "Temporizador 5 minutos con alarma: inícielo ya",
+ "description": "Temporizador de 5 minutos online para niños y para el aula: un clic, alarma al final y pantalla completa. Úselo gratis, sin registro.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/limudim-shaon.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿Cómo se pone un temporizador de 5 minutos?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"El temporizador de esta página ya está fijado en cinco minutos. Toque \\\"Iniciar\\\" y al final oirá un sonido.\"}}, {\"@type\": \"Question\", \"name\": \"¿Se puede mostrar el temporizador en grande en el aula?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Toque \\\"Pantalla completa\\\" y los números llenan la pantalla o la pizarra digital.\"}}, {\"@type\": \"Question\", \"name\": \"¿Qué es un descanso Pomodoro?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"En la técnica Pomodoro se estudian 25 minutos y se descansan 5. El temporizador principal tiene un modo Pomodoro que alterna solo entre los dos.\"}}, {\"@type\": \"Question\", \"name\": \"¿El temporizador sigue corriendo con la pantalla apagada?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. El tiempo se mide con el reloj del dispositivo, así que la cuenta es correcta aunque se apague la pantalla o pase a otra aplicación. Para oír el sonido con la pantalla apagada, active las \\\"notificaciones\\\" en los ajustes.\"}}, {\"@type\": \"Question\", \"name\": \"¿El temporizador es gratis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Gratis, sin registro y sin anuncios. Abra la página en el celular o en la computadora y empiece.\"}}, {\"@type\": \"Question\", \"name\": \"¿Se puede cambiar el tiempo?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Con los botones de tiempo de arriba, con \\\"+ 1 min\\\" o con los campos de horas, minutos y segundos de los ajustes.\"}}, {\"@type\": \"Question\", \"name\": \"¿Por qué un temporizador de 5 minutos ayuda a los niños?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Cinco minutos es un tiempo corto que un niño puede entender y ver terminar: ordenar el cuarto, cepillarse los dientes y prepararse, o terminar un juego antes de dormir. Muestre el temporizador en pantalla completa, acuerde de antemano qué pasa cuando suene y empiece con un toque.\"}}]}</script>",
+ "foot": "<script src=\"/assets/hitkadmut-es.js\" defer></script><script src=\"/assets/limudim-shaon-es.js\" defer></script>",
+ "og_title": "Temporizador 5 minutos con alarma: inícielo ya",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Temporizador",
+   "/limudim/timer/es/"
+  ],
+  [
+   "Temporizador de 5 minutos",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Temporizador de 5 minutos</h1>
+  <p class="sub">Cinco minutos, ya preparados. Toque "Iniciar" y oirá un sonido al final.</p>
+</header>
+
+<div class="tool">
+  <div class="modes tk-tabs hide-focus" role="group" aria-label="Tipo de reloj">
+    <button type="button" data-kind="ft" aria-pressed="true">⏲ Temporizador</button><button type="button" data-kind="sw" aria-pressed="false">⏱ Cronómetro</button><button type="button" data-kind="pomo" aria-pressed="false">📚 Pomodoro para estudiar</button>
+  </div>
+
+  <div id="tk-ft" role="group" aria-label="Temporizador">
+    <div class="modes hide-focus" role="group" aria-label="Cuánto tiempo">
+      <button type="button" data-mins="1">1 min</button><button type="button" data-mins="3">3 min</button><button type="button" data-mins="5">5 min</button><button type="button" data-mins="10">10 min</button><button type="button" data-mins="15">15 min</button><button type="button" data-mins="20">20 min</button><button type="button" data-mins="30">30 min</button><button type="button" data-mins="45">45 min</button><button type="button" data-mins="60">1 hora</button>
+    </div>
+    <div class="clock" id="ft-clock" data-preset="300" style="margin-top:.8rem">
+      <div class="lbl" id="ft-lbl">Temporizador</div>
+      <div class="t" id="ft-t">05:00</div>
+      <div class="ring"><i id="ft-ring"></i></div>
+    </div>
+    <p class="vh" id="ft-live" role="status"></p>
+    <div class="btns" style="margin-top:1rem"><button class="btn btn-gold btn-block big" type="button" id="ft-go">Iniciar ▶</button></div>
+    <div class="btns c" style="margin-top:.6rem"><button class="btn btn-line btn-sm" type="button" id="ft-plus">+ 1 min</button><button class="btn btn-line btn-sm" type="button" id="ft-reset">Reiniciar</button><button class="btn btn-line btn-sm" type="button" data-full>Pantalla completa</button></div>
+    <div class="panel hide-focus">
+      <div class="ft-hms">
+        <div class="field"><label for="ft-h">Horas</label><input id="ft-h" type="number" min="0" max="99" inputmode="numeric" placeholder="0"></div>
+        <div class="field"><label for="ft-m">Minutos</label><input id="ft-m" type="number" min="0" max="999" inputmode="numeric" placeholder="0"></div>
+        <div class="field"><label for="ft-s">Segundos</label><input id="ft-s" type="number" min="0" max="59" inputmode="numeric" placeholder="0"></div>
+      </div>
+      <div class="field"><label for="ft-label">¿Para qué es el temporizador? <span class="opt">(opcional)</span></label>
+        <input id="ft-label" type="text" maxlength="60" placeholder="Por ejemplo: el pastel en el horno"></div>
+      <div class="checks"><label><input type="checkbox" id="ft-sound"> Sonido cuando se acabe el tiempo</label></div>
+      <button class="btn btn-line btn-sm" type="button" id="ft-notif" style="justify-self:start">Activar notificaciones (también con la pantalla apagada)</button>
+      <p class="note">El temporizador calcula según el reloj, así que el tiempo es correcto aunque cierre la página y vuelva. Para oír el sonido a tiempo, lo más seguro es dejar la pantalla encendida. Mientras el temporizador corre, la página le pide a la pantalla que no se apague.</p>
+    </div>
+  </div>
+
+  <div id="tk-sw" role="group" aria-label="Cronómetro" hidden>
+    <div class="clock" id="sw-clock">
+      <div class="lbl" id="sw-lbl">Cronómetro</div>
+      <div class="t long" id="sw-t"><span id="sw-main">00:00</span><small id="sw-cs">.00</small></div>
+    </div>
+    <p class="vh" id="sw-live" role="status"></p>
+    <div class="btns" style="margin-top:1rem"><button class="btn btn-gold btn-block big" type="button" id="sw-go">Iniciar ▶</button></div>
+    <div class="btns c" style="margin-top:.6rem"><button class="btn btn-line btn-sm" type="button" id="sw-lap" disabled>🏁 Vuelta</button><button class="btn btn-line btn-sm" type="button" id="sw-reset" disabled>Reiniciar</button><button class="btn btn-line btn-sm" type="button" data-full>Pantalla completa</button></div>
+    <div id="sw-laps"></div>
+    <div class="share-row hide-focus" id="sw-share" hidden>
+      <a class="btn btn-gold btn-sm" href="#" id="sw-wa" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar los resultados</a>
+      <button class="btn btn-line btn-sm" type="button" id="sw-copy">Copiar</button>
+    </div>
+    <p class="note hide-focus" style="margin-top:1rem">"Vuelta" guarda un tiempo parcial sin detener el reloj. El cronómetro sigue corriendo aunque cierre la página y vuelva.</p>
+  </div>
+
+  <div id="tk-pomo" role="group" aria-label="Pomodoro para estudiar" hidden>
+    <div class="panel hide-focus">
+      <div class="field"><label for="tm-why">¿Para qué estudio? <span class="opt">(una frase suya, que verá frente a sus ojos)</span></label>
+        <input id="tm-why" type="text" maxlength="120" placeholder="Por ejemplo: para aprobar el examen y ayudar a la gente"></div>
+      <div class="modes" role="group" aria-label="Duración de la ronda">
+        <button type="button" data-mode="25"><span dir="ltr">25 / 5</span></button><button type="button" data-mode="50"><span dir="ltr">50 / 10</span></button><button type="button" data-mode="15"><span dir="ltr">15 / 3</span> (día difícil)</button><button type="button" data-mode="custom">Otra</button>
+      </div>
+      <div class="row2" id="tm-custom" hidden>
+        <div class="field"><label for="tm-cf">Minutos de estudio</label><input id="tm-cf" type="number" min="1" max="180" inputmode="numeric"></div>
+        <div class="field"><label for="tm-cb">Minutos de descanso</label><input id="tm-cb" type="number" min="1" max="60" inputmode="numeric"></div>
+      </div>
+    </div>
+
+    <div class="clock" id="tm-clock" style="margin-top:1rem" aria-live="off">
+      <div class="lbl" id="tm-lbl">Tiempo de estudio</div>
+      <div class="t" id="tm-t">25:00</div>
+      <div class="why" id="tm-whyshow"></div>
+      <div class="ring"><i id="tm-ring"></i></div>
+      <div class="dots" id="tm-dots" role="img" aria-label="Rondas"></div>
+    </div>
+    <div class="btns" style="margin-top:1rem"><button class="btn btn-gold btn-block big" type="button" id="tm-go">Empezar a estudiar ▶</button></div>
+    <div class="btns c" style="margin-top:.6rem"><button class="btn btn-line btn-sm" type="button" id="tm-skip">Saltar ⏭</button><button class="btn btn-line btn-sm" type="button" id="tm-reset">Empezar de nuevo</button><button class="btn btn-line btn-sm" type="button" id="tm-full">Pantalla de concentración (sin todo lo demás)</button></div>
+
+    <div class="panel hide-focus">
+      <h3>Ajustes</h3>
+      <div class="checks">
+        <label><input type="checkbox" id="tm-sound"> Sonido al final de cada etapa</label>
+        <label><input type="checkbox" id="tm-wake"> Dejar la pantalla encendida mientras estudia</label>
+        <label><input type="checkbox" id="tm-noise"> Ruido de fondo suave para concentrarse</label>
+        <label><input type="checkbox" id="tm-auto"> Después del descanso, empezar a estudiar automáticamente</label>
+      </div>
+      <button class="btn btn-line btn-sm" type="button" id="tm-notif" style="justify-self:start">Activar notificaciones (también con la pantalla apagada)</button>
+      <p class="note">Con la pantalla apagada, el celular a veces "duerme" la página. El temporizador calcula según el reloj, así que al volver el tiempo siempre es correcto. Para oír el sonido también con la pantalla apagada: active las notificaciones; en Android, el ruido de fondo además ayuda a que la página siga despierta. Lo más seguro: deje la pantalla encendida.</p>
+    </div>
+
+    <div class="panel hide-focus">
+      <h3>Cuánto ha estudiado</h3>
+      <p class="hk-strip" data-hk="timer" data-goal="5" data-tool="timer" data-what="לימוד" hidden></p>
+      <div class="stat3"><div><b id="tm-s-today">0</b><span>minutos hoy</span></div><div><b id="tm-s-n">0</b><span>rondas hoy</span></div><div><b id="tm-s-week">0</b><span>minutos esta semana</span></div></div>
+      <div id="tm-hk" hidden></div>
+    </div>
+  </div>
+
+  <div class="hide-focus">
+    <div class="local-note"><span>🔒</span><span>Todo se guarda solo en este dispositivo.</span></div>
+    <div class="share-row"><a class="btn btn-gold btn-sm" href="#" data-share-tool="wa" data-text="Temporizador online gratis: para cualquier duración, con cronómetro y Pomodoro para estudiar" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar a un amigo por WhatsApp</a></div>
+    <p class="disclaimer"><a class="gold" href="/limudim/es/">Todas las herramientas de estudio</a> · Gratis · Sin registro</p>
+  </div>
+</div>
+<nav class="gr-links tm-links" aria-label="Más temporizadores"><a href="/limudim/timer/es/">⏲ Temporizador para cualquier duración</a><a href="/limudim/timer/daka/es/">Temporizador de 1 minuto</a><a href="/limudim/timer/2-dakot/es/">Temporizador de 2 minutos</a><a href="/limudim/timer/3-dakot/es/">Temporizador de 3 minutos</a><a href="/limudim/timer/5-dakot/es/" aria-current="page">Temporizador de 5 minutos</a><a href="/limudim/timer/10-dakot/es/">Temporizador de 10 minutos</a><a href="/limudim/timer/15-dakot/es/">Temporizador de 15 minutos</a><a href="/limudim/timer/20-dakot/es/">Temporizador de 20 minutos</a><a href="/limudim/timer/30-dakot/es/">Temporizador de 30 minutos</a><a href="/limudim/shaon-etzer/es/">⏱ Cronómetro</a></nav>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+<h2 id="seo-h">Temporizador de 5 minutos: el más buscado</h2>
+  <p>Cinco minutos es la duración más buscada para un temporizador, y no es casualidad: alcanza para hacer algo y es lo bastante corta como para empezar sin discutir con uno mismo. Este temporizador ya está fijado en 05:00. Toque "Iniciar" y al final oirá un sonido. La cuenta sigue siendo exacta aunque se apague la pantalla.</p>
+  <h3>Un descanso de cinco minutos</h3>
+  <p>En la técnica Pomodoro se estudian 25 minutos y se descansan 5. Esta pausa corta es tan importante como el estudio: levántese, tome agua, mire lejos de la pantalla. Si está preparando un examen, pruebe el <a href="/limudim/timer/es/">temporizador Pomodoro</a> completo, que alterna solo entre estudio y descanso y cuenta cuántas rondas lleva.</p>
+  <h3>"Cinco minutos más" para los niños</h3>
+  <p>A los niños les cuestan las transiciones: terminar de jugar, ir a bañarse, apagar la pantalla. Cuando el tiempo se ve en la pantalla y va bajando, la discusión baja con él. Diga "cinco minutos más", inicie el temporizador delante de ellos en pantalla completa, y cuando suene, lo dijo el temporizador, no usted.</p>
+  <h3>Un sprint de cinco minutos en casa</h3>
+  <p>Cinco minutos de orden rápido en la sala, cinco minutos de doblar ropa, cinco minutos para vaciar el correo. Una tarea que parece enorme se hace pequeña cuando tiene un final claro. Muchas veces uno sigue después del sonido, porque lo más difícil era empezar.</p>
+  <h3>En el aula y en la cocina</h3>
+  <p>Los maestros usan cinco minutos para trabajo en parejas, una prueba corta o un resumen al final de la clase. En la cocina es el tiempo para una pasta muy fina, un huevo con la yema espesa o el reposo de un bistec después de asarlo. Para tiempos cercanos está el <a href="/limudim/timer/3-dakot/es/">temporizador de 3 minutos</a> y el <a href="/limudim/timer/10-dakot/es/">temporizador de 10 minutos</a>.</p>
+  <h3>Cinco minutos de orden al final del día</h3>
+  <p>Un pequeño hábito que marca una gran diferencia: cinco minutos antes de dormir ordene lo que más estorba por la mañana. Prepare la mochila, deje la ropa sobre la silla, despeje la mesa. El temporizador pone un límite claro, para que no se convierta en un proyecto de una hora, y la mañana empieza más tranquila para toda la familia.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Preguntas y respuestas</h2>
+  <details><summary>¿Cómo se pone un temporizador de 5 minutos?</summary><p>El temporizador de esta página ya está fijado en cinco minutos. Toque "Iniciar" y al final oirá un sonido.</p></details>
+  <details><summary>¿Se puede mostrar el temporizador en grande en el aula?</summary><p>Sí. Toque "Pantalla completa" y los números llenan la pantalla o la pizarra digital.</p></details>
+  <details><summary>¿Qué es un descanso Pomodoro?</summary><p>En la técnica Pomodoro se estudian 25 minutos y se descansan 5. El temporizador principal tiene un modo Pomodoro que alterna solo entre los dos.</p></details>
+  <details><summary>¿El temporizador sigue corriendo con la pantalla apagada?</summary><p>Sí. El tiempo se mide con el reloj del dispositivo, así que la cuenta es correcta aunque se apague la pantalla o pase a otra aplicación. Para oír el sonido con la pantalla apagada, active las "notificaciones" en los ajustes.</p></details>
+  <details><summary>¿El temporizador es gratis?</summary><p>Sí. Gratis, sin registro y sin anuncios. Abra la página en el celular o en la computadora y empiece.</p></details>
+  <details><summary>¿Se puede cambiar el tiempo?</summary><p>Sí. Con los botones de tiempo de arriba, con "+ 1 min" o con los campos de horas, minutos y segundos de los ajustes.</p></details>
+  <details><summary>¿Por qué un temporizador de 5 minutos ayuda a los niños?</summary><p>Cinco minutos es un tiempo corto que un niño puede entender y ver terminar: ordenar el cuarto, cepillarse los dientes y prepararse, o terminar un juego antes de dormir. Muestre el temporizador en pantalla completa, acuerde de antemano qué pasa cuando suene y empiece con un toque.</p></details>
+</section>
+<!--/seo-txt-->

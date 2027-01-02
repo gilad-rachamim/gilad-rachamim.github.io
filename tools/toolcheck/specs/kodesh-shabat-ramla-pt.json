@@ -1,0 +1,27 @@
+{
+ "page": "/kodesh/shabat/ramla/pt/",
+ "steps": [
+  {
+   "select": "#sb-candle",
+   "value": "30"
+  },
+  {
+   "click": "#sb-more"
+  },
+  {
+   "click": "#sb-more"
+  },
+  {
+   "click": "#sb-more"
+  },
+  {
+   "click": "#sb-more"
+  }
+ ],
+ "expect": {
+  "selector": "#sb-weeks",
+  "matches": "(?s)^(?=.*\\t(?:16:05|16:06)\\t\\d\\d:\\d\\d\\t)(?=.*\\t\\d\\d:\\d\\d\\t(?:20:33|20:34)\\t)"
+ },
+ "timeout": 30,
+ "inherit": false
+}

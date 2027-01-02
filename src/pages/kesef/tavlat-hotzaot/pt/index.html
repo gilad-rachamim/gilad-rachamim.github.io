@@ -1,0 +1,96 @@
+<!--meta {
+ "site": "kesef",
+ "nav": "taktziv",
+ "lang": "pt",
+ "crumb_root": "Ferramentas grátis",
+ "tool": "tavlat_hotzaot_pt",
+ "title": "Tabela de Receitas e Despesas: Calcule Agora de Graça",
+ "description": "Uma tabela de receitas e despesas que calcula sozinha: imprima preenchida ou em branco, ou exporte para o Excel. Calcule a sua agora!",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/tavla.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Como fazer uma tabela de receitas e despesas?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Primeiro registre tudo o que entra no mês, depois os gastos fixos e, por fim, os gastos variáveis. Ao lado de cada linha, anote quanto você planejou e quanto foi realmente gasto. Na tabela desta página, as linhas comuns já estão escritas, então basta preencher os valores.\"}}, {\"@type\": \"Question\", \"name\": \"Posso imprimir uma tabela em branco e preenchê-la à mão?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. Clique em “Imprimir tabela em branco” e escolha uma impressora ou salve como arquivo PDF. A página é ajustada a uma folha A4, com os nomes dos itens, caixas vazias e algumas linhas extras para acréscimos.\"}}, {\"@type\": \"Question\", \"name\": \"A tabela abre no Excel?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. Clique em “Baixar para Excel” e você receberá um arquivo CSV em hebraico que abre no Excel, no Planilhas Google e em qualquer programa de planilhas. Os valores ficam em colunas separadas, então você pode usar suas próprias fórmulas.\"}}, {\"@type\": \"Question\", \"name\": \"Onde meus números ficam salvos?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Somente no navegador do seu dispositivo. Eles não são enviados a nenhum servidor, e não há conta nem senha. Limpar os dados do navegador apaga tudo, então é bom baixar o arquivo de vez em quando.\"}}, {\"@type\": \"Question\", \"name\": \"Qual é a diferença entre planejado e real?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Planejado é o valor que você definiu no início do mês. Real é o que de fato saiu ou entrou. A diferença entre eles mostra em qual item a estimativa não foi realista, e é aí que você deve ajustar o planejamento do próximo mês.\"}}, {\"@type\": \"Question\", \"name\": \"Como registro na tabela uma despesa anual?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Divida o valor anual por 12 e registre o resultado como uma linha mensal. Um seguro de carro de ₪ 3.600 por ano equivale a ₪ 300 por mês, assim ele não pega você de surpresa no mês em que é cobrado.\"}}, {\"@type\": \"Question\", \"name\": \"É mesmo grátis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. Grátis, sem limites, sem cadastro e sem anúncios. Faz parte do projeto de ferramentas de Gilad Rachamim, um projeto de chéssed (bondade), sem fins lucrativos.\"}}, {\"@type\": \"Question\", \"name\": \"Como copio o orçamento para o próximo mês?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Selecione o novo mês e clique para copiar do mês anterior. Os itens e os valores planejados são transferidos, e a coluna de valores reais fica vazia.\"}}]}</script>",
+ "foot": "<script src=\"/assets/tavla-pt.js\" defer></script>",
+ "og_title": "Uma tabela grátis de receitas e despesas que calcula sozinha",
+ "priority": "0.6",
+ "crumbs": [
+  [
+   "Orçamento",
+   "/kesef/taktziv/pt/"
+  ],
+  [
+   "Tabela de receitas e despesas",
+   null
+  ]
+ ],
+ "body_class": "tv-page"
+} -->
+<header class="k-hero">
+  <h1>Uma tabela de despesas e receitas que se calcula sozinha</h1>
+  <p class="sub">Preencha os valores e os totais são atualizados na hora. Imprima preenchida ou em branco, e baixe para o Excel. Seus números ficam só com você.</p>
+</header>
+
+<section class="tv" id="tv" aria-label="Tabela de receitas e despesas para preencher">
+  <div class="tv-bar no-print">
+    <label for="tv-month">Mês</label>
+    <input type="month" id="tv-month">
+    <button type="button" class="btn btn-line btn-sm" data-tv="copy">Copiar do mês passado</button>
+    <button type="button" class="btn btn-line btn-sm" data-tv="demo">Preencher com um exemplo</button>
+  </div>
+  <dl class="tv-sum" aria-live="polite">
+    <div><dt>Entradas</dt><dd id="tv-in">0 ₪</dd></div>
+    <div><dt>Saídas</dt><dd id="tv-out">0 ₪</dd></div>
+    <div class="tv-left"><dt id="tv-left-t">Saldo</dt><dd id="tv-left">0 ₪</dd></div>
+  </dl>
+  <p class="tv-note" id="tv-msg" role="status">Digite os valores na tabela. Quando a coluna "Real" tiver um número, ele é usado no total em vez do previsto.</p>
+  <div id="tv-groups"><noscript><p>Para a tabela calcular, você precisa ativar o JavaScript no seu navegador.</p></noscript></div>
+  <div class="tv-actions no-print">
+    <button type="button" class="btn btn-gold" data-tv="print">Imprimir minha tabela</button>
+    <button type="button" class="btn btn-line" data-tv="blank">Imprimir uma tabela em branco</button>
+    <button type="button" class="btn btn-line" data-tv="csv">Baixar para o Excel</button>
+    <button type="button" class="btn btn-line" data-tv="clear">Limpar este mês</button>
+  </div>
+</section>
+<div id="tv-print"></div>
+
+<p class="not-advice"><b>Esta é uma calculadora, não uma consultoria.</b> O cálculo se baseia apenas nos números que você inseriu.</p>
+
+<section class="k-sec seo-txt" aria-labelledby="how-h">
+  <h2 id="how-h">Como preencher a tabela em dez minutos</h2>
+  <p>Você não precisa ser organizado para começar. Abra o aplicativo do seu banco e o extrato do cartão de crédito do mês passado, e vá linha por linha. Registre cada valor que entrou em Receitas, e cada valor que saiu no item correspondente. Se algo não se encaixar em nenhuma linha, toque em "Adicionar linha" e dê a ela o seu próprio nome.</p>
+  <p>Na primeira rodada, não busque exatidão até o último shekel. Uma tabela completa com boas estimativas vale mais do que uma precisa que foi abandonada no meio do caminho. Preencha os valores exatos ao longo do mês na coluna "Real".</p>
+  <h3>Passo um: tudo o que entra</h3>
+  <p>O salário líquido de cada pessoa, abono familiar, outros benefícios, bico, aluguel que você recebe, ajuda dos pais. Registre o que realmente chega à sua conta, depois de impostos e descontos. Se a receita varia de mês a mês, como no caso de autônomos ou de quem trabalha em turnos, use a média dos últimos três meses, ou até um pouco menos. Você pode calcular o líquido a partir do bruto com a <a class="gold" href="/kesef/bruto-neto/pt/">Calculadora de bruto para líquido</a>.</p>
+  <h3>Passo dois: despesas fixas</h3>
+  <p>São os pagamentos que voltam com valor aproximadamente igual: aluguel ou financiamento, IPTU, taxa de condomínio, energia elétrica, água, gás, telefone e internet, seguros, mensalidades de creche e parcelas de empréstimos. Eles são debitados em conta, então é fácil esquecê-los. Revise a lista de cobranças recorrentes no seu banco e quase sempre você vai encontrar pelo menos um lançamento que não lembrava.</p>
+  <h3>Passo três: despesas variáveis</h3>
+  <p>Supermercado, mercearia, combustível, transporte público, remédios, roupas, passeios, presentes, tsedacá e todo o resto. É aqui que a diferença entre o que você imagina e o que realmente acontece é maior. Registre os saques em dinheiro pelo que foi comprado com eles e, se não lembrar, uma linha "Dinheiro" é melhor do que ignorá-los.</p>
+  <h2>Como ler o resultado</h2>
+  <p>O número grande no topo é a diferença entre todas as suas receitas e todas as suas despesas. Um número positivo significa que sobrou dinheiro, e vale a pena decidir antecipadamente para onde ele vai: poupança, quitação de uma dívida ou reserva para emergências. Um número negativo significa que o mês termina no vermelho, mesmo que você ainda não veja isso no banco, porque algumas cobranças são adiadas.</p>
+  <p>Quando estiver no vermelho, não comece cortando tudo. Primeiro confira os três maiores itens e, depois, os itens em que o "Real" é bem maior que o "Previsto". Uma assinatura não usada, um seguro duplicado ou um plano antigo de celular e internet são dinheiro que volta todo mês com um único telefonema. <a class="gold" href="/kesef/minuyim/pt/">Aqui você pode conferir quanto as assinaturas custam por ano</a>.</p>
+<h2>Exemplo de orçamento familiar: o que sobra no fim do mês</h2>
+  <p>Clique em "Preencher com um exemplo" e você verá uma família ilustrativa com estes números:</p>
+  <table class="g36-table"><tr><th scope="col">Parte</th><th scope="col">Previsto</th><th scope="col">Contado no resumo</th></tr><tr><td>Receitas</td><td>19,790 ₪</td><td>19,790 ₪</td></tr><tr><td>Despesas fixas</td><td>10,030 ₪</td><td>10,030 ₪</td></tr><tr><td>Despesas variáveis</td><td>6,550 ₪</td><td>6,800 ₪</td></tr><tr><td>Poupança e despesas anuais</td><td>1,700 ₪</td><td>1,700 ₪</td></tr><tr><td><b>Saldo</b></td><td>1,510 ₪</td><td><b>1,260 ₪</b></td></tr></table>
+  <p>A diferença de ₪250 vem de um único lançamento: ₪3.200 estava previsto para o supermercado e ₪3.450 foi realmente registrado. Isso mostra como um único estouro muda o resultado. No exemplo, tente reduzir a linha de passeios ou de roupas e veja quanto sobra, antes de fazer isso com os seus números. Depois de testar, clique em "Limpar o mês" e comece uma tabela real. Atenção: limpar também apaga as linhas que você adicionou naquele mês.</p>
+  <h2>Tabela impressa ou na tela?</h2>
+  <p>Algumas pessoas pensam melhor com caneta. Você prende uma tabela em branco na geladeira e, toda vez que volta do supermercado, anota um valor. Os dois podem ver, e não é preciso abrir nada. Por isso existe aqui um botão para imprimir uma tabela em branco, em uma única folha A4, com linhas extras no final.</p>
+  <p>Se preferir a tela, você tem a soma de graça: sem erros de conta, pode corrigir sem apagar e pode copiar o mês anterior e mudar apenas o que é diferente. Também dá para combinar os dois: preencha no papel e, no fim do mês, digite os valores aqui.</p>
+  <h2>Levando a tabela para o Excel ou o Google Planilhas</h2>
+  <p>O botão "Baixar para o Excel" cria um arquivo com quatro colunas: seção da tabela, item, previsto e real. No Excel, abra-o com um clique duplo. No Google Planilhas, escolha Arquivo, Importar e Fazer upload. A partir daí você pode criar gráficos, colocar vários meses lado a lado ou enviar para um contador.</p>
+  <h2>Erros comuns em tabelas de orçamento doméstico</h2>
+  <p>O primeiro erro é lançar o cartão de crédito como uma linha única. Uma linha "Visa" não ensina nada, então detalhe por itens. O segundo é esquecer as despesas anuais, como a revisão anual do carro ("test"), colônia de férias, feriados e seguro residencial. O terceiro é planejar com rigidez excessiva, sem uma linha para passeios ou presentes, e aí você desiste na segunda semana. E o quarto é preencher uma vez e nunca mais voltar. Um quarto de hora no fim de cada mês vale mais do que uma planilha perfeita que você nunca abre.</p>
+  <h2>E quando a tabela já não for suficiente</h2>
+  <p>Uma tabela mostra o mês. Se você quiser registrar cada compra no momento em que acontece, importar um arquivo do banco, ver seu fluxo de caixa adiante e definir metas, passe para a ferramenta completa: <a class="gold" href="/kesef/taktziv/pt/">Gestão do orçamento familiar</a>. Se você está procurando algo no celular, leia sobre <a class="gold" href="/kesef/aplikaziat-taktziv/pt/">Aplicativo de orçamento</a>. Para uma visão anual, há <a class="gold" href="/kesef/shana/pt/">Despesas ao longo do ano</a>, e se você está pagando um empréstimo mensal, vale conferir na <a class="gold" href="/kesef/halvaa/pt/">calculadora de empréstimos</a> quanto custam os juros.</p>
+  <h2>Privacidade</h2>
+  <p>A tabela não pede nome, telefone nem e-mail, e não se conecta ao seu banco. O que você digita é salvo no seu navegador, mês a mês, separadamente, e você pode apagar com um clique. Em um computador compartilhado, é bom limpar o mês ao terminar, depois de baixar o arquivo ou imprimi-lo.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="faq-h">
+  <h2 id="faq-h">Perguntas e respostas</h2>
+  <details><summary>Como fazer uma tabela de receitas e despesas?</summary><p>Primeiro registre tudo o que entra no mês, depois os gastos fixos e, por fim, os gastos variáveis. Ao lado de cada linha, anote quanto você planejou e quanto foi realmente gasto. Na tabela desta página, as linhas comuns já estão escritas, então basta preencher os valores.</p></details>
+  <details><summary>Posso imprimir uma tabela em branco e preenchê-la à mão?</summary><p>Sim. Clique em “Imprimir tabela em branco” e escolha uma impressora ou salve como arquivo PDF. A página é ajustada a uma folha A4, com os nomes dos itens, caixas vazias e algumas linhas extras para acréscimos.</p></details>
+  <details><summary>A tabela abre no Excel?</summary><p>Sim. Clique em “Baixar para Excel” e você receberá um arquivo CSV em hebraico que abre no Excel, no Planilhas Google e em qualquer programa de planilhas. Os valores ficam em colunas separadas, então você pode usar suas próprias fórmulas.</p></details>
+  <details><summary>Onde meus números ficam salvos?</summary><p>Somente no navegador do seu dispositivo. Eles não são enviados a nenhum servidor, e não há conta nem senha. Limpar os dados do navegador apaga tudo, então é bom baixar o arquivo de vez em quando.</p></details>
+  <details><summary>Qual é a diferença entre planejado e real?</summary><p>Planejado é o valor que você definiu no início do mês. Real é o que de fato saiu ou entrou. A diferença entre eles mostra em qual item a estimativa não foi realista, e é aí que você deve ajustar o planejamento do próximo mês.</p></details>
+  <details><summary>Como registro na tabela uma despesa anual?</summary><p>Divida o valor anual por 12 e registre o resultado como uma linha mensal. Um seguro de carro de ₪ 3.600 por ano equivale a ₪ 300 por mês, assim ele não pega você de surpresa no mês em que é cobrado.</p></details>
+  <details><summary>É mesmo grátis?</summary><p>Sim. Grátis, sem limites, sem cadastro e sem anúncios. Faz parte do projeto de ferramentas de Gilad Rachamim, um projeto de chéssed (bondade), sem fins lucrativos.</p></details>
+  <details><summary>Como copio o orçamento para o próximo mês?</summary><p>Selecione o novo mês e clique para copiar do mês anterior. Os itens e os valores planejados são transferidos, e a coluna de valores reais fica vazia.</p></details>
+</section>
+<p class="note tv-back no-print"><a class="gold" href="/kesef/taktziv/pt/">Para a ferramenta de orçamento completa</a> · <a class="gold" href="/kesef/">Todas as ferramentas financeiras</a></p>
+{{K:foot:Uma tabela de receitas e despesas que faz as contas para você, para imprimir e usar no Excel, grátis e sem cadastro}}

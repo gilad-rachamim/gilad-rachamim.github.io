@@ -1,0 +1,45 @@
+{
+ "page": "/kelim/eruim/hazmana/v/",
+ "query": "?e=abc123",
+ "mock": [
+  {
+   "url": "*/ev/abc123/rsvp",
+   "json": {
+    "aid": "a1"
+   }
+  },
+  {
+   "url": "*/ev/abc123",
+   "json": {
+    "d": {
+     "k": "chatuna",
+     "dt": "2099-06-15",
+     "tm": "19:00",
+     "pl": "אולם השמחות",
+     "nm1": "דוד",
+     "nm2": "רחל"
+    }
+   }
+  }
+ ],
+ "steps": [
+  {
+   "click": "#g-form input[name=ok][value=\"1\"]"
+  },
+  {
+   "fill": "#g-n",
+   "value": "משפחת לוי"
+  },
+  {
+   "fill": "#g-c",
+   "value": "12"
+  },
+  {
+   "click": "#g-form button[type=submit]"
+  }
+ ],
+ "expect": {
+  "selector": "#g-done-txt",
+  "contains": "12"
+ }
+}

@@ -1,0 +1,10 @@
+.g107h-row{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.g107h-row button{min-height:44px}
+.g107h-line{display:flex;flex-direction:column;gap:6px;border-inline-start:4px solid #c9a227;padding-inline-start:10px}
+.g107h-line button{min-height:44px;text-align:start}
+.g107h-line button[aria-pressed=true],.g107h-match button[aria-pressed=true]{outline:3px solid #c9a227}
+.g107h-match{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.g107h-match>div{display:flex;flex-direction:column;gap:6px}
+.g107h-match button{min-height:44px}
+.g107h-match button.ok{background:#16794a;color:#fff}
+.g107h-order{padding-inline-start:24px;line-height:1.8}

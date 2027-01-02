@@ -1,0 +1,122 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "es",
+ "crumb_root": "Herramientas gratis",
+ "tool": "tochen_memim_es",
+ "title": "Creador de memes gratis: haga el suyo",
+ "description": "Creador de memes gratis: suba una imagen o use una plantilla, escriba, mueva el texto y descargue sin marca de agua. Sin registro ni publicidad.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/tochen-memim.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿Cómo se crea un meme?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Suba una foto o elija una plantilla, escriba el texto, arrastre cada frase a su lugar y haga clic en “Descargar meme” o en “Compartir”.\"}}, {\"@type\": \"Question\", \"name\": \"¿Qué es un meme?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Un meme es una imagen con un texto corto, por lo general gracioso, que la gente comparte y modifica. La misma imagen recibe cada vez una frase nueva sobre una situación conocida.\"}}, {\"@type\": \"Question\", \"name\": \"¿La imagen tiene marca de agua?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. La imagen se descarga limpia, sin logotipo y sin sello.\"}}, {\"@type\": \"Question\", \"name\": \"¿Mi foto se envía a un servidor?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. La edición se hace por completo en el navegador, y la foto se queda en su dispositivo.\"}}, {\"@type\": \"Question\", \"name\": \"¿Funciona en el celular?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Elija una foto de la galería, escriba en español y arrastre el texto con el dedo.\"}}, {\"@type\": \"Question\", \"name\": \"¿El generador es gratis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Gratis, sin límite, sin registro y sin anuncios.\"}}]}</script>",
+ "foot": "<script src=\"/assets/tochen-memim-es.js\" defer></script>",
+ "og_title": "Creador de memes gratis: haga el suyo",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Crear contenido",
+   "/kelim/tochen/es/"
+  ],
+  [
+   "Generador de memes",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero mm-hero">
+  <h1>Creador de memes sin marca de agua</h1>
+</header>
+
+<div class="tool mm-wrap">
+  <div class="mm-stage">
+    <canvas id="mm-canvas" width="1080" height="1080" tabindex="0" role="img" aria-label="Vista del meme"></canvas>
+  </div>
+  <div class="mm-actions">
+    <button type="button" class="btn btn-gold" id="mm-down">Descargar meme</button>
+    <button type="button" class="btn btn-line" id="mm-share">Compartir</button>
+  </div>
+  <p id="mm-msg" class="mm-msg" role="status"></p>
+  <div class="mm-panel">
+    <div>
+      <label for="mm-file">Su propia imagen</label>
+      <input type="file" id="mm-file" class="mm-file" accept="image/*">
+    </div>
+    <div id="mm-tabs" class="mm-tabs" role="group" aria-label="Elegir texto para editar"></div>
+    <div>
+      <label for="mm-text">Texto seleccionado</label>
+      <textarea id="mm-text" rows="2"></textarea>
+    </div>
+    <div>
+      <label for="mm-size">Tamaño de letra</label>
+      <input type="range" id="mm-size" min="30" max="140" value="76">
+    </div>
+    <div class="mm-row">
+      <div>
+        <label for="mm-color">Color</label>
+        <select id="mm-color">
+          <option value="#ffffff">Blanco</option>
+          <option value="#111111">Negro</option>
+          <option value="#ffd23f">Amarillo</option>
+          <option value="#ef4444">Rojo</option>
+          <option value="#22d3ee">Celeste</option>
+        </select>
+      </div>
+      <div>
+        <label for="mm-style">Estilo</label>
+        <select id="mm-style">
+          <option value="outline">Con contorno</option>
+          <option value="box">Sobre fondo</option>
+          <option value="plain">Liso</option>
+        </select>
+      </div>
+    </div>
+    <div class="mm-row">
+      <button type="button" class="btn btn-line" id="mm-add">Agregar texto</button>
+      <button type="button" class="btn btn-line" id="mm-del">Borrar el texto</button>
+    </div>
+    <label class="mm-check"><input type="checkbox" id="mm-bar"> Franja blanca con texto arriba</label>
+    <div>
+      <p class="note">O elija una plantilla lista:</p>
+      <div id="mm-tpls" class="mm-tpls" role="group" aria-label="Plantillas listas"></div>
+    </div>
+  </div>
+  <p class="sub">Suba una foto o elija una plantilla, escriba en español, arrastre el texto a su lugar y descargue sin marca de agua. <strong>Gratis, sin límite, sin registro y sin anuncios.</strong></p>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Crear memes en español en cuatro pasos</h2>
+  <p>Aquí se escribe en español, con acentos, eñe y los signos ¿ ¡, y el texto va de izquierda a derecha. La vista se actualiza mientras escribe, y lo que ve en la pantalla es lo que se descarga en el dispositivo.</p>
+  <h3>1. Elija una imagen</h3>
+  <p>Suba una imagen del celular o de la computadora en formato JPG, PNG o WebP, o pegue una imagen que haya copiado. ¿No tiene una imagen adecuada? Hay plantillas que dibujamos nosotros: sorprendido, no y sí, domingo, sospechando, todo tranquilo, celebración, expectativa contra realidad y fondo liso. Cada plantilla viene con un ejemplo escrito, y usted lo reemplaza por su chiste.</p>
+  <h3>2. Escriba el texto</h3>
+  <p>Elija un texto, escriba en el cuadro y agregue tantos textos como necesite. A cada uno puede ponerle tamaño, color y estilo: contorno que se lee sobre cualquier fondo, texto sobre fondo o texto liso.</p>
+  <h3>3. Arrástrelo a su lugar</h3>
+  <p>Toque el texto sobre la imagen y arrástrelo con el dedo o el ratón. Quien usa el teclado puede seleccionar la imagen y mover el texto marcado con las flechas.</p>
+  <h3>4. Descargue o comparta</h3>
+  <p><span lang="he" dir="rtl">“</span>Descargar meme<span lang="he" dir="rtl">”</span> guarda un archivo de imagen sin marca de agua y sin logotipo. El botón de compartir abre en el celular la lista de aplicaciones, entre ellas WhatsApp. En un navegador que no admite compartir directamente, la imagen se descarga y usted la adjunta como siempre.</p>
+
+  <h2>Meme generator en español: por qué aquí</h2>
+  <p>Quien escribe meme generator suele llegar a sitios en inglés con anuncios, registro o un sello sobre la imagen. Este generador funciona de otra manera: gratis, sin límite, sin registro y sin anuncios. La imagen que elija no se sube a ningún servidor, y toda la edición se hace en su navegador. Los textos se guardan en el dispositivo, así que puede volver a ellos, y la imagen personal se vuelve a elegir en cada visita.</p>
+
+  <h2>Generador de memes para la clase, la familia y el negocio</h2>
+  <p>¿Busca un generador de memes para el grupo familiar? Una foto del paseo y una línea bastan. Los maestros pueden abrir una clase con un meme sobre el tema, los alumnos pueden preparar un meme para resumir un capítulo, y un negocio pequeño puede anunciar su horario o una oferta de una forma que la gente se detiene a leer. Para una publicación cuidada con más diseño puede pasar al <a class="gold" href="/kelim/tochen/studio/es/">Estudio de diseño de publicaciones</a>.</p>
+
+  <h2>Crear un meme que se entienda al instante</h2>
+  <h3>Mejor corto</h3>
+  <p>Una línea de arriba que plantea la situación y una línea de abajo con la reacción. Si hay que leerlo dos veces, acórtelo.</p>
+  <h3>Legible en el celular</h3>
+  <p>La mayoría de quienes lo ven miran la imagen en una pantalla pequeña. Las letras grandes con contorno se leen incluso sobre un fondo cargado. Cuando el fondo molesta, marque <span lang="he" dir="rtl">“</span>Franja blanca con texto arriba<span lang="he" dir="rtl">”</span>, y la frase tendrá su propio espacio encima de la imagen.</p>
+  <h3>Respeto a las personas</h3>
+  <p>Antes de subir la foto de alguien, pida su permiso, y no se ría a costa de una persona. Un buen chiste es el que también compartiría quien aparece en él. Conviene usar fotos que haya tomado usted mismo o las plantillas de la página.</p>
+
+  <h2>Cuando el meme esté listo</h2>
+  <p>¿Quiere ajustar la imagen a las medidas de un estado, una publicación o una portada? Vea <a class="gold" href="/kelim/tochen/gdalim/es/">Tamaños de imagen para redes</a>. Para sacar a una persona del fondo y pegarla en otro lugar está <a class="gold" href="/kelim/machshev/hasarat-reka/es/">Quitar el fondo de una imagen</a>, y quienes preparan contenido para la ceremonia de coronación encontrarán más herramientas en el <a class="gold" href="/kelim/shichva/es/">Portal de la promoción</a>. Todas las herramientas de escritura y diseño están reunidas en la página <a class="gold" href="/kelim/tochen/es/">Herramientas de contenido</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Preguntas y respuestas</h2>
+  <details><summary>¿Cómo se crea un meme?</summary><p>Suba una foto o elija una plantilla, escriba el texto, arrastre cada frase a su lugar y haga clic en <span lang="he" dir="rtl">“</span>Descargar meme<span lang="he" dir="rtl">”</span> o en <span lang="he" dir="rtl">“</span>Compartir<span lang="he" dir="rtl">”.</span></p></details>
+  <details><summary>¿Qué es un meme?</summary><p>Un meme es una imagen con un texto corto, por lo general gracioso, que la gente comparte y modifica. La misma imagen recibe cada vez una frase nueva sobre una situación conocida.</p></details>
+  <details><summary>¿La imagen tiene marca de agua?</summary><p>No. La imagen se descarga limpia, sin logotipo y sin sello.</p></details>
+  <details><summary>¿Mi foto se envía a un servidor?</summary><p>No. La edición se hace por completo en el navegador, y la foto se queda en su dispositivo.</p></details>
+  <details><summary>¿Funciona en el celular?</summary><p>Sí. Elija una foto de la galería, escriba en español y arrastre el texto con el dedo.</p></details>
+  <details><summary>¿El generador es gratis?</summary><p>Sí. Gratis, sin límite, sin registro y sin anuncios.</p></details>
+</section>
+<!--/seo-txt-->

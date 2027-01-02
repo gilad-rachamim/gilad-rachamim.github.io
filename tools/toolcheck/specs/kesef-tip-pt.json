@@ -1,0 +1,22 @@
+{
+ "page": "/kesef/tip/pt/",
+ "steps": [
+  {
+   "fill": "[data-bill]",
+   "value": "350"
+  },
+  {
+   "fill": "[data-pct]",
+   "value": "10"
+  },
+  {
+   "fill": "[data-people]",
+   "value": "5"
+  }
+ ],
+ "expect": {
+  "selector": "[data-out]",
+  "contains": "77"
+ },
+ "inherit": false
+}

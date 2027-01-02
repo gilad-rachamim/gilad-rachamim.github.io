@@ -1,0 +1,18 @@
+{
+ "page": "/kelim/miluim/gibush/ru/",
+ "inherit": false,
+ "timeout": 40,
+ "steps": [
+  {
+   "fill": "#gb-date",
+   "value": "2027-03-01"
+  },
+  {
+   "click": "#gb-form button[type=submit]"
+  }
+ ],
+ "expect": {
+  "selector": "#gb-donen",
+  "matches": "^0/\\d+$"
+ }
+}

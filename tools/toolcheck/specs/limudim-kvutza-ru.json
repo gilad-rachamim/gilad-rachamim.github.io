@@ -1,0 +1,18 @@
+{
+ "page": "/limudim/kvutza/ru/",
+ "steps": [
+  {
+   "fill": "#kv-names",
+   "value": "Давид\nМихаль"
+  },
+  {
+   "click": "button[type=submit]"
+  }
+ ],
+ "expect": {
+  "selector": "#kv-view",
+  "matches": "Мишны"
+ },
+ "timeout": 40,
+ "inherit": false
+}

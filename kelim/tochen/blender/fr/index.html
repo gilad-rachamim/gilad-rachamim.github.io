@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="utf-8"><script src="/assets/hk/50825dc033.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guide Blender (en hébreu) : construire en 3D avec Claude – Lisez maintenant</title>
+<meta name="description" content="Guide Blender (en hébreu). Lisez maintenant. Projet solidaire 100 % gratuit : sans inscription, sans pub.">
+<link rel="canonical" href="https://hakelim.com/kelim/tochen/blender/fr/">
+<meta name="robots" content="max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Outils gratuits · hakelim.com">
+<meta property="og:title" content="Guide Blender (en hébreu) : construire en 3D avec Claude">
+<meta property="og:description" content="Guide Blender (en hébreu) : écrivez une phrase à Claude et obtenez une scène 3D. 9 exemples gratuits à télécharger.">
+<meta property="og:image" content="https://hakelim.com/assets/blender/og.jpg?v=755bdf52">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Guide Blender (en hébreu) : construire en 3D avec Claude">
+<meta property="og:url" content="https://hakelim.com/kelim/tochen/blender/fr/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="/assets/icon-kelim-192.png?v=fed82887" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/icon-kelim-180.png?v=c5c7b63f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Outils gratuits">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<link rel="manifest" href="/kelim/manifest.webmanifest">
+<link rel="preload" href="/assets/fonts/Assistant-wght.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="/assets/fonts/FrankRuhlLibre-wght.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=20b6dc74">
+
+<link rel="stylesheet" href="/assets/kelim.css?v=aae84442">
+<link rel="stylesheet" href="/assets/theme.css?v=d2bbc432">
+<script src="/assets/hk/9aa463b822.js"></script>
+<script src="/assets/track.js?v=82cf3e75" defer></script>
+<script src="/assets/hk/a6d223494d.js"></script>
+<link rel="stylesheet" href="/assets/seo-txt.css?v=354cc78c"><style>.bl-card{margin:0 0 1.6rem}.bl-card img,.bl-card video,.bl-pair img,.bl-hero img,.bl-hero video{display:block;width:100%;height:auto;border-radius:14px}.bl-prompt{border:2px dashed var(--gold);border-radius:12px;padding:12px 14px;margin:.7rem 0;line-height:1.8}.bl-acts{display:flex;flex-wrap:wrap;gap:.5rem}.bl-note{color:var(--body)}.bl-pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:.7rem;margin:.6rem 0 1.4rem}.bl-pair figure{margin:0}.bl-pair figcaption{padding:.35rem 0;font-weight:700}.bl-offer{border:2px solid var(--gold);border-radius:16px;padding:1.1rem 1.2rem;margin:1rem 0;text-align:center;line-height:1.8}.bl-offer .btn{min-height:48px}.bl-steps li{margin:0 0 .5rem;line-height:1.8}.bl-road{display:flex;flex-wrap:wrap;gap:.45rem;justify-content:center}.bl-road a{border:1px solid var(--gold);border-radius:999px;padding:.4rem .9rem;text-decoration:none}.seo-txt p.bl-code{color:#f4f1e8}.bl-code{direction:ltr;text-align:left;unicode-bidi:isolate;background:#0e1628;color:#f4f1e8;border-radius:10px;padding:10px 12px;overflow-x:auto}</style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Faut-il savoir coder ?", "acceptedAnswer": {"@type": "Answer", "text": "Non. Vous décrivez ce que vous voulez avec des mots, et Claude écrit le code. Il est utile de le lire, car vous apprenez ainsi rapidement quelle ligne modifie quoi."}}, {"@type": "Question", "name": "Combien ça coûte ?", "acceptedAnswer": {"@type": "Answer", "text": "Blender est entièrement gratuit. Selon le guide officiel, la connexion à Claude est également disponible sur toutes les formules, y compris la formule gratuite, dont le quota de messages est limité. Vous n'avez besoin de payer que si vous voulez un abonnement plus important, ou un modèle vidéo qui transforme l'image en vidéo réaliste."}}, {"@type": "Question", "name": "Quel ordinateur me faut-il ?", "acceptedAnswer": {"@type": "Answer", "text": "Construire la scène demande peu de ressources. Le rendu (calcul de l'image) est la partie lourde : sans bonne carte graphique, une image peut prendre plusieurs minutes. Pendant les essais, vous pouvez baisser les échantillons à 32 et la taille à 50 %."}}, {"@type": "Question", "name": "Peut-on le faire sur téléphone ?", "acceptedAnswer": {"@type": "Answer", "text": "Blender ne peut pas être installé sur un téléphone. Vous pouvez lire cette page et y copier vos demandes, mais la construction se fait sur un ordinateur."}}, {"@type": "Question", "name": "Pourquoi construire avec du code plutôt que demander à un générateur vidéo ?", "acceptedAnswer": {"@type": "Answer", "text": "Quand vous demandez à un générateur une petite correction, il peut tout redessiner. Dans un monde construit par code, vous modifiez un seul nombre, et tout le reste reste exactement tel qu'il était."}}, {"@type": "Question", "name": "L'hébreu apparaît à l'envers. Que faire ?", "acceptedAnswer": {"@type": "Answer", "text": "Demandez à Claude d'inverser l'ordre des lettres dans le code, comme dans l'exemple de cette page. Pour les lignes qui mêlent hébreu, chiffres ou anglais, il vaut mieux ajouter le texte après le rendu, dans un logiciel de montage."}}, {"@type": "Question", "name": "Puis-je utiliser les images pour mon activité professionnelle ?", "acceptedAnswer": {"@type": "Answer", "text": "Vous pouvez librement modifier et utiliser les fichiers téléchargés ici. Le logiciel lui-même est soumis aux conditions d'utilisation de Blender et d'Anthropic."}}]}</script><link rel="stylesheet" href="/assets/yukra.css?v=61ac0d02"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Outils gratuits", "item": "https://hakelim.com/kelim/fr/"}, {"@type": "ListItem", "position": 2, "name": "Création de contenu", "item": "https://hakelim.com/kelim/tochen/fr/"}, {"@type": "ListItem", "position": 3, "name": "Guide Blender", "item": "https://hakelim.com/kelim/tochen/blender/fr/"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Guide Blender (en hébreu) : 3D et vidéo avec Claude", "description": "Guide Blender (en hébreu) : écrivez une phrase à Claude et obtenez une scène 3D. 9 exemples gratuits à télécharger.", "url": "https://hakelim.com/kelim/tochen/blender/fr/", "inLanguage": "fr", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Sur n’importe quel navigateur, téléphone ou ordinateur, sans installation.", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "ILS"}, "author": {"@type": "Person", "name": "Gilad Rachamim", "url": "https://hakelim.com/kelim/#mi"}, "publisher": {"@type": "Person", "name": "Gilad Rachamim", "url": "https://hakelim.com/kelim/#mi"}, "isPartOf": {"@type": "WebSite", "name": "hakelim.com", "url": "https://hakelim.com/kelim/"}}</script><link rel="alternate" hreflang="he" href="https://hakelim.com/kelim/tochen/blender/"><link rel="alternate" hreflang="en" href="https://hakelim.com/kelim/tochen/blender/en/"><link rel="alternate" hreflang="fr" href="https://hakelim.com/kelim/tochen/blender/fr/"><link rel="alternate" hreflang="ru" href="https://hakelim.com/kelim/tochen/blender/ru/"><link rel="alternate" hreflang="es" href="https://hakelim.com/kelim/tochen/blender/es/"><link rel="alternate" hreflang="pt" href="https://hakelim.com/kelim/tochen/blender/pt/"><link rel="alternate" hreflang="x-default" href="https://hakelim.com/kelim/tochen/blender/en/">
+<link rel="stylesheet" href="/assets/itzuv.css?v=83415f2c"><script src="/assets/itzuv.js?v=204d5d28" defer></script><!-- in-app: באפליקציות Google Play (TWA) בלי מכירה, תשלום ותרומה (כללי Play Billing). באתר הרגיל אין שום שינוי.
+     טקסט או קוביה שצריך להסתיר רק באפליקציה: class="no-app". דף שכולו מכירה: להוסיף לביטוי ההפניה. -->
+<script src="/assets/hk/240cbb01cb.js"></script>
+<link rel="stylesheet" href="/assets/hk/fa9ee89b74.css">
+<!-- בלי כלים רפואיים באפליקציה: הצהרת הבריאות ב-Play (דחייה 17.12.2026), וחשבון אישי לא רשאי להצהיר על אפליקציה רפואית -->
+<link rel="stylesheet" href="/assets/hk/f6d4a1c3d6.css">
+</head>
+<body class="site-kelim tool-v2 hk-iz" data-site="kelim" data-tool="tochen_blender_fr" data-home="/kelim/">
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+  <!-- איורי קו בזהב – מצוירים לאתר של גילעד רחמים המוהל. שימוש: <svg class="ic"><use href="/assets/icons.svg#kos"/></svg> -->
+</svg>
+
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="topbar">
+  <div class="in">
+    <a class="brand" href="/kelim/fr/" aria-label="Outils gratuits – Page d’accueil du projet d’outils gratuits"><img src="/assets/icon-kelim-192.png?v=fed82887" alt="" width="192" height="192"><b>Outils gratuits</b></a>
+    <nav class="topnav" aria-label="Navigation principale"><a href="/fr/">Tous les outils</a><a href="https://wa.me/972584049049?text=Bonjour%20Gilad%20Rachamim%2C%20j%E2%80%99utilise%20le%20site%20d%E2%80%99outils%20et%20je%20voulais%20vous%20%C3%A9crire%C2%A0%3A%20" rel="noopener">Écrire à Gilad Rachamim</a></nav>
+    </div>
+</header>
+<nav class="hk-lang no-print" dir="ltr" aria-label="Choisir une langue"><a href="/kelim/tochen/blender/" lang="he" hreflang="he" data-real>עברית</a><a href="/kelim/tochen/blender/en/" lang="en" hreflang="en" data-real>English</a><a href="/kelim/tochen/blender/fr/" lang="fr" hreflang="fr" data-real aria-current="page">Français</a><a href="/kelim/tochen/blender/ru/" lang="ru" hreflang="ru" data-real>Русский</a><a href="/kelim/tochen/blender/es/" lang="es" hreflang="es" data-real>Español</a><a href="/kelim/tochen/blender/pt/" lang="pt" hreflang="pt" data-real>Português</a></nav>
+<script src="/assets/lang-hint.js?v=ff1d2571" defer></script>
+<nav class="crumbs" aria-label="Fil d’Ariane"><a href="/kelim/fr/">Outils gratuits</a><span><a href="/kelim/tochen/fr/">Création de contenu</a></span><span>Guide Blender</span></nav>
+<main id="main">
+<header class="k-hero">
+<img class="hk-art no-print" src="/assets/i3d-bulb.webp" width="440" height="300" alt="" decoding="async">
+
+  <h1>Guide Blender (en hébreu) : 3D et vidéo avec Claude</h1><p class="k-perks no-print"><button class="k-favtop" type="button" data-fav aria-pressed="false">☆ Ajouter aux favoris</button></p>
+  <p class="sub">Vous décrivez en mots ce que vous voulez, Claude écrit le code, et Blender le transforme en monde. Mis à jour : 24 décembre 2026.</p>
+</header>
+
+<section class="k-sec bl-hero">
+  <video controls playsinline preload="none" width="1080" height="1350" style="aspect-ratio:4/5;max-width:22rem;margin-inline:auto" data-poster="/assets/blender/promo-4x5.jpg" aria-label="Courte vidéo présentant le guide, 18 secondes" data-promo><source src="/assets/blender/promo-4x5.mp4" type="video/mp4"></video>
+  <p class="bl-note" style="text-align:center">18 secondes, et on commence. <a href="#p-island">Vers le premier exemple et les fichiers</a></p>
+</section>
+
+<section class="k-sec"><nav class="bl-road" aria-label="Plan du guide"><a href="#s-install">1. Installer</a><a href="#s-first">2. Première scène</a><a href="#bl-p">3. 9 exemples</a><a href="#s-change">4. Modifier une ligne</a><a href="#s-video">5. Vidéo</a><a href="#s-bugs">Dépannage</a></nav></section>
+
+<div class="chesed no-print" role="note"><p class="chesed-t"><b>✓ Gratuit</b><b>✓ Sans limites</b><b>✓ Sans publicité</b></p><p class="chesed-s">Beaucoup d’outils de ce genre en ligne sont limités et remplis de publicités. Pas ici : sans inscription et sans publicité, par désir de faire le bien (hessed).</p></div>
+<p class="chesed-line" style="background:#0a5cff;color:#fff;font-weight:700;border-radius:12px;padding:10px 14px;margin:10px 0;text-align:center">Un projet de hessed (bienfaisance) : gratuit, illimité, sans inscription et sans publicité. Fait partie du projet d'outils de Gilad Rachamim.</p>
+  <section class="k-sec seo-txt">
+  <h2>Qu'est-ce que Blender, et pourquoi le relier à Claude</h2>
+  <p>Blender est un logiciel 3D gratuit et open source : décor, matériaux, éclairage, caméra et animation. Presque chaque bouton y correspond aussi à une commande en langage Python, donc Claude, qui écrit du code, peut construire une scène entière à partir d'une description en hébreu. Vous n'avez pas besoin d'apprendre les centaines de boutons pour commencer.</p>
+  <p>Le grand avantage par rapport à un générateur d'images ou de vidéos, c'est le contrôle. Vous voulez un coucher de soleil plus bas ? Changez un seul nombre. L'île, les palmiers et la caméra ne bougent pas. Vous ne payez pas chaque tentative, et le résultat se répète exactement.</p>
+  <p>Et l'inconvénient : les personnes, les visages et les cheveux sont très difficiles à construire en code. Pour une image d'une vraie personne, un modèle photo ou vidéo est préférable.</p>
+
+  <h2 id="s-install">Installation : deux méthodes</h2>
+  <h3>La méthode simple : copier le code (recommandée aux débutants)</h3>
+  <ol class="bl-steps">
+    <li>Téléchargez Blender depuis <a href="https://www.blender.org/download/" rel="noopener">blender.org/download</a> et installez-le. Nous avons testé avec la version 5.2 LTS.</li>
+    <li>Ouvrez Claude, sur le site ou dans l'application, et décrivez ce que vous voulez construire. Ajoutez : « Écris un script Python pour Blender 5.2 ».</li>
+    <li>Dans Blender, ouvrez l'onglet Scripting, cliquez sur Nouveau, collez le code puis cliquez sur Exécuter le script (le triangle).</li>
+    <li>Appuyez sur F12 pour rendre l'image, puis sur Image puis Enregistrer sous pour la sauvegarder.</li>
+  </ol>
+  <h3>La méthode connectée : Claude travaille directement dans Blender</h3>
+  <p>Il existe un connecteur officiel créé par les développeurs de Blender. Selon <a href="https://claude.com/resources/tutorials/using-the-blender-connector-in-claude" rel="noopener">le guide officiel</a> il vous faut Claude Desktop (sur n'importe quelle offre, y compris gratuite) et Blender 4.2 ou version ultérieure.</p>
+  <ol class="bl-steps">
+    <li>Dans Claude Desktop, ouvrez la liste des connecteurs, cherchez Blender et ajoutez-le.</li>
+    <li>Ouvrez <a href="https://www.blender.org/lab/mcp-server/" rel="noopener">la page de l'extension Blender</a>, puis faites glisser le lien d'installation sur la fenêtre de Blender deux fois : la première fois il ajoute le dépôt, la seconde fois il installe l'extension.</li>
+    <li>Dans Blender : Édition, puis Préférences, puis Extensions. Trouvez l'extension et cliquez pour démarrer le serveur (start MCP server).</li>
+    <li>Retournez dans Claude et demandez par exemple : « Regarde la scène ouverte et ajoute une île avec des palmiers. »</li>
+  </ol>
+  <p>Nous avons testé la connexion nous-mêmes avec la version 1.0.3 de l'extension officielle : le serveur a démarré, a listé 26 outils, et l'exécution de code via celui-ci a ajouté un objet à la scène. Nous n'avons pas testé l'installation via les écrans de Claude Desktop ni les limites de l'offre gratuite.</p>
+  <p><b>Important :</b> Grâce à la connexion, Claude exécute du code sur votre ordinateur. Enregistrez le fichier avant une demande importante, et ne le connectez pas à un fichier dont vous n'avez aucune autre copie.</p>
+
+  <h2>Comment bien formuler une demande : 5 parties</h2>
+  <ol class="bl-steps">
+    <li><b>Quoi :</b> « Une petite île avec des palmiers. »</li>
+    <li><b>Détails :</b> Couleurs, matériaux et quantité.</li>
+    <li><b>Lumière :</b> « Coucher de soleil orangé », « éclairage de studio ».</li>
+    <li><b>Caméra :</b> D'où vous regardez, et si elle bouge.</li>
+    <li><b>Ce qui peut être modifié :</b> « Mets la hauteur du soleil dans une variable en haut du code. »</li>
+  </ol>
+  <h3>Fiche à imprimer ou à remplir sur votre ordinateur</h3>
+  <p>Téléchargez <a href="/assets/blender/blender-daf-avoda.pdf" download data-dl>la fiche (PDF)</a>, ouvrez <a href="/kelim/machshev/milui-tofes-pdf/fr/">le remplisseur de formulaires PDF</a>, choisissez le fichier téléchargé, cliquez sur chaque ligne et tapez. Vous pouvez aussi l'imprimer et la remplir au stylo.</p>
+
+  <h2 id="s-first">Votre première scène en 10 minutes</h2>
+  <p>Collez cette demande dans Claude :</p>
+  <p class="bl-prompt" id="t-first">Écris un script Python pour Blender 5.2 : une table en bois avec une tasse orange et un livre bleu dessus, une lumière chaude venant du côté et une caméra regardant vers le bas en biais. Utilise le moteur Cycles. Vide d'abord la scène.</p>
+  <p class="bl-acts"><button type="button" class="btn btn-gold" data-copy="t-first">📋 Copier la demande</button></p>
+  <p>Exécutez le code, appuyez sur F12, et vous verrez une image. Quelque chose ne vous plaît pas ? Dites à Claude « la tasse est trop haute » ou « lumière plus froide », puis relancez. S'il y a une erreur en rouge, copiez-la telle quelle à Claude. C'est toute la boucle : demander, exécuter, regarder, corriger.</p>
+</section>
+
+<section class="k-sec" aria-labelledby="bl-p">
+  <h2 id="bl-p">9 demandes testées, avec les résultats</h2>
+  <p>Pour chaque demande, Claude a écrit le code, nous l'avons exécuté dans Blender 5.2 LTS, et voici le résultat obtenu. Le vôtre sera un peu différent, et c'est normal. Si vous voulez exactement le même résultat, téléchargez le code ou le fichier. <a href="/assets/blender/blender-guide.zip" download data-dl>Tout télécharger dans un seul fichier</a>.</p>
+  <article class="bl-card" id="p-island">
+    <h3>1. Île avec palmiers au coucher du soleil</h3>
+    <video controls muted loop playsinline preload="none" width="840" height="630" data-poster="/assets/blender/island.webp" aria-label="Animation : île avec palmiers au coucher du soleil"><source src="/assets/blender/island.mp4" type="video/mp4"></video>
+    <p class="bl-prompt" id="t-island">Construis-moi une petite île dans Blender avec du sable et de l'herbe, trois palmiers penchés, une mer aux vagues douces et un soleil orangé couchant. Mets la hauteur du soleil dans une seule variable en haut du code. La caméra tourne lentement autour de l'île, 4 secondes.</p>
+    <p class="bl-acts"><button type="button" class="btn btn-gold" data-copy="t-island">📋 Copier la demande</button>
+      <a class="btn btn-line" href="/assets/blender/island.py" download data-dl>⬇️ Le code</a>
+      <a class="btn btn-line" href="/assets/blender/island.blend" download data-dl>⬇️ Fichier Blender</a></p>
+    <p class="bl-note">Le code calcule la hauteur de l'île dans une fonction, et construit un palmier qui se répète trois fois à différentes tailles.</p>
+  </article>
+  <article class="bl-card" id="p-hanukkah">
+    <h3>2. Menorah dorée avec bougies</h3>
+    <img src="/assets/blender/hanukkah.webp" width="1200" height="900" loading="lazy" alt="Résultat : menorah dorée avec bougies">
+    <p class="bl-prompt" id="t-hanukkah">Construis une menorah de Hanoucca dorée à huit branches et un chamach au milieu, des bougies avec des flammes qui émettent vraiment de la lumière, une table en bois et un fond de soirée bleu foncé. Le nombre de bougies allumées est dans une seule variable.</p>
+    <p class="bl-acts"><button type="button" class="btn btn-gold" data-copy="t-hanukkah">📋 Copier la demande</button>
+      <a class="btn btn-line" href="/assets/blender/hanukkah.py" download data-dl>⬇️ Le code</a>
+      <a class="btn btn-line" href="/assets/blender/hanukkah.blend" download data-dl>⬇️ Fichier Blender</a></p>
+    <p class="bl-note">Chaque flamme est aussi une petite source de lumière, donc l'or la reflète.</p>
+  </article>
+  <article class="bl-card" id="p-gift">
+    <h3>3. Boîte cadeau avec confettis</h3>
+    <video controls muted loop playsinline preload="none" width="840" height="630" data-poster="/assets/blender/gift.webp" aria-label="Animation : boîte cadeau avec confettis"><source src="/assets/blender/gift.mp4" type="video/mp4"></video>
+    <p class="bl-prompt" id="t-gift">Construis une boîte cadeau rouge avec un ruban doré et un nœud, des confettis colorés dans l'air, trois lumières de couleur et une profondeur de champ. La caméra tourne autour.</p>
+    <p class="bl-acts"><button type="button" class="btn btn-gold" data-copy="t-gift">📋 Copier la demande</button>
+      <a class="btn btn-line" href="/assets/blender/gift.py" download data-dl>⬇️ Le code</a>
+      <a class="btn btn-line" href="/assets/blender/gift.blend" download data-dl>⬇️ Fichier Blender</a></p>
+    <p class="bl-note">Parfait en introduction d'une vidéo de promotion ou d'un message de vœux.</p>
+  </article>
+  <article class="bl-card" id="p-chart">
+    <h3>4. Graphique 3D des revenus et dépenses</h3>
+    <img src="/assets/blender/chart.webp" width="1200" height="900" loading="lazy" alt="Résultat : graphique 3D des revenus et dépenses">
+    <p class="bl-prompt" id="t-chart">Transforme ces chiffres en graphique 3D : revenus en vert, dépenses en rouge, six mois, et devant chaque mois une pile de pièces selon le bénéfice.</p>
+    <p class="bl-acts"><button type="button" class="btn btn-gold" data-copy="t-chart">📋 Copier la demande</button>
+      <a class="btn btn-line" href="/assets/blender/chart.py" download data-dl>⬇️ Le code</a>
+      <a class="btn btn-line" href="/assets/blender/chart.blend" download data-dl>⬇️ Fichier Blender</a></p>
+    <p class="bl-note">Remplacez les deux lignes de chiffres par vos propres données et relancez.</p>
+  </article>
+  <article class="bl-card" id="p-hebrew">
+    <h3>5. Lettrage 3D en hébreu</h3>
+    <img src="/assets/blender/hebrew.webp" width="1200" height="900" loading="lazy" alt="Résultat : lettrage 3D en hébreu">
+    <p class="bl-prompt" id="t-hebrew">Dans Blender, écris « Shalom Olam » (Bonjour le monde) en hébreu, en grandes lettres dorées épaisses, avec une petite ligne blanche en dessous, sur un sol brillant. Assure-toi que l'hébreu s'affiche dans le bon sens.</p>
+    <p class="bl-acts"><button type="button" class="btn btn-gold" data-copy="t-hebrew">📋 Copier la demande</button>
+      <a class="btn btn-line" href="/assets/blender/hebrew.py" download data-dl>⬇️ Le code</a>
+      <a class="btn btn-line" href="/assets/blender/hebrew.blend" download data-dl>⬇️ Fichier Blender</a></p>
+    <p class="bl-note">C'est le problème le plus courant, et la correction tient en une ligne (plus bas sur la page).</p>
+  </article>
+  <article class="bl-card" id="p-forest">
+    <h3>6. Une forêt entière à partir d'un seul arbre</h3>
+    <img src="/assets/blender/forest.webp" width="1200" height="900" loading="lazy" alt="Résultat : une forêt entière à partir d'un seul arbre">
+    <p class="bl-prompt" id="t-forest">Construis un paysage avec des collines et un lac, et disperse 1 600 conifères en quatre teintes. Construis un seul arbre et duplique-le, pour que le fichier reste léger.</p>
+    <p class="bl-acts"><button type="button" class="btn btn-gold" data-copy="t-forest">📋 Copier la demande</button>
+      <a class="btn btn-line" href="/assets/blender/forest.py" download data-dl>⬇️ Le code</a>
+      <a class="btn btn-line" href="/assets/blender/forest.blend" download data-dl>⬇️ Fichier Blender</a></p>
+    <p class="bl-note">Les copies partagent le même maillage, donc 1 600 arbres n'alourdissent pas l'ordinateur.</p>
+  </article>
+  <article class="bl-card" id="p-room">
+    <h3>7. Petite pièce en vue isométrique</h3>
+    <img src="/assets/blender/room.webp" width="1200" height="900" loading="lazy" alt="Résultat : petite pièce en vue isométrique">
+    <p class="bl-prompt" id="t-room">Construis un petit salon vu de dessus en biais : un canapé bleu, une table en bois, une bibliothèque colorée, une plante en pot, une lampe qui éclaire et un tableau au mur.</p>
+    <p class="bl-acts"><button type="button" class="btn btn-gold" data-copy="t-room">📋 Copier la demande</button>
+      <a class="btn btn-line" href="/assets/blender/room.py" download data-dl>⬇️ Le code</a>
+      <a class="btn btn-line" href="/assets/blender/room.blend" download data-dl>⬇️ Fichier Blender</a></p>
+    <p class="bl-note">Utile pour planifier l'agencement d'une pièce ou illustrer un cours.</p>
+  </article>
+  <article class="bl-card" id="p-bottle">
+    <h3>8. Photo produit : flacon en verre</h3>
+    <img src="/assets/blender/bottle.webp" width="1200" height="1200" loading="lazy" alt="Résultat : photo produit : flacon en verre">
+    <p class="bl-prompt" id="t-bottle">Crée une photo produit de luxe : un flacon en verre ambré avec une étiquette et un bouchon doré, sur un sol sombre et brillant, des feuilles autour, éclairage de studio.</p>
+    <p class="bl-acts"><button type="button" class="btn btn-gold" data-copy="t-bottle">📋 Copier la demande</button>
+      <a class="btn btn-line" href="/assets/blender/bottle.py" download data-dl>⬇️ Le code</a>
+      <a class="btn btn-line" href="/assets/blender/bottle.blend" download data-dl>⬇️ Fichier Blender</a></p>
+    <p class="bl-note">Le verre est calculé rayon par rayon, donc les reflets sont réels.</p>
+  </article>
+  <article class="bl-card" id="p-balls">
+    <h3>9. Animation : balles qui rebondissent</h3>
+    <video controls muted loop playsinline preload="none" width="840" height="630" data-poster="/assets/blender/balls.webp" aria-label="Animation : balles qui rebondissent"><source src="/assets/blender/balls.mp4" type="video/mp4"></video>
+    <p class="bl-prompt" id="t-balls">Crée une animation de cinq balles colorées qui rebondissent l'une après l'autre, avec un léger écrasement au contact du sol. 3 secondes.</p>
+    <p class="bl-acts"><button type="button" class="btn btn-gold" data-copy="t-balls">📋 Copier la demande</button>
+      <a class="btn btn-line" href="/assets/blender/balls.py" download data-dl>⬇️ Le code</a>
+      <a class="btn btn-line" href="/assets/blender/balls.blend" download data-dl>⬇️ Fichier Blender</a></p>
+    <p class="bl-note">Une première leçon d'animation : timing et écrasement.</p>
+  </article>
+  <aside class="bl-offer" id="ptiach">
+    <h3>Vous voulez une introduction 3D pour votre entreprise ? Je la réalise pour un petit forfait</h3>
+    <p>Pas le temps d'installer et d'expérimenter ? Envoyez-moi le nom de votre entreprise et ce que vous voulez y voir, et je vous réaliserai une courte introduction. Le prix est convenu à l'avance, avant le début du travail. Le guide et les fichiers ci-dessus restent gratuits.</p>
+    <p><a class="btn btn-gold" href="https://wa.me/972584049049?text=%D7%A9%D7%9C%D7%95%D7%9D%20%D7%92%D7%99%D7%9C%D7%A2%D7%93%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A4%D7%AA%D7%99%D7%97%20%D7%AA%D7%9C%D7%AA%20%D7%9E%D7%9E%D7%93%20%D7%9C%D7%A2%D7%A1%D7%A7%20%D7%A9%D7%9C%D7%99.%0A%D7%A9%D7%9D%20%D7%94%D7%A2%D7%A1%D7%A7%3A%0A%D7%9E%D7%94%20%D7%A8%D7%95%D7%A6%D7%99%D7%9D%20%D7%A9%D7%99%D7%95%D7%A4%D7%99%D7%A2%3A" target="_blank" rel="noopener" data-offer>💬 Écrivez-moi sur WhatsApp</a></p>
+    <p class="bl-note">Plus d'outils pour votre vidéo professionnelle : <a href="/kelim/tochen/studio/fr/">Studio de création de contenu</a> · <a href="/kelim/tochen/collage/fr/">Collage photo</a> · <a href="/kelim/tochen/fr/">Tous les outils de contenu</a></p>
+  </aside>
+</section>
+
+<section class="k-sec seo-txt">
+  <h2 id="s-change">Un changement d'une ligne, avant et après</h2>
+  <h3>Hauteur du soleil</h3>
+  <p class="bl-code">SUN_H = 14 &rarr; SUN_H = 3</p>
+  <div class="bl-pair"><figure><img src="/assets/blender/island_still.webp" width="1200" height="900" loading="lazy" alt="Île au coucher du soleil : avant"><figcaption>Soleil à 14 degrés</figcaption></figure><figure><img src="/assets/blender/island_low.webp" width="1200" height="900" loading="lazy" alt="Île au coucher du soleil : après"><figcaption>Soleil à 3 degrés</figcaption></figure></div>
+  <h3>Combien de bougies sont allumées</h3>
+  <p class="bl-code">LIT = 8 &rarr; LIT = 2</p>
+  <div class="bl-pair"><figure><img src="/assets/blender/hanukkah.webp" width="1200" height="900" loading="lazy" alt="Ménorah : avant"><figcaption>Toutes les bougies</figcaption></figure><figure><img src="/assets/blender/hanukkah_2.webp" width="1200" height="900" loading="lazy" alt="Ménorah : après"><figcaption>Deux bougies et le chamash</figcaption></figure></div>
+  <h3>Hébreu inversé</h3>
+  <p class="bl-code">FIX = False &rarr; FIX = True</p>
+  <p>Blender 5.2, tel que nous l'avons utilisé, traçait les lettres de gauche à droite. L'inversion dans le code est <span dir="ltr">t[::-1]</span>.</p>
+  <div class="bl-pair"><figure><img src="/assets/blender/hebrew_bad.webp" width="1200" height="900" loading="lazy" alt="Lettrage hébreu : avant"><figcaption>Sans la correction : inversé</figcaption></figure><figure><img src="/assets/blender/hebrew.webp" width="1200" height="900" loading="lazy" alt="Lettrage hébreu : après"><figcaption>Avec la correction</figcaption></figure></div>
+
+  <h2 id="s-video">La voie payante : transformer une image en vidéo réaliste</h2>
+  <p>Blender vous donne le contrôle : placement, caméra et timing. Un modèle vidéo peut ensuite ajouter du mouvement et un rendu filmé. Nous avons pris l'image de l'île, l'avons envoyée au modèle <span dir="ltr">p-video</span> (via RunPod) et demandé des vagues en mouvement et des palmiers.</p>
+  <video controls muted loop playsinline preload="none" width="1280" height="704" data-poster="/assets/blender/island_ai.webp" aria-label="L'image de l'île après un modèle vidéo"><source src="/assets/blender/island_ai.mp4" type="video/mp4"></video>
+  <p><b>Le coût réel :</b> 0,10 $ pour 5 secondes, soit environ 0,33 ₪ (taux de change 3,31 ₪ pour 1 $, 24 décembre 2026). Chaque tentative supplémentaire coûte à nouveau. Il vaut donc mieux finir le contrôle dans Blender, et seulement ensuite envoyer l'image.</p>
+  <p>Remarque : un modèle vidéo redessine chaque pixel, donc les petits textes et les détails fins peuvent changer. Comparez avec l'image d'origine avant de publier. Autres guides : <a href="/kelim/tochen/studio/fr/">Studio de création de contenu</a>.</p>
+
+  <h2 id="s-bugs">Problèmes fréquents</h2>
+  <h3>« Le code a planté avec une erreur »</h3>
+  <p>Il s'agit en général d'un code écrit pour une ancienne version de Blender. Copiez l'erreur dans Claude et indiquez votre version.</p>
+  <h3>L'image est noire</h3>
+  <p>Il n'y a pas d'éclairage, ou la caméra est tournée dans le mauvais sens. Demandez : « Ajoute un soleil et oriente la caméra vers l'objet. »</p>
+  <h3>Le rendu est lent et l'ordinateur chauffe</h3>
+  <p>Dans Propriétés de rendu, baissez les Échantillons et réduisez la Résolution à 50 %. Dans Préférences, puis Système, activez votre carte graphique. Nous avons calculé les images de cette page sur un serveur équipé d'une carte graphique puissante, et non sur un ordinateur personnel.</p>
+  <h3>Avertissement HIP dans la fenêtre noire</h3>
+  <p>Nous avons reçu un avertissement <span dir="ltr">HIPEW initialization failed</span> sur un ordinateur équipé d'une carte NVIDIA. Le rendu a fonctionné normalement.</p>
+  <h3>La connexion à Claude ne fonctionne pas</h3>
+  <p>Vérifiez que Blender est ouvert, que le serveur de l'extension a bien été démarré, et que vous êtes dans Claude Desktop et non sur le site web.</p>
+
+  <h2>Crédit</h2>
+  <p>L'inspiration de ce guide : <a href="https://www.facebook.com/reel/1699314068499643/" rel="noopener">Le reel de Yuval Avidani</a> sur la construction d'un monde en code avant la génération. Notre guide, nos scènes et nos fichiers ont été réalisés séparément.</p>
+  <p>Plus de ce projet : <a href="/kelim/tochen/fr/">Outils de contenu</a>, <a href="/kelim/tochen/studio/fr/">Studio</a>, <a href="/kelim/tichnut/fr/">Outils de programmation</a>, <a href="/kelim/tichnut/gpu/fr/">Calculateur de GPU</a>, <a href="/kelim/tochen/collage/fr/">Collage photo</a>, <a href="/kelim/bakasha/fr/">Demander un outil manquant</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions et réponses</h2>
+  <details><summary>Faut-il savoir coder ?</summary><p>Non. Vous décrivez ce que vous voulez avec des mots, et Claude écrit le code. Il est utile de le lire, car vous apprenez ainsi rapidement quelle ligne modifie quoi.</p></details>
+  <details><summary>Combien ça coûte ?</summary><p>Blender est entièrement gratuit. Selon le guide officiel, la connexion à Claude est également disponible sur toutes les formules, y compris la formule gratuite, dont le quota de messages est limité. Vous n'avez besoin de payer que si vous voulez un abonnement plus important, ou un modèle vidéo qui transforme l'image en vidéo réaliste.</p></details>
+  <details><summary>Quel ordinateur me faut-il ?</summary><p>Construire la scène demande peu de ressources. Le rendu (calcul de l'image) est la partie lourde : sans bonne carte graphique, une image peut prendre plusieurs minutes. Pendant les essais, vous pouvez baisser les échantillons à 32 et la taille à 50 %.</p></details>
+  <details><summary>Peut-on le faire sur téléphone ?</summary><p>Blender ne peut pas être installé sur un téléphone. Vous pouvez lire cette page et y copier vos demandes, mais la construction se fait sur un ordinateur.</p></details>
+  <details><summary>Pourquoi construire avec du code plutôt que demander à un générateur vidéo ?</summary><p>Quand vous demandez à un générateur une petite correction, il peut tout redessiner. Dans un monde construit par code, vous modifiez un seul nombre, et tout le reste reste exactement tel qu'il était.</p></details>
+  <details><summary>L'hébreu apparaît à l'envers. Que faire ?</summary><p>Demandez à Claude d'inverser l'ordre des lettres dans le code, comme dans l'exemple de cette page. Pour les lignes qui mêlent hébreu, chiffres ou anglais, il vaut mieux ajouter le texte après le rendu, dans un logiciel de montage.</p></details>
+  <details><summary>Puis-je utiliser les images pour mon activité professionnelle ?</summary><p>Vous pouvez librement modifier et utiliser les fichiers téléchargés ici. Le logiciel lui-même est soumis aux conditions d'utilisation de Blender et d'Anthropic.</p></details>
+</section>
+<!--/seo-txt-->
+<section class="k-sec" style="text-align:center">
+  <p><button type="button" class="btn btn-gold" data-share-tool="wa">📤 Envoyer ce guide à un ami sur WhatsApp</button></p>
+</section>
+
+<section class="k-sec rel no-print" aria-labelledby="rel-h">
+  <h2 id="rel-h">D’autres outils gratuits qui peuvent vous aider</h2>
+  <div class="dom"><a href="/kelim/madrichim/reviiot-mischak-klafim-online-familyfours/fr/"><b>Comment réunir des quartets sur un téléphone ou en salle</b><span>Jouer aux Quartets en ligne gratuitement : règles, trois conseils gagnants, et jeu sur un seul…</span></a><a href="/kelim/madrichim/ribit-dribit-hafkada-chodshit-dmei-nihul/fr/"><b>Voyez combien vous aurez avec les intérêts composés</b><span>Calculez les intérêts composés avec un versement mensuel : total, intérêts et frais. Regardez…</span></a><a href="/kelim/madrichim/roll-virtual-dice-online/fr/"><b>Comment lancer un à six dés sur votre téléphone</b><span>Pour lancer des dés en ligne : de un à six dés, de quatre à vingt faces, avec le total et la…</span></a><a href="/kelim/madrichim/rsvp-headcount-list-small-event/fr/"><b>Comment gérer les réponses pour un petit événement</b><span>Pour gérer les réponses d'une brit, d'une bar-mitsva ou d'un Chabbat 'hatan : collez la liste…</span></a></div>
+  <p class="rel-all"><a class="gold" href="/kelim/fr/">Tous les outils de la rubrique “Outils du quotidien” →</a></p>
+</section>
+<link rel="stylesheet" href="/assets/hk/238e583e49.css"><nav class="rel-sec no-print" aria-labelledby="rel-h"><h2 id="rel-h">Plus sur ce sujet</h2><ul><li><a href="/kelim/tochen/chatimat-mail/dugmaot/fr/">Exemple de signature mail – 20 signatures par métier</a></li><li><a href="/kelim/tochen/chatimat-mail/fr/">Générateur de signature mail – avec logo, gratuit</a></li><li><a href="/kelim/tochen/chatimat-mail/gmail/fr/">Signature Gmail – créez-la et ajoutez-la en une minute</a></li><li><a href="/kelim/tochen/chatimat-mail/outlook/fr/">Signature Outlook – signature automatique avec logo</a></li><li><a href="/kelim/tochen/chatimat-mail/telefon/fr/">Signature mail iPhone et téléphone</a></li><li><a href="/kelim/tochen/chaye/fr/">Animer une photo : votre image prend vie</a></li><li><a href="/kelim/tochen/chotemet-digitalit/fr/">Créer un tampon : votre tampon professionnel gratuit</a></li><li><a href="/kelim/tochen/collage/fr/">Collage photo gratuit en ligne, sans filigrane</a></li><li><a href="/kelim/tochen/ech-kotvim-beanglit/fr/">Écrire en anglais</a></li><li><a href="/kelim/tochen/emoji/fr/">Emoji copier coller : cherchez et copiez en un clic</a></li></ul></nav>
+
+<section class="founder-band no-print no-app" aria-labelledby="founder-h"><h2 id="founder-h">Pourquoi tout est gratuit ici</h2><p>Je m’appelle Gilad Rachamim. Invalide de Tsahal, je vis avec un grave stress post-traumatique de combat. Depuis ma blessure à la guerre, même la vie quotidienne la plus simple est devenue difficile. Avec Claude, je me suis fabriqué de petits outils qui m’ont rendu mon quotidien. Quand j’ai vu à quel point cela aidait, j’ai décidé de tout mettre à la disposition de tous : gratuitement, sans limites, sans inscription, sans publicité. Un projet de hessed, à but non lucratif.</p><p>Je suis l’auteur de trois livres (en hébreu) : <a class="gold" href="/kelim/chanut/sefer-halom-krav/">un témoignage sur le trauma de guerre</a>, <a class="gold" href="/kelim/chanut/sefer-kesef-lezugot/fr/">Vivre comme un milliardaire dès le plus jeune âge</a> et <a class="gold" href="/kelim/chanut/hasuper-al-shebach/fr/">Le Super en vous</a>.</p><p>Dans le cadre du projet, j’ai créé plus de 30 applications de hessed, gratuites et sans publicité : 20 sont déjà sur Google Play, les autres arrivent.</p><p>Tout voir : <a class="gold" href="/kelim/">tous les outils</a> · <a class="gold" href="/kelim/apps/fr/">les applications</a> · <a class="gold" href="/kelim/chanut/fr/">les livres et la boutique</a></p><p>Je fais tout cela seul. Si vous voulez soutenir le projet et en faire partie, vous êtes les bienvenus : <a class="gold" href="/kelim/shutafim/fr/">partenaires du projet</a>.</p><p>Je n’ai pas toujours la force de répondre, mais je lis chaque mot gentil, et il me donne plus de force que vous ne l’imaginez.</p><p class="follow-h">Nous suivre, c’est aussi être partenaire du projet, sans rien payer</p><div class="follow-row"><a class="btn btn-line" href="https://www.youtube.com/channel/UCOvIQu0Ha6vUeegvR-vK6-Q?sub_confirmation=1" target="_blank" rel="noopener" data-founder="follow_youtube">YouTube</a><a class="btn btn-line" href="https://www.instagram.com/hakelim.gilad/" target="_blank" rel="noopener" data-founder="follow_instagram">Instagram</a><a class="btn btn-line" href="https://www.facebook.com/1394494510419888" target="_blank" rel="noopener" data-founder="follow_facebook">Facebook</a></div><div class="founder-btns"><a class="btn btn-gold" href="https://wa.me/972584049049?text=Gilad%20Rachamim%2C%20j%E2%80%99ai%20utilis%C3%A9%20%C2%AB%C2%A0Guide%20Blender%C2%A0%C2%BB%20sur%20le%20site%20d%E2%80%99outils%20et%20je%20voulais%20vous%20dire%20merci.%20Ce%20que%20vous%20faites%20pour%20tout%20le%20monde%2C%20%C3%A0%20partir%20de%20ce%20que%20vous%20avez%20v%C3%A9cu%2C%20est%20%C3%A9mouvant%20et%20donne%20de%20la%20force%20%F0%9F%92%9A%20%28%23atar-tochen_blender_fr%29" target="_blank" rel="noopener" data-founder="praise">💚 Envoyer un mot gentil à Gilad Rachamim</a><a class="btn btn-line" href="/kelim/bakasha/?utm_source=founder" data-founder="bakasha">🛠 Il vous manque un outil ? Je le créerai</a></div><p class="founder-note">Inutile d’attendre une réponse. Vos mots ont déjà fait leur effet 💚</p><p class="founder-gift">Chaque partenaire du projet, quel que soit le montant, reçoit de ma part un beau cadeau : envoyez-moi le mot <span lang="he" dir="rtl">שותף</span> (partenaire) sur WhatsApp.</p><div class="founder-btns"><a class="btn btn-line" href="https://wa.me/972584049049?text=Partenaire%20%F0%9F%92%9A%20J%27ai%20rejoint%20le%20projet%20des%20outils%20comme%20partenaire%20%28%23shutaf-tochen_blender_fr%29" target="_blank" rel="noopener" data-shutaf-wa="tochen_blender_fr">🎁 Envoyez-moi : partenaire</a></div></section>
+</main>
+<section class="fb no-print" id="fb"><div class="in"><p class="fb-q">Vous connaissez quelqu’un que cela pourrait aider ? Envoyez-lui cette page.</p><p><a class="btn btn-gold btn-sm" href="https://wa.me/?text=Un%20outil%20gratuit%2C%20sans%20inscription%20et%20sans%20publicit%C3%A9%C2%A0%3A%20https%3A//hakelim.com/kelim/tochen/blender/fr/" target="_blank" rel="noopener">💬 Partager sur WhatsApp</a></p><p class="fb-note"><a class="gold" href="https://wa.me/972584049049?text=Bonjour%20Gilad%20Rachamim%2C%20voici%20une%20suggestion%20au%20sujet%20du%20site%20d%E2%80%99outils%C2%A0%3A%20" target="_blank" rel="noopener">Il manque quelque chose ou ce n’est pas clair ? Dites-le-moi sur WhatsApp</a></p></div></section>
+<footer class="site-foot ft"><div class="cols"><div><b>Contact</b><a href="https://wa.me/972584049049?text=Bonjour%20Gilad%20Rachamim%2C%20j%E2%80%99utilise%20le%20site%20d%E2%80%99outils%20et%20je%20voulais%20vous%20%C3%A9crire%C2%A0%3A%20"><span dir="ltr" style="white-space:nowrap">058-404-9049</span> (WhatsApp)</a><a href="mailto:gilad4049@gmail.com">gilad4049@gmail.com</a></div><div><b>Liens</b><a href="/fr/">Tous les outils</a><a href="/kelim/" hreflang="he">Tous les outils gratuits en hébreu</a><a href="/kelim/fr/pratiut/">Confidentialité</a><a href="/kelim/fr/takanon/">Conditions d’utilisation</a><a href="/kelim/fr/negishut/">Accessibilité</a></div></div><ul class="ft-promise"><li>✓ Gratuit</li><li>✓ Sans publicité</li><li>✓ Sans inscription</li><li>✓ Fonctionne sur téléphone et ordinateur</li></ul><div class="end"><span>Réalisé par Gilad Rachamim Aviad, invalide de Tsahal souffrant d’un grave stress post-traumatique de combat. Un projet de hessed, à but non lucratif.</span><span><a class="ft-up" href="#" data-ft="up">Haut de page ↑</a></span></div></footer>
+<script src="/assets/hk/97e22785a5.js"></script>
+<div class="install-bar" id="install-bar" role="region" aria-label="Installer comme application" hidden><span data-install-text>📲 Ajoutez-le à votre écran d’accueil, comme une application.</span><button class="btn btn-gold btn-sm" type="button" data-install>Installer</button><button class="x" type="button" data-install-close aria-label="Fermer">×</button></div>
+<script src="/assets/kelim.js?v=e0e1da7b" defer></script>
+<script src="/assets/hk-ux.js?v=9e9e2b6c" defer></script>
+<script src="/assets/fx.js?v=e47e380f" defer></script>
+<script src="/assets/blender-guide-fr.js?v=5e9959d0" defer></script>
+<script src="/assets/lazy-poster.js?v=4a9a55ba" defer></script></body>
+</html>

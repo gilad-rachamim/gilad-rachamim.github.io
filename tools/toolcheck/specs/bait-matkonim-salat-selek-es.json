@@ -1,0 +1,14 @@
+{
+ "page": "/bait/matkonim/salat-selek/es/",
+ "steps": [
+  {
+   "fill": "[data-g73-n]",
+   "value": "3"
+  }
+ ],
+ "expect": {
+  "selector": "[data-items]",
+  "contains": "2400 gramos remolachas frescas (unas cuatro medianas)"
+ },
+ "inherit": false
+}

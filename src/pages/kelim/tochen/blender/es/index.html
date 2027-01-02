@@ -1,0 +1,221 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "es",
+ "crumb_root": "Herramientas gratis",
+ "tool": "tochen_blender_es",
+ "title": "Guía de Blender (en hebreo): construya en 3D con Claude",
+ "description": "Guía de Blender (en hebreo): escriba a Claude una frase y obtenga una escena 3D. 9 ejemplos gratuitos para descargar.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><style>.bl-card{margin:0 0 1.6rem}.bl-card img,.bl-card video,.bl-pair img,.bl-hero img,.bl-hero video{display:block;width:100%;height:auto;border-radius:14px}.bl-prompt{border:2px dashed var(--gold);border-radius:12px;padding:12px 14px;margin:.7rem 0;line-height:1.8}.bl-acts{display:flex;flex-wrap:wrap;gap:.5rem}.bl-note{color:var(--body)}.bl-pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:.7rem;margin:.6rem 0 1.4rem}.bl-pair figure{margin:0}.bl-pair figcaption{padding:.35rem 0;font-weight:700}.bl-offer{border:2px solid var(--gold);border-radius:16px;padding:1.1rem 1.2rem;margin:1rem 0;text-align:center;line-height:1.8}.bl-offer .btn{min-height:48px}.bl-steps li{margin:0 0 .5rem;line-height:1.8}.bl-road{display:flex;flex-wrap:wrap;gap:.45rem;justify-content:center}.bl-road a{border:1px solid var(--gold);border-radius:999px;padding:.4rem .9rem;text-decoration:none}.seo-txt p.bl-code{color:#f4f1e8}.bl-code{direction:ltr;text-align:left;unicode-bidi:isolate;background:#0e1628;color:#f4f1e8;border-radius:10px;padding:10px 12px;overflow-x:auto}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿Necesito saber programar?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. Usted escribe lo que quiere con palabras, y Claude escribe el código. Vale la pena leerlo, porque así aprende rápido qué línea cambia qué cosa.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cuánto cuesta?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Blender es completamente gratuito. Según la guía oficial, la conexión con Claude también está disponible en todos los planes, incluido el gratuito, que tiene un límite de mensajes. Solo necesita pagar si quiere una suscripción mayor o un modelo de video que convierta la imagen en video real.\"}}, {\"@type\": \"Question\", \"name\": \"¿Qué tipo de computadora necesito?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Armar la escena es un trabajo liviano. El renderizado (calcular la imagen) es la parte pesada: sin una buena tarjeta gráfica, una imagen puede tardar muchos minutos. Mientras experimenta, puede bajar las samples a 32 y el tamaño al 50 por ciento.\"}}, {\"@type\": \"Question\", \"name\": \"¿Puedo hacerlo en el celular?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Blender no se puede instalar en un celular. Puede leer esta página y copiar las solicitudes allí, pero la construcción se hace en una computadora.\"}}, {\"@type\": \"Question\", \"name\": \"¿Por qué construir con código en lugar de pedirle a un generador de video?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Cuando le pide a un generador un pequeño arreglo, puede redibujar todo. En un mundo construido con código, usted cambia un número y todo lo demás queda exactamente igual.\"}}, {\"@type\": \"Question\", \"name\": \"El hebreo sale invertido. ¿Qué hago?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Pida a Claude que invierta el orden de las letras en el código, como en el ejemplo de esta página. Para las líneas que mezclan hebreo con números o inglés, conviene agregar el texto después del renderizado en un programa de edición.\"}}, {\"@type\": \"Question\", \"name\": \"¿Puedo usar las imágenes para mi negocio?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Puede modificar y usar libremente los archivos que descargó de aquí. El software en sí está sujeto a los términos de Blender y de Anthropic.\"}}]}</script>",
+ "foot": "<script src=\"/assets/blender-guide-es.js\" defer></script>",
+ "og_title": "Guía de Blender (en hebreo): construya en 3D con Claude",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Crear contenido",
+   "/kelim/tochen/es/"
+  ],
+  [
+   "Guía de Blender",
+   null
+  ]
+ ],
+ "og_image": "blender/og.jpg"
+} -->
+<header class="k-hero">
+  <h1>Guía de Blender (en hebreo): 3D y video con Claude</h1>
+  <p class="chesed-line" style="background:#0a5cff;color:#fff;font-weight:700;border-radius:12px;padding:10px 14px;margin:10px 0;text-align:center">Un proyecto de jésed (bondad): gratuito, sin límites, sin registro y sin anuncios. Parte del proyecto de herramientas de Gilad Rachamim.</p>
+  <p class="sub">Describa lo que quiere con palabras, Claude escribe el código y Blender lo convierte en un mundo. Actualizado: 24 de diciembre de 2026.</p>
+</header>
+
+<section class="k-sec bl-hero">
+  <video controls playsinline preload="none" width="1080" height="1350" style="aspect-ratio:4/5;max-width:22rem;margin-inline:auto" poster="/assets/blender/promo-4x5.jpg" aria-label="Un video corto sobre la guía, de 18 segundos" data-promo><source src="/assets/blender/promo-4x5.mp4" type="video/mp4"></video>
+  <p class="bl-note" style="text-align:center">18 segundos y luego empezamos. <a href="#p-island">Ir al primer ejemplo y los archivos</a></p>
+</section>
+
+<section class="k-sec"><nav class="bl-road" aria-label="Mapa de la guía"><a href="#s-install">1. Instalar</a><a href="#s-first">2. Primera escena</a><a href="#bl-p">3. 9 ejemplos</a><a href="#s-change">4. Cambiar una línea</a><a href="#s-video">5. Video</a><a href="#s-bugs">Solución de problemas</a></nav></section>
+
+<section class="k-sec seo-txt">
+  <h2>Qué es Blender y por qué conectarlo con Claude</h2>
+  <p>Blender es un software 3D gratuito y de código abierto: escenario, materiales, iluminación, cámara y animación. Casi todos sus botones también son un comando en el lenguaje Python, así que Claude, que escribe código, puede construir una escena completa a partir de una descripción en hebreo. No necesita aprender los cientos de botones para empezar.</p>
+  <p>La gran ventaja frente a un generador de imágenes o de video es el control. ¿Quiere un atardecer más bajo? Cambie un número. La isla, las palmeras y la cámara no se mueven. No paga por cada intento y el resultado se repite exactamente.</p>
+  <p>Y la desventaja: las personas, los rostros y el cabello son muy difíciles de construir con código. Para una imagen de una persona real, es mejor un modelo de foto o de video.</p>
+
+  <h2 id="s-install">Instalación: dos maneras</h2>
+  <h3>La manera fácil: copiar código (recomendada para principiantes)</h3>
+  <ol class="bl-steps">
+    <li>Descargue Blender desde <a href="https://www.blender.org/download/" rel="noopener">blender.org/download</a> e instálelo. Probamos con la versión 5.2 LTS.</li>
+    <li>Abra Claude, en el sitio web o en la aplicación, y escriba qué quiere construir. Agregue: "Escriba un script de Python para Blender 5.2".</li>
+    <li>En Blender, abra la pestaña Scripting, haga clic en New, pegue el código y haga clic en Run Script (el triángulo).</li>
+    <li>Presione F12 para renderizar la imagen, y luego Image y Save As para guardarla.</li>
+  </ol>
+  <h3>La manera conectada: Claude trabaja directamente dentro de Blender</h3>
+  <p>Existe un conector oficial creado por los desarrolladores de Blender. Según <a href="https://claude.com/resources/tutorials/using-the-blender-connector-in-claude" rel="noopener">la guía oficial</a> necesita Claude Desktop (en cualquier plan, incluido el gratuito) y Blender 4.2 o posterior.</p>
+  <ol class="bl-steps">
+    <li>En Claude Desktop, vaya a la lista de Connectors, busque Blender y agréguelo.</li>
+    <li>Abra <a href="https://www.blender.org/lab/mcp-server/" rel="noopener">la página del complemento de Blender</a>, y arrastre el enlace de instalación a la ventana de Blender dos veces: la primera vez agrega el repositorio, la segunda instala el complemento.</li>
+    <li>En Blender: Edit, luego Preferences, luego Add-ons. Busque el complemento y haga clic para iniciar el servidor (start MCP server).</li>
+    <li>Vuelva a Claude y pregunte, por ejemplo: "Mira la escena abierta y agrega una isla con palmeras."</li>
+  </ol>
+  <p>Probamos la conexión nosotros mismos con la versión 1.0.3 del complemento oficial: el servidor se inició, listó 26 herramientas, y ejecutar código a través de él agregó un objeto a la escena. No probamos la instalación con las pantallas de Claude Desktop ni los límites del plan gratuito.</p>
+  <p><b>Importante:</b> A través de la conexión, Claude ejecuta código en su computadora. Guarde el archivo antes de una solicitud grande y no lo conecte a un archivo del que no tenga otra copia.</p>
+
+  <h2>Cómo escribir una buena solicitud: 5 partes</h2>
+  <ol class="bl-steps">
+    <li><b>Qué:</b> "Una pequeña isla con palmeras."</li>
+    <li><b>Detalles:</b> Colores, materiales y cantidad.</li>
+    <li><b>Luz:</b> "Atardecer naranja", "iluminación de estudio".</li>
+    <li><b>Cámara:</b> Desde dónde mira y si se mueve.</li>
+    <li><b>Qué se puede cambiar:</b> "Ponga la altura del sol en una variable al inicio del código."</li>
+  </ol>
+  <h3>Hoja de trabajo para imprimir o completar en su computadora</h3>
+  <p>Descargue <a href="/assets/blender/blender-daf-avoda.pdf" download data-dl>la hoja de trabajo (PDF)</a>, abra <a href="/kelim/machshev/milui-tofes-pdf/es/">el rellenador de formularios PDF</a>, elija el archivo que descargó, haga clic en cada línea y escriba. También puede imprimirla y completarla a mano con bolígrafo.</p>
+
+  <h2 id="s-first">Su primera escena en 10 minutos</h2>
+  <p>Pegue esta solicitud en Claude:</p>
+  <p class="bl-prompt" id="t-first">Escriba un script de Python para Blender 5.2: una mesa de madera con una taza naranja y un libro azul encima, luz cálida desde un lado y una cámara mirando hacia abajo en ángulo. Use el motor Cycles. Primero limpie la escena.</p>
+  <p class="bl-acts"><button type="button" class="btn btn-gold" data-copy="t-first">📋 Copiar la solicitud</button></p>
+  <p>Ejecute el código, presione F12 y verá una imagen. ¿No le gusta algo? Dígale a Claude "la taza es demasiado alta" o "luz más fría" y ejecútelo otra vez. Si aparece un error en rojo, cópielo tal cual a Claude. Ese es todo el ciclo: pedir, ejecutar, mirar, corregir.</p>
+</section>
+
+<section class="k-sec" aria-labelledby="bl-p">
+  <h2 id="bl-p">9 solicitudes que probamos, con los resultados</h2>
+  <p>Para cada solicitud, Claude escribió el código, lo ejecutamos en Blender 5.2 LTS y este es el resultado que obtuvimos. El suyo saldrá un poco distinto, y es normal. Si quiere el resultado exactamente igual, descargue el código o el archivo. <a href="/assets/blender/blender-guide.zip" download data-dl>Descargue todo en un solo archivo</a>.</p>
+  <article class="bl-card" id="p-island">
+    <h3>1. Isla con palmeras al atardecer</h3>
+    <video controls muted loop playsinline preload="none" width="840" height="630" poster="/assets/blender/island.webp" aria-label="Animación: Isla con palmeras al atardecer"><source src="/assets/blender/island.mp4" type="video/mp4"></video>
+    <p class="bl-prompt" id="t-island">Constrúyame una pequeña isla en Blender con arena y pasto, tres palmeras inclinadas, un mar con olas suaves y un sol naranja poniéndose. Ponga la altura del sol en una sola variable al inicio del código. La cámara da vueltas lentamente alrededor de la isla, 4 segundos.</p>
+    <p class="bl-acts"><button type="button" class="btn btn-gold" data-copy="t-island">📋 Copiar la solicitud</button>
+      <a class="btn btn-line" href="/assets/blender/island.py" download data-dl>⬇️ El código</a>
+      <a class="btn btn-line" href="/assets/blender/island.blend" download data-dl>⬇️ Archivo de Blender</a></p>
+    <p class="bl-note">El código calcula la altura de la isla en una función y construye una palmera que se repite tres veces en distintos tamaños.</p>
+  </article>
+  <article class="bl-card" id="p-hanukkah">
+    <h3>2. Menorá de oro con velas</h3>
+    <img src="/assets/blender/hanukkah.webp" width="1200" height="900" loading="lazy" alt="Resultado: Menorá de oro con velas">
+    <p class="bl-prompt" id="t-hanukkah">Construya una menorá de Janucá de oro con ocho brazos y un shamash en el centro, velas con llamas que realmente emiten luz, una mesa de madera y un fondo de noche azul oscuro. El número de velas encendidas está en una sola variable.</p>
+    <p class="bl-acts"><button type="button" class="btn btn-gold" data-copy="t-hanukkah">📋 Copiar la solicitud</button>
+      <a class="btn btn-line" href="/assets/blender/hanukkah.py" download data-dl>⬇️ El código</a>
+      <a class="btn btn-line" href="/assets/blender/hanukkah.blend" download data-dl>⬇️ Archivo de Blender</a></p>
+    <p class="bl-note">Cada llama también es una pequeña fuente de luz, así que el oro la refleja.</p>
+  </article>
+  <article class="bl-card" id="p-gift">
+    <h3>3. Caja de regalo con confeti</h3>
+    <video controls muted loop playsinline preload="none" width="840" height="630" poster="/assets/blender/gift.webp" aria-label="Animación: Caja de regalo con confeti"><source src="/assets/blender/gift.mp4" type="video/mp4"></video>
+    <p class="bl-prompt" id="t-gift">Construya una caja de regalo roja con una cinta dorada y un moño, confeti de colores en el aire, tres luces de colores y profundidad de campo. La cámara gira alrededor de ella.</p>
+    <p class="bl-acts"><button type="button" class="btn btn-gold" data-copy="t-gift">📋 Copiar la solicitud</button>
+      <a class="btn btn-line" href="/assets/blender/gift.py" download data-dl>⬇️ El código</a>
+      <a class="btn btn-line" href="/assets/blender/gift.blend" download data-dl>⬇️ Archivo de Blender</a></p>
+    <p class="bl-note">Ideal como introducción para un video de oferta o un saludo.</p>
+  </article>
+  <article class="bl-card" id="p-chart">
+    <h3>4. Gráfico 3D de ingresos y gastos</h3>
+    <img src="/assets/blender/chart.webp" width="1200" height="900" loading="lazy" alt="Resultado: Gráfico 3D de ingresos y gastos">
+    <p class="bl-prompt" id="t-chart">Convierta estos números en un gráfico 3D: ingresos en verde, gastos en rojo, seis meses, y delante de cada mes una pila de monedas según la ganancia.</p>
+    <p class="bl-acts"><button type="button" class="btn btn-gold" data-copy="t-chart">📋 Copiar la solicitud</button>
+      <a class="btn btn-line" href="/assets/blender/chart.py" download data-dl>⬇️ El código</a>
+      <a class="btn btn-line" href="/assets/blender/chart.blend" download data-dl>⬇️ Archivo de Blender</a></p>
+    <p class="bl-note">Reemplace las dos líneas de números por sus propios datos y ejecútelo otra vez.</p>
+  </article>
+  <article class="bl-card" id="p-hebrew">
+    <h3>5. Letras 3D en hebreo</h3>
+    <img src="/assets/blender/hebrew.webp" width="1200" height="900" loading="lazy" alt="Resultado: Letras 3D en hebreo">
+    <p class="bl-prompt" id="t-hebrew">En Blender, escriba "Shalom Olam" (Hola Mundo) en hebreo, en letras gruesas doradas, con una pequeña línea blanca debajo, sobre un piso brillante. Asegúrese de que el hebreo salga en la dirección correcta.</p>
+    <p class="bl-acts"><button type="button" class="btn btn-gold" data-copy="t-hebrew">📋 Copiar la solicitud</button>
+      <a class="btn btn-line" href="/assets/blender/hebrew.py" download data-dl>⬇️ El código</a>
+      <a class="btn btn-line" href="/assets/blender/hebrew.blend" download data-dl>⬇️ Archivo de Blender</a></p>
+    <p class="bl-note">Este es el problema más común, y la solución es una línea (más abajo en la página).</p>
+  </article>
+  <article class="bl-card" id="p-forest">
+    <h3>6. Un bosque entero a partir de un solo árbol</h3>
+    <img src="/assets/blender/forest.webp" width="1200" height="900" loading="lazy" alt="Resultado: Un bosque entero a partir de un solo árbol">
+    <p class="bl-prompt" id="t-forest">Construya un paisaje con colinas y un lago, y disperse 1.600 coníferas en cuatro tonos a lo largo de él. Construya un árbol y duplíquelo, para que el archivo pese poco.</p>
+    <p class="bl-acts"><button type="button" class="btn btn-gold" data-copy="t-forest">📋 Copiar la solicitud</button>
+      <a class="btn btn-line" href="/assets/blender/forest.py" download data-dl>⬇️ El código</a>
+      <a class="btn btn-line" href="/assets/blender/forest.blend" download data-dl>⬇️ Archivo de Blender</a></p>
+    <p class="bl-note">Las copias comparten la misma malla, así que 1.600 árboles no sobrecargan la computadora.</p>
+  </article>
+  <article class="bl-card" id="p-room">
+    <h3>7. Habitación pequeña en vista isométrica</h3>
+    <img src="/assets/blender/room.webp" width="1200" height="900" loading="lazy" alt="Resultado: Habitación pequeña en vista isométrica">
+    <p class="bl-prompt" id="t-room">Construya una pequeña sala de estar vista desde arriba en ángulo: un sofá azul, una mesa de madera, una librera colorida, una planta en maceta, una lámpara que da luz y un cuadro en la pared.</p>
+    <p class="bl-acts"><button type="button" class="btn btn-gold" data-copy="t-room">📋 Copiar la solicitud</button>
+      <a class="btn btn-line" href="/assets/blender/room.py" download data-dl>⬇️ El código</a>
+      <a class="btn btn-line" href="/assets/blender/room.blend" download data-dl>⬇️ Archivo de Blender</a></p>
+    <p class="bl-note">Útil para planificar la distribución de una habitación o ilustrar una lección.</p>
+  </article>
+  <article class="bl-card" id="p-bottle">
+    <h3>8. Foto de producto: botella de vidrio</h3>
+    <img src="/assets/blender/bottle.webp" width="1200" height="1200" loading="lazy" alt="Resultado: Foto de producto: botella de vidrio">
+    <p class="bl-prompt" id="t-bottle">Cree una foto de producto de lujo: una botella de vidrio ámbar con etiqueta y tapa dorada, sobre un piso oscuro y brillante, con hojas alrededor, iluminación de estudio.</p>
+    <p class="bl-acts"><button type="button" class="btn btn-gold" data-copy="t-bottle">📋 Copiar la solicitud</button>
+      <a class="btn btn-line" href="/assets/blender/bottle.py" download data-dl>⬇️ El código</a>
+      <a class="btn btn-line" href="/assets/blender/bottle.blend" download data-dl>⬇️ Archivo de Blender</a></p>
+    <p class="bl-note">El vidrio se calcula rayo por rayo, así que los reflejos son reales.</p>
+  </article>
+  <article class="bl-card" id="p-balls">
+    <h3>9. Animación: Pelotas que rebotan</h3>
+    <video controls muted loop playsinline preload="none" width="840" height="630" poster="/assets/blender/balls.webp" aria-label="Animación: Pelotas que rebotan"><source src="/assets/blender/balls.mp4" type="video/mp4"></video>
+    <p class="bl-prompt" id="t-balls">Cree una animación de cinco pelotas de colores que rebotan una tras otra, con un ligero aplastamiento al tocar el piso. 3 segundos.</p>
+    <p class="bl-acts"><button type="button" class="btn btn-gold" data-copy="t-balls">📋 Copiar la solicitud</button>
+      <a class="btn btn-line" href="/assets/blender/balls.py" download data-dl>⬇️ El código</a>
+      <a class="btn btn-line" href="/assets/blender/balls.blend" download data-dl>⬇️ Archivo de Blender</a></p>
+    <p class="bl-note">Una primera lección de animación: tiempo y aplastamiento.</p>
+  </article>
+  <aside class="bl-offer" id="ptiach">
+    <h3>¿Quiere una introducción 3D para su negocio? Se la construyo por una pequeña tarifa</h3>
+    <p>¿No tiene tiempo para instalar y experimentar? Envíeme el nombre de su negocio y lo que quiere que aparezca, y le construiré una breve introducción. El precio se acuerda de antemano, antes de empezar. La guía y los archivos de arriba siguen siendo gratuitos.</p>
+    <p><a class="btn btn-gold" href="https://wa.me/972584049049?text=%D7%A9%D7%9C%D7%95%D7%9D%20%D7%92%D7%99%D7%9C%D7%A2%D7%93%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A4%D7%AA%D7%99%D7%97%20%D7%AA%D7%9C%D7%AA%20%D7%9E%D7%9E%D7%93%20%D7%9C%D7%A2%D7%A1%D7%A7%20%D7%A9%D7%9C%D7%99.%0A%D7%A9%D7%9D%20%D7%94%D7%A2%D7%A1%D7%A7%3A%0A%D7%9E%D7%94%20%D7%A8%D7%95%D7%A6%D7%99%D7%9D%20%D7%A9%D7%99%D7%95%D7%A4%D7%99%D7%A2%3A" target="_blank" rel="noopener" data-offer>💬 Escríbame por WhatsApp</a></p>
+    <p class="bl-note">Más herramientas para tu video de negocio: <a href="/kelim/tochen/studio/es/">Estudio de creación de contenido</a> · <a href="/kelim/tochen/collage/es/">Collage de fotos</a> · <a href="/kelim/tochen/es/">Todas las herramientas de contenido</a></p>
+  </aside>
+</section>
+
+<section class="k-sec seo-txt">
+  <h2 id="s-change">Un cambio de una línea, antes y después</h2>
+  <h3>Altura del sol</h3>
+  <p class="bl-code">SUN_H = 14 &rarr; SUN_H = 3</p>
+  <div class="bl-pair"><figure><img src="/assets/blender/island_still.webp" width="1200" height="900" loading="lazy" alt="Isla al atardecer: antes"><figcaption>Sol a 14 grados</figcaption></figure><figure><img src="/assets/blender/island_low.webp" width="1200" height="900" loading="lazy" alt="Isla al atardecer: después"><figcaption>Sol a 3 grados</figcaption></figure></div>
+  <h3>Cuántas velas están encendidas</h3>
+  <p class="bl-code">LIT = 8 &rarr; LIT = 2</p>
+  <div class="bl-pair"><figure><img src="/assets/blender/hanukkah.webp" width="1200" height="900" loading="lazy" alt="Menorá: antes"><figcaption>Todas las velas</figcaption></figure><figure><img src="/assets/blender/hanukkah_2.webp" width="1200" height="900" loading="lazy" alt="Menorá: después"><figcaption>Dos velas y el shamash</figcaption></figure></div>
+  <h3>Hebreo invertido</h3>
+  <p class="bl-code">FIX = False &rarr; FIX = True</p>
+  <p>Blender 5.2, tal como lo ejecutamos, dibujaba las letras de izquierda a derecha. La inversión en el código es <span dir="ltr">t[::-1]</span>.</p>
+  <div class="bl-pair"><figure><img src="/assets/blender/hebrew_bad.webp" width="1200" height="900" loading="lazy" alt="Letras hebreas: antes"><figcaption>Sin la corrección: invertido</figcaption></figure><figure><img src="/assets/blender/hebrew.webp" width="1200" height="900" loading="lazy" alt="Letras hebreas: después"><figcaption>Con la corrección</figcaption></figure></div>
+
+  <h2 id="s-video">La ruta de pago: convertir una imagen en video real</h2>
+  <p>Blender le da control: ubicación, cámara y tiempos. Un modelo de video puede agregar movimiento y un aspecto filmado sobre eso. Tomamos la imagen de la isla, la enviamos al modelo <span dir="ltr">p-video</span> (a través de RunPod) y pedimos olas en movimiento y palmeras.</p>
+  <video controls muted loop playsinline preload="none" width="1280" height="704" poster="/assets/blender/island_ai.webp" aria-label="La imagen de la isla después de un modelo de video"><source src="/assets/blender/island_ai.mp4" type="video/mp4"></video>
+  <p><b>El costo real:</b> $0.10 por 5 segundos, que equivale a unos ₪0.33 (tipo de cambio ₪3.31 por dólar, 24 de diciembre de 2026). Cada intento adicional cuesta de nuevo. Por eso conviene terminar de controlar la escena en Blender y, solo entonces, enviarla.</p>
+  <p>Nota: un modelo de video redibuja cada píxel, así que el texto pequeño y los detalles finos pueden cambiar. Compare con la imagen original antes de publicar. Más guías: <a href="/kelim/tochen/studio/es/">Estudio de creación de contenido</a>.</p>
+
+  <h2 id="s-bugs">Problemas comunes</h2>
+  <h3>"El código falló con un error"</h3>
+  <p>Normalmente se trata de código escrito para una versión anterior de Blender. Copie el error en Claude e indique su versión.</p>
+  <h3>La imagen sale negra</h3>
+  <p>No hay iluminación, o la cámara apunta en la dirección equivocada. Pida: "Agrega un sol y apunta la cámara al objeto."</p>
+  <h3>El renderizado es lento y la computadora se calienta</h3>
+  <p>En Render Properties, baje las Samples y reduzca la Resolution al 50 por ciento. En Preferences, luego System, active su tarjeta gráfica. Las imágenes de esta página las renderizamos en un servidor con una tarjeta gráfica potente, no en una computadora doméstica.</p>
+  <h3>Advertencia de HIP en la ventana negra</h3>
+  <p>Recibimos una advertencia <span dir="ltr">HIPEW initialization failed</span> en una computadora con tarjeta NVIDIA. El renderizado funcionó como de costumbre.</p>
+  <h3>La conexión con Claude no funciona</h3>
+  <p>Verifique que Blender esté abierto, que el servidor del complemento se haya iniciado y que esté en Claude Desktop y no en el sitio web.</p>
+
+  <h2>Créditos</h2>
+  <p>La inspiración para esta guía: <a href="https://www.facebook.com/reel/1699314068499643/" rel="noopener">El reel de Yuval Avidani</a> sobre construir un mundo en código antes de generar. Nuestra guía, escenas y archivos se hicieron por separado.</p>
+  <p>Más de este proyecto: <a href="/kelim/tochen/es/">Herramientas de contenido</a>, <a href="/kelim/tochen/studio/es/">Estudio</a>, <a href="/kelim/tichnut/es/">Herramientas de programación</a>, <a href="/kelim/tichnut/gpu/es/">Calculadora de GPU</a>, <a href="/kelim/tochen/collage/es/">Collage de fotos</a>, <a href="/kelim/bakasha/es/">Solicite una herramienta que falte</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Preguntas y respuestas</h2>
+  <details><summary>¿Necesito saber programar?</summary><p>No. Usted escribe lo que quiere con palabras, y Claude escribe el código. Vale la pena leerlo, porque así aprende rápido qué línea cambia qué cosa.</p></details>
+  <details><summary>¿Cuánto cuesta?</summary><p>Blender es completamente gratuito. Según la guía oficial, la conexión con Claude también está disponible en todos los planes, incluido el gratuito, que tiene un límite de mensajes. Solo necesita pagar si quiere una suscripción mayor o un modelo de video que convierta la imagen en video real.</p></details>
+  <details><summary>¿Qué tipo de computadora necesito?</summary><p>Armar la escena es un trabajo liviano. El renderizado (calcular la imagen) es la parte pesada: sin una buena tarjeta gráfica, una imagen puede tardar muchos minutos. Mientras experimenta, puede bajar las samples a 32 y el tamaño al 50 por ciento.</p></details>
+  <details><summary>¿Puedo hacerlo en el celular?</summary><p>Blender no se puede instalar en un celular. Puede leer esta página y copiar las solicitudes allí, pero la construcción se hace en una computadora.</p></details>
+  <details><summary>¿Por qué construir con código en lugar de pedirle a un generador de video?</summary><p>Cuando le pide a un generador un pequeño arreglo, puede redibujar todo. En un mundo construido con código, usted cambia un número y todo lo demás queda exactamente igual.</p></details>
+  <details><summary>El hebreo sale invertido. ¿Qué hago?</summary><p>Pida a Claude que invierta el orden de las letras en el código, como en el ejemplo de esta página. Para las líneas que mezclan hebreo con números o inglés, conviene agregar el texto después del renderizado en un programa de edición.</p></details>
+  <details><summary>¿Puedo usar las imágenes para mi negocio?</summary><p>Puede modificar y usar libremente los archivos que descargó de aquí. El software en sí está sujeto a los términos de Blender y de Anthropic.</p></details>
+</section>
+<!--/seo-txt-->
+<section class="k-sec" style="text-align:center">
+  <p><button type="button" class="btn btn-gold" data-share-tool="wa">📤 Envíe esta guía a un amigo por WhatsApp</button></p>
+</section>

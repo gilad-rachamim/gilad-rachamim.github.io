@@ -1,0 +1,14 @@
+{
+ "page": "/bait/matkonim/ugiyot/en/",
+ "steps": [
+  {
+   "fill": "[data-g73-n]",
+   "value": "61"
+  }
+ ],
+ "expect": {
+  "selector": "[data-items]",
+  "contains": "406¾ grams soft butter or margarine"
+ },
+ "inherit": false
+}

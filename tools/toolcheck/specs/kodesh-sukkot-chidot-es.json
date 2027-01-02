@@ -1,0 +1,17 @@
+{
+ "page": "/kodesh/sukkot/chidot/es/",
+ "steps": [
+  {
+   "select": "#g94a-topic",
+   "value": "torah"
+  },
+  {
+   "click": "body > main:nth-child(7) > section:nth-child(2) > div:nth-child(1) > div:nth-child(1) > div:nth-child(5) > button:nth-child(1)"
+  }
+ ],
+ "expect": {
+  "selector": "body > main:nth-child(7) > section:nth-child(2) > div:nth-child(1) > div:nth-child(1) > div:nth-child(4)",
+  "contains": "La respuesta: Las Cuatro Especies Levítico 23:40"
+ },
+ "inherit": false
+}

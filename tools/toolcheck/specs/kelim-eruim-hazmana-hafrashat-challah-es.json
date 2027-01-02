@@ -1,0 +1,20 @@
+{
+ "allow_console": [
+  "INFO: Created TensorFlow Lite"
+ ],
+ "page": "/kelim/eruim/hazmana/hafrashat-challah/es/",
+ "steps": [
+  {
+   "fill": "#ch-rsvp",
+   "value": "Ana"
+  },
+  {
+   "click": "#ch-share"
+  }
+ ],
+ "expect": {
+  "download": true
+ },
+ "inherit": false,
+ "timeout": 20
+}

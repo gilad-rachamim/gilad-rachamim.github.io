@@ -1,0 +1,21 @@
+{
+ "page": "/kelim/kehila/trempim/luz/pt/",
+ "inherit": false,
+ "mock": [
+  {
+   "url": "https://accounts.google.com/gsi/*",
+   "body": "",
+   "content_type": "text/javascript"
+  }
+ ],
+ "steps": [
+  {
+   "click": "#lz-clear"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "Nenhum trajeto ainda"
+ },
+ "timeout": 20
+}

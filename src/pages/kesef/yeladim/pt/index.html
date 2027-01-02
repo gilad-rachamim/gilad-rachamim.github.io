@@ -1,0 +1,110 @@
+<!--meta {
+ "site": "kesef",
+ "nav": "yeladim",
+ "lang": "pt",
+ "crumb_root": "Ferramentas grátis",
+ "tool": "yeladim_pt",
+ "title": "Calculadora de poupança infantil: quanto terá aos 18",
+ "description": "Calculadora grátis de poupança infantil: adicione os filhos, o valor mensal e o retorno e veja quanto cada um terá aos 18. Sem cadastro nem anúncios.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Como calcular quanto um filho terá aos 18 anos?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Informe a idade da criança, quanto você deposita por mês, quanto já está poupado e qual retorno você supõe. A calculadora mostra o valor aos 18, 21 ou 25 anos.\"}}, {\"@type\": \"Question\", \"name\": \"Qual retorno devo informar?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"O retorno é apenas uma suposição, e ninguém o conhece com antecedência. 0% é como um cofrinho em casa. Vale testar várias opções.\"}}, {\"@type\": \"Question\", \"name\": \"A calculadora recomenda onde poupar?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Não. Esta é uma calculadora, não uma recomendação. Verifique onde poupar e em qual modalidade de investimento com o seu banco ou com um consultor autorizado.\"}}, {\"@type\": \"Question\", \"name\": \"Os valores são salvos no meu dispositivo?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Não. Elas ficam salvas somente no seu celular.\"}}, {\"@type\": \"Question\", \"name\": \"O que é a Poupança para Cada Criança?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Um programa do Bituach Leumi (Seguro Nacional) que deposita um valor mensal em poupança para cada criança até os 18 anos. Os pais podem acrescentar um depósito com o abono familiar.\"}}, {\"@type\": \"Question\", \"name\": \"Qual retorno devo informar na calculadora?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Não existe retorno garantido. Você pode testar alguns cenários, por exemplo 2%, 4% e 6%, e ver a faixa de resultados.\"}}]}</script>",
+ "og_title": "Poupança infantil: quanto terá aos 18 anos",
+ "priority": "0.6",
+ "crumbs": [
+  [
+   "Poupança infantil",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Calculadora de Poupança para Cada Criança</h1>
+  <p class="sub">Quanto guardar por mês para cada filho e quanto estará esperando quando crescerem. Um valor pequeno ao longo dos anos vira um valor grande.</p>
+</header>
+
+<div class="tool" id="yeladim">
+  <section class="box">
+    <h2>Quanto você deposita</h2>
+    <div class="field" style="margin-top:.6rem"><span class="label">Como dividir</span>
+      <div class="seg" id="y-mode" role="group" aria-label="Como dividir">
+        <button type="button" data-m="each" aria-pressed="true">Um valor para cada filho</button>
+        <button type="button" data-m="split" aria-pressed="false">Um valor só, dividido igualmente</button>
+      </div>
+    </div>
+    <div class="field" id="y-total-wrap" style="margin-top:.7rem" hidden><label for="y-total">Quanto você deposita por mês para todos juntos (₪)</label><input id="y-total" class="num-in" type="text" inputmode="decimal" placeholder="300"></div>
+    <div class="grid2" style="margin-top:.7rem">
+      <div class="field"><label for="y-rate">Retorno por ano (%)</label><input id="y-rate" class="num-in" type="text" inputmode="decimal" placeholder="4"></div>
+      <div class="field"><label for="y-age">Até</label><select id="y-age"><option>18</option><option>21</option><option>25</option></select></div>
+    </div>
+    <p class="note" style="margin-top:.4rem">O retorno é apenas uma suposição. 0% = um cofrinho em casa. Ninguém sabe de antemão qual será o retorno real.</p>
+  </section>
+
+  <section class="box">
+    <h2>As crianças <small id="y-month-sum"></small></h2>
+    <p class="note">Nome, idade atual, quanto já foi poupado para a criança e quanto você deposita por mês para ela.</p>
+    <div class="lrows" id="y-kids"></div>
+    <button class="add" type="button" id="y-add">+ Outro filho</button>
+  </section>
+
+  <section class="sum" aria-live="polite">
+    <div class="lbl" id="y-lbl">Todos juntos, ao completarem 18 anos</div>
+    <div class="big" id="y-big">₪0</div>
+    <div class="sub2" id="y-sub"></div>
+    <div class="ykids" id="y-res"></div>
+  </section>
+
+  <div class="local-note"><span class="ic2">ℹ️</span><span>O Estado deposita todo mês um pequeno valor para cada criança no programa « Poupança para Cada Criança » do Bituach Leumi (Seguro Nacional), e você pode complementar. Não é preciso informar esse dinheiro aqui, a menos que você queira ver o quadro completo.</span></div>
+  <div class="local-note"><span class="ic2">🔒</span><span>Salvo somente no seu celular.</span></div>
+  <div class="data-acts"><button class="linkish" type="button" data-wipe="yeladim">Apagar do celular</button></div>
+</div>
+
+<p class="not-advice"><b>Esta é uma calculadora, não uma consultoria.</b> Onde poupar e em qual trilha vale a pena verificar com o seu banco ou com um consultor licenciado.</p>
+
+<!--app-dl:start-->
+<link rel="stylesheet" href="/assets/apps.css">
+<section class="k-sec ap-promo no-app no-print" id="app-dl" aria-labelledby="app-dl-h">
+  <h2 id="app-dl-h">Poupança infantil: aplicativo Android, baixe de graça</h2>
+  <div class="ap-card ap-one" style="--ap:#c2410c">
+    <img src="/assets/apps/icon-yeladim-96.webp" srcset="/assets/apps/icon-yeladim-96.webp 1x, /assets/apps/icon-yeladim-192.webp 2x" width="72" height="72" loading="lazy" decoding="async" alt="Ícone do app Poupança para Crianças">
+    <p>Mesada semanal, metas e juros compostos</p>
+    <a class="ap-dl" href="https://play.google.com/store/apps/details?id=com.hakelim.yeladim&amp;referrer=utm_source%3Dhakelim%26utm_medium%3Dtool_page%26utm_campaign%3Dyeladim_app" target="_blank" rel="noopener" data-app-dl="yeladim" data-mv="app_yeladim_tool" aria-label="Baixe no Google Play: Poupança para Crianças"><span aria-hidden="true">▶</span> Disponível no Google Play</a>
+    <div class="ap-links"><a class="ap-more" href="/kelim/apps/#app-yeladim">Sobre o aplicativo</a></div>
+  </div>
+  <nav class="ap-pn" aria-label="Mais aplicativos"><a href="/kelim/apps/#app-sipur" data-mv="apps_prev">→ Histórias para dormir</a><a href="/kelim/apps/pt/" data-mv="apps_all">Todos os aplicativos</a><a href="/kelim/apps/#app-eretzir" data-mv="apps_next">Jogo de categorias ←</a></nav>
+</section>
+<script>if(window.hkApp||window.HakelimApp||document.documentElement.classList.contains('in-app'))document.getElementById('app-dl').remove()</script>
+<!--app-dl:end-->
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Quanto guardar por mês para os seus filhos</h2>
+  <p>Um valor pequeno ao longo dos anos vira um valor grande. A calculadora é para pais de crianças pequenas que querem saber quanto estará esperando por seu filho quando ele crescer, para avós que querem abrir poupanças para os netos e para quem já poupa e quer ver o quadro completo.</p>
+  <h3>Como usar</h3>
+  <p>Escolha como dividir: um valor separado para cada filho ou um valor único para todos, dividido igualmente. Informe quanto você deposita por mês e qual retorno anual está considerando. Para cada criança, informe nome, idade atual, quanto já foi poupado e quanto você deposita por mês. Escolha até que idade vai poupar: 18, 21 ou 25 anos. A calculadora mostra quanto cada criança terá e quanto todas terão juntas.</p>
+  <h3>Sobre o retorno</h3>
+  <p>O retorno é apenas uma suposição. Ninguém sabe de antemão qual será o retorno real. Zero por cento é como um cofrinho em casa: o que você deposita é o que terá. Experimente alguns números e veja a diferença que faz ao longo dos anos.</p>
+  <h3>A Poupança para Cada Criança do Estado</h3>
+  <p>O Estado deposita todo mês um pequeno valor para cada criança no programa « Poupança para Cada Criança » do Bituach Leumi (Seguro Nacional), e você pode complementar. Não precisa informar esse dinheiro na calculadora, a menos que queira ver o quadro completo.</p>
+  <p>Esta é uma calculadora, não uma recomendação. Onde poupar e em qual trilha de investimento é algo a verificar com o seu banco ou com um consultor licenciado. Os números são salvos somente no seu celular, e a calculadora é grátis, sem cadastro. Quer poupar junto com os filhos para uma meta comum? Há também a « Campanha Familiar ».</p>
+  <h3>O que os juros compostos fazem pela poupança de uma criança</h3>
+  <p>Quando você poupa desde cedo, o tempo faz a maior parte do trabalho: o ganho de cada ano é somado ao capital e rende ganhos próprios no ano seguinte. Assim, o mesmo valor mensal começado no nascimento cresce muito mais do que um começado aos dez anos. Israel também tem o programa « Poupança para Cada Criança » do Bituach Leumi, e você pode acrescentar um depósito a partir do abono infantil. Esta ferramenta é uma calculadora, não uma recomendação: os retornos reais variam.</p>
+  <h3>Por que começar cedo</h3>
+  <p>Na poupança infantil, o tempo faz a maior parte do trabalho. Um dinheiro depositado quando a criança tem um ano rende por dezessete anos, até os 18, enquanto um depositado aos 15 rende por apenas três. Assim, um depósito pequeno começado cedo pode chegar a um valor semelhante ao de um depósito grande começado tarde. Você pode ver isso na calculadora: informe o mesmo valor mensal para uma criança pequena e para uma mais velha, e compare.</p>
+  <h3>Mesmo depósito, um total diferente para cada criança</h3>
+  <p>Uma família que deposita o mesmo valor todo mês para cada filho verá que o mais novo acumula um total maior que o irmão mais velho, simplesmente porque há mais anos de poupança. Se você quiser que todos os filhos cheguem a um valor parecido, experimente um depósito maior para o filho mais velho na calculadora e veja o resultado na hora.</p>
+  <h3>O que a calculadora não faz</h3>
+  <p>A calculadora não recomenda um fundo, uma modalidade de investimento nem uma instituição financeira, e não é uma consultoria de investimentos. O retorno que você informa é uma suposição sua; os retornos reais mudam de ano para ano e podem até ser negativos. Ela tem um único objetivo: dar uma visão simples da ordem de grandeza, para você decidir quanto guardar por mês. Tudo é grátis, sem cadastro e sem anúncios.</p>
+  <h3>Dica: atualize uma vez por ano</h3>
+  <p>Uma vez por ano, por exemplo no aniversário de cada filho, abra a calculadora e atualize o valor já poupado e o depósito mensal. Assim você vê se está no caminho da meta que definiu e se deve somar um pouco mais ou seguir como está. Até uma pequena mudança no depósito, feita cedo, faz diferença considerável até a criança crescer.</p>
+  <p>Leitura complementar: <a class="gold" href="/kelim/eich-lachsoch-kesef/">Como poupar dinheiro e onde não economizar</a></p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Perguntas e respostas</h2>
+  <details><summary>Como calcular quanto um filho terá aos 18 anos?</summary><p>Informe a idade da criança, quanto você deposita por mês, quanto já está poupado e qual retorno você supõe. A calculadora mostra o valor aos 18, 21 ou 25 anos.</p></details>
+  <details><summary>Qual retorno devo informar?</summary><p>O retorno é apenas uma suposição, e ninguém o conhece com antecedência. 0% é como um cofrinho em casa. Vale testar várias opções.</p></details>
+  <details><summary>A calculadora recomenda onde poupar?</summary><p>Não. Esta é uma calculadora, não uma recomendação. Verifique onde poupar e em qual modalidade de investimento com o seu banco ou com um consultor autorizado.</p></details>
+  <details><summary>Os valores são salvos no meu dispositivo?</summary><p>Não. Elas ficam salvas somente no seu celular.</p></details>
+  <details><summary>O que é a Poupança para Cada Criança?</summary><p>Um programa do Bituach Leumi (Seguro Nacional) que deposita um valor mensal em poupança para cada criança até os 18 anos. Os pais podem acrescentar um depósito com o abono familiar.</p></details>
+  <details><summary>Qual retorno devo informar na calculadora?</summary><p>Não existe retorno garantido. Você pode testar alguns cenários, por exemplo 2%, 4% e 6%, e ver a faixa de resultados.</p></details>
+</section>
+<!--/seo-txt-->
+<aside class="sk-rec" style="max-width:720px;margin:24px auto;padding:16px 18px;border-radius:16px;background:#0b1c4a;color:#fff;text-align:center;line-height:1.6"><p style="margin:0 0 6px;font-size:1.2rem;font-weight:800;color:#ffe000">"Gastar dinheiro com um coração aberto e generoso, e não para se exibir"</p><p style="margin:0 0 10px;font-size:.9rem;color:#dfe8ff">Avishai Alankri, tio do autor · gerente de equipe de desenvolvimento na Bituach Yashir (Seguros Diretos)</p><a href="/kesef/sefer-kesef/pt/" data-kurs="sefer_kesef_tzitut_yeladim" style="display:inline-block;background:#ffe000;color:#111;font-weight:900;padding:10px 18px;border-radius:12px;text-decoration:none">Para o livro: How to Live Like Billionaires from a Young Age – ₪18</a></aside>
+{{K:foot:Poupança para crianças: quanto guardar por filho por mês e quanto ele terá aos 18 anos. Uma ferramenta grátis}}

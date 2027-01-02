@@ -1,0 +1,19 @@
+{
+ "page": "/kodesh/sipurim/es/",
+ "steps": [
+  {
+   "click": "#st-night"
+  }
+ ],
+ "expect": {
+  "selector": "#sy-list",
+  "matches": "Capítulo 1 de 3"
+ },
+ "timeout": 40,
+ "inherit": false,
+ "unused_vendor": [
+  "assets/vendor/depth-anything/",
+  "assets/vendor/isnet/",
+  "assets/vendor/speaker/"
+ ]
+}

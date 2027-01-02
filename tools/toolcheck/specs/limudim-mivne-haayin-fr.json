@@ -1,0 +1,14 @@
+{
+ "steps": [
+  {
+   "click": "button[data-part=\"lens\"]"
+  }
+ ],
+ "timeout": 30,
+ "page": "/limudim/mivne-haayin/fr/",
+ "expect": {
+  "selector": ".g108d-info",
+  "contains": "Adasha: Située derrière l'iris"
+ },
+ "inherit": false
+}

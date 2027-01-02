@@ -1,0 +1,12 @@
+{
+ "page": "/kelim/cheshbon/luach-loazi/januar-2027/es/",
+ "steps": [
+  {
+   "click": "[data-g51-day=\"2027-01-23\"]"
+  }
+ ],
+ "expect": {
+  "selector": "[data-g51-out]",
+  "contains": "15 de Shevat de 5787"
+ }
+}

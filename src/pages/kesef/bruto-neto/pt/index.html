@@ -1,0 +1,124 @@
+<!--meta {
+ "site": "kesef",
+ "nav": "tchumim",
+ "lang": "pt",
+ "crumb_root": "Ferramentas grátis",
+ "tool": "bruto_neto_pt",
+ "title": "Calculadora Bruto para Líquido 2026 | Ferramentas Gilad Rachamim",
+ "description": "Calculadora de salário bruto para líquido 2026: quanto realmente cai na sua conta? Informe seu salário bruto e veja seu líquido após os impostos.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/nosim.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"O dinheiro que vai para a previdência é perdido?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Não. É dinheiro em seu nome, e isso é ótimo: pelo menos 6% do seu salário segurado é descontado do seu pagamento, e seu empregador acrescenta, da parte dele, pelo menos 6,5% para a poupança previdenciária e 6% para indenização. O dinheiro é destinado à aposentadoria, parte vai para taxas de administração e seguros (invalidez e pensão por morte), e retirá-lo antes da aposentadoria costuma ter incidência de imposto. Um keren hishtalmut (fundo de estudos), se seu empregador contribuir para um, também está em seu nome: normalmente você pode sacá-lo livre de imposto após 6 anos, ou após 3 anos para estudos ou na idade de aposentadoria, sobre contribuições até o teto.\"}}, {\"@type\": \"Question\", \"name\": \"Como calcular o líquido a partir do bruto?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Subtraia do bruto o imposto de renda (após os pontos de crédito tributário), o Bituach Leumi, o imposto de saúde e sua contribuição à previdência. A calculadora faz isso por você e mostra cada linha.\"}}, {\"@type\": \"Question\", \"name\": \"Quanto é ₪ 10.000 de bruto em líquido?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Para um homem com 2,25 pontos e contribuição de 6% à previdência, cerca de ₪ 8.426. Para uma mulher com 2,75 pontos, cerca de ₪ 8.547. Trata-se de uma estimativa.\"}}, {\"@type\": \"Question\", \"name\": \"Quanto vale um ponto de crédito tributário em 2026?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"₪ 242 por mês, o que dá ₪ 2.904 por ano.\"}}, {\"@type\": \"Question\", \"name\": \"Quanto o empregado paga de Bituach Leumi?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Até ₪ 7.703 por mês: 4,27%, incluindo imposto de saúde. Acima disso e até ₪ 51.910: 12,17%.\"}}, {\"@type\": \"Question\", \"name\": \"A calculadora é precisa?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Ela oferece uma boa estimativa para um empregado com um único emprego. O valor exato é o que está no seu holerite, pois ele inclui dados pessoais que a calculadora não conhece.\"}}, {\"@type\": \"Question\", \"name\": \"A calculadora serve para autônomos?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Não. Autônomos têm alíquotas de Bituach Leumi diferentes e despesas dedutíveis próprias. A calculadora é feita para empregados.\"}}, {\"@type\": \"Question\", \"name\": \"É grátis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. É grátis, sem limites, sem cadastro e sem anúncios, e seus números não são enviados a lugar nenhum.\"}}]}</script>",
+ "foot": "<script src=\"/assets/kesef-bruto-neto-pt.js\" defer></script>",
+ "og_title": "Calculadora Bruto para Líquido 2026: Seu Salário Líquido",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Ferramentas financeiras – Orçamento | Gilad Rachamim",
+   "/kesef/"
+  ],
+  [
+   "Bruto para líquido",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Calculadora de salário bruto para líquido</h1>
+  <p class="chesed-line" style="background:#0a5cff;color:#fff;font-weight:700;border-radius:12px;padding:10px 14px;margin:10px 0;text-align:center">Um projeto de chéssed: grátis, sem limites, sem cadastro e sem anúncios · <a href="/kelim/pt/" style="color:#fff;text-decoration:underline">Mais centenas de ferramentas grátis</a></p>
+  <p class="sub">Informe seu salário bruto mensal e veja quanto sobra de líquido e para onde foi cada shekel. Atualizada para 2026.</p>
+</header>
+
+<div class="tool" id="bn-tool">
+<div id="bn">
+    <div class="field"><label for="bn-g">Salário bruto mensal (₪)</label><input id="bn-g" type="text" inputmode="decimal" autocomplete="off" placeholder="12000" dir="ltr"></div>
+    <div class="ns-chips" id="bn-quick" role="group" aria-label="Exemplos de salários"><button type="button" data-v="6444">Salário mínimo</button><button type="button" data-v="8000">8,000</button><button type="button" data-v="10000">10,000</button><button type="button" data-v="12000">12,000</button><button type="button" data-v="15000">15,000</button><button type="button" data-v="20000">20,000</button><button type="button" data-v="30000">30,000</button></div>
+    <div class="ns-grid2">
+      <div class="field"><label for="bn-p">Pontos de crédito tributário</label><input id="bn-p" type="text" inputmode="decimal" value="2.25" dir="ltr">
+        <div class="ns-chips" id="bn-pts" role="group" aria-label="Pontos de crédito de imposto comuns"><button type="button" data-v="2.25">Homem: 2,25</button><button type="button" data-v="2.75">Mulher: 2,75</button></div></div>
+      <div class="field"><label for="bn-pen">Contribuição para previdência privada, parte do empregado (%)</label><input id="bn-pen" type="text" inputmode="decimal" value="6" dir="ltr"></div>
+    </div>
+    <div class="field"><label for="bn-ks">Keren hishtalmut (fundo de estudos), parte do empregado (%)</label><input id="bn-ks" type="text" inputmode="decimal" value="0" dir="ltr" aria-describedby="bn-ks-h"><small id="bn-ks-h">Se você não tem keren hishtalmut, deixe em 0. Normalmente 2,5%.</small></div>
+    <div id="bn-out" hidden aria-live="polite">
+      <div class="ns-res"><span>Salário líquido, aproximadamente:</span><br><b class="ns-big" id="bn-net"></b><br><span id="bn-pct"></span><br><span id="bn-savel"></span></div>
+      <table class="ns-tbl"><thead><tr><th>Para onde foi o dinheiro</th><th>Por mês</th></tr></thead><tbody>
+        <tr><th colspan="2">Impostos e Bituach Leumi (Seguro Nacional)</th></tr>
+        <tr><td>Imposto de renda</td><td id="bn-t"></td></tr>
+        <tr><td>Bituach Leumi</td><td id="bn-bl"></td></tr>
+        <tr><td>Imposto de saúde</td><td id="bn-he"></td></tr>
+        <tr><td><b>Total de impostos e Bituach Leumi</b></td><td><b id="bn-taxs"></b></td></tr>
+        <tr><th colspan="2">Poupança em seu nome (não é despesa)</th></tr>
+        <tr><td>Previdência</td><td id="bn-penv"></td></tr>
+        <tr><td>Keren hishtalmut</td><td id="bn-ksv"></td></tr>
+        <tr><td><b>Descontado do seu salário e enviado para poupança</b></td><td><b id="bn-saves"></b></td></tr>
+        <tr><td>Seu empregador soma à previdência e à indenização (6,5% + 6%)</td><td id="bn-emp"></td></tr>
+        <tr><td><b>Total em seu nome</b></td><td><b id="bn-all"></b></td></tr>
+        <tr><th colspan="2">E no total</th></tr>
+        <tr><td><b>Líquido por ano</b></td><td id="bn-year"></td></tr>
+      </tbody></table>
+      <p>A parte do empregador é somada ao seu salário bruto e é calculada aqui com as alíquotas mínimas: na prática, depende do salário segurado e do seu contrato de trabalho. Parte do dinheiro da previdência vai para taxas de administração e seguros.</p>
+    </div>
+  </div>
+  <nav class="gr-links" aria-label="Ferramentas relacionadas"><a href="/kesef/bruto-neto/pt/">💼 Do bruto ao líquido</a> · <a href="/kesef/shaot-avoda/pt/">⏱️ Horas de trabalho</a> · <a href="/kesef/gil/">🎂 Calculadora de idade</a> · <a href="/kesef/tlush/">🧾 Verificador de holerite</a> · <a href="/kesef/tlush/ru/" lang="ru">🇷🇺 Тлуш на русском</a> · <a href="/kesef/achuzim/pt/">％ Porcentagens</a> · <a href="/kesef/taktziv/pt/">Orçamento</a> · <a href="/mapa/">Mapa do site</a></nav>
+  <p class="disclaimer">Apenas uma estimativa, para um empregado com um único emprego. O valor exato é o que aparece no seu holerite. Isto não é consultoria tributária.</p>
+  <p class="disclaimer">Atualizado para 2026. Atualizaremos os valores de 2027 assim que forem oficialmente publicados.</p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Calculadora de salário bruto para líquido:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envie a ferramenta para um amigo</a></div>
+</div>
+
+<!--app-dl:start-->
+<link rel="stylesheet" href="/assets/apps.css">
+<section class="k-sec ap-promo no-app no-print" id="app-dl" aria-labelledby="app-dl-h">
+  <h2 id="app-dl-h">Calculadora de salário bruto para líquido: aplicativo Android para baixar de graça</h2>
+  <div class="ap-card ap-one" style="--ap:#0f766e">
+    <img src="/assets/apps/icon-brutoneto-96.webp" srcset="/assets/apps/icon-brutoneto-96.webp 1x, /assets/apps/icon-brutoneto-192.webp 2x" width="72" height="72" loading="lazy" decoding="async" alt="Ícone do app Calculadora Bruto-Líquido">
+    <p>Salário líquido, juros compostos, empréstimos e previdência. Apenas estimativas</p>
+    <a class="ap-dl" href="https://play.google.com/store/apps/details?id=com.hakelim.brutoneto&amp;referrer=utm_source%3Dhakelim%26utm_medium%3Dtool_page%26utm_campaign%3Dbrutoneto_app" target="_blank" rel="noopener" data-app-dl="brutoneto" data-mv="app_brutoneto_tool" aria-label="Baixe no Google Play: Calculadora Bruto-Líquido"><span aria-hidden="true">▶</span> Disponível no Google Play</a>
+    <div class="ap-links"><a class="ap-more" href="/kelim/apps/#app-brutoneto">Sobre o aplicativo</a></div>
+  </div>
+  <nav class="ap-pn" aria-label="Mais aplicativos"><a href="/kelim/apps/#app-eretzir" data-mv="apps_prev">→ Jogo das categorias</a><a href="/kelim/apps/pt/" data-mv="apps_all">Todos os aplicativos</a><a href="/kelim/apps/#app-tefillin" data-mv="apps_next">Lembrete de tefilin ←</a></nav>
+</section>
+<script>if(window.hkApp||window.HakelimApp||document.documentElement.classList.contains('in-app'))document.getElementById('app-dl').remove()</script>
+<!--app-dl:end-->
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+<h2 id="seo-h">Calculadora de salário bruto para líquido: como é calculado</h2>
+  <p>O salário bruto é o salário combinado, antes de todos os descontos. O salário líquido é o que de fato chega à sua conta bancária. No caminho do bruto ao líquido, saem quatro itens principais: imposto de renda, Bituach Leumi (seguro nacional), imposto de saúde e sua contribuição à previdência. A calculadora acima faz o cálculo completo com os valores de 2026 e mostra cada desconto em uma linha separada, para que você veja para onde foi cada shekel.</p>
+  <h3>Qual é a diferença entre bruto e líquido</h3>
+  <p>O bruto é o número escrito no contrato de trabalho e no topo do seu holerite. O líquido é o que sobra depois dos descontos obrigatórios. Quanto maior o salário, maior a parcela descontada: com salário mínimo você fica com cerca de 90% do seu bruto, e com salário de ₪ 20.000, cerca de 73%.</p>
+  <h3>Faixas do imposto de renda de 2026</h3>
+  <p>O imposto de renda é calculado por faixas: você paga um percentual diferente sobre cada parcela do salário. Nem todo o seu salário é tributado na faixa mais alta, apenas a parcela que se enquadra nela.</p>
+  <table class="ns-tbl"><thead><tr><th>Parcela do salário mensal</th><th>Alíquota</th></tr></thead><tbody>
+  <tr><td>Até ₪ 7.010</td><td>10%</td></tr><tr><td>₪ 7.011 a ₪ 10.060</td><td>14%</td></tr><tr><td>₪ 10.061 a ₪ 19.000</td><td>20%</td></tr>
+  <tr><td>₪ 19.001 a ₪ 25.100</td><td>31%</td></tr><tr><td>₪ 25.101 a ₪ 46.690</td><td>35%</td></tr><tr><td>₪ 46.691 a ₪ 60.130</td><td>47%</td></tr><tr><td>Acima de ₪ 60.130</td><td>50%</td></tr></tbody></table>
+  <h3>Pontos de crédito tributário</h3>
+  <p>Um ponto de crédito tributário é uma redução do imposto. Em 2026, cada ponto vale ₪ 242 por mês e é descontado diretamente do imposto calculado. Um residente de Israel recebe 2,25 pontos, e uma mulher recebe meio ponto adicional, totalizando 2,75. Há pontos extras para pais de filhos, ex-militares, novos imigrantes, portadores de diploma e outros. Você encontra seu número no holerite e pode inseri-lo na calculadora.</p>
+  <h3>Bituach Leumi e imposto de saúde</h3>
+  <p>Segundo o Instituto Nacional de Seguros, até um salário de ₪ 7.703 por mês, o empregado paga uma alíquota reduzida: 1,04% de Bituach Leumi e 3,23% de imposto de saúde. Sobre a parcela acima de ₪ 7.703 e até ₪ 51.910, você paga a alíquota integral: 7% de Bituach Leumi e 5,17% de imposto de saúde. Nada é cobrado sobre salário acima do teto.</p>
+  <h3>Previdência e keren hishtalmut</h3>
+  <p>As contribuições à previdência são obrigatórias, e a parte do empregado é de pelo menos 6% do salário. Esse dinheiro sai do seu salário líquido, mas continua sendo seu, como poupança. Você também recebe um crédito tributário de 35% sobre a contribuição, até um teto, e a calculadora leva isso em conta. O keren hishtalmut não é obrigatório, e quem tem costuma contribuir com 2,5%.</p>
+  <p>Quer ver <a href="/kesef/ribit-dribit/">quanto um depósito mensal cresce ao longo dos anos</a>? Na calculadora de juros compostos você pode informar o valor, as taxas de administração e um retorno estimado.</p>
+  <h3>Exemplo: quanto de líquido você recebe com ₪ 12.000 de bruto</h3>
+  <p>Um homem com 2,25 pontos de crédito tributário e previdência de 6%: imposto de renda cerca de ₪ 734, Bituach Leumi cerca de ₪ 381, imposto de saúde cerca de ₪ 471 e previdência ₪ 720. Sobram cerca de ₪ 9.694 líquidos. Clique no botão "12.000" acima para ver o cálculo completo.</p>
+  <h3>Por que o resultado difere do meu holerite</h3>
+  <p>A calculadora dá uma estimativa para um empregado com um único emprego. Um holerite real tem outros fatores que afetam o valor: o valor tributável de carro ou refeições, horas extras, faltas por doença, contribuições a seguro por invalidez, pontos especiais de crédito tributário, coordenação tributária para quem trabalha em dois empregos e benefícios fiscais para certas comunidades. Por isso, o valor exato é sempre o que aparece no seu holerite.</p>
+  <h3>Salário mínimo 2026</h3>
+  <p>O salário mínimo a partir de 1º de abril de 2026 é de ₪ 6.443,85 por mês para jornada integral, e ₪ 35,40 por hora. Com esse salário, você praticamente não paga imposto de renda, graças aos pontos de crédito tributário.</p>
+  <h3>Como aumentar seu salário líquido</h3>
+  <p>Verifique se você está recebendo todos os pontos de crédito tributário a que tem direito: por filhos, diploma, serviço militar ou nacional e moradia em localidade elegível. Se você trabalhou apenas parte do ano ou mudou de emprego, pode pedir restituição de imposto. E se trabalha em dois empregos, precisa fazer a coordenação tributária (teum mas), senão o imposto será retido na alíquota máxima no segundo emprego.</p>
+  <h3>Mais ferramentas de salário e dinheiro</h3>
+  <p>Tem um holerite e quer confirmar se está correto? Há o <a href="/kesef/tlush/">Conferência de holerite</a>. Autônomos vão encontrar o <a href="/kesef/mas-atzmai/">Calculadora de imposto para autônomos</a>. Pago por hora? Há o <a href="/kesef/shaot-avoda/pt/">Calculadora de horas de trabalho</a>. E para organizar o dinheiro em casa: <a href="/kesef/taktziv/pt/">Orçamento Familiar</a>, <a href="/kesef/halvaa/pt/">Calculadora de financiamento e empréstimo</a>, <a href="/kesef/achuzim/pt/">Calculadora de porcentagem</a> e as demais ferramentas em <a href="/kesef/">Meu Dinheiro</a>.</p>
+  <h3>Grátis, sem cadastro e sem anúncios</h3>
+  <p>A calculadora é grátis, sem limites, sem cadastro e sem anúncios. Tudo é calculado no seu navegador, e nenhum número é enviado a nenhum servidor. Faz parte de um projeto de chéssed (bondade) que oferece ferramentas gratuitas em hebraico.</p>
+  <p>Para falantes de russo: <a href="/kesef/tlush/ru/" hreflang="ru" lang="ru">тлуш маскорет на русском</a> – um holerite de exemplo, uma calculadora e um glossário das linhas do holerite.</p>
+<p><a class="gold" href="/kesef/dmey-bituach-leumi/pt/">Calculadora de Bituach Leumi para empregados</a></p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Perguntas e respostas</h2>
+  <details><summary>O dinheiro que vai para a previdência é perdido?</summary><p>Não. É dinheiro em seu nome, e isso é ótimo: pelo menos 6% do seu salário segurado é descontado do seu pagamento, e seu empregador acrescenta, da parte dele, pelo menos 6,5% para a poupança previdenciária e 6% para indenização. O dinheiro é destinado à aposentadoria, parte vai para taxas de administração e seguros (invalidez e pensão por morte), e retirá-lo antes da aposentadoria costuma ter incidência de imposto. Um keren hishtalmut (fundo de estudos), se seu empregador contribuir para um, também está em seu nome: normalmente você pode sacá-lo livre de imposto após 6 anos, ou após 3 anos para estudos ou na idade de aposentadoria, sobre contribuições até o teto.</p></details>
+  <details><summary>Como calcular o líquido a partir do bruto?</summary><p>Subtraia do bruto o imposto de renda (após os pontos de crédito tributário), o Bituach Leumi, o imposto de saúde e sua contribuição à previdência. A calculadora faz isso por você e mostra cada linha.</p></details>
+  <details><summary>Quanto é ₪ 10.000 de bruto em líquido?</summary><p>Para um homem com 2,25 pontos e contribuição de 6% à previdência, cerca de ₪ 8.426. Para uma mulher com 2,75 pontos, cerca de ₪ 8.547. Trata-se de uma estimativa.</p></details>
+  <details><summary>Quanto vale um ponto de crédito tributário em 2026?</summary><p>₪ 242 por mês, o que dá ₪ 2.904 por ano.</p></details>
+  <details><summary>Quanto o empregado paga de Bituach Leumi?</summary><p>Até ₪ 7.703 por mês: 4,27%, incluindo imposto de saúde. Acima disso e até ₪ 51.910: 12,17%.</p></details>
+  <details><summary>A calculadora é precisa?</summary><p>Ela oferece uma boa estimativa para um empregado com um único emprego. O valor exato é o que está no seu holerite, pois ele inclui dados pessoais que a calculadora não conhece.</p></details>
+  <details><summary>A calculadora serve para autônomos?</summary><p>Não. Autônomos têm alíquotas de Bituach Leumi diferentes e despesas dedutíveis próprias. A calculadora é feita para empregados.</p></details>
+  <details><summary>É grátis?</summary><p>Sim. É grátis, sem limites, sem cadastro e sem anúncios, e seus números não são enviados a lugar nenhum.</p></details>
+</section>
+<!--/seo-txt-->

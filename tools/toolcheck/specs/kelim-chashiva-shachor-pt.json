@@ -1,0 +1,13 @@
+{
+ "page": "/kelim/chashiva/shachor/pt/",
+ "steps": [
+  {
+   "click": "body > main:nth-child(7) > div:nth-child(2) > div:nth-child(1) > button:nth-child(2)"
+  }
+ ],
+ "expect": {
+  "selector": "#nn-label",
+  "contains": "Nível 1 · 5×5"
+ },
+ "inherit": false
+}

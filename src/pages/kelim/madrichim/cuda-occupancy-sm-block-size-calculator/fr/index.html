@@ -1,0 +1,46 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "watch_cuda_occupancy_sm_block_size_calculator_fr",
+ "title": "Calculer l'occupation CUDA sans Excel : essayez",
+ "description": "Calculer l'occupation CUDA : saisissez threads, registres et mémoire partagée pour voir ce qui limite votre kernel. Regardez la vidéo et essayez, merci.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\">",
+ "og_title": "Regarder : calculer l'occupation CUDA et choisir la taille de bloc",
+ "priority": "0.5",
+ "crumbs": [
+  [
+   "Guides vidéo",
+   "/kelim/madrichim/fr/"
+  ],
+  [
+   "Regarder : calculer l'occupation CUDA et choisir la taille de bloc",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Quelle part du SM votre kernel remplit-il vraiment ?</h1>
+  <p class="sub">La vidéo présente un calculateur d'occupation : on saisit trois valeurs, et l'on découvre ce qui freine le kernel.</p>
+</header>
+<!--watch-demo:tichnut_occupancy-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Les trois étapes de la vidéo</h2>
+  <p>À la seconde 10,5 de la vidéo, trois étapes apparaissent. Choisissez la génération de la carte, c'est-à-dire sa Compute Capability. Saisissez le nombre de threads dans un bloc, les registres par thread et la mémoire partagée par bloc, en octets. Le résultat est le pourcentage d'occupation, le facteur limitant et la taille de bloc qui donne la valeur la plus élevée.</p>
+  <h2>D'où viennent les valeurs</h2>
+  <p>Inutile de deviner. Vous pouvez lire les valeurs de registres et de mémoire partagée dans la sortie de la commande nvcc --resource-usage, ou dans Nsight Compute. Le calcul repose sur les tableaux du CUDA Programming Guide et remplace l'ancienne feuille Excel de NVIDIA. Il fonctionne dans le navigateur, vous pouvez donc vérifier depuis votre téléphone aussi, sans installation.</p>
+  <p>Si vous avez modifié des valeurs et voulez tout recommencer, le bouton de retour à l'exemple restaure les données initiales.</p>
+  <h2>Comment lire le résultat</h2>
+  <p>Chaque SM peut contenir un nombre limité de warps à la fois, et l'occupation est le rapport entre les warps actifs et le maximum. Avec beaucoup de warps, la latence mémoire est masquée. Pourtant, une erreur courante consiste à viser 100 % : parfois 50 % avec plus de registres donne un kernel plus rapide. C'est pourquoi il vaut la peine de confirmer votre choix par une mesure réelle.</p>
+  <h2>À qui le calculateur sert</h2>
+  <p>Si vous écrivez des kernels CUDA, que vous soyez étudiant dans un cours sur les GPU ou développeur qui optimise les performances, vous obtenez ici une réponse rapide à la question de ce qu'il faut changer en premier. Si les registres sont la limite, inutile de jouer avec la taille de la mémoire partagée. Si la mémoire partagée est le goulot d'étranglement, en revanche, vérifiez la quantité requise par chaque bloc. Cela évite des essais inutiles et vous mène à la mesure dans Nsight Compute avec une hypothèse claire. La vidéo dure 36 secondes et présente toute l'idée d'un coup.</p>
+  <h2>Questions et réponses</h2>
+  <h3>Qu'est-ce qui peut limiter l'occupation ?</h3>
+  <p>L'un de trois facteurs : le nombre de threads dans un bloc, le nombre de registres par thread ou la mémoire partagée par bloc. Le calculateur indique lequel est le goulot d'étranglement, pour que vous sachiez quoi modifier dans votre code.</p>
+  <h3>Quelle taille de bloc choisir ?</h3>
+  <p>En général un multiple de 32, comme 128 ou 256. La page présente un graphique de toutes les tailles, avec la meilleure pour vos valeurs signalée. Mesurez quand même, car ce n'est pas toujours le choix le plus rapide.</p>
+  <h3>Le calculateur est-il payant ?</h3>
+  <p>Non. Il n'y a ni abonnement, ni version premium, ni publicité, et il fonctionne dans le navigateur de votre téléphone ou de votre ordinateur.</p>
+  <p>Essayez maintenant : <a class="gold" href="/kelim/tichnut/occupancy/fr/">Calculez dès maintenant l'occupation de votre kernel</a>.</p>
+</section>

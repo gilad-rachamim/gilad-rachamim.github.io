@@ -1,0 +1,14 @@
+{
+ "page": "/kodesh/pidyon-haben/",
+ "steps": [
+  {
+   "fill": "input[data-pk=q]",
+   "value": "פדיון הבן"
+  }
+ ],
+ "expect": {
+  "selector": "[data-pk=res]",
+  "contains": "פדיון"
+ },
+ "timeout": 30
+}

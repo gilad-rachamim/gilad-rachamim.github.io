@@ -1,0 +1,79 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "es",
+ "crumb_root": "Herramientas gratis",
+ "tool": "tichnut_json_es",
+ "title": "JSON Formatter online: formatee y valide su JSON ya",
+ "description": "JSON Formatter y validador online: pegue su JSON para ordenarlo, minificarlo o ver dónde está el error. Úselo gratis, sin registro.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><style>.tn-code{width:100%;min-height:11rem;direction:ltr;text-align:left;font-family:ui-monospace,Consolas,monospace;font-size:.92rem;line-height:1.5;padding:.8rem;border:1px solid var(--line);border-radius:12px;background:rgba(0,0,0,.25);color:var(--parchment);resize:vertical;white-space:pre;overflow:auto;tab-size:2}pre.tn-code{min-height:4rem;max-height:28rem;margin-top:.6rem}.tn-btns{display:flex;flex-wrap:wrap;gap:.45rem;margin:.7rem 0}.tn-opts{display:flex;flex-wrap:wrap;gap:1rem;align-items:center;color:var(--body);font-size:.95rem}.tn-opts select{width:auto}.note.ok{color:#9fd39b}.note.bad{color:#f0a39b}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿Cómo se formatea un JSON?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Pegue el JSON, elija la sangría y haga clic en \\\"Formatear\\\". Lo obtendrá ordenado y podrá copiarlo con un clic.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cómo se encuentra un error en un JSON?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Péguelo y haga clic en \\\"Formatear\\\". Si hay un error, la herramienta muestra la línea, la columna y el motivo.\"}}, {\"@type\": \"Question\", \"name\": \"¿Se puede comprimir un JSON en una sola línea?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. El botón \\\"Comprimir en una línea\\\" quita todos los espacios.\"}}, {\"@type\": \"Question\", \"name\": \"¿Los datos se envían a un servidor?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. Todo se ejecuta en el navegador y no se guarda nada.\"}}, {\"@type\": \"Question\", \"name\": \"¿Por qué JSON no acepta una coma al final?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Porque el estándar de JSON es más estricto que JavaScript: no admite coma después del último elemento ni comentarios, y las comillas solo pueden ser dobles.\"}}, {\"@type\": \"Question\", \"name\": \"¿Por qué JSON no permite una coma final?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"El estándar de JSON no permite una coma después del último elemento. JavaScript la acepta, pero un JSON válido no.\"}}, {\"@type\": \"Question\", \"name\": \"¿Se pueden escribir comentarios en un archivo JSON?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No en el estándar normal. Los comentarios provocan un error, y la herramienta mostrará dónde está.\"}}]}</script>",
+ "foot": "<script src=\"/assets/tichnut-data-es.js\" defer></script><script src=\"/assets/tichnut-json-es.js\" defer></script>",
+ "og_title": "JSON Formatter online: formatee y valide su JSON ya",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Herramientas para programadores",
+   "/kelim/tichnut/es/"
+  ],
+  [
+   "Formateador JSON",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>JSON Formatter: formatear, minificar y validar JSON</h1>
+  <p class="sub">Pegue, haga clic y obtenga su JSON ordenado. Y cuando algo está roto, verá exactamente dónde y por qué.</p>
+</header>
+<div class="tool">
+  <label for="js-in" class="tn-opts">Su JSON</label>
+  <textarea id="js-in" class="tn-code" spellcheck="false" autocomplete="off" aria-describedby="js-msg"></textarea>
+  <div class="tn-opts">
+    <label><input type="checkbox" id="js-sort"> Ordenar las claves alfabéticamente</label>
+    <label>Sangría <select id="js-ind"><option value="2">2 espacios</option><option value="4">4 espacios</option><option value="tab">Tabulación</option></select></label>
+  </div>
+  <div class="tn-btns">
+    <button class="btn btn-gold btn-sm" type="button" id="js-pretty">Formatear</button>
+    <button class="btn btn-line btn-sm" type="button" id="js-min">Comprimir en una línea</button>
+    <button class="btn btn-line btn-sm" type="button" id="js-copy">Copiar el resultado</button>
+    <button class="btn btn-line btn-sm" type="button" id="js-ex">Ejemplo</button>
+    <button class="btn btn-line btn-sm" type="button" id="js-clear">Borrar</button>
+  </div>
+  <p class="note" id="js-msg" aria-live="polite"></p>
+  <pre class="tn-code" id="js-out"></pre>
+  <p class="disclaimer">El JSON no sale de su navegador ni se guarda en ningún lugar, así que puede pegar también datos internos. Aun así, es mejor no pegar claves de API ni contraseñas en ningún sitio.</p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Formateador JSON que muestra exactamente en qué línea está el error. Funciona solo en el navegador, gratis:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar la herramienta a un amigo</a></div>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Formatear JSON y encontrar errores, en el navegador</h2>
+  <p>JSON es el formato con el que programas y sitios web intercambian datos. Cuando llega en una sola línea larga, es imposible leerlo. Péguelo aquí, haga clic en "Formatear" y lo verá ordenado, con una sangría clara.</p>
+  <h3>Encuentra exactamente dónde está el error</h3>
+  <p>¿Una coma de más, comillas que faltan o un paréntesis sin cerrar? La herramienta muestra en qué línea y columna está el error, y por qué. Así se corrige en un segundo, en vez de buscarlo a simple vista.</p>
+  <h3>Formatear, comprimir y ordenar</h3>
+  <p>Elija una sangría de 2 espacios, 4 espacios o tabulación, o comprima todo en una sola línea. También puede ordenar las claves alfabéticamente, algo cómodo para comparar dos archivos.</p>
+  <h3>No sale de su computadora</h3>
+  <p>El JSON no se envía a ningún servidor ni se guarda, así que puede pegar también datos internos. Aun así, es mejor no pegar claves de API ni contraseñas en ningún sitio. Más: <a class="gold" href="/kelim/tichnut/regex/es/">Probador de Regex</a>.</p>
+  <p><p>Para codificar y decodificar: <a class="gold" href="/kelim/tichnut/base64/es/">Conversor Base64 compatible con hebreo</a>, con codificación de URL y decodificación de JWT.</p></p>
+  <h3>Errores frecuentes en JSON</h3>
+  <p>Una coma después del último elemento, comillas simples en lugar de dobles, una clave sin comillas y comentarios dentro del archivo. Todo eso se permite en JavaScript, pero no en JSON, por eso un archivo que parece correcto falla. La herramienta señala la línea y la columna del problema.</p>
+  <h3>Privacidad</h3>
+  <p>El JSON no sale de su computadora. El formateo y la revisión se ejecutan en su navegador, así que puede pegar también un archivo de configuración o la respuesta de una API con información interna. Aunque el archivo sea grande, formatearlo lleva un segundo.</p>
+  <h3>Gratis y sin registro</h3>
+  <p>Aquí no hay suscripción, ni versión premium, ni anuncios. La herramienta se creó como un acto de jésed (bondad), para quien la necesite, y funciona en su navegador. La mejor manera de ayudar es enviar el enlace a quien pueda ahorrarle tiempo, o <a class="gold" href="/kelim/bakasha/es/">contarnos qué más falta</a>.</p>
+  <h3>Los errores más comunes en JSON</h3>
+  <p>Una coma después del último elemento de una lista o un objeto, comillas simples (') en lugar de dobles ("), una clave sin comillas, comentarios (// o /* */) que no se permiten en JSON, y paréntesis sin cerrar. La herramienta señala la línea y la columna del error y lo explica, para que no tenga que buscarlo a simple vista en un archivo de mil líneas.</p>
+  <h3>Cuándo formatear y cuándo comprimir</h3>
+  <p>Un JSON formateado con sangrías es cómodo para leer y revisar. Un JSON comprimido en una línea ahorra espacio al enviarlo y guardarlo. Ordenar las claves ayuda a comparar dos versiones del mismo archivo. Y para tokens y codificación existe el <a class="gold" href="/kelim/tichnut/base64/es/">Conversor Base64 y decodificador JWT</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Preguntas y respuestas</h2>
+  <details><summary>¿Cómo se formatea un JSON?</summary><p>Pegue el JSON, elija la sangría y haga clic en "Formatear". Lo obtendrá ordenado y podrá copiarlo con un clic.</p></details>
+  <details><summary>¿Cómo se encuentra un error en un JSON?</summary><p>Péguelo y haga clic en "Formatear". Si hay un error, la herramienta muestra la línea, la columna y el motivo.</p></details>
+  <details><summary>¿Se puede comprimir un JSON en una sola línea?</summary><p>Sí. El botón "Comprimir en una línea" quita todos los espacios.</p></details>
+  <details><summary>¿Los datos se envían a un servidor?</summary><p>No. Todo se ejecuta en el navegador y no se guarda nada.</p></details>
+  <details><summary>¿Por qué JSON no acepta una coma al final?</summary><p>Porque el estándar de JSON es más estricto que JavaScript: no admite coma después del último elemento ni comentarios, y las comillas solo pueden ser dobles.</p></details>
+  <details><summary>¿Por qué JSON no permite una coma final?</summary><p>El estándar de JSON no permite una coma después del último elemento. JavaScript la acepta, pero un JSON válido no.</p></details>
+  <details><summary>¿Se pueden escribir comentarios en un archivo JSON?</summary><p>No en el estándar normal. Los comentarios provocan un error, y la herramienta mostrará dónde está.</p></details>
+</section>
+<!--/seo-txt-->

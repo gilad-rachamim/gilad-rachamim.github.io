@@ -1,0 +1,14 @@
+{
+ "page": "/kodesh/hafrashat-challah/",
+ "steps": [
+  {
+   "fill": "[data-pk=\"q\"]",
+   "value": "כמה קמח בברכה"
+  }
+ ],
+ "expect": {
+  "selector": "[data-pk=\"res\"]",
+  "contains": "הרב"
+ },
+ "inherit": false
+}

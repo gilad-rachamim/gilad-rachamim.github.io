@@ -1,0 +1,106 @@
+<!--meta {
+ "site": "limudim",
+ "nav": "matematika",
+ "lang": "es",
+ "crumb_root": "Herramientas gratis",
+ "tool": "krav_math_es",
+ "title": "Duelo de matemáticas Bagrut gratis | Herramientas",
+ "description": "Duelo de matemáticas Bagrut: un concurso de práctica gratuito para el examen de matriculación, sin registro. Invite a un amigo o a toda la clase al mismo ejercicio.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/chashiva.css\"><link rel=\"stylesheet\" href=\"/assets/limudim-krav.css\"><link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"¿Cómo se ganan puntos?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Cada ejercicio se resuelve paso a paso, como en un cuaderno. Un paso correcto al primer intento: 2 puntos. En el segundo intento: un punto. Después de dos errores verá la respuesta y pasará al siguiente. Un ejercicio limpio , sin ningún error: 3 puntos más. Velocidad : Un ejercicio resuelto correctamente en un minuto (3 unidades), en minuto y medio (4 unidades) o en dos minutos (5 unidades): 2 puntos más. Puede saltar un ejercicio. Saltarlo no quita puntos, pero tampoco suma ninguno. Los puntos se guardan en \\\"Mis puntos\\\" en este celular, junto con los del duelo de inglés y el cuestionario. Los ejercicios son generados por computadora según los temas de los exámenes Bagrut (verano 2025), y la respuesta de cada paso se calcula en código. Antes del examen, conviene revisar la lista de temas de este año.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cuántas personas puedo invitar a una carrera?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Un amigo o toda la clase. Todos los que entren con el enlace recibirán los mismos ejercicios hasta la misma hora de término.\"}}, {\"@type\": \"Question\", \"name\": \"¿Cómo se ganan puntos?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Un paso correcto al primer intento: 2 puntos; en el segundo: 1 punto. Un ejercicio sin errores: 3 puntos más. Una solución rápida: 2 más. Saltar no quita puntos.\"}}, {\"@type\": \"Question\", \"name\": \"¿Necesito registrarme?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. Solo un apodo en el marcador, y ni siquiera es obligatorio. Los puntos se guardan en su celular.\"}}, {\"@type\": \"Question\", \"name\": \"¿También hay un duelo de inglés?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. En el duelo de inglés Bagrut compite en vocabulario, completar oraciones y comprensión de lectura, con el mismo método.\"}}, {\"@type\": \"Question\", \"name\": \"¿Esta página es gratis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. Todo aquí es gratis, sin registro y sin anuncios.\"}}, {\"@type\": \"Question\", \"name\": \"¿Funciona también en el teléfono?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sí. La página se abre en el navegador de teléfonos y computadoras, y no hay nada que instalar.\"}}]}</script>",
+ "foot": "<script type=\"text/mx\" src=\"/assets/limudim-math-es.js\"></script><script type=\"text/mx\" src=\"/assets/limudim-krav-es.js\"></script><script>(function(){var a=document.getElementById('kv-app'),shown,L='No se pudo cargar la página. Revise su conexión y vuelva a cargarla.',W='No se pudo cargar la página. Revise su conexión y vuelva a cargarla.';function fail(t){if(shown)return;shown=1;var p=document.createElement('p');p.className='panel';p.setAttribute('role','alert');p.setAttribute('data-mxerr','');p.textContent=t;a.insertBefore(p,a.firstChild)}[].forEach.call(document.querySelectorAll('script[type=\"text/mx\"]'),function(t){var s=document.createElement('script'),m=/limudim-math-/.test(t.getAttribute('src'));s.src=t.getAttribute('src');s.async=false;if(m){s.onerror=function(){fail(L)};s.onload=function(){if(!window.MX)fail(L);else{var x=a.querySelector('[data-mxerr]');if(x)x.remove()}}}document.body.appendChild(s)});setTimeout(function(){if(!window.MX)fail(W)},20000)})()</script><script src=\"/assets/chashiva-es.js\" defer></script><script src=\"/assets/limudim-nekudot-es.js\" defer></script>",
+ "og_title": "Duelo de matemáticas Bagrut: ¿quién resolverá más en la próxima hora?",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Duelo de matemáticas de bagrut",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>⚔️ Duelo de matemáticas Bagrut</h1>
+  <p class="sub">Invite a un amigo o a toda la clase y reciba exactamente los mismos ejercicios. ¿Quién resolverá más correctamente al final de la hora? Cada paso correcto vale puntos.</p>
+</header>
+
+<div class="tool" id="kv-app" data-subject="math">
+  <div id="mx-data" hidden></div>
+  <div id="kv-home">
+    <div class="kv-banner" id="kv-banner" hidden></div>
+    <div class="kv-resume" id="kv-resume" hidden></div>
+    <div class="kv-card">
+      <h2>Nueva carrera</h2>
+      <span class="kv-lbl">¿Cuántas unidades?</span>
+      <div class="kv-chips" id="kv-levels"></div>
+      <span class="kv-lbl">¿Cuánto tiempo?</span>
+      <div class="kv-chips" id="kv-durs"></div>
+      <span class="kv-lbl">Su apodo en el marcador (opcional)</span>
+      <input class="kv-nick" id="kv-nick" type="text" maxlength="20" placeholder="Solo apodo, sin nombre completo" aria-label="Apodo">
+      <button class="btn btn-gold kv-go" type="button" data-start>⚔️ Iniciar una carrera</button>
+      <p class="kv-note">Después de empezar, envíe a su amigo un enlace; recibirá los mismos ejercicios hasta la misma hora de término.</p>
+    </div>
+    <div data-pts></div>
+    <div id="kv-recent"></div>
+    <details class="kv-card">
+      <summary><b>¿Cómo se ganan puntos?</b></summary>
+      <ul class="kv-how">
+        <li>Cada ejercicio se resuelve paso a paso, como en un cuaderno.</li>
+        <li><b>Un paso correcto al primer intento: 2 puntos.</b> En el segundo intento: un punto. Después de dos errores verá la respuesta y pasará al siguiente.</li>
+        <li><b>Un ejercicio limpio</b>, sin ningún error: 3 puntos más.</li>
+        <li><b>Velocidad</b>: Un ejercicio resuelto correctamente en un minuto (3 unidades), en minuto y medio (4 unidades) o en dos minutos (5 unidades): 2 puntos más.</li>
+        <li>Puede saltar un ejercicio. Saltarlo no quita puntos, pero tampoco suma ninguno.</li>
+        <li>Los puntos se guardan en "Mis puntos" en este celular, junto con los del duelo de inglés y el cuestionario.</li>
+      </ul>
+      <p class="kv-small">Los ejercicios son generados por computadora según los temas de los exámenes Bagrut (verano 2025), y la respuesta de cada paso se calcula en código. Antes del examen, conviene revisar la lista de temas de este año.</p>
+    </details>
+  </div>
+
+  <div id="kv-play" hidden>
+    <div class="kv-hud"><span>⏱ Tiempo restante <b id="kv-clock">0:00</b></span><span>⭐ Puntos<b id="kv-pts">0</b></span><span>✓ Resueltos<b id="kv-solved">0</b></span></div>
+    <div class="kv-tools"><button class="btn btn-line btn-sm" type="button" data-invite>📨 Invite a un amigo a la carrera</button><button class="btn btn-line btn-sm" type="button" id="kv-stop">🏁 Terminar y ver el marcador</button></div>
+    <div id="kv-invite" hidden></div>
+    <div class="kv-q" id="kv-q" aria-live="polite"></div>
+    <div class="kv-after" id="kv-after" hidden><p class="kv-gain" id="kv-gain"></p><button class="btn btn-gold" type="button" id="kv-next">Siguiente ejercicio →</button></div>
+    <p style="text-align:center"><button class="btn btn-line btn-sm" type="button" id="kv-skip">Saltar este ejercicio</button></p>
+  </div>
+
+  <div id="kv-end" hidden></div>
+</div>
+
+<section class="k-sec">
+  <h2>Más para practicar</h2>
+  <div class="lcards">
+    <a href="/limudim/krav-anglit/es/"><span class="em" aria-hidden="true">🇬🇧</span><b>Duelo de inglés de bagrut</b><span class="d">Vocabulario, completar oraciones y comprensión de lectura, en el mismo tipo de carrera con un amigo.</span></a>
+    <a href="/kelim/chashiva/chidon/es/"><span class="em" aria-hidden="true">❓</span><b>Cuestionario y preguntas con un amigo</b><span class="d">Diez preguntas al día, y un desafío a un amigo sobre el mismo cuestionario.</span></a>
+    <a href="/limudim/maslul/es/"><span class="em" aria-hidden="true">🗺</span><b>Mi recorrido de matemáticas</b><span class="d">Práctica personal por examen, con estrellas y etapas.</span></a>
+    <a href="/limudim/poter/es/"><span class="em" aria-hidden="true">🧠</span><b>El solucionador: preguntas de bagrut</b><span class="d">¿Pregunta difícil? Obtenga una solución completa y explicada.</span></a>
+  </div>
+</section>
+
+<div class="tool">
+  <div class="share-row"><a class="btn btn-gold btn-sm" href="#" data-share-tool="wa" data-text="Duelo de matemáticas Bagrut: ¿quién resolverá más ejercicios en la próxima hora? Gratis, sin registro" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Enviar a un amigo por WhatsApp</a></div>
+  <p class="disclaimer">Parte de <a class="gold" href="/kelim/es/">Proyecto de herramientas de Gilad Rachamim</a> · Gratis · Sin registro · Solo un apodo, sin nombre completo ni número de teléfono · Los puntos se guardan en su celular</p>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Un concurso de matemáticas que le ayuda a prepararse para el Bagrut</h2>
+  <p>Estudiar solo cuesta trabajo. Contra un amigo, ya es un juego. El duelo es para estudiantes de nivel de 3, 4 o 5 unidades, para dos amigos que se preparan juntos para una prueba, y para docentes que quieren convertir una clase de repaso en una competencia.</p>
+  <h3>Cómo jugar</h3>
+  <p>Elija el número de unidades y la duración, ingrese un apodo si lo desea, e inicie una carrera. Envíe a su amigo el enlace y recibirá exactamente los mismos ejercicios hasta la misma hora de término. Cada ejercicio se resuelve paso a paso, como en un cuaderno. Un paso correcto al primer intento vale 2 puntos, y en el segundo intento, 1 punto. Un ejercicio sin ningún error suma 3 puntos, y una solución rápida suma 2 más. Después de dos errores verá la respuesta y pasará al siguiente, así que también aprende de los errores. Al final, el marcador muestra quién ganó.</p>
+  <h3>Para padres y maestros</h3>
+  <p>Un docente puede abrir una carrera corta al final de la clase y enviar el enlace al grupo de la clase. Los estudiantes entran solo con un apodo, sin nombre completo ni número de teléfono. Los ejercicios se generan según los temas de los exámenes Bagrut, y la respuesta de cada paso se calcula en código. Revise la lista de temas de este año para ver qué incluye el examen.</p>
+  <h3>Por qué aprender compitiendo</h3>
+  <p>Con el reloj en marcha y un amigo compitiendo, es más fácil concentrarse y empezar. Los pasos pequeños ayudan a ver exactamente dónde está el error, y para ganar puntos hay que ser preciso y también ganar velocidad, como en el examen. Puede saltar un ejercicio difícil, y saltarlo no quita puntos. Los puntos del duelo se guardan en "Mis puntos", junto con los del duelo de inglés y el cuestionario. Todo es gratis y no requiere registro.</p>
+  <h3>Niveles por examen</h3>
+  <p>Cada examen Bagrut tiene ejercicios de su propio nivel.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Preguntas y respuestas</h2>
+  <details><summary>¿Cuántas personas puedo invitar a una carrera?</summary><p>Un amigo o toda la clase. Todos los que entren con el enlace recibirán los mismos ejercicios hasta la misma hora de término.</p></details>
+  <details><summary>¿Cómo se ganan puntos?</summary><p>Un paso correcto al primer intento: 2 puntos; en el segundo: 1 punto. Un ejercicio sin errores: 3 puntos más. Una solución rápida: 2 más. Saltar no quita puntos.</p></details>
+  <details><summary>¿Necesito registrarme?</summary><p>No. Solo un apodo en el marcador, y ni siquiera es obligatorio. Los puntos se guardan en su celular.</p></details>
+  <details><summary>¿También hay un duelo de inglés?</summary><p>Sí. En el duelo de inglés Bagrut compite en vocabulario, completar oraciones y comprensión de lectura, con el mismo método.</p></details>
+  <details><summary>¿Esta página es gratis?</summary><p>Sí. Todo aquí es gratis, sin registro y sin anuncios.</p></details>
+  <details><summary>¿Funciona también en el teléfono?</summary><p>Sí. La página se abre en el navegador de teléfonos y computadoras, y no hay nada que instalar.</p></details>
+</section>
+<!--/seo-txt-->

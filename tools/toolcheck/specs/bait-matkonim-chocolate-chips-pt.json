@@ -1,0 +1,14 @@
+{
+ "page": "/bait/matkonim/chocolate-chips/pt/",
+ "steps": [
+  {
+   "fill": "[data-g73-n]",
+   "value": "41"
+  }
+ ],
+ "expect": {
+  "selector": "[data-items]",
+  "contains": "310 gramas Manteiga ou margarina, amolecida"
+ },
+ "inherit": false
+}

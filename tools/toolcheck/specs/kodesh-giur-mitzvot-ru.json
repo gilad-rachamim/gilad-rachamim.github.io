@@ -1,0 +1,14 @@
+{
+ "page": "/kodesh/giur/mitzvot/ru/",
+ "inherit": false,
+ "steps": [
+  {
+   "click": "[data-k=\"shabat0\"]"
+  }
+ ],
+ "expect": {
+  "selector": "#mz-pc",
+  "matches": "(^|\\D)1(\\D|$)"
+ },
+ "timeout": 30
+}

@@ -1,0 +1,14 @@
+{
+ "page": "/kodesh/basar-vechalav/pt/",
+ "inherit": false,
+ "steps": [
+  {
+   "click": "[data-bs-pick=\"Quanto esperar entre carne e leite\"]"
+  }
+ ],
+ "expect": {
+  "selector": "[data-bs=res]",
+  "contains": "Quanto se espera entre a carne e o leite"
+ },
+ "timeout": 30
+}

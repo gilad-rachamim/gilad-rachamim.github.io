@@ -1,0 +1,14 @@
+{
+ "page": "/kodesh/refua-beshabat/",
+ "steps": [
+  {
+   "fill": "[data-pk=\"q\"]",
+   "value": "אקמול"
+  }
+ ],
+ "expect": {
+  "selector": "[data-pk=\"res\"]",
+  "contains": "הרב"
+ },
+ "inherit": false
+}

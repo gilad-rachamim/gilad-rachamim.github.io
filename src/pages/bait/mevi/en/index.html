@@ -1,0 +1,90 @@
+<!--meta {
+ "site": "bait",
+ "nav": "mevi",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "bait_mevi_en",
+ "title": "Potluck sign up sheet you can share on WhatsApp | Gilad Rachamim's tools",
+ "description": "Potluck sign up sheet for a barbecue, class party, family Shabbat or picnic: list what you need, share it with the group, and everyone signs up by phone.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"How do I make a who-brings-what list on WhatsApp?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Make a list on the page, send the link to the group, and everyone opens it, writes their name next to what they’re bringing and sends an update.\"}}, {\"@type\": \"Question\", \"name\": \"Do I need to download an app?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. Everything works from the link, with no sign-up.\"}}, {\"@type\": \"Question\", \"name\": \"How do we know which list is the latest?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Always open the link from the latest message in the group.\"}}, {\"@type\": \"Question\", \"name\": \"Do you save my list?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. It exists only inside the link.\"}}, {\"@type\": \"Question\", \"name\": \"What do you bring to a barbecue with friends?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Meat, buns, salads, sauces, charcoal, drinks, ice and disposable tableware. The tool has a ready barbecue template, and everyone signs up for what they bring.\"}}, {\"@type\": \"Question\", \"name\": \"How do we avoid five cakes and no salad?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Write a quantity for each item, and let everyone sign up for a specific one. That way you see what is taken and what is missing.\"}}]}</script>",
+ "og_title": "Potluck sign up sheet, straight from WhatsApp",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Who brings what",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Potluck sign up sheet: who brings what</h1>
+  <p class="sub">Make a list, share it with the group, and everyone signs up on their phone. No app and no sign-up.</p>
+</header>
+<div class="tool bt" id="mv-root">
+  <div id="mv-edit" hidden>
+    <h2>The event</h2>
+    <div style="display:grid;gap:.5rem">
+      <input id="mv-t" type="text" maxlength="60" placeholder="What’s the event? (e.g. barbecue at Danny’s)" aria-label="Event name">
+      <input id="mv-w" type="text" maxlength="80" placeholder="When and where? (optional)" aria-label="When and where">
+    </div>
+    <h2>Start from a template <small>Or write your own</small></h2>
+    <div class="chips" id="mv-tpl"></div>
+    <h2>What’s needed</h2>
+    <ul class="mv-list" id="mv-items"></ul>
+    <form class="row" id="mv-add" style="margin-top:.6rem">
+      <input id="mv-new" type="text" maxlength="200" placeholder="Another item…" aria-label="New item" autocomplete="off">
+      <button class="btn btn-gold" type="submit">+</button>
+    </form>
+    <div class="tools"><button class="btn btn-gold" type="button" id="mv-go">Done, go to the list →</button></div>
+  </div>
+
+  <div id="mv-view" hidden>
+    <div class="mv-head"><h2 id="mv-title"></h2><p id="mv-when"></p><p id="mv-count" style="color:var(--gold);font-family:var(--serif);font-size:1.1rem"></p></div>
+    <div class="row" style="margin-top:.8rem"><label class="no-flex" for="mv-me" style="color:var(--cream);font-weight:600">My name</label><input id="mv-me" type="text" maxlength="20" placeholder="How it will appear on the list" autocomplete="given-name"></div>
+    <ul class="mv-list" id="mv-list"></ul>
+    <form class="row" id="mv-mine" style="margin-top:.7rem">
+      <input id="mv-mine-n" type="text" maxlength="50" placeholder="I’ll also bring something not on the list…" aria-label="Item I’m bringing" autocomplete="off">
+      <button class="btn btn-line" type="submit">Add</button>
+    </form>
+    <div class="mv-banner" id="mv-nudge" hidden>So everyone sees the updated list, send it to the group. You can open the group and paste.</div>
+    <div class="tools">
+      <a class="btn btn-gold" href="#" id="mv-wa" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Send an update to the group</a>
+      <button class="btn btn-line btn-sm" type="button" id="mv-copy">Copy link</button>
+      <button class="btn btn-line btn-sm" type="button" id="mv-editbtn">Edit the list</button>
+      <button class="btn btn-line btn-sm" type="button" id="mv-newev">New event</button>
+    </div>
+  </div>
+
+  <div class="box">
+    <b style="color:var(--cream)">How does it work without an app?</b>
+    <p class="muted" style="margin-top:.3rem">The whole list sits inside the link itself. Whoever signs up taps "Send an update to the group", and a new message goes out with the full list and an updated link. So always open the link from the <b>latest</b> message in the group. Nothing is stored with us.</p>
+  </div>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Potluck sign up sheet that everyone fills in from WhatsApp. Free, no sign-up:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Send the tool to a friend</a></div>
+</div>
+<p class="k-next no-print">🏢 A neighbors’ party or a meal in the building? <a href="/bait/hodaa-ladayarim/en/">A notice to residents for the lobby and for WhatsApp</a>.</p>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">A who-brings-what list, right from the group</h2>
+  <p>A barbecue, class party, family Shabbat or picnic, and the group already has a hundred "I’ll bring drinks" messages. Here you make one list of what’s needed, share it, and everyone signs up on their phone for what they’re bringing.</p>
+  <h3>Start from a template</h3>
+  <p>Use a ready-made template or write your own list. Each person puts their name next to what they’re bringing, and you see what is still missing.</p>
+  <h3>No app and no sign-up</h3>
+  <p>The whole list sits inside the link itself. Whoever signs up taps "Send an update to the group", and a new message goes out with the full list and an updated link. So always open the link from the latest message. Nothing is stored with us.</p>
+  <p>Planning Shabbat with guests? <a class="gold" href="/bait/shabat/en/">Shabbat and guest planner</a>. Collecting money for a gift? <a class="gold" href="/bait/matana/en/">Group gift</a>.</p>
+  <h3>What you usually need: ready-made lists</h3>
+  <p><b>Barbecue:</b> Meat and chicken, buns and pitas, salads, sauces, charcoal and lighter, drinks, ice, disposable plates and cups, trash bags. <b>Class picnic:</b> Blankets, cut fruit, cakes, drinks, snacks, wet wipes and a ball. <b>Family Shabbat:</b> Challahs, wine for Kiddush, salads, a main course, side dishes, dessert and fruit. Start from one of the templates, delete what you don’t need and add what’s missing.</p>
+  <h3>Three tips for a sign up sheet that works</h3>
+  <p>Write quantities ("2 salads", "drinks for 30 people") so you don’t get five cakes and no salad. Add the easy-to-forget things too: salt, cutlery, a lighter, trash bags. Send the list a few days ahead, and the last update a day before, so everyone sees what is still open.</p>
+  <h3>Potluck sign up sheet for Shabbat, a picnic or a class party</h3>
+  <p>The list suits any event where everyone contributes something: a family Shabbat meal, a picnic, an end-of-year party, a get-together with friends or a Shabbat chatan (groom’s Shabbat). Send one link to the WhatsApp group and everyone marks what they’re bringing – no more five cakes and no salad.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>How do I make a who-brings-what list on WhatsApp?</summary><p>Make a list on the page, send the link to the group, and everyone opens it, writes their name next to what they’re bringing and sends an update.</p></details>
+  <details><summary>Do I need to download an app?</summary><p>No. Everything works from the link, with no sign-up.</p></details>
+  <details><summary>How do we know which list is the latest?</summary><p>Always open the link from the latest message in the group.</p></details>
+  <details><summary>Do you save my list?</summary><p>No. It exists only inside the link.</p></details>
+  <details><summary>What do you bring to a barbecue with friends?</summary><p>Meat, buns, salads, sauces, charcoal, drinks, ice and disposable tableware. The tool has a ready barbecue template, and everyone signs up for what they bring.</p></details>
+  <details><summary>How do we avoid five cakes and no salad?</summary><p>Write a quantity for each item, and let everyone sign up for a specific one. That way you see what is taken and what is missing.</p></details>
+</section>
+<!--/seo-txt-->

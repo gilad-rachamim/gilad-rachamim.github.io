@@ -1,0 +1,96 @@
+<!--meta {
+ "site": "kodesh",
+ "nav": "rabanim",
+ "lang": "fr",
+ "crumb_root": "Outils juifs",
+ "tool": "omer-avot_fr",
+ "title": "Pirké Avot pendant le Omer : un passage par jour | Les outils de Gilad Rachamim",
+ "description": "Pirké Avot pendant le Omer en 49 jours : une à deux michnayot vocalisées par jour, commentaire simple en hébreu et rappels sur téléphone. Gratuit.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/omer-avot.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Comment répartir les Pirké Avot sur les jours du Omer ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Chaque chapitre est réparti sur sept jours selon sa longueur, et la septième semaine on étudie Dérekh Erets Zouta.\"}}, {\"@type\": \"Question\", \"name\": \"Peut-on recevoir un rappel pour le compte du Omer ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Ajoutez-le à l’agenda du téléphone et choisissez le compte, les michnayot ou les deux.\"}}, {\"@type\": \"Question\", \"name\": \"Y a-t-il des rappels le Chabbat et Yom Tov ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Vous pouvez les désactiver : ils sont alors avancés à la veille du Chabbat à midi.\"}}, {\"@type\": \"Question\", \"name\": \"Les michnayot sont-elles vocalisées ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui, selon l’édition « Torat Emet ».\"}}, {\"@type\": \"Question\", \"name\": \"Combien de temps prend l’étude quotidienne ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Quelques minutes. Chaque jour compte une ou deux michnayot, avec un court commentaire (en hébreu).\"}}, {\"@type\": \"Question\", \"name\": \"Cette page est-elle gratuite ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Tout est gratuit, sans inscription et sans publicité.\"}}]}</script>",
+ "foot": "<script src=\"/assets/hitkadmut-fr.js\" defer></script><script src=\"/assets/omer-avot-fr.js\" defer></script>",
+ "og_title": "Pirké Avot pendant le Omer : un court passage chaque jour, avec rappels",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Pirké Avot pendant le Omer",
+   null
+  ]
+ ]
+} -->
+<div class="oa" id="oa" data-theme="gold">
+<header class="k-hero oa-hero">
+  <h1>Pirké Avot pendant le Omer</h1>
+  <p class="sub">49 jours, un court passage chaque jour. Un chapitre par semaine, et la septième semaine Dérekh Erets Zouta. Avec un commentaire simple (en hébreu) et un rappel sur votre téléphone pour compter et réciter les michnayot du jour.</p>
+</header>
+
+<p class="hk-strip" data-hk="omer" data-goal="5" data-tool="omer-avot" data-what="étude" hidden></p>
+<section class="oa-today" id="oa-today" aria-live="polite">
+  <p class="oa-loading">Chargement du jour…</p>
+</section>
+<div id="oa-hk" hidden></div>
+
+<section class="oa-set" aria-label="Réglages d’affichage">
+  <div class="oa-themes" role="radiogroup" aria-label="Style">
+    <button type="button" data-t="gold" aria-pressed="true"><i style="background:#7a5c12"></i>Or</button>
+    <button type="button" data-t="night" aria-pressed="false"><i style="background:#16213e"></i>Nuit</button>
+    <button type="button" data-t="parch" aria-pressed="false"><i style="background:#d9c7a0"></i>Parchemin</button>
+    <button type="button" data-t="clean" aria-pressed="false"><i style="background:#2b6cb0"></i>Épuré</button>
+  </div>
+  <div class="oa-tg">
+    <button type="button" id="oa-fs-" aria-label="Caractères plus petits">A-</button>
+    <button type="button" id="oa-fs" aria-label="Caractères plus grands">A+</button>
+    <label><input type="checkbox" id="oa-pr" checked> Commentaire simple (en hébreu)</label>
+  </div>
+</section>
+
+<section class="oa-rem" id="tizkorot">
+  <h2>Rappel quotidien sur le téléphone</h2>
+  <p>Deux rappels par jour, directement dans l’agenda du téléphone : le soir, pour compter le Omer (avec le texte du compte), et à l’heure de votre choix, pour lire les michnayot du jour (le texte est déjà dans le rappel).</p>
+  <div class="oa-row">
+    <div class="field"><label for="oa-ts">Compte du Omer le soir</label><input id="oa-ts" type="time" value="20:15"></div>
+    <div class="field"><label for="oa-tl">Étude des michnayot</label><input id="oa-tl" type="time" value="08:00"></div>
+  </div>
+  <div class="field"><label for="oa-what">Que rappeler</label>
+    <select id="oa-what"><option value="both">Le compte et les michnayot</option><option value="sefira">Le compte du Omer seulement</option><option value="limud">Les michnayot seulement</option></select></div>
+  <label class="oa-chk"><input type="checkbox" id="oa-shabat" checked> Pas de rappels le Chabbat et Yom Tov (ils sont avancés à la veille du Chabbat à midi)</label>
+  <div class="share-row">
+    <button class="btn btn-gold" type="button" id="oa-ics">Ajouter à l’agenda du téléphone</button>
+    <a class="btn btn-line btn-sm" id="oa-wa" href="https://wa.me/" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envoyer à des amis</a>
+  </div>
+  <p class="oa-small" id="oa-rem-note">Sur le téléphone : après avoir appuyé, ouvrez le fichier téléchargé et choisissez « Google Agenda » ou « Calendrier ». Les 49 jours s’ajoutent d’un seul coup.</p>
+</section>
+
+<section class="oa-all" id="oa-all" aria-label="Les 49 jours"></section>
+
+<section class="oa-about">
+  <h2>À propos du découpage</h2>
+  <p>La coutume est de lire un chapitre des Pirké Avot chaque Chabbat entre Pessah et Chavouot. Ici, chaque chapitre est réparti sur sept jours selon sa longueur : la lecture quotidienne reste courte, à peu près égale, et ne coupe jamais une michna. Celui qui lit le chapitre à Chabbat l’a déjà étudié tranquillement pendant la semaine. Les années où il y a sept Chabbatot avant Chavouot, certains lisent le septième Chabbat le premier chapitre du traité Dérekh Erets Zouta : c’est pourquoi il occupe ici la septième semaine.</p>
+  <p class="oa-small">Texte des michnayot : vocalisé, selon l’édition « Torat Emet » (Sefaria). Dérekh Erets Zouta : selon l’édition de Vilna, sans voyelles. Le commentaire simple (en hébreu) est rédigé dans l’esprit du Bartenoura et de Rabbénou Yona, et n’est pas la citation d’un rav en particulier. Compte du Omer selon la coutume d’Eretz Israël.</p>
+</section>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Les Pirké Avot pendant les jours du Omer, un court passage chaque jour</h2>
+  <p>La coutume est de lire un chapitre des Pirké Avot chaque Chabbat entre Pessah et Chavouot. Ici, chaque chapitre est réparti sur sept jours : à chacun des 49 jours, on étudie une ou deux michnayot, et la septième semaine Dérekh Erets Zouta. Le passage du jour s’ouvre tout seul.</p>
+  <h3>Commentaire simple et rappel</h3>
+  <p>À côté de chaque passage figurent un commentaire simple et une idée pour la journée (en hébreu). Vous pouvez ajouter deux rappels par jour à l’agenda du téléphone : le soir pour compter le Omer avec le texte du compte, et à l’heure de votre choix pour étudier les michnayot. Les 49 jours s’ajoutent d’un seul coup.</p>
+  <p>Texte des michnayot vocalisé, selon l’édition « Torat Emet » sur Sefaria. Pour toute question sur les lois du compte, demandez à votre rav. Voir aussi : <a class="gold" href="/kodesh/luach-shana/fr/">Calendrier hébraïque</a>.</p>
+  <h3>Le découpage en 49 jours</h3>
+  <p>Six chapitres des Pirké Avot, plus un chapitre de Dérekh Erets Zouta la septième semaine, chacun réparti sur sept jours. Le découpage suit la longueur, pour que chaque jour donne un court passage à étudier en quelques minutes. La page sait quel jour du Omer nous sommes et ouvre d’elle-même le passage correspondant. Vous pouvez passer au jour précédent ou suivant. Les michnayot sont vocalisées, et chaque passage a un commentaire simple et une courte idée pour la journée (en hébreu).</p>
+  <h3>Le compte du Omer dans l’agenda du téléphone</h3>
+  <p>Le bouton « Ajouter à l’agenda du téléphone » télécharge un seul fichier avec les 49 jours. Chaque soir, un événement pour le compte du Omer apparaît dans l’agenda, avec le texte du compte du jour, et à l’heure choisie un événement pour l’étude. Si vous ne voulez pas d’événements le Chabbat et Yom Tov, cochez la case : ils sont avancés à la veille du Chabbat à midi. Les boutons A+ et A- règlent la taille des caractères.</p>
+  <h3>Pourquoi étudie-t-on les Pirké Avot entre Pessah et Chavouot</h3>
+  <p>La coutume est d’étudier les Pirké Avot les Chabbatot entre Pessah et Chavouot, et certains continuent jusqu’à Roch Hachana. Les Pirké Avot traitent des traits de caractère et du savoir-vivre, ce qui convient aux jours de préparation au don de la Torah. Sur cette page, l’étude est répartie sur tous les jours du Omer, et pas seulement sur les Chabbatot.</p>
+  <h3>Combien ça coûte ?</h3>
+  <p>Rien. L’outil est fait comme un acte de ’hessed, sans publicité ni collecte de données. Utilisez-le autant que vous voulez, et envoyez-le au gabbaï, au rav ou à des amis.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions fréquentes</h2>
+  <details><summary>Comment répartir les Pirké Avot sur les jours du Omer ?</summary><p>Chaque chapitre est réparti sur sept jours selon sa longueur, et la septième semaine on étudie Dérekh Erets Zouta.</p></details>
+  <details><summary>Peut-on recevoir un rappel pour le compte du Omer ?</summary><p>Oui. Ajoutez-le à l’agenda du téléphone et choisissez le compte, les michnayot ou les deux.</p></details>
+  <details><summary>Y a-t-il des rappels le Chabbat et Yom Tov ?</summary><p>Vous pouvez les désactiver : ils sont alors avancés à la veille du Chabbat à midi.</p></details>
+  <details><summary>Les michnayot sont-elles vocalisées ?</summary><p>Oui, selon l’édition « Torat Emet ».</p></details>
+  <details><summary>Combien de temps prend l’étude quotidienne ?</summary><p>Quelques minutes. Chaque jour compte une ou deux michnayot, avec un court commentaire (en hébreu).</p></details>
+  <details><summary>Cette page est-elle gratuite ?</summary><p>Oui. Tout est gratuit, sans inscription et sans publicité.</p></details>
+</section>
+<!--/seo-txt-->

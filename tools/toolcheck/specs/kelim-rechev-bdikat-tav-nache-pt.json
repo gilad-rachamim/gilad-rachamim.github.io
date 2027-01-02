@@ -1,0 +1,42 @@
+{
+ "page": "/kelim/rechev/bdikat-tav-nache/pt/",
+ "steps": [
+  {
+   "fill": "[data-car]",
+   "value": "12-345-67"
+  },
+  {
+   "click": "[data-go]"
+  }
+ ],
+ "expect": {
+  "selector": "[data-out]",
+  "matches": "1234567[\\s\\S]*15\\.03\\.2024"
+ },
+ "mock": [
+  {
+   "url": "*data.gov.il/*",
+   "json": {
+    "result": {
+     "records": [
+      {
+       "TAARICH HAFAKAT TAG": 20240315
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "heavy": [
+  {
+   "block": "*data.gov.il/*",
+   "error": {
+    "selector": "[data-out]",
+    "matches_es": "La base de datos del gobierno no responde",
+    "matches_pt": "([Bb]ase|[Bb]anco) de dados[\\s\\S]*n[ãa]o[\\s\\S]*respond"
+   },
+   "within": 30
+  }
+ ],
+ "inherit": false
+}

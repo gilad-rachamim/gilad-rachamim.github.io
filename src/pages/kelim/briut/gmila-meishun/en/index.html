@@ -1,0 +1,173 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "briut_gmila_meishun_en",
+ "title": "Quit Smoking: Tracker and Savings – Try It Now",
+ "description": "Quitting smoking? Try a tracker for smoke-free days, money saved and a craving button. No sign-up needed, start now.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/gmila-meishun.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"How long does a craving to smoke last?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"A strong craving usually weakens after a few minutes, even without smoking. That's why the craving button starts a five-minute timer with a breathing exercise and reminds you of what you wrote to yourself.\"}}, {\"@type\": \"Question\", \"name\": \"I slipped and smoked a cigarette. Do I start over?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. Tap “I slipped” and log it. Your savings and history are kept, and only the current streak starts again. A slip tells you which situation was hard, so you can prepare for it next time.\"}}, {\"@type\": \"Question\", \"name\": \"How is the money saved calculated?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Cigarettes per day, divided by cigarettes per pack, times the price per pack, times the days that have passed. What you smoked in slips is deducted from the total. For e-cigarettes and hookah, the calculator uses the weekly spending you entered.\"}}, {\"@type\": \"Question\", \"name\": \"Where can you get free help in Israel?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"According to the gov.il website, personal phone counseling and group workshops are available free of charge through the health funds, and the national hotline *6800 is open Sunday to Thursday, 8:00 to 20:00. Medications and nicotine replacements have an 85 percent discount when your family doctor is involved.\"}}, {\"@type\": \"Question\", \"name\": \"Does this also help with e-cigarettes and hookah?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Choose the type in the form and enter your weekly spending and the number of times per day. The World Health Organization's health timeline was written about quitting tobacco smoking, so for vaping it is only a general indication.\"}}, {\"@type\": \"Question\", \"name\": \"Will the tool send me an alert?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. A website without a server can't reliably alert you when it's closed. Instead, you can download a calendar file with reminders before your hard hours, and your phone's calendar will alert you.\"}}, {\"@type\": \"Question\", \"name\": \"What happens to my data?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"It is saved only in the browser on your device and is not sent to the website. Clearing your browsing data will delete it, so it's worth downloading a backup file from time to time. You move to a new phone with that same file.\"}}, {\"@type\": \"Question\", \"name\": \"What is the “Start with Shabbat” mode?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Anyone who doesn't smoke on Shabbat already knows how to go 25 hours without a cigarette. You start from that goal, and with each success you extend it by a few hours, until whole days go by without smoking.\"}}]}</script>",
+ "foot": "<script src=\"/assets/gmila-meishun-en.js\" defer></script>",
+ "og_title": "Quit Smoking – Try a Tracker That Counts Your Savings",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Health",
+   "/kelim/briut/en/"
+  ],
+  [
+   "Quitting Smoking",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Quit Smoking: Clean Days, Money Saved and Craving Button</h1>
+  <p class="sub">Try it: enter when you quit and how much you smoked, and see what you've already achieved. Free, unlimited, no sign-up and no ads.</p>
+</header>
+
+<div id="gm-tool">
+<p class="gm-demo no-print" id="gm-demo"><b>This is a full example</b> of someone who quit ten days ago. Fill in <a href="#gm-form-h">your details</a> and tap Save.</p>
+
+<section class="gm-card no-print" aria-labelledby="gm-now-h">
+  <h2 id="gm-now-h">Where I am now</h2>
+  <div class="gm-stats">
+    <div class="gm-stat"><span id="gm-time-label">Since you quit</span><b id="gm-time">–</b></div>
+    <div class="gm-stat"><span>Money kept in your pocket</span><b id="gm-money">–</b></div>
+    <div class="gm-stat"><span id="gm-units-label">Cigarettes not smoked</span><b id="gm-units">–</b></div>
+    <div class="gm-stat"><span>Current streak</span><b id="gm-streak">–</b></div>
+  </div>
+  <div class="gm-row"><button type="button" class="btn btn-gold gm-big" id="gm-urge-btn">🔥 I have a craving now</button></div>
+  <details id="gm-slip-box"><summary>I slipped and smoked</summary>
+    <form id="gm-slip">
+      <div class="gm-grid"><div><label for="gm-slip-n">How much did you smoke</label><input id="gm-slip-n" type="number" min="1" max="200" value="1" inputmode="numeric"></div>
+      <div><label for="gm-slip-why">What happened</label><select id="gm-slip-why"><option value="">Not specified</option><option>Coffee</option><option>After a meal</option><option>Stress at work</option><option>Boredom</option><option>Friends who smoke</option><option>Feeling on edge</option><option>Before bed</option></select></div></div>
+      <p class="gm-note">Nothing was deleted. Your savings and history are still here.</p>
+      <div class="gm-row"><button class="btn btn-line" type="submit">Log the slip</button></div>
+    </form>
+  </details>
+  <p id="gm-msg" role="status" aria-live="polite"></p>
+</section>
+
+<section class="gm-card no-print" aria-labelledby="gm-deck-h">
+  <h2 id="gm-deck-h">Encouragement cards</h2>
+  <div class="gm-deck"><div class="gm-kc" id="gm-kc" aria-live="polite"></div></div>
+  <div class="gm-row"><button type="button" class="btn btn-gold" id="gm-kc-next">🃏 Draw a card</button></div>
+</section>
+
+<section class="gm-card gm-urge no-print" id="gm-urge" aria-labelledby="gm-urge-h" hidden>
+  <h2 id="gm-urge-h" tabindex="-1">Five minutes, and the craving weakens</h2>
+  <p class="gm-mine" id="gm-mine"></p>
+  <div class="gm-kc gm-kc-small" id="gm-kc-urge"></div>
+  <p class="gm-clock" id="gm-count" role="timer">5:00</p>
+  <div class="gm-circle" id="gm-circle" aria-hidden="true"></div>
+  <p id="gm-breath" aria-live="polite"></p>
+  <label for="gm-why">What triggered the craving</label><select id="gm-why"><option value="">Not specified</option><option>Coffee</option><option>After a meal</option><option>Stress at work</option><option>Boredom</option><option>Friends who smoke</option><option>Feeling on edge</option><option>Before bed</option></select>
+  <div class="gm-row"><button type="button" class="btn btn-gold" id="gm-passed">✅ It passed, I didn't smoke</button><button type="button" class="btn btn-line" id="gm-close">Close</button></div>
+  <p class="gm-note">In the meantime: a glass of water, a short walk, or a call to a friend.</p>
+</section>
+
+<section class="gm-card no-print" id="gm-step-card" aria-labelledby="gm-step-h" hidden>
+  <h2 id="gm-step-h">Start with Shabbat and extend</h2>
+  <p id="gm-step-out" class="gm-mine"></p>
+  <div class="gm-row"><button type="button" class="btn btn-gold" id="gm-step-start">I've just started</button><button type="button" class="btn btn-gold" id="gm-step-done">I made it, extend</button><button type="button" class="btn btn-line" id="gm-step-stop">Stop and save</button></div>
+  <form id="gm-step-form"><div class="gm-grid"><div><label for="gm-target">Goal in hours</label><input id="gm-target" type="number" min="1" max="336" inputmode="numeric"></div><div><label for="gm-step">Add after each success (hours)</label><input id="gm-step" type="number" min="1" max="48" inputmode="numeric"></div></div><div class="gm-row"><button class="btn btn-line" type="submit">Update goal</button></div></form>
+</section>
+
+<section class="gm-card no-print" aria-labelledby="gm-form-h">
+  <h2 id="gm-form-h">My details</h2>
+  <form id="gm-form">
+    <div class="gm-grid">
+      <div><label for="gm-mode">How you're quitting</label><select id="gm-mode"><option value="full">All at once, from a set date</option><option value="step">Gradually, starting with 25 hours</option></select></div>
+      <div><label for="gm-type">What did you smoke</label><select id="gm-type"><option value="cig">Cigarettes</option><option value="ecig">E-cigarette</option><option value="narg">Hookah</option></select></div>
+      <div id="gm-quit-box"><label for="gm-quit">When did you quit (or when will you)</label><input id="gm-quit" type="datetime-local"></div>
+      <div><label for="gm-perday">Times or cigarettes per day</label><input id="gm-perday" type="number" min="0" max="200" inputmode="numeric"></div>
+    </div>
+    <div class="gm-grid" id="gm-cig-fields"><div><label for="gm-price">Price per pack (₪)</label><input id="gm-price" type="number" min="0" max="1000" step="any" inputmode="decimal"></div><div><label for="gm-perpack">Cigarettes per pack</label><input id="gm-perpack" type="number" min="1" max="100" inputmode="numeric"></div></div>
+    <div id="gm-other-fields" hidden><label for="gm-weekly">How much you spent per week (₪)</label><input id="gm-weekly" type="number" min="0" max="10000" step="any" inputmode="decimal"></div>
+    <label for="gm-mymsg">Why I'm quitting (shown when a craving hits)</label><textarea id="gm-mymsg" maxlength="300" rows="2"></textarea>
+    <div class="gm-row"><button class="btn btn-gold" type="submit">Save and start</button></div>
+  </form>
+  <p class="gm-note">Using nicotine patches or gum? They don't count as a slip. Set the dose with a doctor or pharmacist.</p>
+</section>
+
+<section class="gm-card no-print" aria-labelledby="gm-goal-h">
+  <h2 id="gm-goal-h">My savings for something real</h2>
+  <form id="gm-goal-form"><div class="gm-grid"><div><label for="gm-goal-name">What for (a gift for a child, charity, a trip)</label><input id="gm-goal-name" type="text" maxlength="60"></div><div><label for="gm-goal-sum">How much it costs (₪)</label><input id="gm-goal-sum" type="number" min="0" inputmode="numeric"></div></div><div class="gm-row"><button class="btn btn-line" type="submit">Set a goal</button></div></form>
+  <div class="gm-bar" id="gm-bar-box" role="progressbar" aria-label="Progress toward your savings goal" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="gm-bar"></i></div>
+  <p id="gm-goal-out"></p>
+</section>
+
+<section class="gm-card no-print" aria-labelledby="gm-health-h">
+  <h2 id="gm-health-h">Health timeline after quitting</h2>
+  <ul class="gm-cards gm-cards-wide" id="gm-health"></ul>
+  <p class="gm-note">Source: <a href="https://www.who.int/news-room/questions-and-answers/item/tobacco-health-benefits-of-smoking-cessation" target="_blank" rel="noopener">World Health Organization</a> (page dated February 25, 2020, checked on December 26, 2026). These are general figures, not a measurement of your body. The marks follow your current streak.</p>
+</section>
+
+<section class="gm-card no-print" aria-labelledby="gm-aw-h">
+  <h2 id="gm-aw-h">My achievements</h2>
+  <ul class="gm-cards" id="gm-awards"></ul>
+  <div class="gm-row"><button type="button" class="btn btn-line" id="gm-card-btn">🖼️ Create a share card</button><button type="button" class="btn btn-gold" id="gm-share" hidden>Share or download</button></div>
+  <canvas id="gm-canvas" width="1080" height="1350" role="img" aria-label="Share card" hidden></canvas>
+</section>
+
+<section class="gm-card no-print" aria-labelledby="gm-log-h">
+  <h2 id="gm-log-h">Craving log and risky hours</h2>
+  <p id="gm-risk"></p>
+  <div class="gm-hours" id="gm-hours" aria-hidden="true"></div>
+  <div class="gm-axis" aria-hidden="true"><span>00</span><span>06</span><span>12</span><span>18</span><span>23</span></div>
+  <ul class="gm-list" id="gm-log"></ul>
+  <div class="gm-row"><button type="button" class="btn btn-line" id="gm-ics">📅 Calendar reminders before the hard hour</button></div>
+  <p class="gm-note">Note: when the page is closed, it can't send reliable alerts. The reminder comes from your calendar.</p>
+</section>
+
+<section class="gm-card" id="gm-sheet" aria-labelledby="gm-sheet-h">
+  <h2 id="gm-sheet-h">Summary sheet for a workshop or doctor</h2>
+  <ul id="gm-sheet-list"></ul>
+  <p><b>To arrange free help quitting</b> (dialing from a mobile): Clalit <a href="tel:*2700">2700*</a> · Maccabi <a href="tel:*3555">3555*</a> · Meuhedet <a href="tel:*3833">3833*</a> · Leumit <a href="tel:*507">507*</a> · National hotline <a href="tel:*6800">6800*</a> (Sunday–Thursday, 8:00–20:00).</p>
+  <p class="gm-note">Source: <a href="https://www.gov.il/he/service/smoking-call-center-rehab" target="_blank" rel="noopener">gov.il, smoking cessation programs</a>, checked on December 26, 2026.</p>
+  <div class="gm-row no-print"><button type="button" class="btn btn-gold" id="gm-print">🖨️ Print or save as PDF</button></div>
+</section>
+
+<section class="gm-card no-print" aria-labelledby="gm-bk-h">
+  <h2 id="gm-bk-h">Backup and restore</h2>
+  <p class="gm-note">Your data is stored only on this device. Save a backup file from time to time.</p>
+  <div class="gm-row"><button type="button" class="btn btn-line" id="gm-export">⬇️ Download backup</button><button type="button" class="btn btn-line" id="gm-reset">🧹 Delete everything</button></div>
+  <label for="gm-import">Restore from a backup file</label><input id="gm-import" type="file" accept=".json,application/json">
+</section>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt no-print">
+<h2>Quitting smoking: where to start</h2>
+<p>Start with one small, clear decision: a date. Pick a day in the coming week, not two months from now, and tell at least one person about it. Until then, write down when you smoke and why: with coffee, after eating, on the way to work, during an argument. This list is worth a lot, because it shows that most cigarettes are tied to habit and circumstances, and not only to the body.</p>
+<p>Ahead of the day itself, clear packs, lighters and ashtrays out of your home and car, decide what you'll do instead of the smoke break outside, and arrange a talk with your health fund. Professional support and suitable medication raise your chances of success, and there is no reason to do this alone.</p>
+<h2>What happens in the first days</h2>
+<p>In the first days, irritability, trouble concentrating, hunger, restless sleep and sudden urges to smoke are common. It isn't a sign that something is wrong with you. Your body is getting used to working without nicotine, and these feelings fade over time. It helps to eat at regular times, drink water, move every day, go to bed on time and cut back on coffee and alcohol at first. If your mood drops sharply or you have troubling thoughts, see a doctor right away, and in an emergency call Magen David Adom at 101.</p>
+<h2>How to get through a craving to smoke</h2>
+<ul><li><b>Delay:</b> Say “five more minutes” and tap the craving button.</li><li><b>Breathe:</b> Inhale for four seconds, hold for four and exhale slowly for six.</li><li><b>Change places:</b> Get up, go to another room or take a short walk.</li><li><b>Keep your hands and mouth busy:</b> A water bottle, a cinnamon stick, cut vegetables.</li><li><b>Remember:</b> The sentence you wrote on the day you decided appears on screen at the right moment.</li></ul>
+<h2>A slip is not a failure</h2>
+<p>Many people quit after several attempts. Someone who smoked one cigarette after three weeks hasn't lost three weeks: the lungs, the wallet and the new habits are still there. That's why the tool doesn't reset everything. It records the slip with the time and reason, reduces the savings and the number of cigarettes avoided accordingly, and starts a new streak. After a few entries you see a pattern, for example that four in the afternoon is especially hard, and you can prepare for it with a calendar reminder.</p>
+<h2>The gradual way for those who keep Shabbat</h2>
+<p>Most people who keep Shabbat go a day and an hour every week without a cigarette, sometimes without even thinking much about it. That's proof it's possible. In gradual mode you start with 25 hours, and after each success you add a few hours: keep going after Shabbat ends until bedtime, then until morning, and later a whole extra day. You can choose a small step of one hour or a big step of half a day. If you'd rather quit all at once, you can choose a set date in the form, and even set it for Saturday night after Shabbat.</p>
+<h2>How much money you save when you quit smoking</h2>
+<p>A sample calculation: fifteen cigarettes a day, with a pack of twenty priced at forty shekels, comes to thirty shekels a day. That's about 900 shekels a month and close to 11,000 shekels a year. Your price may be different, so you enter it in the form. It's worth giving the money a name: a gift for a child, a vacation, books or charity. A concrete goal holds better than a number. And you can actually move the amount every week into a box or a separate account.</p>
+<h2>Free help in Israel</h2>
+<p>According to the gov.il website, smoking cessation workshops and personal support are provided free of charge through the health funds. You can choose personal phone counseling or a group workshop, in person or online. Group workshops are from age 18, and younger people are referred to personal counseling. Medications and nicotine replacements are discounted when your family doctor is involved. The summary sheet above gathers what's worth bringing to the first meeting, along with the phone numbers.</p>
+<h2>What the tool has and what it doesn't</h2>
+<p>It has a clean-time clock, a savings calculation, a health timeline, achievements, a craving button with breathing, encouragement cards, a log with risky hours, a reminder file, a savings goal, a printable sheet, a share card and backup. It has no community, chat or coach, and it doesn't replace them. It also isn't medical advice: if you are pregnant, have heart or lung disease, or take regular medication, talk to your doctor about how to quit.</p>
+<h2>More helpful tools</h2>
+<ul><li><a class="gold" href="/kelim/briut/madadim/en/">Health log</a> For tracking blood pressure and pulse after quitting.</li><li><a class="gold" href="/kelim/briut/trufot/en/">Medication reminder</a> For those who were prescribed medication.</li><li><a class="gold" href="/kelim/briut/shena/en/">Sleep calculator</a> For the weeks when sleep gets disrupted.</li><li><a class="gold" href="/kelim/briut/mayim/en/">Water calculator</a>: a glass of water is first aid for a craving.</li><li><a class="gold" href="/kelim/briut/kaloriot/en/">Calorie calculator</a> For those worried about gaining weight.</li><li><a class="gold" href="/kelim/briut/en/">All health tools</a>.</li></ul>
+</section>
+<section class="k-sec seo-faq no-print" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers about quitting smoking</h2>
+  <details><summary>How long does a craving to smoke last?</summary><p>A strong craving usually weakens after a few minutes, even without smoking. That's why the craving button starts a five-minute timer with a breathing exercise and reminds you of what you wrote to yourself.</p></details>
+  <details><summary>I slipped and smoked a cigarette. Do I start over?</summary><p>No. Tap “I slipped” and log it. Your savings and history are kept, and only the current streak starts again. A slip tells you which situation was hard, so you can prepare for it next time.</p></details>
+  <details><summary>How is the money saved calculated?</summary><p>Cigarettes per day, divided by cigarettes per pack, times the price per pack, times the days that have passed. What you smoked in slips is deducted from the total. For e-cigarettes and hookah, the calculator uses the weekly spending you entered.</p></details>
+  <details><summary>Where can you get free help in Israel?</summary><p>According to the gov.il website, personal phone counseling and group workshops are available free of charge through the health funds, and the national hotline *6800 is open Sunday to Thursday, 8:00 to 20:00. Medications and nicotine replacements have an 85 percent discount when your family doctor is involved.</p></details>
+  <details><summary>Does this also help with e-cigarettes and hookah?</summary><p>Yes. Choose the type in the form and enter your weekly spending and the number of times per day. The World Health Organization's health timeline was written about quitting tobacco smoking, so for vaping it is only a general indication.</p></details>
+  <details><summary>Will the tool send me an alert?</summary><p>No. A website without a server can't reliably alert you when it's closed. Instead, you can download a calendar file with reminders before your hard hours, and your phone's calendar will alert you.</p></details>
+  <details><summary>What happens to my data?</summary><p>It is saved only in the browser on your device and is not sent to the website. Clearing your browsing data will delete it, so it's worth downloading a backup file from time to time. You move to a new phone with that same file.</p></details>
+  <details><summary>What is the “Start with Shabbat” mode?</summary><p>Anyone who doesn't smoke on Shabbat already knows how to go 25 hours without a cigarette. You start from that goal, and with each success you extend it by a few hours, until whole days go by without smoking.</p></details>
+</section>
+<!--/seo-txt-->

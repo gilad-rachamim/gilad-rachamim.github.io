@@ -1,0 +1,16 @@
+{
+ "page": "/kodesh/giur/",
+ "inherit": false,
+ "steps": [
+  {
+   "click": "input[data-k=\"s1\"]"
+  },
+  {
+   "click": "input[data-k=\"s2\"]"
+  }
+ ],
+ "expect": {
+  "selector": "#gr-pc",
+  "contains": "2 מתוך 7 (29%)"
+ }
+}

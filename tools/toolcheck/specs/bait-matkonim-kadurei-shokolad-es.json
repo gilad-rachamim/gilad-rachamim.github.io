@@ -1,0 +1,14 @@
+{
+ "page": "/bait/matkonim/kadurei-shokolad/es/",
+ "steps": [
+  {
+   "fill": "[data-g73-n]",
+   "value": "61"
+  }
+ ],
+ "expect": {
+  "selector": "[data-items]",
+  "contains": "405 gramos Galletitas molidas o desmenuzadas"
+ },
+ "inherit": false
+}

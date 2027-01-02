@@ -1,0 +1,25 @@
+{
+ "page": "/kelim/shiduchim/maagar/pt/",
+ "steps": [
+  {
+   "fill": "#ma-login [name=\"email\"]",
+   "value": "prueba@example.com"
+  },
+  {
+   "click": "#ma-login [type=\"submit\"]"
+  }
+ ],
+ "expect": {
+  "selector": "#ma-login-msg",
+  "matches": "Se (este|esse) e-?mail (estiver|está|for) (cadastrado|registrado)"
+ },
+ "mock": [
+  {
+   "url": "*shiduchim.gilad4049.workers.dev/*",
+   "json": {
+    "ok": true
+   }
+  }
+ ],
+ "inherit": false
+}

@@ -1,0 +1,9 @@
+.g102a-out{direction:rtl;text-align:justify;line-height:2.1;font-family:'SBL Hebrew','Ezra SIL','Taamey Frank CLM','Times New Roman',serif;border:1px solid #8885;border-radius:12px;padding:14px;overflow-wrap:anywhere}
+.g102a-v{cursor:pointer;border-radius:6px}
+.g102a-v.on{background:#ffd40033}
+.g102a-v sup{font-size:.5em;margin-inline-end:4px;opacity:.7}
+.g102a-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+.g73-b[aria-pressed="true"]{background:#0a5cff;color:#fff}
+.g102a-res{margin:0;padding-inline-start:18px;line-height:1.9;overflow-wrap:anywhere}
+.g102a-svg{width:100%;max-width:320px;margin:0 auto;display:block;border:1px solid #8885;border-radius:12px}
+@media print{.g73 .g73-btns,.g73 .g102a-row{display:none}.g102a-out{border:0}}

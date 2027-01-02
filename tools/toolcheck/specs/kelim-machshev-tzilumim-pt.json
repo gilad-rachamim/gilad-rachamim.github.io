@@ -1,0 +1,19 @@
+{
+ "page": "/kelim/machshev/tzilumim/pt/",
+ "steps": [
+  {
+   "upload": "#tz-file",
+   "file": "fixtures/digits.png"
+  },
+  {
+   "upload": "#tz-cam",
+   "file": "fixtures/digits.png"
+  }
+ ],
+ "expect": {
+  "selector": "main",
+  "contains": "digits.png"
+ },
+ "inherit": false,
+ "timeout": 20
+}

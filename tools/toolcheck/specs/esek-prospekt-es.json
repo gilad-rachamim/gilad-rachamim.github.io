@@ -1,0 +1,18 @@
+{
+ "page": "/esek/prospekt/es/",
+ "expect": {
+  "download": {
+   "min_bytes": 5000,
+   "starts": "PNG"
+  }
+ },
+ "steps": [
+  {
+   "fill": "#pr-name",
+   "value": "Casa de Luz"
+  },
+  {
+   "click": "#pr-dl"
+  }
+ ]
+}

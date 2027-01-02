@@ -1,0 +1,52 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "watch_maslul_limud_gpu_cuda_meafo_matchilim_fr",
+ "title": "Apprendre GPU et CUDA en hébreu : commencez maintenant",
+ "description": "Apprendre GPU et CUDA en hébreu : vérifiez votre carte, installez PyTorch et lancez un premier modèle de langue. Gratuit, sans publicité. Essayez-le.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\">",
+ "og_title": "Regarder : commencer à apprendre GPU et CUDA en hébreu",
+ "priority": "0.5",
+ "crumbs": [
+  [
+   "Guides vidéo",
+   "/kelim/madrichim/fr/"
+  ],
+  [
+   "Parcours d'apprentissage GPU et CUDA",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Comment commencer à apprendre GPU et CUDA étape par étape</h1>
+  <p class="sub">La vidéo présente deux courts parcours d'apprentissage en hébreu et leurs premières étapes.</p>
+</header>
+<!--watch-demo:tichnut_maslul-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Deux parcours, selon la personne qui apprend</h2>
+  <p>La vidéo est courte, 28 secondes. Vers la seconde 4, vous voyez la page avec les deux parcours : l'un pour les personnes qui veulent faire tourner de l'IA sur une carte NVIDIA, et l'autre pour les étudiants en ingénierie informatique qui apprennent la programmation parallèle et l'architecture.</p>
+  <p>Chaque étape comporte un concept, un petit exercice et un outil d'aide. Aucune connaissance préalable des GPU n'est nécessaire, mais il vous faut un ordinateur avec une carte NVIDIA ou un compte cloud, ainsi que des bases en Python.</p>
+  <p>La vidéo montre aussi un résumé de ce qui est inclus, à partir de la seconde 10 environ : faire connaissance avec votre carte, installer une version de PyTorch qui la reconnaît, lancer un premier modèle de langue et comprendre pourquoi il est rapide ou lent. Vous pouvez marquer une étape comme terminée et passer à la suivante.</p>
+  <h2>L'ordre des étapes du parcours IA</h2>
+  <p>1. Faites connaissance avec votre carte : quel modèle, quelle mémoire et quel pilote. La commande nvidia-smi affiche les détails.</p>
+  <p>2. Installez une version de PyTorch qui reconnaît la carte.</p>
+  <p>3. Lancez un premier modèle de langue avec Ollama : une seule commande, et le modèle tourne sur votre propre ordinateur, sans internet et sans frais.</p>
+  <p>4. Comprendre pourquoi c'est rapide ou lent : pour écrire chaque mot, la carte lit le modèle entier en mémoire, donc la vitesse de la mémoire compte plus que la puissance de calcul. Plus tard, il y a aussi un petit entraînement avec LoRA.</p>
+  <p>Chaque étape renvoie à un outil adapté : un générateur de commandes et un comparatif de cartes, la bonne commande d'installation, un calculateur de VRAM et les réglages d'exécution. Lors de la petite étape d'entraînement LoRA, vous prenez un modèle existant et lui apprenez un style, un sujet ou un format, sans repartir de zéro.</p>
+  <h2>L'erreur à connaître à l'avance</h2>
+  <p>L'erreur la plus courante consiste à installer PyTorch sans CUDA. Tout fonctionne, mais lentement, sur le processeur, sans que vous le remarquiez. Après l'installation, vérifiez donc que la réponse est True et que le nom de la carte apparaît.</p>
+  <p>Dans le parcours ingénierie, vous découvrez la grille, le bloc et le thread, ainsi que le warp de 32 threads qui exécutent ensemble la même instruction. Dans l'exercice d'addition de vecteurs, il ne faut pas oublier la vérification que i est strictement inférieur à n.</p>
+  <h2>Questions et réponses</h2>
+  <h3>À qui s'adresse le parcours ingénierie ?</h3>
+  <p>Pour des cours comme la programmation parallèle, l'architecture des ordinateurs et les systèmes informatiques. Il faut des bases en C, une carte NVIDIA et le CUDA Toolkit, ou Google Colab avec un GPU.</p>
+  <h3>Qu'est-ce que la VRAM et pourquoi est-elle importante ?</h3>
+  <p>C'est la mémoire de la carte elle-même, et elle détermine quels modèles peuvent y tenir. La première étape explique comment vérifier la quantité dont vous disposez.</p>
+  <h3>Qu'est-ce que la quantification ?</h3>
+  <p>Stocker chaque nombre du modèle avec moins de bits, 8 ou 4 au lieu de 16. Le modèle devient 2 à 4 fois plus petit et tient sur une carte plus petite.</p>
+  <h3>Pourquoi la vitesse de la mémoire est-elle importante ?</h3>
+  <p>Parce que pour écrire chaque mot, la carte lit l'intégralité du modèle depuis la mémoire, donc la bande passante influe beaucoup sur la vitesse.</p>
+  <p>Essayez maintenant : <a class="gold" href="/kelim/tichnut/maslul/fr/">Choisissez un parcours et commencez à apprendre</a>.</p>
+</section>

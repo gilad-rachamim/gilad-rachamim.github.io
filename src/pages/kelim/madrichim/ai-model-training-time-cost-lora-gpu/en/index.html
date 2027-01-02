@@ -1,0 +1,48 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "watch_ai_model_training_time_cost_lora_gpu_en",
+ "title": "AI Model Training Cost Calculator: Try It Free",
+ "description": "Estimate AI model training time and cost: enter parameters, tokens, GPU type and hourly price. Watch the explanation and try the AI training calculator.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\">",
+ "og_title": "Watch: Estimating AI Model Training Time and Cost",
+ "priority": "0.5",
+ "crumbs": [
+  [
+   "Video guides",
+   "/kelim/madrichim/en/"
+  ],
+  [
+   "Model training cost",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>AI Model Training Time and Cost Estimate</h1>
+  <p class="sub">The video shows a calculator that estimates training time on an NVIDIA GPU and the cost in the cloud.</p>
+</header>
+<!--watch-demo:tichnut_imun-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">What you enter</h2>
+  <p>The video presents the question: how many hours will it take to train the model, and on which GPU? You enter the number of parameters in billions, choose LoRA, QLoRA or full training, and specify the data by examples or by tokens, including the number of epochs. Then you choose a GPU, the number of GPUs and the actual utilization percentage.</p>
+  <h2>How the estimate is calculated</h2>
+  <p>Full training takes about 6 × parameters × tokens operations, and LoRA about two thirds of that. This is divided by the GPU's power and by the utilization, which is usually between 30 and 50 percent. On consumer GPUs and with QLoRA it is usually lower.</p>
+  <p>The hourly price in dollars is whatever you see at your provider. Zero means your own GPU, at no cost.</p>
+  <h2>Don't choose by hourly price alone</h2>
+  <p>At about second 11, the video explains that an expensive GPU can work out cheaper: the bottom of the page shows the same job on 14 GPUs, and sometimes a GPU that costs more per hour finishes so fast that the total is lower. Comparing only hourly prices is a common mistake.</p>
+  <p>The calculator is useful before renting a cloud server, when planning a final project or research, and when choosing between LoRA and full training. The estimate shows an order of magnitude, not a price quote.</p>
+  <h2>How to use it for planning</h2>
+  <p>It's convenient to start with the example already in the calculator and change one value at a time. That way you see what has more impact: model size, number of tokens or training type. If the estimate comes out in days rather than hours, you might consider LoRA instead of full training, or more GPUs.</p>
+  <p>Before you start training, it's also important to check that the model fits in memory, and the page links to a separate VRAM calculator. You can send the estimate to a teammate and compare cloud providers by the price each one lists that day, since prices change.</p>
+  <h2>Questions and answers</h2>
+  <h3>What is the difference between LoRA and QLoRA?</h3>
+  <p>LoRA trains only small layers added to the model. QLoRA does this on a model compressed to 4 bits, which makes it possible to train a large model on a single GPU.</p>
+  <h3>How accurate is the estimate?</h3>
+  <p>It is for planning only. Sequence length, the library, communication between GPUs and checkpoint saving all change the result.</p>
+  <h3>How do I enter the amount of data?</h3>
+  <p>By number of examples, tokens per example and epochs, or directly by tokens in billions, including all epochs.</p>
+  <p>Try it now: <a class="gold" href="/kelim/tichnut/imun/en/">Calculate your training time</a>.</p>
+</section>

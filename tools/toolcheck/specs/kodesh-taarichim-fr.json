@@ -1,0 +1,22 @@
+{
+ "page": "/kodesh/taarichim/fr/",
+ "steps": [
+  {
+   "fill": "#l-date",
+   "value": "2026-01-01"
+  },
+  {
+   "click": "form[data-pane=lida] [type=submit]"
+  }
+ ],
+ "expect": {
+  "selector": "#t-out",
+  "matches": "12 (de )?T[eé]vet 5786|י״ב בטבת תשפ״ו"
+ },
+ "mock": [
+  {
+   "url": "*i.ytimg.com/*",
+   "json": {}
+  }
+ ]
+}

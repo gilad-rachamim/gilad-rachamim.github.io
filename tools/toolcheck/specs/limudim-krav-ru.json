@@ -1,0 +1,42 @@
+{
+ "page": "/limudim/krav/ru/",
+ "inherit": false,
+ "timeout": 30,
+ "steps": [
+  {
+   "fill": "#kv-nick",
+   "value": "Аня"
+  },
+  {
+   "click": "[data-start]"
+  },
+  {
+   "click": "#kv-skip"
+  },
+  {
+   "click": "#kv-stop"
+  }
+ ],
+ "expect": {
+  "selector": "#kv-end",
+  "matches": "(?s)(?=.*Аня)(?=.*0\\s+из\\s+1)"
+ },
+ "mock": [
+  {
+   "url": "http://127.0.0.1:8797/*",
+   "json": {
+    "rows": []
+   }
+  }
+ ],
+ "heavy": [
+  {
+   "block": "*/assets/limudim-math-ru.js*",
+   "error": {
+    "selector": "#kv-app",
+    "matches_ru": "Задачи не загрузились"
+   },
+   "within": 60
+  }
+ ]
+}

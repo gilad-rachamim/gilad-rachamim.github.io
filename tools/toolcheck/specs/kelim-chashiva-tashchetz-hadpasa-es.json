@@ -1,0 +1,14 @@
+{
+ "page": "/kelim/chashiva/tashchetz/hadpasa/es/",
+ "steps": [
+  {
+   "click": ".g111b-check"
+  }
+ ],
+ "expect": {
+  "selector": ".g111b-res",
+  "contains": "Correctas: 0"
+ },
+ "inherit": false,
+ "timeout": 20
+}

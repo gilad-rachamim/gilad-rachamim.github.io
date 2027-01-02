@@ -1,0 +1,139 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "shichva_fr",
+ "title": "Soirée de fin d’année de yeshiva : idées et portail de promo | Les outils de Gilad Rachamim",
+ "description": "Soirée de fin d’année de yeshiva : commissions, tâches avec compte à rebours, mèmes, bande-annonce et montage vidéo. Gratuit, sans inscription ni publicité.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/shichva.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Quand a lieu la soirée de fin d’année ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Dans la plupart des yeshivot et oulpanot, la hakhtara des terminales a lieu aux alentours de Pourim, au mois d’Adar. Dans le portail, vous fixez la date et toutes les tâches reçoivent une échéance calculée à rebours.\"}}, {\"@type\": \"Question\", \"name\": \"Que fait-on à la soirée ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Généralement une pièce écrite par la promo, une vidéo d’ouverture et une bande-annonce, un diaporama de la 3e à la terminale, un clip parodique, une chanson de promo, des prix humoristiques pour l’équipe et un passage de remerciements sérieux à la fin.\"}}, {\"@type\": \"Question\", \"name\": \"Comment préparer la vidéo de fin d’année ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Choisissez des photos, décrivez avec vos mots la vidéo voulue, et l’éditeur construit un scénario de montage et assemble la vidéo dans le navigateur. Les photos ne quittent pas le téléphone.\"}}, {\"@type\": \"Question\", \"name\": \"Comment rire de l’équipe sans blesser ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"On se moque de situations et non de personnes : rien sur l’apparence, la famille, un handicap ou l’argent. Au moindre doute, on renonce. Chaque texte du portail reçoit un feu de respect, et un mème sur un membre de l’équipe passe automatiquement par la validation de l’accompagnant.\"}}, {\"@type\": \"Question\", \"name\": \"Comment répartir les commissions ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Le coordinateur ouvre des commissions (scénario, vidéos, mèmes, scène, finances, sponsors, etc.), nomme un responsable pour chacune et envoie à chacune un lien d’invitation sur WhatsApp.\"}}, {\"@type\": \"Question\", \"name\": \"Est-ce gratuit ? Et la confidentialité des photos ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Entièrement gratuit, sans publicité ni inscription par e-mail. On entre avec un prénom et un code de promo, l’espace n’apparaît pas sur Google, et les photos ne sont envoyées à aucun service externe.\"}}]}</script>",
+ "foot": "<script src=\"/assets/shichva-open-fr.js\" defer></script>",
+ "og_title": "Soirée de fin d’année de yeshiva : des idées et un portail pour tout préparer",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Hakhtara et portail de promo",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Soirée de fin d’année de yeshiva : idées et portail de promo pour tout préparer</h1>
+  <p class="sub">Commissions avec circuit de validation, tâches avec compte à rebours, mèmes, bande-annonce sur une chanson connue et vidéo à partir de photos. Tout au même endroit, protégé par un code, gratuitement.</p>
+  <div class="actions"><button class="btn btn-gold" type="button" data-demo="rakaz">Essayez la démo</button> <a class="btn btn-line" href="#pticha">Ouvrir une promo</a></div>
+</header>
+
+<div class="tool sh-open">
+  <div class="sh-back" id="shBack" hidden><a class="btn btn-gold btn-block" href="/kelim/shichva/merchav/">Retour à l’espace de ma promo (en hébreu)</a></div>
+
+  <section class="sh-card" id="knisa">
+    <h2>Entrer avec un code</h2>
+    <p class="msg">Le coordinateur vous a donné un code ? Un prénom et une classe, c’est tout. Pas d’e-mail ni de mot de passe.</p>
+    <form class="k-form" id="fJoin" autocomplete="off">
+      <label class="field">Code de la promo<input name="code" inputmode="numeric" required maxlength="10" placeholder="6 chiffres"></label>
+      <label class="field">Votre prénom<input name="name" required maxlength="30"></label>
+      <label class="field">Classe (facultatif)<input name="klass" maxlength="10" placeholder="Terminale 2"></label>
+      <input type="hidden" name="committee">
+      <p class="msg" id="joinV" hidden></p>
+      <button class="btn btn-gold btn-block">Entrer</button>
+      <p class="msg sh-err" id="joinErr" role="alert"></p>
+    </form>
+  </section>
+
+  <section class="sh-card" id="pticha">
+    <h2>Ouvrir une nouvelle promo</h2>
+    <p class="msg">Celui qui l’ouvre est le coordinateur. Après l’ouverture, vous recevez trois codes : pour les élèves, pour le coordinateur et pour le membre de l’équipe accompagnant.</p>
+    <form class="k-form" id="fNew" autocomplete="off">
+      <label class="field">Nom de la promotion<input name="name" required maxlength="40" placeholder="Promotion 25"></label>
+      <label class="field">Votre nom<input name="rakaz_name" required maxlength="30"></label>
+      <label class="field">Classe (facultatif)<input name="klass" maxlength="10"></label>
+      <label class="field">Date de la soirée de fin d’année<input name="hachtara" type="date" required></label>
+      <label class="field">Membre de l’équipe accompagnant (qui valide les contenus)<input name="melave_name" maxlength="40" placeholder="Le directeur de la yeshiva"></label>
+      <button class="btn btn-gold btn-block">Ouvrir la promo</button>
+      <p class="msg sh-err" id="newErr" role="alert"></p>
+    </form>
+  </section>
+
+  <section class="sh-card">
+    <h2>Démo sans code</h2>
+    <p class="msg">Une promo fictive avec commissions, mèmes et tâches. Réinitialisée chaque nuit. Choisissez de quel côté la découvrir :</p>
+    <div class="sh-row">
+      <button class="btn btn-line" type="button" data-demo="rakaz">En coordinateur de la promo</button>
+      <button class="btn btn-line" type="button" data-demo="chaver">En élève d’une commission</button>
+      <button class="btn btn-line" type="button" data-demo="melave">En membre de l’équipe accompagnant</button>
+    </div>
+    <p class="msg">Code de la démo : <b>Démo</b></p>
+  </section>
+</div>
+
+<section class="k-sec seo-txt">
+  <h2>Ce que contient le portail de la promo</h2>
+  <p>La hakhtara, la grande soirée des terminales : une pièce écrite par la promo, des vidéos, des mèmes, une chanson de promo et des remerciements à l’équipe. Tout se joue généralement les deux dernières semaines, dans un groupe WhatsApp surchargé, et quelque chose passe toujours à la trappe. Le portail organise cela dès maintenant :</p>
+  <ul>
+    <li><b>Commissions avec circuit de validation.</b> Chaque contenu naît en commission, est voté, parvient au responsable principal et seulement ensuite au membre de l’équipe accompagnant.</li>
+    <li><b>Tableau des tâches de la soirée.</b> 14 tâches prêtes avec des échéances calculées à rebours depuis la date de la soirée : salle, sonorisation, signatures, répétitions et plus. Une coche, un responsable et un compte à rebours.</li>
+    <li><b>Générateur de mèmes.</b> Une image, une ligne en haut et une en bas, des autocollants d’Adar, et export au format story ou carré.</li>
+    <li><b>Bande-annonce sur une chanson connue.</b> Collez les paroles, dites de quoi vous riez, et recevez de nouvelles paroles ligne par ligne.</li>
+    <li><b>Montage vidéo à partir de photos.</b> Décrivez avec vos mots la vidéo voulue, et l’éditeur l’assemble sur le téléphone.</li>
+    <li><b>Le gabbaï.</b> Un personnage qui conseille sur les sketchs, les parodies et les prix pour l’équipe, et donne à chaque texte un feu tricolore de respect.</li>
+    <li><b>Buvette et argent.</b> Caisse, stock et liste de courses, livre de comptes avec photo du reçu si besoin, rapport mensuel, collecte par la promo via un groupe Bit (le site ne détient pas d’argent) et jusqu’à 20 sponsors avec une lettre personnelle et une annonce mise en page. C’est vous qui lancez chaque envoi, d’un clic, rien n’est envoyé automatiquement.</li>
+    <li><b>Chabbat Zakhor et Pourim Torah.</b> Un tableau des tâches séparé pour le Chabbat (offices, repas, oneg, contenu, décoration et nourriture), une aide pour un dvar Torah humoristique avec question, réponse et guématria, une page de Guemara au format d’une vraie page avec Rachi et Tossefot à imprimer en A4, et un recueil de chants aux paroles nouvelles. Tout se moque de situations, sans noms sacrés.</li>
+  </ul>
+
+  <h2>Idées pour la soirée : ce qu’on y met</h2>
+  <p>Dans presque chaque yeshiva et oulpana, la soirée se compose de quelques parties fixes. Voici les idées qui reviennent le plus, chacune pouvant être confiée à une commission :</p>
+  <ul>
+    <li><b>Nom de promo et slogan.</b> Une courte phrase qui accompagne toute la soirée, les tee-shirts et le livret.</li>
+    <li><b>Pièce de théâtre.</b> Une intrigue qui traverse toutes les années d’études, avec des personnages de la promo et de la vie de l’établissement.</li>
+    <li><b>Vidéo d’ouverture.</b> Une courte bande-annonce qui présente la soirée, souvent inspirée d’un film ou d’une série connus.</li>
+    <li><b>Diaporama de la 3e à la terminale.</b> Le moment que tout le monde attend. Rassemblez les photos dès maintenant, sans attendre la dernière semaine.</li>
+    <li><b>Clip parodique.</b> Une chanson connue avec de nouvelles paroles sur la promo, le réveil pour Cha’harit et les sorties.</li>
+    <li><b>Chanson de promo.</b> Une chanson originale ou revisitée que la promo chante ensemble à la fin.</li>
+    <li><b>Prix humoristiques pour l’équipe.</b> « Le prix des cinq minutes de plus », « le prix de la montre qui avance ». On rit de situations, avec affection.</li>
+    <li><b>Remerciements sérieux.</b> La fin dont tout le monde se souvient : un mot chaleureux pour tous ceux qui ont accompagné la promo.</li>
+  </ul>
+
+  <h2>Idées de pièce pour la soirée de fin d’année</h2>
+  <p>Une bonne pièce repose sur une histoire simple que toute la promo connaît. Quelques pistes qui fonctionnent : un voyage dans le temps de la 3e à aujourd’hui, une télé-réalité où l’équipe est le jury, un journal télévisé sur les « événements de la semaine » à l’école, ou un film connu dont les personnages sont les élèves de la promo. Écrivez en commission scénario, lisez à voix haute avant de monter sur scène et gardez une place pour tous ceux qui veulent participer.</p>
+
+  <h2>Vidéo de fin d’année : la préparer sans stress</h2>
+  <p>La vidéo la plus forte est celle où toute la promo apparaît. C’est pourquoi l’éditeur a un compteur « qui n’apparaît pas encore » : on indique qui est sur chaque photo et on voit clairement qui il faut encore ajouter. Choisissez un modèle (bande-annonce, « de la 3e à la terminale », clip des visages de toute la promo, merci à l’équipe), décrivez avec vos mots ce que vous voulez, et l’éditeur construit un scénario : quelle photo, quelle légende, combien de secondes et quelle transition. Ensuite la vidéo est créée sur le téléphone et se télécharge en fichier. Le recadrage autour des visages se fait uniquement dans le navigateur, et les photos ne sont envoyées nulle part.</p>
+
+  <h2>Bande-annonce sur une chanson connue : changer les paroles</h2>
+  <p>La bande-annonce préférée est une chanson que tous connaissent, avec les paroles de la promo. Collez les paroles originales, dites de quoi vous voulez rire, et le gabbaï propose de nouvelles paroles pour chaque ligne, avec le même nombre de syllabes et les mêmes rimes. Une ligne ne vous plaît pas ? « Autre version ». Puis ajoutez un playback ou votre enregistrement, tapotez pendant la lecture pour caler les lignes, et l’éditeur monte un clip sous-titré. Attention : la chanson originale est protégée par le droit d’auteur. L’usage est interne, pour la soirée uniquement, et avant toute mise en ligne il faut vérifier les droits.</p>
+
+  <h2>Mèmes pour la soirée et le mois d’Adar</h2>
+  <p>On commence dès Roch Hodech Adar : chaque jour un mème sur le matin, les examens, la cuisine et les Chabbatot. Dans le générateur, décrivez brièvement la photo et le gabbaï propose cinq légendes. La photo elle-même n’est pas envoyée à l’IA, seulement la description en mots. Un mème marqué « sur un membre de l’équipe » passe automatiquement par la validation de l’accompagnant avant que quiconque le voie. Le portail a aussi un tableau « mème du jour » de Roch Hodech Adar à Pourim.</p>
+
+  <h2>Comment rire de l’équipe sans blesser</h2>
+  <p>Des soirées ont été arrêtées en plein milieu à cause d’une seule imitation qui avait dépassé les limites. Les règles sont simples : on se moque de situations et non de personnes. Rien sur l’apparence, la famille, un handicap ou l’argent. Au moindre doute, on renonce. Et aucune blague ne vaut une seule larme. Chaque texte du portail reçoit un feu de respect : vert, orange ou rouge, avec une courte explication. Et chaque bon passage se termine sur une note de respect, car personne n’a agi par haine et on rit avec l’équipe de toutes ces années.</p>
+
+  <h2>Commissions et circuit de validation : aucune mauvaise surprise</h2>
+  <p>Dans les yeshivot où l’équipe est associée dès le début, la soirée se passe bien. Voici donc le circuit : brouillon en commission, vote des membres (majorité simple ou responsable de commission), le responsable principal de la promo décide de transmettre à l’accompagnant ou de renvoyer pour corrections avec une remarque, et l’accompagnant coche « Validé » ou « À remplacer ». L’accompagnant ne voit que ce qui lui a été transmis, pas les brouillons. L’historique des remarques est conservé pour chaque contenu.</p>
+
+  <h2>Tout passe par WhatsApp, sans robot</h2>
+  <p>Chaque commission a son lien d’invitation : envoyez-le dans le groupe, l’élève écrit son prénom et entre directement dans la commission. À côté de chaque contenu, les boutons « Envoyer à la commission » et « Envoyer au responsable principal » ouvrent WhatsApp avec un message prêt et un lien direct. Le portail s’ouvre comme une application : ajoutez-le à l’écran d’accueil en un geste.</p>
+
+  <h2>Confidentialité : un espace fermé pour la promo</h2>
+  <p>On entre uniquement avec un code. Seuls le prénom et la classe sont conservés, sans e-mail, téléphone ni photo de profil. L’espace de la promo n’apparaît pas sur Google. Seul du texte est envoyé à l’IA, jamais de photo ni de visage. Le tout gratuit, sans publicité et sans inscription. Un projet de bienfaisance, sans but lucratif.</p>
+
+  <h2>D’autres outils utiles pour la soirée</h2>
+  <ul>
+    <li><a href="/kelim/shir/milim/en/">Écrire des paroles de chanson (en anglais)</a>, pour la chanson de promo.</li>
+    <li><a href="/kelim/shir/karaoke/en/">Karaoké (en anglais)</a>, pour répéter la chanson.</li>
+    <li><a href="/kelim/shir/clip/">Clip pour une chanson (en hébreu)</a>.</li>
+    <li><a href="/kelim/tochen/matzeget/fr/">Diaporama</a>, pour les photos de la 3e à la terminale.</li>
+    <li><a href="/kelim/eruim/hazmana/fr/">Invitation à un événement</a>, pour les parents et l’équipe.</li>
+    <li><a href="/kelim/tochen/studio/fr/">Studio photo</a>.</li>
+  </ul>
+</section>
+
+<section class="k-sec seo-faq">
+  <h2>Questions fréquentes</h2>
+  <details><summary>Quand a lieu la soirée de fin d’année ?</summary><p>Dans la plupart des yeshivot et oulpanot, la hakhtara des terminales a lieu aux alentours de Pourim, au mois d’Adar. Dans le portail, vous fixez la date et toutes les tâches reçoivent une échéance calculée à rebours.</p></details>
+  <details><summary>Que fait-on à la soirée ?</summary><p>Généralement une pièce écrite par la promo, une vidéo d’ouverture et une bande-annonce, un diaporama de la 3e à la terminale, un clip parodique, une chanson de promo, des prix humoristiques pour l’équipe et un passage de remerciements sérieux à la fin.</p></details>
+  <details><summary>Comment préparer la vidéo de fin d’année ?</summary><p>Choisissez des photos, décrivez avec vos mots la vidéo voulue, et l’éditeur construit un scénario de montage et assemble la vidéo dans le navigateur. Les photos ne quittent pas le téléphone.</p></details>
+  <details><summary>Comment rire de l’équipe sans blesser ?</summary><p>On se moque de situations et non de personnes : rien sur l’apparence, la famille, un handicap ou l’argent. Au moindre doute, on renonce. Chaque texte du portail reçoit un feu de respect, et un mème sur un membre de l’équipe passe automatiquement par la validation de l’accompagnant.</p></details>
+  <details><summary>Comment répartir les commissions ?</summary><p>Le coordinateur ouvre des commissions (scénario, vidéos, mèmes, scène, finances, sponsors, etc.), nomme un responsable pour chacune et envoie à chacune un lien d’invitation sur WhatsApp.</p></details>
+  <details><summary>Est-ce gratuit ? Et la confidentialité des photos ?</summary><p>Entièrement gratuit, sans publicité ni inscription par e-mail. On entre avec un prénom et un code de promo, l’espace n’apparaît pas sur Google, et les photos ne sont envoyées à aucun service externe.</p></details>
+</section>

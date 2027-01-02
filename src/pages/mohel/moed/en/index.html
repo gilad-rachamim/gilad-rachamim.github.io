@@ -1,0 +1,123 @@
+<!--meta {
+ "nav": "moed",
+ "lang": "en",
+ "crumb_root": "Brit milah",
+ "tool": "mohel_moed_en",
+ "title": "Brit Milah Calculator: When Is the Brit? | Gilad Rachamim",
+ "description": "Brit Milah Calculator: enter the birth date for the brit date in both calendars, sunset time and whether it falls on Shabbat or a holiday. Free.",
+ "head": "<style>[hidden]{display:none!important}.calc{max-width:38rem;margin:0 auto;padding:0 1.25rem}.res{margin-top:1.25rem;padding:1.5rem 1.35rem;border:1px solid rgba(201,165,92,.5);border-radius:18px;background:linear-gradient(170deg,rgba(201,165,92,.14),rgba(201,165,92,.03) 60%);animation:pop .5s ease-out}@keyframes pop{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:none}}.res-k{color:var(--muted);font-size:1rem}.res-d{font-family:var(--serif);font-weight:700;color:var(--cream);font-size:clamp(1.6rem,6.5vw,2.2rem);line-height:1.3;margin-top:.3rem}.res-g{font-family:var(--serif);color:var(--gold);font-size:1.35rem;direction:ltr;text-align:right}.res-notes{list-style:none;margin-top:1rem;display:grid;gap:.5rem;color:var(--body);font-size:1rem}.res-notes li{padding-inline-start:1rem;border-inline-start:2px solid var(--gold-soft)}.rng{width:100%;border-collapse:collapse;margin-top:.8rem;font-size:1rem}.rng th{text-align:right;color:var(--muted);font-weight:600;padding:.4rem .3rem;border-bottom:1px solid var(--line)}.rng td{padding:.55rem .3rem;border-bottom:1px solid var(--line);vertical-align:top;color:var(--parchment)}.rng td span{color:var(--gold);direction:ltr;display:inline-block}.rng tr.now td{background:rgba(201,165,92,.1)}.rng small{color:var(--muted)}#sunset-note{min-height:1.4rem;color:var(--gold);font-size:.98rem}.days{list-style:none;counter-reset:d;display:grid;gap:.7rem;margin-top:1rem}.days li{counter-increment:d;display:grid;grid-template-columns:2.4rem 1fr;gap:.7rem;align-items:start}.days li::before{content:counter(d);font-family:var(--serif);color:var(--gold);border:1px solid var(--gold-soft);border-radius:50%;width:2rem;height:2rem;display:grid;place-items:center}.days b{color:var(--cream);font-weight:600;display:block}.days span{color:var(--body);font-size:1rem}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"On what day is a brit milah held?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"On the eighth day from birth: a week after the day of birth, on the same day of the week.\"}}, {\"@type\": \"Question\", \"name\": \"The baby was born after sunset. When is the brit?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"In Judaism the day begins at sunset, so a baby born after sunset is considered born on the next day, and the brit is one day later.\"}}, {\"@type\": \"Question\", \"name\": \"Is a brit milah held on Shabbat and holidays?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes, when it is a brit on time, on the eighth day. A postponed brit, a brit after a cesarean section and the brit of a baby born during twilight (bein hashmashot) are not held on Shabbat.\"}}, {\"@type\": \"Question\", \"name\": \"And what about a brit that is not on time?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"A postponed brit, for example because of jaundice, is not held on Shabbat or Yom Tov and is set for a weekday.\"}}, {\"@type\": \"Question\", \"name\": \"The birth was close to sunset. What do we do?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"The calculator is a helper tool. When there is doubt, the final decision on the date is made together with the mohel, after he sees the baby.\"}}, {\"@type\": \"Question\", \"name\": \"Does the brit milah calculator cost money?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. The tool is free, and the calculation is done on your phone. Nothing is sent until you choose to write to me.\"}}, {\"@type\": \"Question\", \"name\": \"The baby was born today at 16:15 or at 16:40. When is the brit?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"It depends on the time of sunset on that day and in that place. In early December in Israel, sunset is around 16:35–16:40, so a birth at 16:15 is usually before sunset, and the brit is on the eighth day, on the same day of the week the following week. A birth at 16:40 is already close to sunset or after it: after nightfall you count from the following day, and between sunset and nightfall it is a case of doubt, so the brit is pushed off by a day and does not override Shabbat or a holiday. Check the exact minute and ask a mohel. In summer, when sunset is after 19:00, both times are in the middle of the day.\"}}]}</script>",
+ "og_title": "Brit Milah Calculator – When Is Your Son's Brit?",
+ "priority": "0.9",
+ "crumbs": [
+  [
+   "Brit date calculator",
+   null
+  ]
+ ],
+ "og_image": "og-moed.jpg",
+ "dock_href": "#moed-form"
+} -->
+<header class="hero">
+  <svg class="ic" style="width:3.6rem;height:3.6rem;color:var(--gold);margin:0 auto 1rem;stroke-width:1.2"><use href="#eight"/></svg>
+  <h1>Brit Milah Calculator: When Is the Brit?</h1>
+  <p class="sub">Enter the birth date and get the brit date, both secular and Hebrew, with everything you need to know about the day.</p>
+</header>
+
+<div class="calc">
+  <form id="moed-form" class="panel lead-form" novalidate>
+    <div class="field">
+      <span class="label">Where are you at?</span>
+      <div class="radios">
+        <label><input type="radio" name="mode" value="born" checked> Our son is born, mazal tov!</label>
+        <label><input type="radio" name="mode" value="expected"> Not born yet, we have a due date</label>
+      </div>
+    </div>
+    <div class="field">
+      <label for="m-date">Date of birth</label>
+      <input id="m-date" name="date" type="date" required>
+    </div>
+    <div class="field" id="time-row">
+      <label for="m-place">Which hospital was he born in? <span class="opt">(Sunset differs slightly from place to place in Israel)</span></label>
+      <select id="m-place" name="place"><option value="31.778,35.235" data-city="Jerusalem (Shaare Zedek, Hadassah)">Jerusalem (Shaare Zedek, Hadassah)</option><option value="32.08,34.78" data-city="Tel Aviv (Ichilov)">Tel Aviv (Ichilov)</option><option value="32.05,34.84" data-city="Ramat Gan (Sheba)">Ramat Gan (Sheba)</option><option value="32.09,34.87" data-city="Petah Tikva (Beilinson, Hasharon)">Petah Tikva (Beilinson, Hasharon)</option><option value="31.96,34.84" data-city="Tzrifin (Shamir, Assaf Harofeh)">Tzrifin (Shamir, Assaf Harofeh)</option><option value="31.87,34.81" data-city="Rehovot (Kaplan)">Rehovot (Kaplan)</option><option value="32.18,34.9" data-city="Kfar Saba (Meir)">Kfar Saba (Meir)</option><option value="32.33,34.86" data-city="Netanya (Laniado)">Netanya (Laniado)</option><option value="32.44,34.91" data-city="Hadera (Hillel Yaffe)">Hadera (Hillel Yaffe)</option><option value="31.8,34.65" data-city="Ashdod (Assuta)">Ashdod (Assuta)</option><option value="31.66,34.57" data-city="Ashkelon (Barzilai)">Ashkelon (Barzilai)</option><option value="31.26,34.8" data-city="Beer Sheva (Soroka)">Beer Sheva (Soroka)</option><option value="32.81,34.99" data-city="Haifa (Rambam, Bnai Zion, Carmel)">Haifa (Rambam, Bnai Zion, Carmel)</option><option value="33.01,35.1" data-city="Nahariya (Galilee)">Nahariya (Galilee)</option><option value="32.7,35.3" data-city="Nazareth">Nazareth</option><option value="32.61,35.29" data-city="Afula (Emek)">Afula (Emek)</option><option value="32.75,35.53" data-city="Tiberias (Poriya)">Tiberias (Poriya)</option><option value="32.97,35.5" data-city="Safed (Ziv)">Safed (Ziv)</option><option value="29.55,34.95" data-city="Eilat (Yoseftal)">Eilat (Yoseftal)</option><option value="31.778,35.235" data-city="Other, or not sure (calculated for Jerusalem)">Other, or not sure (calculated for Jerusalem)</option></select>
+      <label for="m-time" style="margin-top:.9rem">Time of birth <span class="opt">(The calculator checks on its own whether it was before or after sunset, based on the date and place)</span></label>
+      <input id="m-time" name="time" type="time">
+      <div id="sunset-note" aria-live="polite"></div>
+    </div>
+    <div class="field" id="when-row">
+      <span class="label">The birth was</span>
+      <div class="radios">
+        <label><input type="radio" name="when" value="before" checked> Before sunset</label>
+        <label><input type="radio" name="when" value="after"> After sunset</label>
+      </div>
+    </div>
+    <label class="check"><input type="checkbox" name="cs"> <span>Born by C-section</span></label>
+    <button class="btn btn-gold btn-block" type="submit">When is the brit?</button>
+    <p class="privacy">The calculation is done on your phone. Nothing is sent until you choose to message me.</p>
+  </form>
+
+  <div id="moed-out" hidden aria-live="polite"></div>
+
+  <section aria-labelledby="eight-h">
+    <h2 id="eight-h">Eight days: what to do each day</h2>
+    <ol class="days">
+      <li><div><b>Day of birth</b><span>Mazal tov. Breathe. Note whether the birth was before or after sunset.</span></div></li>
+      <li><div><b>Book a mohel and a venue</b><span>One short call. The earlier, the calmer.</span></div></li>
+      <li><div><b>Jaundice test</b><span>At the hospital or the well-baby clinic. Save the result, the day and the time.</span></div></li>
+      <li><div><b>Honors</b><span>Sandek, kvatter, who says the blessings. Check with the family who customarily gets what.</span></div></li>
+      <li><div><b>Check before the brit</b><span>Send me a photo and the discharge letter, and I'll answer any question.</span></div></li>
+      <li><div><b>Last-minute shopping</b><span>According to <a class="gold" href="/mohel/en/checklist/">Preparation checklist</a>: Bepanthen Plus or mupirocin, a two-piece outfit.</span></div></li>
+      <li><div><b>Brit Yitzchak</b><span>In the evening: study, Psalms and singing around the baby. You can invite me to lead.</span></div></li>
+      <li><div><b>The day of the brit</b><span>Feed him up to about an hour before, come in good spirits, and leave the tiredness behind.</span></div></li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="how-h">
+    <h2 id="how-h">How the calculator works</h2>
+    <p>A brit milah is performed on the eighth day of life: a week after the birth, on the same day of the week. In Judaism the day begins at sunset, so a baby born after sunset is considered born the next day, and the brit is a day later. The calculator checks when sunset was on the birth date at the place you chose, anywhere in Israel, since it's early in winter and late in summer, and differs slightly from place to place. That way it knows on its own whether the birth was before or after it, and calculates the Hebrew date using the calendar built into your browser.</p>
+    <p>A brit on its proper day is held even on Shabbat and Yom Tov. A delayed brit, for example after a C-section or a postponement due to jaundice, does not override Shabbat, so it is moved to a weekday.</p>
+    <p class="note">The calculator is a helpful tool. The final decision on the date is made together, after I see the baby.</p>
+  </section>
+  <section aria-labelledby="moed-count">
+    <h2 id="moed-count">When is the brit? How to count eight days</h2>
+    <p>If the baby was born before sunset, the day of birth is day one of the count. If he was born after sunset, counting starts from the following day. For example, a baby born on Monday before sunset is circumcised on the following Monday, if he is healthy and fit for the brit.</p>
+    <p>And if he was born on Friday evening, after sunset? The birth counts as a Shabbat birth, so the brit is on the following Shabbat, if the baby is healthy. If the birth was during bein hashmashot (twilight) or by C-section, the brit is not held on Shabbat and is set for Sunday.</p>
+  </section>
+  <section aria-labelledby="moed-twilight">
+    <h2 id="moed-twilight">Born close to sunset: bein hashmashot (twilight)</h2>
+    <p>The time between sunset and nightfall is called "bein hashmashot" (twilight), and it is uncertain whether it counts as day or night. A baby born during this time is circumcised on the ninth day, which is possibly the eighth. If that day falls on Shabbat or a Yom Tov, the brit is not held then, so it sometimes ends up on the tenth or eleventh day.</p>
+    <p>There is a dispute about how long twilight (bein hashmashot) lasts. If the birth was close to sunset, write me the exact time and we will check it together with the rabbi.</p>
+  </section>
+  <section aria-labelledby="moed-cs">
+    <h2 id="moed-cs">Brit milah after a cesarean section</h2>
+    <p>A baby born by cesarean section is circumcised on the eighth day as usual, but not on Shabbat, not on a Yom Tov and not on Yom Kippur. If the eighth day falls on one of these, the brit is held on the first day after it that is not Shabbat or a holiday. In the calculator, check "Born by cesarean section", and the date is calculated accordingly.</p>
+  </section>
+  <section aria-labelledby="moed-health">
+    <h2 id="moed-health">Jaundice and the baby's health: when to postpone the brit</h2>
+    <p>Before the brit, the baby gets a jaundice test, and you send the mohel the result along with the day and time it was taken. If the result is borderline or high, you may be asked to test again. A baby who is not healthy is not circumcised until he recovers, and his health comes before everything.</p>
+    <p>For an illness affecting the whole body, we wait seven days from recovery. You will find the full list of preparations in <a class="gold" href="/mohel/en/checklist/">Brit preparation checklist</a>.</p>
+  </section>
+  <section aria-labelledby="moed-shabbat">
+    <h2 id="moed-shabbat">A brit on Shabbat, a holiday or a fast day</h2>
+    <p>A brit on time, on the eighth day, is held even on Shabbat and Yom Tov, and the place and time are arranged in advance. A postponed brit is not held on Shabbat or Yom Tov and is set for a weekday.</p>
+    <p>On Yom Kippur, Tisha B'Av and the other fast days, a brit on time is held as usual, and the festive mitzvah meal is not held during the fast day. A full explanation is on the page <a class="gold" href="/mohel/en/hachana/moed/">Setting the date of the brit</a>.</p>
+  </section>
+  <section aria-labelledby="moed-hour">
+    <h2 id="moed-hour">What time of day to hold the brit</h2>
+    <p>The whole day is valid for a brit, from sunrise to sunset, and "the zealous perform mitzvot early". Many families hold the brit at midday. What matters is not to set it too close to sunset, and to leave a safety margin, because there are always small delays. You can check the sunset on the day of the brit in <a class="gold" href="/kodesh/zmanim/en/">Zmanim (halachic times) by location</a>.</p>
+  </section>
+  <section aria-labelledby="moed-free">
+    <h2 id="moed-free">Free brit milah calculator, no sign-up</h2>
+    <p>Have a date? Book the mohel and the venue in one short call; the earlier you do it, the calmer it is. Then sort out the honors with the family, keep the jaundice test result, and before the brit send a photo and the hospital discharge letter, so that any question can be answered.</p>
+    <p>The calculator is free, unlimited, with no sign-up and no ads. Once you have a date, you can prepare <a class="gold" href="/mohel/en/hazmana/">a brit milah invitation</a>, and read about <a class="gold" href="/mohel/en/brit-mila/">the order of the brit milah ceremony</a>.</p>
+  </section>
+  <section aria-labelledby="faq-h">
+    <h2 id="faq-h">Questions and answers about the date of the brit milah</h2>
+    <details><summary>On what day is a brit milah held?</summary><p>On the eighth day from birth: a week after the day of birth, on the same day of the week.</p></details>
+    <details><summary>The baby was born after sunset. When is the brit?</summary><p>In Judaism the day begins at sunset, so a baby born after sunset is considered born on the next day, and the brit is one day later.</p></details>
+    <details><summary>Is a brit milah held on Shabbat and holidays?</summary><p>Yes, when it is a brit on time, on the eighth day. A postponed brit, a brit after a cesarean section and the brit of a baby born during twilight (bein hashmashot) are not held on Shabbat.</p></details>
+    <details><summary>And what about a brit that is not on time?</summary><p>A postponed brit, for example because of jaundice, is not held on Shabbat or Yom Tov and is set for a weekday.</p></details>
+    <details><summary>The birth was close to sunset. What do we do?</summary><p>The calculator is a helper tool. When there is doubt, the final decision on the date is made together with the mohel, after he sees the baby.</p></details>
+    <details><summary>Does the brit milah calculator cost money?</summary><p>No. The tool is free, and the calculation is done on your phone. Nothing is sent until you choose to write to me.</p></details>
+  <details><summary>The baby was born today at 16:15 or at 16:40. When is the brit?</summary><p>It depends on the time of sunset on that day and in that place. In early December in Israel, sunset is around 16:35–16:40, so a birth at 16:15 is usually before sunset, and the brit is on the eighth day, on the same day of the week the following week. A birth at 16:40 is already close to sunset or after it: after nightfall you count from the following day, and between sunset and nightfall it is a case of doubt, so the brit is pushed off by a day and does not override Shabbat or a holiday. Check the exact minute and ask a mohel. In summer, when sunset is after 19:00, both times are in the middle of the day.</p></details>
+  </section>
+</div>

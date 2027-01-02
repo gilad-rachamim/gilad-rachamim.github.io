@@ -1,0 +1,13 @@
+{
+ "page": "/limudim/sugei-meshulashim/ru/",
+ "steps": [
+  {
+   "click": "button[data-ex=\"5,5,5\"]"
+  }
+ ],
+ "expect": {
+  "selector": "#g110e-out",
+  "contains": "равносторонний"
+ },
+ "timeout": 30
+}

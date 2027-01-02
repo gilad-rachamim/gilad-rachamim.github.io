@@ -1,0 +1,24 @@
+{
+ "page": "/kelim/mishpacha/beitza-kasha/es/",
+ "steps": [
+  {
+   "select": "[data-g47-kind]",
+   "value": "medium"
+  },
+  {
+   "select": "[data-g47-size]",
+   "value": "xl"
+  },
+  {
+   "select": "[data-g47-temp]",
+   "value": "fridge"
+  },
+  {
+   "click": "[data-g47-reset]"
+  }
+ ],
+ "expect": {
+  "selector": "[data-g47-clock]",
+  "matches": "^09:30$"
+ }
+}

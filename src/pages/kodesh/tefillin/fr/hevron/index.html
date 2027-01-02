@@ -1,0 +1,121 @@
+<!--meta {
+  "site": "kodesh",
+  "nav": "rabanim",
+  "lang": "fr",
+  "crumb_root": "Outils juifs",
+  "tool": "tefillin_ir_fr",
+  "title": "Heure de mettre les téfilines à Hébron et Kiryat Arba aujourd’hui",
+  "description": "Heure de mettre les téfilines à Hébron et Kiryat Arba : machikir, coucher du soleil, tableau sur un an et rappel. Gratuit.",
+  "og_title": "Heure de mettre les téfilines à Hébron et Kiryat Arba",
+  "priority": "0.6",
+  "crumbs": [
+    [
+      "Heure des téfilines",
+      "/kodesh/tefillin/fr/"
+    ],
+    [
+      "Hébron et Kiryat Arba",
+      null
+    ]
+  ],
+  "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/kodesh-shabat.css\"><link rel=\"stylesheet\" href=\"/assets/boker.css\"><link rel=\"stylesheet\" href=\"/assets/kodesh-tefillin.css\"><style>.tf-tbl-wrap{overflow-x:auto}.tf-tbl{width:100%;border-collapse:collapse;font-size:.88rem;text-align:center}.tf-tbl th,.tf-tbl td{padding:.35rem .2rem;border-bottom:1px solid rgba(212,176,98,.25)}.tf-tbl th{color:var(--gold)}.tf-tbl caption{caption-side:bottom;padding-top:.5rem;font-size:.85rem}</style><script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"À partir de quelle heure mettre les téfilines à Hébron et Kiryat Arba aujourd’hui ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Le 19.12.2026, on peut les mettre à Hébron et Kiryat Arba à partir du machikir, à 05:38, et selon certains décisionnaires de notre époque à partir de 05:38. Pour un autre jour, la page contient un tableau.\"}},{\"@type\":\"Question\",\"name\":\"Jusqu’à quelle heure mettre les téfilines à Hébron et Kiryat Arba ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Jusqu’au coucher du soleil à Hébron et Kiryat Arba : le 19.12.2026 à 16:39, et au cours de l’année entre 16:35 et 19:48.\"}},{\"@type\":\"Question\",\"name\":\"Quand le machikir est-il le plus tôt et le plus tard à Hébron et Kiryat Arba ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Le plus tôt à Hébron et Kiryat Arba : le 14.6.2027, à 04:34. Le plus tard : le 30.10.2027, à 06:02.\"}},{\"@type\":\"Question\",\"name\":\"Combien de temps a-t-on à Hébron et Kiryat Arba pour mettre les téfilines un jour d’hiver ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Entre le machikir et le coucher du soleil à Hébron et Kiryat Arba, on dispose le jour le plus court de l’année de 11 heures (le 21.12.2026, de 05:40 à 16:40), et le jour le plus long de 15 heures et 12 minutes (le 21.6.2027, de 04:35 à 19:47).\"}},{\"@type\":\"Question\",\"name\":\"En quoi les horaires des téfilines à Hébron et Kiryat Arba diffèrent-ils de ceux de Jérusalem ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Fin juin, le machikir à Hébron et Kiryat Arba tombe une minute plus tard qu’à Jérusalem, et le coucher du soleil presque à la même minute qu’à Jérusalem. Fin décembre, le machikir à Hébron et Kiryat Arba tombe presque à la même minute qu’à Jérusalem, et le coucher du soleil une minute plus tard qu’à Jérusalem.\"}},{\"@type\":\"Question\",\"name\":\"Comment recevoir un rappel des téfilines à Hébron et Kiryat Arba ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Dans l’outil, appuyez sur « Agenda de six mois » et ouvrez le fichier sur le téléphone. Chaque rappel est calculé d’après le coucher du soleil à Hébron et Kiryat Arba du jour même, gratuitement et sans inscription.\"}}]}</script>",
+  "foot": "<script src=\"/assets/vendor/hebcal-bundle/hebcal-core-6.14.7.min.js\" data-hebcal defer></script><script src=\"/assets/kodesh-tefillin-fr.js\" defer></script>"
+} -->
+<header class="k-hero">
+  <h1>Heure de mettre les téfilines à Hébron et Kiryat Arba : à partir de quand et jusqu’à quand</h1>
+  <p class="sub">Machikir et coucher du soleil à Hébron et Kiryat Arba aujourd’hui, temps restant, rappel et tableau sur un an. Gratuit, sans inscription et sans publicité.</p>
+</header>
+<div class="tool tf-card" id="tf" data-place="31.53,35.1" data-name="Hébron et Kiryat Arba">
+  <div class="tf-status" id="tf-status" aria-live="polite"><b>Calcul du coucher du soleil à Hébron et Kiryat Arba…</b></div>
+  <div class="tf-times" id="tf-times"></div>
+  <button type="button" class="tf-done" id="tf-done">J’ai mis les téfilines ✓</button>
+  <button type="button" class="tf-ptur" id="tf-ptur">J’étais dispensé aujourd’hui</button>
+  <p class="tf-toast" id="tf-toast" aria-live="polite" hidden></p>
+  <div class="tf-week" id="tf-week" aria-label="La semaine écoulée. Touchez un jour passé : mis / dispensé"></div>
+  <p class="tf-streak" id="tf-streak"></p>
+  <div class="tf-game" id="tf-game">
+    <div class="tf-lvl"><span class="tf-pts" id="tf-pts">0</span><span>points</span><b id="tf-lvl">Premier pas</b></div>
+    <div class="tf-bar" aria-hidden="true"><i id="tf-bar"></i></div>
+    <p class="tf-next" id="tf-next"></p>
+    <p class="tf-cheer" id="tf-cheer"></p>
+  </div>
+  <div class="tf-place">
+    <label for="tf-city">Lieu :</label>
+    <select id="tf-city"></select>
+    <button type="button" class="btn btn-sm btn-line" id="tf-gps">📍 Ma position</button>
+  </div>
+  <p class="tf-msg" id="tf-gps-msg"></p>
+  <div class="tf-row"><label for="tf-before">Rappel avant le coucher du soleil à Hébron et Kiryat Arba</label>
+    <select id="tf-before"><option value="15">15 minutes</option><option value="30">30 minutes</option><option value="45">45 minutes</option><option value="60">1 heure</option><option value="90">1 h 30</option></select></div>
+  <div class="tf-btns">
+    <button type="button" class="btn btn-gold" id="tf-ics">📅 Agenda de six mois</button>
+    <button type="button" class="btn btn-line" id="tf-notif">🔔 Activer les notifications</button>
+  </div>
+  <p class="tf-msg" id="tf-ics-msg"></p>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Horaires des téfilines à Hébron et Kiryat Arba aujourd’hui, 19.12.2026</h2>
+  <p>À Hébron et Kiryat Arba, on met aujourd’hui les téfilines de <bdi>05:38</bdi> (machikir) à <bdi>16:39</bdi> (coucher du soleil), et le netz (lever du soleil) est à <bdi>06:33</bdi>. Selon certains décisionnaires de notre époque (66 minutes proportionnelles avant le netz), le temps commence à Hébron et Kiryat Arba à <bdi>05:38</bdi> ; qui souhaite s’appuyer sur cet avis demandera à son rav.</p>
+  <h3>Tableau des horaires des téfilines à Hébron et Kiryat Arba sur un an</h3>
+  <div class="tf-tbl-wrap" tabindex="0" role="region" aria-label="Tableau des horaires des téfilines à Hébron et Kiryat Arba"><table class="tf-tbl">
+  <caption>Horaires des téfilines à Hébron et Kiryat Arba, de janvier 2027 à décembre 2027, à l’heure d’Israël (heure d’été comprise).</caption>
+  <thead><tr><th scope="col">Date</th><th scope="col">Tôt*</th><th scope="col">Machikir</th><th scope="col">Netz</th><th scope="col">Coucher</th><th scope="col">Étoiles</th></tr></thead>
+  <tbody>
+<tr><th scope="row">1er janvier</th><td>05:43</td><td>05:44</td><td>06:38</td><td>16:47</td><td>17:26</td></tr>
+<tr><th scope="row">15 janvier</th><td>05:42</td><td>05:45</td><td>06:39</td><td>16:58</td><td>17:37</td></tr>
+<tr><th scope="row">1er février</th><td>05:33</td><td>05:40</td><td>06:32</td><td>17:13</td><td>17:51</td></tr>
+<tr><th scope="row">15 février</th><td>05:20</td><td>05:30</td><td>06:21</td><td>17:26</td><td>18:03</td></tr>
+<tr><th scope="row">1er mars</th><td>05:03</td><td>05:16</td><td>06:07</td><td>17:37</td><td>18:13</td></tr>
+<tr><th scope="row">15 mars</th><td>04:44</td><td>05:00</td><td>05:50</td><td>17:47</td><td>18:23</td></tr>
+<tr><th scope="row">1er avril</th><td>05:20</td><td>05:38</td><td>06:28</td><td>18:58</td><td>19:35</td></tr>
+<tr><th scope="row">15 avril</th><td>05:00</td><td>05:19</td><td>06:11</td><td>19:08</td><td>19:45</td></tr>
+<tr><th scope="row">1er mai</th><td>04:41</td><td>05:00</td><td>05:54</td><td>19:19</td><td>19:57</td></tr>
+<tr><th scope="row">15 mai</th><td>04:27</td><td>04:47</td><td>05:43</td><td>19:28</td><td>20:08</td></tr>
+<tr><th scope="row">1er juin</th><td>04:18</td><td>04:37</td><td>05:35</td><td>19:39</td><td>20:20</td></tr>
+<tr><th scope="row">15 juin</th><td>04:16</td><td>04:34</td><td>05:34</td><td>19:45</td><td>20:27</td></tr>
+<tr><th scope="row">1er juillet</th><td>04:20</td><td>04:39</td><td>05:38</td><td>19:48</td><td>20:30</td></tr>
+<tr><th scope="row">15 juillet</th><td>04:27</td><td>04:47</td><td>05:45</td><td>19:45</td><td>20:26</td></tr>
+<tr><th scope="row">1er août</th><td>04:40</td><td>04:59</td><td>05:55</td><td>19:36</td><td>20:15</td></tr>
+<tr><th scope="row">15 août</th><td>04:51</td><td>05:10</td><td>06:04</td><td>19:23</td><td>20:01</td></tr>
+<tr><th scope="row">1er septembre</th><td>05:04</td><td>05:23</td><td>06:15</td><td>19:03</td><td>19:40</td></tr>
+<tr><th scope="row">15 septembre</th><td>05:15</td><td>05:32</td><td>06:23</td><td>18:46</td><td>19:22</td></tr>
+<tr><th scope="row">1er octobre</th><td>05:27</td><td>05:42</td><td>06:33</td><td>18:25</td><td>19:01</td></tr>
+<tr><th scope="row">15 octobre</th><td>05:39</td><td>05:51</td><td>06:42</td><td>18:08</td><td>18:44</td></tr>
+<tr><th scope="row">1er novembre</th><td>04:55</td><td>05:03</td><td>05:55</td><td>16:50</td><td>17:27</td></tr>
+<tr><th scope="row">15 novembre</th><td>05:08</td><td>05:14</td><td>06:06</td><td>16:40</td><td>17:18</td></tr>
+<tr><th scope="row">1er décembre</th><td>05:24</td><td>05:26</td><td>06:20</td><td>16:36</td><td>17:15</td></tr>
+<tr><th scope="row">15 décembre</th><td>05:35</td><td>05:36</td><td>06:31</td><td>16:37</td><td>17:17</td></tr>
+  </tbody></table></div>
+  <p class="note">* Tôt : selon certains décisionnaires de notre époque. Le tableau d’Hébron et Kiryat Arba est calculé au niveau de la mer.</p>
+  <h3>Comment les horaires changent à Hébron et Kiryat Arba au fil de l’année</h3>
+  <p>Le machikir à Hébron et Kiryat Arba varie entre <bdi>04:34</bdi> (14.6.2027) et <bdi>06:02</bdi> (30.10.2027). Le coucher du soleil le plus précoce à Hébron et Kiryat Arba est à <bdi>16:35</bdi> (3.12.2027), et le plus tardif à <bdi>19:48</bdi> (30.6.2027). Le jour le plus court, on dispose à Hébron et Kiryat Arba de 11 heures (le 21.12.2026, de 05:40 à 16:40), et le jour le plus long de 15 heures et 12 minutes (le 21.6.2027, de 04:35 à 19:47).</p>
+  <p>Le netz à Hébron et Kiryat Arba change lui aussi : le plus tôt est à <bdi>05:34</bdi> (4.6.2027) et le plus tard à <bdi>06:53</bdi> (30.10.2027). Celui qui prie vatikin à Hébron et Kiryat Arba met les téfilines avant le netz, à partir du machikir, et trouve les deux heures de chaque période dans le tableau.</p>
+  <p>La sortie des étoiles à Hébron et Kiryat Arba aujourd’hui, 19.12.2026, est à <bdi>17:19</bdi>. Les horaires à Hébron et Kiryat Arba se mettent à jour chaque jour dans l’outil en haut de la page, où vous pouvez aussi choisir un autre lieu ou votre position.</p>
+  <h3>Hébron et Kiryat Arba : le lieu et le coucher du soleil</h3>
+  <p>Hébron et Kiryat Arba se trouvent dans les monts de Judée, à plus de 900 mètres d’altitude, plus haut que Jérusalem. Depuis les points élevés, on voit le soleil encore un peu après l’heure du coucher calculée ici pour un horizon plat.</p>
+  <h3>Hébron et Kiryat Arba comparée à Jérusalem</h3>
+  <p>En été, le 21.6.2027, le machikir à Hébron et Kiryat Arba tombe une minute plus tard qu’à Jérusalem, et le coucher du soleil presque à la même minute qu’à Jérusalem. En hiver, le 21.12.2026, le machikir à Hébron et Kiryat Arba tombe presque à la même minute qu’à Jérusalem, et le coucher du soleil une minute plus tard qu’à Jérusalem.</p>
+  <h3>Les villes proches d’Hébron et Kiryat Arba</h3>
+  <ul>
+    <li><a href="/kodesh/tefillin/fr/beit-shemesh/">Téfilines à Beit Shemesh</a> : à environ 22 km d’Hébron et Kiryat Arba, machikir <bdi>05:39</bdi> et coucher du soleil <bdi>16:39</bdi></li>
+    <li><a href="/kodesh/tefillin/fr/yerushalaim/">Téfilines à Jérusalem</a> : à environ 30 km d’Hébron et Kiryat Arba, machikir <bdi>05:38</bdi> et coucher du soleil <bdi>16:38</bdi></li>
+    <li><a href="/kodesh/tefillin/fr/kiryat-gat/">Téfilines à Kiryat Gat</a> : à environ 33 km d’Hébron et Kiryat Arba, machikir <bdi>05:40</bdi> et coucher du soleil <bdi>16:40</bdi></li>
+    <li><a href="/kodesh/tefillin/fr/modiin/">Téfilines à Modiine</a> : à environ 42 km d’Hébron et Kiryat Arba, machikir <bdi>05:40</bdi> et coucher du soleil <bdi>16:39</bdi></li>
+  </ul>
+  <p><a href="/kodesh/tefillin/fr/">L’ordre complet de la pose des téfilines</a> · <a href="/kodesh/zmanim/hevron/fr/">Zmanim à Hébron et Kiryat Arba</a> · <a href="/kodesh/shabat/hevron/fr/">Horaire Chabbat à Hébron et Kiryat Arba</a></p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions et réponses</h2>
+  <details><summary>À partir de quelle heure mettre les téfilines à Hébron et Kiryat Arba aujourd’hui ?</summary><p>Le 19.12.2026, on peut les mettre à Hébron et Kiryat Arba à partir du machikir, à 05:38, et selon certains décisionnaires de notre époque à partir de 05:38. Pour un autre jour, la page contient un tableau.</p></details>
+  <details><summary>Jusqu’à quelle heure mettre les téfilines à Hébron et Kiryat Arba ?</summary><p>Jusqu’au coucher du soleil à Hébron et Kiryat Arba : le 19.12.2026 à 16:39, et au cours de l’année entre 16:35 et 19:48.</p></details>
+  <details><summary>Quand le machikir est-il le plus tôt et le plus tard à Hébron et Kiryat Arba ?</summary><p>Le plus tôt à Hébron et Kiryat Arba : le 14.6.2027, à 04:34. Le plus tard : le 30.10.2027, à 06:02.</p></details>
+  <details><summary>Combien de temps a-t-on à Hébron et Kiryat Arba pour mettre les téfilines un jour d’hiver ?</summary><p>Entre le machikir et le coucher du soleil à Hébron et Kiryat Arba, on dispose le jour le plus court de l’année de 11 heures (le 21.12.2026, de 05:40 à 16:40), et le jour le plus long de 15 heures et 12 minutes (le 21.6.2027, de 04:35 à 19:47).</p></details>
+  <details><summary>En quoi les horaires des téfilines à Hébron et Kiryat Arba diffèrent-ils de ceux de Jérusalem ?</summary><p>Fin juin, le machikir à Hébron et Kiryat Arba tombe une minute plus tard qu’à Jérusalem, et le coucher du soleil presque à la même minute qu’à Jérusalem. Fin décembre, le machikir à Hébron et Kiryat Arba tombe presque à la même minute qu’à Jérusalem, et le coucher du soleil une minute plus tard qu’à Jérusalem.</p></details>
+  <details><summary>Comment recevoir un rappel des téfilines à Hébron et Kiryat Arba ?</summary><p>Dans l’outil, appuyez sur « Agenda de six mois » et ouvrez le fichier sur le téléphone. Chaque rappel est calculé d’après le coucher du soleil à Hébron et Kiryat Arba du jour même, gratuitement et sans inscription.</p></details>
+</section>
+<!--/seo-txt-->
+<section class="k-sec" aria-labelledby="tf-other-h">
+  <h2 id="tf-other-h">Heure des téfilines dans d’autres villes</h2>
+  <nav class="sb-chips" aria-label="Heure des téfilines dans d’autres villes"><a href="/kodesh/tefillin/fr/yerushalaim/">Jérusalem</a><a href="/kodesh/tefillin/fr/tel-aviv/">Tel Aviv</a><a href="/kodesh/tefillin/fr/haifa/">Haïfa</a><a href="/kodesh/tefillin/fr/beer-sheva/">Beer Sheva</a><a href="/kodesh/tefillin/fr/petah-tikva/">Petah Tikva</a><a href="/kodesh/tefillin/fr/rishon-lezion/">Rishon LeZion</a><a href="/kodesh/tefillin/fr/netanya/">Netanya</a><a href="/kodesh/tefillin/fr/ashdod/">Ashdod</a><a href="/kodesh/tefillin/fr/bnei-brak/">Bnei Brak</a><a href="/kodesh/tefillin/fr/holon/">Holon</a><a href="/kodesh/tefillin/fr/ramat-gan/">Ramat Gan</a><a href="/kodesh/tefillin/fr/bat-yam/">Bat Yam</a><a href="/kodesh/tefillin/fr/rehovot/">Rehovot</a><a href="/kodesh/tefillin/fr/ashkelon/">Ashkelon</a><a href="/kodesh/tefillin/fr/beit-shemesh/">Beit Shemesh</a><a href="/kodesh/tefillin/fr/modiin/">Modiine</a><a href="/kodesh/tefillin/fr/herzliya/">Herzliya</a><a href="/kodesh/tefillin/fr/kfar-saba/">Kfar Saba</a><a href="/kodesh/tefillin/fr/raanana/">Raanana</a><a href="/kodesh/tefillin/fr/hadera/">Hadera</a><a href="/kodesh/tefillin/fr/lod/">Lod</a><a href="/kodesh/tefillin/fr/ramla/">Ramla</a><a href="/kodesh/tefillin/fr/kiryat-gat/">Kiryat Gat</a><a href="/kodesh/tefillin/fr/dimona/">Dimona</a><a href="/kodesh/tefillin/fr/eilat/">Eilat</a><a href="/kodesh/tefillin/fr/hevron/" aria-current="page">Hébron et Kiryat Arba</a><a href="/kodesh/tefillin/fr/tveria/">Tibériade</a><a href="/kodesh/tefillin/fr/tzfat/">Safed</a><a href="/kodesh/tefillin/fr/afula/">Afoula</a><a href="/kodesh/tefillin/fr/akko/">Acre</a><a href="/kodesh/tefillin/fr/nahariya/">Nahariya</a><a href="/kodesh/tefillin/fr/karmiel/">Karmiel</a><a href="/kodesh/tefillin/fr/kiryat-shmona/">Kiryat Shmona</a></nav>
+</section>

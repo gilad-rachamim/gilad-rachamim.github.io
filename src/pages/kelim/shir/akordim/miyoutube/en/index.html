@@ -1,0 +1,104 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "shir_akordim_yt_en",
+ "title": "Song and YouTube Chord Finder, Try It | Gilad Rachamim",
+ "description": "Find chords from a song: paste a YouTube link and get a draft of the lyrics and chords that you can correct yourself. Try it now.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/shir-akordim.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"How do I find the chords of a song from YouTube?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Paste the YouTube link in the box at the top of the page and click \\\"Find chords\\\". The page sends the link to the server, prepares the song, and then returns lyrics with chords in an editor, where you can correct, change key and print.\"}}, {\"@type\": \"Question\", \"name\": \"How accurate are the chords?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"The result is a draft. About 70 percent of the chords come out right, and fewer in some songs. It's a good idea to play along with the recording and correct whatever doesn't sound right, directly in the text box.\"}}, {\"@type\": \"Question\", \"name\": \"How long does it take?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"For a song already in the database, chord recognition usually takes 2 to 4 minutes. A new song has to be prepared first, which usually takes 3 to 6 minutes, and then comes the chord recognition.\"}}, {\"@type\": \"Question\", \"name\": \"How many songs can I recognize a day?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Up to 3 new recognitions a day per device. There's also a daily cap per internet network and for the whole site. A song that has been recognized once opens again without counting against the limit.\"}}, {\"@type\": \"Question\", \"name\": \"What is sent to the server?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"The song name or link you typed is sent to the server, because that's where preparation and recognition happen. Lyric corrections, if you send them, also go to the server. Chord edits made in the editor after the result are saved in your browser.\"}}, {\"@type\": \"Question\", \"name\": \"Why does it say no lyrics were found?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Recognition attaches the chords to synchronized lyrics. In an instrumental section, or a recording where the singing isn't clear, this can't be done. Try another performance of the same song.\"}}, {\"@type\": \"Question\", \"name\": \"Is it free?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Free, with no sign-up and no ads, within the daily limit. It's part of Gilad Rachamim's tools project, a non-profit chesed (kindness) project.\"}}]}</script>",
+ "foot": "<script src=\"/assets/shir-akordim-en.js\" defer></script><script src=\"/assets/shir-akordim-miyoutube-en.js\" defer></script>",
+ "og_title": "Find chords from a song – try it now",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "My Song",
+   "/kelim/shir/"
+  ],
+  [
+   "Hebrew songs guitar chords",
+   "/kelim/shir/akordim/en/"
+  ],
+  [
+   "Find chords from a song",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Chord finder for songs and YouTube</h1>
+  <p class="sub">Type a song name or paste a YouTube link, and get lyrics with chords as a draft for you to correct. Free, with no sign-up and no ads.</p>
+</header>
+
+<div class="tool ak-yt" id="yt">
+  <form id="yt-form" class="ak-edit" novalidate>
+    <label for="yt-q">Song name and singer, or a YouTube link</label>
+    <input id="yt-q" type="text" maxlength="300" autocomplete="off" dir="auto" placeholder="YouTube link, or song name and singer">
+    <div class="ak-row"><button type="submit" class="btn btn-gold">🎸 Find chords</button></div>
+  </form>
+  <p class="ak-note">The result is a draft: about 70 percent of the chords are accurate. Up to 3 new recognitions a day per device. The name or link is sent to the server for recognition.</p>
+  <div id="yt-status" aria-live="polite"></div>
+</div>
+
+<div id="yt-result" hidden>
+  <p class="ak-note"><b>This is a draft.</b> Play along with the recording and correct the chords in the box below the song. The same song is also open in <a href="/kelim/shir/akordim/en/">Song Chords</a>, where you can keep editing, print and save.</p>
+  <div class="tool ak-tool" id="yt-ed" data-akordim data-editable data-id="miyoutube" data-note="Your edits are saved only in your browser."></div>
+</div>
+
+<section class="k-sec" aria-labelledby="yt-ex-h">
+  <h2 id="yt-ex-h">Full example: chords for Hatikvah</h2>
+  <p class="lead2">This is what a song looks like with the chords in place. You can change the key, ask for an easy version and listen. The chords in this example were written by hand, not by automatic recognition.</p>
+  <div class="tool ak-tool" data-akordim data-id="miyt-ex" data-title="Hatikvah">
+<pre class="ak-src" dir="rtl">[Dm]Kol od balevav p[Gm]eni[Dm]mah
+[Gm]Nefesh y[Dm]ehudi [A]homi[Dm]yah
+Ul[Dm]fa'atei mizrach k[Gm]adi[Dm]mah
+[Gm]Ayin l[Dm]etziyon [A]tzofi[Dm]yah
+
+[Dm]Od lo avdah [C]tikvat[F]enu
+[Dm]Hatikvah bat [C]shnot alpa[F]yim
+[C]Lihyot am [F]chofshi [Gm]be'ar[Dm]tzenu
+[Gm]Eretz [Dm]tziyon vi[A]yerushala[Dm]yim</pre>
+<p class="ak-src-note">Example song: Hatikvah. Lyrics: Naftali Herz Imber (died 1909), folk melody arranged by Shmuel Cohen (died 1940) – public domain. Text of the lyrics according to <a href="https://he.wikisource.org/wiki/%D7%94%D7%AA%D7%A7%D7%95%D7%95%D7%94" rel="noopener" target="_blank">Hebrew Wikisource (in Hebrew)</a>. The chords were written here and checked against the sheet music of the melody.</p>
+  </div>
+</section>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+<h2 id="seo-h">Finding chords by song: how it works</h2>
+  <p>You heard a song and want to play it, but you don't have the chords. Instead of spending an hour working it out by ear with your guitar, type the song name or paste a link, and the tool listens to the recording and suggests chords. The result comes as lines of lyrics with the chords inside them, each chord next to the word where you change. It saves most of the work and leaves you the fun part: playing, listening and correcting.</p>
+  <h3>Three steps</h3>
+  <p>First, type a song name in the box at the top of the page, preferably with the singer's name, or paste a YouTube link. Then, if the song is in the database, click the button to find the chords. If it's new, click to prepare it and wait a few minutes. Sometimes the server asks which singer or which video you meant, or asks you to check the lyrics. At the end, the song opens in the editor.</p>
+  <h3>Why preparing a new song takes time</h3>
+  <p>To hear chords, the singer's voice first has to be separated from the instruments, and the lyrics have to be lined up on a timeline. Both are heavy operations done on the server. A song someone has already requested is in the database, so the long step is skipped. You can close the page partway through and come back later from the same browser, and the request will continue from the same point.</p>
+<h2 id="seo-yt">Chords from a YouTube song: from link to playing sheet</h2>
+  <p>A YouTube link is the most precise way to ask, because it's clear exactly which performance you mean. Copy the address from the browser bar, or tap "Share" and "Copy link" in the app, and paste it. Different performances of the same song are sometimes in different keys, so pick the recording you want to play along with. A clean studio recording will usually give a better result than a live show with an audience.</p>
+  <h3>Which songs come out well</h3>
+  <p>Songs with clear guitar or piano accompaniment, a steady beat and a simple progression come out best. Recordings with many instruments at once, strong backing vocals, key changes or long vocal ornaments come out less accurate. Extended chords such as maj7 or add9 may also appear as a simpler chord. That's fine for a start, and you can add them by hand.</p>
+<h2 id="seo-fix">How to correct the draft</h2>
+  <p>About 70 percent of the chords come out right, so it's worth spending a few minutes checking. Below the song there's a text box where each chord is written in square brackets, for example [Am]. Change the letter, delete an extra chord or move it to another word, and the song above updates right away. If you're not sure how a chord sounds, click it to hear it, and you can also open the <a href="/kelim/shir/akordim/milon/en/">Chord Dictionary</a>.</p>
+  <h3>Signs that a chord is wrong</h3>
+  <p>A chord that sounds jarring at the moment of the change, an unrelated chord that appears only once in the whole song, or a change in the middle of a word instead of at the start of a bar. In a repeating chorus, compare the repeats: if one time it says F and another time Dm, one of them is probably a mistake. Correct it according to what you hear.</p>
+<h2 id="seo-easy">Easy version, capo and transposing</h2>
+  <p>After correcting, you can adapt the song to suit you. The "Easy version" button simplifies chords and picks a capo fret, so most of the song is played with open chords. The half-step buttons move the whole song up and down together. To understand frets, there's the <a href="/kelim/shir/kapo/en/">Capo Calculator</a>.</p>
+  <h3>Printing, saving and further editing</h3>
+  <p>You can name the song, save it in "My Songs", print a clean page and auto-scroll while playing. The same song is also open on the <a href="/kelim/shir/akordim/en/">Song Chords</a> page, and if another song was there, it's saved to your song list first, so nothing gets overwritten.</p>
+<h2 id="seo-limits">Daily limit, privacy and rights</h2>
+  <p>Every new recognition runs a server and costs money, so there's a limit: up to 3 new recognitions a day per device, plus a daily cap per network and for the site. A song that has already been recognized opens without counting against the limit. Recognition doesn't run on Shabbat.</p>
+  <h3>What is sent to the server</h3>
+  <p>The song name or link you typed, and also lyric corrections if you send them, go to the server. The browser keeps a random identifier to know which song you requested and to count the limit. No name, email or sign-up is needed.</p>
+  <h3>Copyright</h3>
+  <p>The lyrics and melodies of many songs are protected by copyright. The result is meant for your own learning and playing, and may not be published without permission from the rights holders.</p>
+  <h3>More tools for musicians</h3>
+  <p>Before you play, tune up with <a href="/kelim/shir/kivun-gitara/en/">Guitar Tuner</a>. To practice at a steady tempo, there's the <a href="/kelim/shir/metronom/en/">Metronome</a>. Want to sing the same song? <a href="/kelim/shir/karaoke/en/">Karaoke</a> shows the lyrics in time. And wrote a song of your own? <a href="/kelim/shir/lachan/">The Composer</a> suggests a melody and chords for it.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>How do I find the chords of a song from YouTube?</summary><p>Paste the YouTube link in the box at the top of the page and click "Find chords". The page sends the link to the server, prepares the song, and then returns lyrics with chords in an editor, where you can correct, change key and print.</p></details>
+  <details><summary>How accurate are the chords?</summary><p>The result is a draft. About 70 percent of the chords come out right, and fewer in some songs. It's a good idea to play along with the recording and correct whatever doesn't sound right, directly in the text box.</p></details>
+  <details><summary>How long does it take?</summary><p>For a song already in the database, chord recognition usually takes 2 to 4 minutes. A new song has to be prepared first, which usually takes 3 to 6 minutes, and then comes the chord recognition.</p></details>
+  <details><summary>How many songs can I recognize a day?</summary><p>Up to 3 new recognitions a day per device. There's also a daily cap per internet network and for the whole site. A song that has been recognized once opens again without counting against the limit.</p></details>
+  <details><summary>What is sent to the server?</summary><p>The song name or link you typed is sent to the server, because that's where preparation and recognition happen. Lyric corrections, if you send them, also go to the server. Chord edits made in the editor after the result are saved in your browser.</p></details>
+  <details><summary>Why does it say no lyrics were found?</summary><p>Recognition attaches the chords to synchronized lyrics. In an instrumental section, or a recording where the singing isn't clear, this can't be done. Try another performance of the same song.</p></details>
+  <details><summary>Is it free?</summary><p>Yes. Free, with no sign-up and no ads, within the daily limit. It's part of Gilad Rachamim's tools project, a non-profit chesed (kindness) project.</p></details>
+</section>
+<!--/seo-txt-->

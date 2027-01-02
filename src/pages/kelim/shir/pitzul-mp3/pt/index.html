@@ -1,0 +1,113 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "pt",
+ "crumb_root": "Ferramentas grátis",
+ "tool": "shir_pitzul_pt",
+ "title": "Dividir MP3 em partes – MP3 Splitter com um clique",
+ "description": "Divida um arquivo MP3 longo por minutos ou por tamanho: divida e baixe todas as partes.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/nosim.css\"><style>.kd-drop{display:block;text-align:center;border:2px dashed var(--gold);border-radius:16px;padding:1.3rem 1rem;cursor:pointer;color:var(--parchment)}.kd-drop.on{background:rgba(216,178,90,.12)}.kd-drop b{display:block;font-size:1.15rem;margin-bottom:.2rem}.kd-safe{font-size:.92rem;color:var(--muted)}.kd-info{color:var(--muted);font-size:.92rem;margin:.6rem 0 .2rem;overflow-wrap:anywhere}.kd-modes{border:0;padding:0;margin:.8rem 0;display:flex;flex-wrap:wrap;gap:.4rem}.kd-modes legend{width:100%;margin-bottom:.35rem;font-weight:700}.kd-modes label{display:inline-flex;align-items:center;gap:.35rem;border:1px solid var(--line);border-radius:999px;padding:.45rem .8rem;cursor:pointer;min-height:44px}.kd-modes input{accent-color:var(--gold)}.kd-plan{font-size:.95rem;margin:.6rem 0;min-height:1.3em}.kd-plan.warn{color:#f0a868}.kd-plan.ok{color:var(--gold)}.kd-box{margin-top:1rem;border:1px solid var(--line);border-radius:14px;padding:1rem;text-align:center}.kd-row{display:flex;flex-wrap:wrap;gap:.45rem;justify-content:center;align-items:center;margin:.6rem 0}.kd-row .btn{min-height:44px}#pz-audio{display:block;width:100%;margin:.5rem 0}#pz-audio[hidden]{display:none}.pz-prog{width:100%;height:10px;margin:.4rem 0}.pz-list{list-style:none;padding:0;margin:0}.pz-part{border-bottom:1px solid var(--line);padding:.7rem 0}.pz-part input{width:100%;box-sizing:border-box;text-align:center}.pz-meta{display:block;color:var(--muted);font-size:.92rem;margin-top:.3rem}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Como divido um arquivo MP3 longo em vários arquivos?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Escolha o arquivo, defina como dividi-lo – a cada poucos minutos, por tamanho, em um número de partes ou por horários – e todas as partes aparecem na hora. Baixe-as uma a uma ou todas juntas em um arquivo ZIP.\"}}, {\"@type\": \"Question\", \"name\": \"Posso dividir uma aula de duas horas ou mais?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. Não há limite de duração. A ferramenta lê o arquivo em pequenos blocos e não carrega tudo na memória, então até uma gravação muito longa é aberta. Com um arquivo grande, a leitura leva alguns segundos.\"}}, {\"@type\": \"Question\", \"name\": \"Dividir prejudica a qualidade do áudio?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Não. A gravação não é recodificada: cada parte é uma cópia dos dados originais, então a qualidade é idêntica à do arquivo de origem.\"}}, {\"@type\": \"Question\", \"name\": \"O arquivo é enviado para um servidor?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Não. Todo o trabalho é feito dentro do seu navegador, e a gravação não é enviada para lugar nenhum. Isso também economiza o tempo que levaria para enviar um arquivo grande.\"}}, {\"@type\": \"Question\", \"name\": \"Como divido um arquivo de áudio para enviá-lo pelo WhatsApp ou e-mail?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Selecione \\\"Por tamanho\\\" e digite o número máximo de megabytes de cada parte, por exemplo 16. No Gmail você pode anexar até 25 megabytes por mensagem.\"}}, {\"@type\": \"Question\", \"name\": \"Posso cortar em minutos exatos e dar nome a cada parte?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. Escolha \\\"Por horários\\\", digite quando cada parte começa e altere o nome no campo acima de cada parte. O corte é preciso até alguns centésimos de segundo.\"}}, {\"@type\": \"Question\", \"name\": \"Funciona no celular?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim, no navegador do Android e do iPhone, sem instalar aplicativo. Os arquivos são salvos na pasta Downloads ou no app Arquivos.\"}}, {\"@type\": \"Question\", \"name\": \"Qual é a diferença entre dividir e recortar um arquivo?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Dividir mantém a gravação inteira e a separa em vários arquivos. Recortar mantém uma seção e descarta o restante. Você pode fazer as duas coisas aqui, e, para uma música com fade-in e fade-out, o cortador de músicas é a melhor opção.\"}}, {\"@type\": \"Question\", \"name\": \"É mesmo grátis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sim. Grátis, ilimitado, sem cadastro e sem anúncios. Faz parte do projeto de ferramentas de Gilad Rachamim, um projeto de chéssed (bondade) sem fins lucrativos.\"}}]}</script>",
+ "foot": "<script src=\"/assets/shir-mp3-frames-pt.js\" defer></script><script src=\"/assets/shir-pitzul-mp3-pt.js\" defer></script>",
+ "og_title": "Dividir MP3: separe uma aula longa em partes",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Minha música",
+   "/kelim/shir/"
+  ],
+  [
+   "Dividir MP3",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Divida um arquivo MP3: separe uma aula longa em várias partes</h1>
+  <p class="sub">Escolha um arquivo, escolha como dividi-lo e baixe cada parte separadamente ou todas em um ZIP. O arquivo fica com você e a qualidade não muda.</p>
+</header>
+
+<div class="tool" id="pz-tool">
+  <p class="kd-safe">🔒 O arquivo não é enviado para lugar nenhum: ele é cortado dentro do seu celular ou computador, sem recodificação.</p>
+  <label class="kd-drop" id="pz-drop" for="pz-file"><b>🎧 Escolha um arquivo MP3</b>Uma aula, palestra ou música. No computador, você também pode arrastá-lo para cá.<input id="pz-file" type="file" accept="audio/*,.mp3" hidden></label>
+  <p class="kd-info" id="pz-name" aria-live="polite">Carregando uma gravação de exemplo…</p>
+  <audio id="pz-audio" controls preload="metadata" hidden></audio>
+  <progress id="pz-prog" class="pz-prog" max="1" value="0" hidden aria-label="Progresso"></progress>
+  <fieldset class="kd-modes"><legend>Como dividir?</legend>
+    <label><input type="radio" name="pz-mode" value="min" checked>A cada poucos minutos</label>
+    <label><input type="radio" name="pz-mode" value="size">Por tamanho</label>
+    <label><input type="radio" name="pz-mode" value="parts">Em um número de partes</label>
+    <label><input type="radio" name="pz-mode" value="times">Por horários</label>
+    <label><input type="radio" name="pz-mode" value="one">Uma seção</label>
+  </fieldset>
+  <div class="field" data-pz="min"><label for="pz-min">Minutos por parte</label><input id="pz-min" type="number" inputmode="decimal" min="0.1" step="any" value="30"></div>
+  <div class="field" data-pz="size" hidden><label for="pz-mb">Tamanho máximo por parte (MB)</label><input id="pz-mb" type="number" inputmode="decimal" min="0.05" step="any" value="16"></div>
+  <div class="field" data-pz="parts" hidden><label for="pz-n">Número de partes</label><input id="pz-n" type="number" inputmode="numeric" min="2" max="200" value="3"></div>
+  <div data-pz="times" hidden>
+    <div class="field"><label for="pz-times">Quando cada parte começa (separados por vírgulas)</label><textarea id="pz-times" rows="2" dir="ltr" placeholder="0:00, 25:00, 51:30"></textarea></div>
+    <div class="kd-row"><button type="button" class="btn btn-line btn-sm" id="pz-mark">📍 Marcar o momento atual no player</button></div>
+  </div>
+  <div data-pz="one" hidden>
+    <div class="field"><label for="pz-from">Início (minutos:segundos)</label><input id="pz-from" type="text" dir="ltr" autocomplete="off" value="0:00"></div>
+    <div class="field"><label for="pz-to">Fim (minutos:segundos)</label><input id="pz-to" type="text" dir="ltr" autocomplete="off" value="1:00"></div>
+    <div class="kd-row"><button type="button" class="btn btn-line btn-sm" id="pz-mark-a">📍 Começar no momento atual do player</button> <button type="button" class="btn btn-line btn-sm" id="pz-mark-b">📍 Terminar no momento atual do player</button></div>
+  </div>
+  <div class="field"><label for="pz-base">Nome do arquivo</label><input id="pz-base" type="text" autocomplete="off"></div>
+  <p class="kd-plan" id="pz-msg" aria-live="polite"></p>
+  <div class="kd-box" id="pz-box" hidden>
+    <ol class="pz-list" id="pz-list"></ol>
+    <div class="kd-row"><button type="button" class="btn btn-gold" id="pz-zip">⬇️ Baixar tudo em ZIP</button></div>
+  </div>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Corte e divida um MP3 longo em partes grátis, sem enviar o arquivo: https://hakelim.com/kelim/shir/pitzul-mp3/" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envie a ferramenta para um amigo</a></div>
+  <nav class="gr-links" aria-label="Ferramentas relacionadas"><a href="/kelim/shir/chituch/pt/">✂️ Corte uma música para usar como toque</a> · <a href="/kelim/shir/mp4-mp3/pt/">Converter para MP3</a> · <a href="/kelim/tamlul/">Transcrição</a> · <a href="/kelim/shir/">Todas as ferramentas de música</a></nav>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Divida um arquivo de áudio em partes sem enviá-lo</h2>
+  <p>Uma gravação de aula, palestra ou reunião costuma sair como um único arquivo de uma hora ou mais. É difícil de enviar, difícil de encontrar onde você parou, e um player básico ou o rádio do carro nem sempre lembra onde você estava. Aqui você divide o arquivo em partes curtas direto no navegador: escolha o arquivo, defina como dividir e veja na hora uma lista de partes, cada uma com nome, horários, duração e tamanho. Um arquivo de exemplo curto, dividido em três partes, já está esperando quando você abre a página, para que você possa reproduzir e baixar antes de escolher o seu.</p>
+  <p>Muitos sites de corte de áudio primeiro pedem que você envie o arquivo para um servidor, esperam e depois baixam de volta. Com a gravação de uma aula inteira em uma conexão lenta, a espera é longa, e a gravação acaba armazenada com outra pessoa. Aqui nada é enviado: seu celular ou computador faz todo o trabalho.</p>
+  <h2>Como dividir um arquivo MP3, passo a passo</h2>
+  <ol>
+    <li><b>Toque em "Escolher um arquivo MP3"</b> e selecione a gravação. No computador, você também pode arrastar o arquivo para o quadro.</li>
+    <li><b>Aguarde alguns segundos</b> enquanto a ferramenta percorre o arquivo. A barra de progresso mostra quanto falta, e depois aparecem o nome, a duração e o tamanho do arquivo.</li>
+    <li><b>Escolha como dividir</b> e altere o número ou os horários. A lista de partes é atualizada a cada mudança.</li>
+    <li><b>Nomeie as partes</b>: digite um nome geral para os arquivos e, se quiser, renomeie também uma parte específica.</li>
+    <li><b>Confira tocando em "Reproduzir"</b> para ver se cada parte começa e termina no lugar certo, e depois baixe uma a uma ou todas em um ZIP.</li>
+  </ol>
+  <h2>Divisor de MP3 online – Divisor de áudio em hebraico</h2>
+  <p>Se você pesquisa por divisor de MP3 ou divisor de áudio em hebraico, normalmente encontra páginas em inglês, com cadastro, anúncios ou limite de duração do arquivo. Aqui tudo está escrito em hebraico, da direita para a esquerda, com nomes de arquivo em hebraico, sem conta e sem instalação. A ferramenta é só para arquivos MP3, e justamente por isso consegue cortá-los sem abrir e recomprimir o áudio.</p>
+  <h2>Dividir por minutos, número de partes ou tamanho</h2>
+  <table class="ns-tbl"><thead><tr><th scope="col">O que você seleciona</th><th scope="col">Quando usar</th></tr></thead><tbody>
+    <tr><td>A cada poucos minutos</td><td>Dividir em aulas curtas para ouvir em movimento, por exemplo a cada 30 minutos. Um trecho final de alguns segundos é acrescentado ao fim da parte anterior</td></tr>
+    <tr><td>Por tamanho</td><td>Quando há limite de tamanho para anexos. Informe o máximo de megabytes por parte</td></tr>
+    <tr><td>Em um número de partes</td><td>Quando você quer exatamente duas, três ou cinco partes iguais</td></tr>
+    <tr><td>Por horários</td><td>Quando você sabe onde começa cada tema, por exemplo <span dir="ltr">0:00, 25:00, 51:30</span></td></tr>
+    <tr><td>Uma seção</td><td>Quando você precisar de apenas uma parte da gravação, de um horário inicial até um horário final</td></tr>
+  </tbody></table>
+  <p>Escreva os tempos em minutos e segundos; em gravações longas, você também pode incluir horas, como <span dir="ltr">1:05:00</span>. Um número sem dois-pontos conta como minutos.</p>
+  <h2>Dividir a gravação de uma aula ou palestra longa</h2>
+  <p>O melhor é dividir onde começa um novo tema, e não apenas pelo relógio. Toque a gravação no player da página, pause quando chegar ao próximo tema e toque em "Marcar o momento atual". Assim a lista de tempos é criada sem digitação. Depois, renomeie cada parte, por exemplo "Leis das Berachot – Introdução" e "Leis das Berachot – Birkat Hamazon", para que quem receber os arquivos saiba o que há em cada um. Se você não lembra onde começou determinado tema, primeiro transforme a gravação em texto com nossa <a href="/kelim/tamlul/">Transcrição</a> e procure as palavras ali.</p>
+  <h2>Cortar um arquivo de áudio em partes iguais</h2>
+  <p>Ao escolher "Em um número de partes", a gravação é dividida em partes de mesma duração. Uma aula de noventa minutos em três partes gera três arquivos de trinta minutos cada. Em um arquivo salvo com taxa de bits variável, as partes podem ter tamanhos diferentes, porque um trecho com muito silêncio ocupa menos espaço, mas a duração é a mesma.</p>
+  <h2>Dividir um arquivo MP3 para enviar pelo WhatsApp e e-mail</h2>
+  <p>A 128 quilobits, em que cada minuto ocupa um pouco menos de um megabyte, uma hora de gravação tem cerca de 55 megabytes. É mais do que o Gmail anexa em uma única mensagem. Escolha "Por tamanho", digite 16 ou 20, e você obterá partes que passam sem problemas. Mesmo quando um serviço aceita arquivos grandes, partes pequenas são mais práticas para quem baixa pelo celular com conexão fraca, pois pode continuar o download de onde parou.</p>
+  <h2>Dividir sem perder qualidade (sem recodificar)</h2>
+  <p>Um arquivo MP3 é formado por uma longa sequência de pequenos quadros, cada um com alguns centésimos de segundo. A ferramenta encontra os quadros e corta entre eles. A gravação em si não é aberta nem recomprimida, portanto não há perda de qualidade, e o celular não precisa carregar a aula inteira na memória. Cada parte recebe um novo cabeçalho com a sua própria duração, então o player mostra o tempo correto mesmo em arquivos de taxa de bits variável (VBR). Partes vizinhas se encontram exatamente no mesmo quadro, então nenhum segundo é perdido nem repetido. Às vezes pode haver um pequeno clique no início de uma parte.</p>
+  <h2>Dividir MP3 no celular – Android e iPhone</h2>
+  <p>A página funciona no navegador do seu celular, sem precisar de aplicativo. Escolha o arquivo nos downloads ou no gerenciador de arquivos. Se a gravação estiver no Drive ou no WhatsApp, salve-a no seu aparelho primeiro. No Android, as partes vão para a pasta Downloads, e no iPhone, para o app Arquivos. Quando há muitas partes, é prático baixar um ZIP e abri-lo ali.</p>
+  <h2>Quer apenas uma seção? Ou converter para MP3?</h2>
+  <p>Para uma música curta, em que você quer ver a forma de onda e adicionar fade-in e fade-out para um toque de celular, a melhor opção é <a href="/kelim/shir/chituch/pt/">Cortador de música</a>. Muitos gravadores de celular salvam arquivos M4A, e algumas aulas estão dentro de um vídeo. Nesses casos, primeiro converta com <a href="/kelim/shir/mp4-mp3/pt/">Conversor de MP4 para MP3</a> e volte aqui. Quando a gravação é muito longa, a conversão consome muita memória e é melhor fazê-la em um computador. Quer gravar você mesmo? Veja <a href="/kelim/shir/haklata/">Gravar uma canção</a>, e as outras ferramentas de áudio estão em <a href="/kelim/shir/">Minha música</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Perguntas e respostas</h2>
+  <details><summary>Como divido um arquivo MP3 longo em vários arquivos?</summary><p>Escolha o arquivo, defina como dividi-lo – a cada poucos minutos, por tamanho, em um número de partes ou por horários – e todas as partes aparecem na hora. Baixe-as uma a uma ou todas juntas em um arquivo ZIP.</p></details>
+  <details><summary>Posso dividir uma aula de duas horas ou mais?</summary><p>Sim. Não há limite de duração. A ferramenta lê o arquivo em pequenos blocos e não carrega tudo na memória, então até uma gravação muito longa é aberta. Com um arquivo grande, a leitura leva alguns segundos.</p></details>
+  <details><summary>Dividir prejudica a qualidade do áudio?</summary><p>Não. A gravação não é recodificada: cada parte é uma cópia dos dados originais, então a qualidade é idêntica à do arquivo de origem.</p></details>
+  <details><summary>O arquivo é enviado para um servidor?</summary><p>Não. Todo o trabalho é feito dentro do seu navegador, e a gravação não é enviada para lugar nenhum. Isso também economiza o tempo que levaria para enviar um arquivo grande.</p></details>
+  <details><summary>Como divido um arquivo de áudio para enviá-lo pelo WhatsApp ou e-mail?</summary><p>Selecione "Por tamanho" e digite o número máximo de megabytes de cada parte, por exemplo 16. No Gmail você pode anexar até 25 megabytes por mensagem.</p></details>
+  <details><summary>Posso cortar em minutos exatos e dar nome a cada parte?</summary><p>Sim. Escolha "Por horários", digite quando cada parte começa e altere o nome no campo acima de cada parte. O corte é preciso até alguns centésimos de segundo.</p></details>
+  <details><summary>Funciona no celular?</summary><p>Sim, no navegador do Android e do iPhone, sem instalar aplicativo. Os arquivos são salvos na pasta Downloads ou no app Arquivos.</p></details>
+  <details><summary>Qual é a diferença entre dividir e recortar um arquivo?</summary><p>Dividir mantém a gravação inteira e a separa em vários arquivos. Recortar mantém uma seção e descarta o restante. Você pode fazer as duas coisas aqui, e, para uma música com fade-in e fade-out, o cortador de músicas é a melhor opção.</p></details>
+  <details><summary>É mesmo grátis?</summary><p>Sim. Grátis, ilimitado, sem cadastro e sem anúncios. Faz parte do projeto de ferramentas de Gilad Rachamim, um projeto de chéssed (bondade) sem fins lucrativos.</p></details>
+</section>
+<!--/seo-txt-->
